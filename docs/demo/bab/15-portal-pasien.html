@@ -1,0 +1,86 @@
+<section class="bab" id="t13">
+  <h1 id="t13-judul">Tahap 13 — Portal pasien: hasil &amp; tagihan di HP</h1>
+  <p class="pengantar">Di rumah, Pak Tigor (atau anaknya, lewat akses keluarga) membuka portal pasien dari peramban HP tanpa memasang aplikasi.
+    Ia masuk dengan No. RM atau NIK, tanggal lahir, dan kode OTP. Hasil laboratorium yang sudah dirilis RS, riwayat berobat, tagihan, dan surat
+    bisa dilihat sendiri. Ia juga mengisi survei kepuasan dan bisa memverifikasi keaslian dokumen dengan memindai QR.</p>
+  <dl class="info">
+    <dt>Login sebagai</dt><dd>Pasien (di HP, tanpa akun petugas); petugas pendaftaran <span class="akun">daftar.yusuf</span> untuk merilis hasil</dd>
+    <dt>Menu</dt><dd>Alamat portal <code>/portal</code> di domain RS; <span class="jalur">Pendaftaran › Portal Pasien &amp; Booking</span> (tab Rilis Hasil &amp; Surat);
+      survei <code>/survei</code>; verifikasi <code>/verifikasi/&lt;kode&gt;</code></dd>
+    <dt>Waktu demo</dt><dd>± 4 menit</dd>
+    <dt>Paling menarik untuk</dt><dd>Direksi (layanan &amp; citra RS), Pendaftaran, Mutu</dd>
+  </dl>
+  <div class="catatan penting"><b>Siapkan sebelum demo</b>Kode OTP dikirim lewat WhatsApp atau email. Bila gateway WhatsApp/email di lingkungan demo belum aktif,
+    OTP tidak akan diterima. Pastikan gateway aktif dan nomor HP pasien contoh benar, atau tampilkan langkah login dari gambar di naskah ini.</div>
+
+  <h2 id="t13-langkah">Langkah demo</h2>
+  <h3>A. Petugas merilis hasil ke portal</h3>
+  <ol class="langkah">
+    <li><span class="no">1</span>Login <span class="akun">daftar.yusuf</span>, buka <span class="jalur">Pendaftaran › Portal Pasien &amp; Booking</span>, tab <b>Rilis Hasil &amp; Surat</b>.</li>
+    <li><span class="no">2</span>Pilih jenis <i>Hasil lab &amp; radiologi</i> atau <i>Surat keterangan</i>. Nyalakan sakelar <b>Di portal</b> pada hasil pasien:
+      muncul <i>"Dirilis ke portal pasien"</i>. Matikan untuk menarik kembali.</li>
+  </ol>
+  <figure><img src="img/pendaftaran/portal-02-rilis.jpg" alt=""><figcaption>Tab Rilis Hasil &amp; Surat (1) dan pilihan jenis dokumen (2).</figcaption></figure>
+
+  <h3>B. Pasien masuk dengan OTP</h3>
+  <ol class="langkah">
+    <li><span class="no">3</span>Di HP (atau mode tampilan ponsel di peramban), buka alamat portal. Isi <span class="ui">No. Rekam Medis atau NIK</span> dan
+      <span class="ui">Tanggal lahir</span>, lalu ketuk <span class="ui">Kirim Kode Masuk</span>.</li>
+    <li><span class="no">4</span>Ketik kode 6 angka yang diterima (berlaku 5 menit), lalu ketuk <span class="ui">Masuk</span>. Tujuan pengiriman ditampilkan tersamar.</li>
+  </ol>
+  <div class="kolom2">
+    <figure><img src="img/portal/portal-01-masuk.jpg" alt=""><figcaption>Langkah pertama: identitas (1), tanggal lahir (2), kirim kode (3).</figcaption></figure>
+    <figure><img src="img/portal/portal-02-otp.jpg" alt=""><figcaption>Kode OTP (1) lalu Masuk (2). Tujuan pengiriman ditampilkan tersamar.</figcaption></figure>
+  </div>
+
+  <h3>C. Beranda: hasil, tagihan, antrean</h3>
+  <ol class="langkah">
+    <li><span class="no">5</span>Tunjukkan beranda: sapaan dan No. RM, catatan alergi, antrean hari ini, dan ubin layanan.</li>
+    <li><span class="no">6</span>Ketuk <span class="ui">Hasil lab/radiologi</span>: hanya hasil yang sudah divalidasi dokter <b>dan</b> dirilis RS yang tampil.
+      Ketuk <span class="ui">Tagihan</span> (Lunas/Belum lunas) dan <span class="ui">Riwayat berobat</span>.</li>
+    <li><span class="no">7</span>Sebut ubin lain: <span class="ui">Antrean saya</span> (posisi antrean dan status "Obat siap diambil"), <span class="ui">Resep ulang obat</span>,
+      <span class="ui">Pengingat obat</span>, <span class="ui">Akses keluarga</span>, dan <span class="ui">Pengaduan</span>.</li>
+  </ol>
+  <figure class="kecil"><img src="img/portal/portal-03-beranda.jpg" alt=""><figcaption>Beranda Portal Pasien dan navigasi bawah.</figcaption></figure>
+
+  <h3>D. Survei kepuasan &amp; verifikasi dokumen</h3>
+  <ol class="langkah">
+    <li><span class="no">8</span>Pindai QR survei di ruang tunggu (atau tautan sekali pakai setelah kunjungan). Jawab 9 pertanyaan, lalu <span class="ui">Kirim penilaian</span>.
+      Survei anonim, sekitar 1 menit; hasilnya menjadi Indeks Kepuasan Masyarakat per unit untuk Komite Mutu.</li>
+    <li><span class="no">9</span>Pindai QR pada dokumen cetak (mis. hasil lab, resume, kuitansi). Halaman verifikasi menampilkan <i>"Dokumen asli ✔"</i> beserta ringkasannya,
+      atau <i>"Dokumen tidak terverifikasi"</i> bila kode tidak dikenal atau dokumen dibatalkan.</li>
+  </ol>
+  <div class="kolom2">
+    <figure><img src="img/portal/survei-02-isi.jpg" alt=""><figcaption>Pertanyaan survei terjawab; tombol Kirim penilaian (1).</figcaption></figure>
+    <figure><img src="img/portal/verifikasi-01-asli.jpg" alt=""><figcaption>Dokumen asli ✔: hasil radiologi terverifikasi.</figcaption></figure>
+  </div>
+  <div class="catatan info-biasa"><b>Booking untuk peserta JKN</b>Pasien JKN memesan antrean lewat aplikasi <b>Mobile JKN</b>, bukan portal. Portal tetap dipakai pasien JKN
+    untuk melihat hasil, riwayat, tagihan, surat, dan resep ulang.</div>
+
+  <h2 id="t13-katakan">Yang ditunjukkan &amp; dikatakan</h2>
+  <div class="catatan tips"><b>Kalimat kunci</b>"Pasien tidak perlu kembali ke RS hanya untuk mengambil hasil lab. Setelah dokter memvalidasi dan RS merilis, hasilnya ada di HP pasien."</div>
+  <div class="catatan tips"><b>Kalimat kunci</b>"Login tanpa kata sandi: cukup No. RM atau NIK, tanggal lahir, dan kode OTP. Demi keamanan, portal selalu memberi jawaban yang sama
+    agar orang lain tidak bisa menebak siapa pasien RS."</div>
+  <div class="catatan tips"><b>Kalimat kunci</b>"Setiap dokumen penting punya QR. Asuransi, perusahaan, atau instansi bisa memastikan sendiri dokumen itu asli dan belum diubah."</div>
+
+  <h2 id="t13-keluaran">Keluaran &amp; dokumen</h2>
+  <table>
+    <thead><tr><th>Keluaran / dokumen</th><th>Isi</th><th>Cetak / digital / terkirim ke</th></tr></thead>
+    <tbody>
+      <tr><td>Hasil lab/radiologi di portal</td><td>Parameter, hasil, nilai rujukan, kesan</td><td>Digital (HP pasien)</td></tr>
+      <tr><td>Tagihan &amp; riwayat berobat</td><td>Status Lunas/Belum lunas, daftar kunjungan</td><td>Digital</td></tr>
+      <tr><td>Surat keterangan</td><td>Surat yang dirilis RS</td><td>Digital; dapat dicetak/disimpan PDF</td></tr>
+      <tr><td>Respons survei kepuasan</td><td>9 jawaban, data demografi opsional, saran</td><td>Digital → Survei Kepuasan &amp; Pengaduan, INM</td></tr>
+      <tr><td>Hasil verifikasi QR</td><td>Jenis dokumen, nomor, nama tersamar, waktu terbit</td><td>Halaman web publik</td></tr>
+      <tr><td>Permintaan resep ulang / pengaduan</td><td>Diajukan pasien dari portal</td><td>Digital → Farmasi / Mutu</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="t13-andalan">Fitur andalan</h2>
+  <div class="kartu-grid">
+    <div class="kartu"><h4>Login OTP tanpa aplikasi</h4><p>Dibuka di peramban HP. Kode 6 angka lewat WhatsApp atau email, berlaku 5 menit, dengan pembatasan percobaan.</p></div>
+    <div class="kartu biru"><h4>Hasil dirilis terkendali</h4><p>Hanya hasil yang sudah divalidasi dan dirilis yang tampil; RS bisa menarik kembali kapan saja.</p></div>
+    <div class="kartu kuning"><h4>Akses keluarga &amp; hak data UU PDP</h4><p>Pasien dapat memberi akses terbatas ke keluarga (setiap akses tercatat) dan mengajukan permintaan hak subjek data.</p></div>
+    <div class="kartu merah"><h4>Verifikasi dokumen QR</h4><p>Resume, hasil lab/radiologi, kuitansi, rincian tagihan, resep, surat, dan formulir persetujuan dapat diperiksa keasliannya.</p></div>
+  </div>
+</section>

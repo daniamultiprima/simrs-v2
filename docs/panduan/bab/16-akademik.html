@@ -1,0 +1,201 @@
+<section class="bab" id="bab-akademik">
+  <h1 id="bab-akademik-judul">Pendidikan &amp; Penelitian</h1>
+  <p class="pengantar">Bab ini menjelaskan fungsi rumah sakit sebagai tempat pendidikan klinik dan penelitian (Permenkes 6/2026). Menu
+    <b>Pendidikan Klinik</b> mencatat institusi pendidikan, peserta didik (koas, PPDS, profesi ners/bidan/apoteker), rotasi/stase dengan
+    supervisornya, logbook kasus &amp; tindakan yang diverifikasi supervisor, serta kegiatan pendidikan klinik. Menu <b>Registrasi Penelitian</b>
+    mengelola izin Direktur, persetujuan etik, dan akses data rekam medis tersamar yang tercatat (UU PDP).</p>
+  <p>Alur pendidikan: <b>Institusi</b> → <b>Peserta didik</b> (ditautkan ke akun SIMRS) → <b>Rotasi</b> (unit, stase, supervisor) → peserta mengisi <b>Logbook</b> → supervisor <b>memverifikasi</b> → supervisor memberi <b>penilaian akhir</b> dan menyelesaikan rotasi.
+    Alur penelitian: peneliti <b>mendaftar</b> → Direktur <b>memutuskan</b> → selama masa penelitian peneliti mengakses <b>dataset tersamar</b> → pengelola menandai <b>Selesai</b>.</p>
+
+  <!-- ================= PENDIDIKAN KLINIK ================= -->
+  <section class="menu">
+    <h2 id="m-pendidikan">Pendidikan Klinik</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Merekam kegiatan peserta didik (logbook kasus/tindakan dengan verifikasi supervisor) dan kegiatan pendidikan klinik sebagai bukti pemenuhan fungsi RS pendidikan (Permenkes 6/2026 Ps. 30).</dd>
+      <dt>Siapa</dt><dd>Super Admin, Admin RS dan Staf SDM &amp; Kepegawaian (pengelola: institusi, peserta, rotasi, kegiatan), Dokter dan Perawat / Bidan (supervisor: verifikasi logbook, penilaian akhir), Peserta Didik (logbook sendiri), Komite Medik dan Manajemen (melihat).</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Pendidikan &amp; Penelitian › Pendidikan Klinik</span></dd>
+      <dt>Sebelum mulai</dt><dd>Akun SIMRS peserta didik (peran Peserta Didik) sudah dibuat di menu Pengguna; supervisor terdaftar sebagai tenaga kesehatan dan memiliki akun.</dd>
+    </dl>
+    <figure class="lebar"><img src="img/akademik/didik-01-menu.jpg" alt=""><figcaption>Tampilan pengelola: menu (1), tab (2), tombol Peserta (3), daftar peserta didik (4).</figcaption></figure>
+    <p>Tab yang tampil menyesuaikan hak akses: pengelola melihat <i>Verifikasi, Peserta didik, Rotasi, Kegiatan pendidikan, Institusi</i>; supervisor melihat <i>Verifikasi</i> dan <i>Kegiatan pendidikan</i>; peserta didik melihat <i>Logbook saya</i>.</p>
+
+    <h3>Tab Institusi — mendaftarkan institusi pendidikan</h3>
+    <ol class="langkah">
+      <li>Buka tab <span class="ui">Institusi</span>, klik <span class="ui">Institusi</span>.</li>
+      <li><span class="no">1</span>Isi nama, <span class="no">2</span> jenis (Kedokteran, Kedokteran gigi, Keperawatan, Kebidanan, Farmasi, Kesehatan lain), <span class="no">3</span> nomor perjanjian kerja sama, dan <span class="no">4</span> masa berlakunya.</li>
+      <li><span class="no">5</span>Klik <span class="ui">Simpan</span> → <i>"Institusi disimpan"</i>.</li>
+    </ol>
+    <figure class="kecil"><img src="img/akademik/didik-08-institusi-form.jpg" alt=""><figcaption>Formulir Institusi baru.</figcaption></figure>
+    <figure class="lebar"><img src="img/akademik/didik-09-tab-institusi.jpg" alt=""><figcaption>Tab Institusi (1).</figcaption></figure>
+
+    <h3>Tab Peserta didik — menambah peserta</h3>
+    <ol class="langkah">
+      <li>Buka tab <span class="ui">Peserta didik</span>, klik <span class="ui">Peserta</span>.</li>
+      <li><span class="no">1</span>Isi nama, <span class="no">2</span> NIM/nomor induk, <span class="no">3</span> institusi, <span class="no">4</span> jenjang, <span class="no">5</span> program.</li>
+      <li><span class="no">6</span>Pilih <b>akun SIMRS</b> peserta agar ia dapat mengisi logbook; <span class="no">7</span> status (Aktif/Selesai/Berhenti).</li>
+      <li><span class="no">8</span>Isi tanggal mulai dan <span class="no">9</span> selesai masa pendidikan, catatan bila perlu.</li>
+      <li><span class="no">10</span>Klik <span class="ui">Simpan</span> → <i>"Peserta disimpan"</i>. Klik baris peserta untuk melihat rekap logbook dan kegiatannya; tombol <span class="ui">Ubah data peserta</span> ada di panel detail.</li>
+    </ol>
+    <figure><img src="img/akademik/didik-02-peserta-form.jpg" alt=""><figcaption>Formulir Peserta didik baru.</figcaption></figure>
+    <table class="isian"><thead><tr><th>Kolom</th><th>Wajib</th><th>Format / contoh</th><th>Keterangan</th></tr></thead><tbody>
+      <tr><td>Nama</td><td class="wajib">Ya</td><td>Dinda Ayu Pratiwi, S.Ked.</td><td>Maks. 150 karakter.</td></tr>
+      <tr><td>NIM / nomor induk</td><td class="wajib">Ya</td><td>210100045</td><td>Unik per institusi.</td></tr>
+      <tr><td>Institusi</td><td class="wajib">Ya</td><td>Fakultas Kedokteran USU</td><td>Hanya institusi aktif.</td></tr>
+      <tr><td>Jenjang</td><td class="wajib">Ya</td><td>Dokter muda (koas), PPDS, PPDGS, Profesi ners/bidan/apoteker, …</td><td></td></tr>
+      <tr><td>Program</td><td class="wajib">Ya</td><td>Program Studi Profesi Dokter</td><td></td></tr>
+      <tr><td>Akun SIMRS</td><td class="opsional">Tidak</td><td>@koas.dinda</td><td>Wajib agar peserta dapat mengisi logbook. Satu akun untuk satu peserta.</td></tr>
+      <tr><td>Status</td><td class="opsional">Tidak</td><td>Aktif</td><td>Peserta tidak aktif tidak dapat diberi rotasi/mengisi logbook.</td></tr>
+      <tr><td>Mulai / Selesai</td><td class="wajib">Ya</td><td>03/08/2026 – 30/07/2027</td><td>Selesai tidak boleh sebelum mulai.</td></tr>
+      <tr><td>Catatan</td><td class="opsional">Tidak</td><td>Angkatan 2026</td><td>Maks. 500 karakter.</td></tr>
+    </tbody></table>
+
+    <h3>Tab Rotasi — menempatkan peserta di stase</h3>
+    <ol class="langkah">
+      <li>Buka tab <span class="ui">Rotasi</span>, klik <span class="ui">Rotasi</span>.</li>
+      <li><span class="no">1</span>Pilih peserta, <span class="no">2</span> unit, <span class="no">3</span> nama stase, <span class="no">4</span> supervisor (pendidik klinis).</li>
+      <li><span class="no">5</span>Isi tanggal mulai dan <span class="no">6</span> selesai (harus di dalam masa pendidikan dan tidak tumpang tindih dengan rotasi lain peserta).</li>
+      <li><span class="no">7</span>Isi target kasus dan <span class="no">8</span> target tindakan, lalu <span class="no">9</span> <span class="ui">Simpan</span> → <i>"Rotasi disimpan"</i>.</li>
+    </ol>
+    <figure><img src="img/akademik/didik-04-rotasi-form.jpg" alt=""><figcaption>Formulir Rotasi baru.</figcaption></figure>
+    <p>Daftar rotasi menampilkan peserta, stase &amp; unit, supervisor, periode, capaian kasus/tindakan terhadap target, dan status (Berjalan/Selesai/Batal). Tombol <span class="ui">Ubah</span> dan <span class="ui">Batal</span> tersedia untuk rotasi berjalan.</p>
+    <figure class="lebar"><img src="img/akademik/didik-05-tab-rotasi.jpg" alt=""><figcaption>Tab Rotasi (1).</figcaption></figure>
+
+    <h3>Mengisi logbook (peserta didik)</h3>
+    <ol class="langkah">
+      <li>Peserta masuk dengan akunnya dan membuka <span class="ui">Pendidikan Klinik</span>. <span class="no">2</span> Kartu <b>Rotasi saya</b> menampilkan stase berjalan beserta capaian.</li>
+      <li><span class="no">3</span>Klik <span class="ui">Logbook</span>.</li>
+    </ol>
+    <figure class="lebar"><img src="img/akademik/didik-10-koas.jpg" alt=""><figcaption>Tampilan peserta didik: Rotasi saya (2), tombol Logbook (3), Logbook saya (4).</figcaption></figure>
+    <ol class="langkah" start="3">
+      <li><span class="no">1</span>Pilih rotasi, <span class="no">2</span> tanggal (tidak boleh di masa depan dan harus dalam periode rotasi), <span class="no">3</span> jenis (Kasus/Tindakan), <span class="no">4</span> peran (Observasi, Asisten, Melakukan dengan supervisi, Mandiri).</li>
+      <li><span class="no">5</span>Untuk kasus, cari kode <b>ICD-10</b> diagnosis; untuk tindakan, cari kode <b>ICD-9-CM</b>.</li>
+      <li><span class="no">6</span>ID kunjungan (opsional) untuk menautkan pasien tanpa menulis identitasnya.</li>
+      <li><span class="no">7</span>Tulis uraian <b>tanpa identitas pasien</b> (min. 5 karakter).</li>
+      <li><span class="no">8</span>Klik <span class="ui">Simpan</span> → <i>"Logbook tersimpan — menunggu verifikasi supervisor"</i>. Logbook yang belum diverifikasi masih dapat diubah atau dihapus.</li>
+    </ol>
+    <figure><img src="img/akademik/didik-11-logbook-form.jpg" alt=""><figcaption>Formulir Logbook baru.</figcaption></figure>
+    <div class="catatan penting"><b>Kerahasiaan pasien</b>Jangan menulis nama, nomor RM, atau NIK pasien di uraian logbook. Gunakan ID kunjungan bila perlu; akses RME tetap mengikuti aturan dan tercatat.</div>
+
+    <h3>Tab Verifikasi — memverifikasi logbook (supervisor)</h3>
+    <ol class="langkah">
+      <li>Supervisor membuka <span class="ui">Pendidikan Klinik</span>. <span class="no">2</span> Kartu <b>Logbook menunggu verifikasi saya</b> berisi logbook peserta bimbingannya.</li>
+      <li><span class="no">3</span>Klik <span class="ui">Setujui</span> bila sesuai → status <i>Terverifikasi</i>.</li>
+      <li><span class="no">4</span>Klik <span class="ui">Tolak</span>, tulis alasan/umpan balik (min. 5 karakter), lalu <span class="ui">Tolak</span> → <i>"Logbook ditolak"</i>; peserta dapat memperbaikinya.</li>
+    </ol>
+    <figure class="lebar"><img src="img/akademik/didik-13-verifikasi.jpg" alt=""><figcaption>Tampilan supervisor: daftar logbook (2), Setujui (3), Tolak (4), Penilaian akhir (5).</figcaption></figure>
+    <figure class="kecil"><img src="img/akademik/didik-14-tolak.jpg" alt=""><figcaption>Dialog Tolak logbook dengan umpan balik.</figcaption></figure>
+    <h3>Penilaian akhir &amp; menyelesaikan rotasi</h3>
+    <ol class="langkah">
+      <li>Pada kartu <b>Rotasi yang saya supervisi</b>, klik <span class="no">5</span> <span class="ui">Penilaian akhir</span>.</li>
+      <li>Tulis penilaian &amp; umpan balik akhir (min. 5 karakter), lalu klik <span class="ui">Selesaikan rotasi</span>. Rotasi berstatus <i>Selesai</i> dan logbook rotasi itu ditutup.</li>
+    </ol>
+    <figure class="kecil"><img src="img/akademik/didik-15-penilaian-akhir.jpg" alt=""><figcaption>Dialog Penilaian akhir rotasi (contoh dibatalkan).</figcaption></figure>
+    <div class="catatan bahaya"><b>Tidak dapat dibuka kembali</b>Rotasi yang sudah selesai tidak dapat diubah dan peserta tidak dapat menambah logbook. Pastikan semua logbook sudah diverifikasi sebelum menyelesaikan rotasi.</div>
+
+    <h3>Tab Kegiatan pendidikan — merekam kegiatan</h3>
+    <ol class="langkah">
+      <li>Buka tab <span class="ui">Kegiatan pendidikan</span>, klik <span class="ui">Kegiatan</span>.</li>
+      <li><span class="no">1</span>Pilih unit, <span class="no">2</span> tanggal, <span class="no">3</span> jenis (Bedside teaching, Laporan kasus, Laporan jaga, Journal reading, Ujian, Supervisi tindakan, Kuliah/diskusi, Lainnya), <span class="no">4</span> durasi (5–1.440 menit), <span class="no">5</span> topik.</li>
+      <li><span class="no">6</span>Pilih pendidik (kosong = akun Anda, bila tertaut data tenaga kesehatan) dan <span class="no">7</span> tambahkan peserta satu per satu (tercentang di bawahnya).</li>
+      <li><span class="no">8</span>Klik <span class="ui">Simpan</span> → <i>"Kegiatan tercatat"</i>. Saring daftar dengan tanggal Dari–Sampai.</li>
+    </ol>
+    <figure><img src="img/akademik/didik-06-kegiatan-form.jpg" alt=""><figcaption>Formulir Rekam kegiatan pendidikan klinik.</figcaption></figure>
+    <figure class="lebar"><img src="img/akademik/didik-07-tab-kegiatan.jpg" alt=""><figcaption>Tab Kegiatan pendidikan (1).</figcaption></figure>
+
+    <h3>Pesan galat</h3>
+    <div class="kolom2">
+      <figure><img src="img/akademik/didik-03-galat.jpg" alt=""><figcaption>Peserta disimpan tanpa data wajib.</figcaption></figure>
+      <figure><img src="img/akademik/didik-12-galat-logbook.jpg" alt=""><figcaption>Uraian logbook terlalu pendek.</figcaption></figure>
+    </div>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Lengkapi nama, NIM, institusi &amp; program</td><td>Kolom wajib peserta kosong.</td><td>Lengkapi isian.</td></tr>
+      <tr><td>Tanggal selesai sebelum tanggal mulai · Periode tidak valid</td><td>Rentang tanggal terbalik.</td><td>Perbaiki tanggal.</td></tr>
+      <tr><td>NIM sudah terdaftar pada institusi ini</td><td>Peserta ganda.</td><td>Cari peserta yang sudah ada.</td></tr>
+      <tr><td>Akun ini sudah tertaut ke peserta didik lain</td><td>Akun SIMRS dipakai peserta lain.</td><td>Pilih akun yang benar.</td></tr>
+      <tr><td>Nama institusi wajib · Nama institusi sudah terdaftar</td><td>Institusi kosong/ganda.</td><td>Isi nama unik.</td></tr>
+      <tr><td>Institusi masih memiliki peserta didik — nonaktifkan saja</td><td>Menghapus institusi yang dipakai.</td><td>Nonaktifkan institusi.</td></tr>
+      <tr><td>Lengkapi peserta, unit, stase &amp; supervisor</td><td>Kolom wajib rotasi kosong.</td><td>Lengkapi isian.</td></tr>
+      <tr><td>Rotasi harus dalam masa pendidikan peserta</td><td>Periode rotasi di luar masa pendidikan.</td><td>Sesuaikan tanggal.</td></tr>
+      <tr><td>Periode rotasi bertumpang tindih dengan rotasi lain peserta ini</td><td>Rotasi bentrok.</td><td>Ubah periode atau batalkan rotasi lain.</td></tr>
+      <tr><td>Peserta didik tidak aktif · Supervisor tidak ditemukan/nonaktif</td><td>Data acuan tidak aktif.</td><td>Aktifkan/pilih yang benar.</td></tr>
+      <tr><td>Rotasi yang sudah selesai/batal tidak dapat diubah · Peserta rotasi tidak dapat diganti — batalkan &amp; buat rotasi baru</td><td>Perubahan tidak diizinkan.</td><td>Buat rotasi baru.</td></tr>
+      <tr><td>Pilih rotasi · Uraian minimal 5 karakter · Kasus wajib berkode ICD-10 · Tindakan wajib berkode ICD-9-CM</td><td>Isian logbook belum lengkap.</td><td>Lengkapi isian logbook.</td></tr>
+      <tr><td>Tanggal di luar periode rotasi</td><td>Tanggal logbook di luar stase.</td><td>Perbaiki tanggal.</td></tr>
+      <tr><td>Rotasi sudah selesai/batal — logbook ditutup</td><td>Menambah logbook setelah rotasi selesai.</td><td>Hubungi pengelola pendidikan.</td></tr>
+      <tr><td>Akun Anda belum tertaut ke data peserta didik · Status peserta didik tidak aktif</td><td>Akun peserta belum ditautkan/tidak aktif.</td><td>Minta pengelola menautkan akun pada data peserta.</td></tr>
+      <tr><td>Logbook yang sudah diverifikasi tidak dapat diubah/dihapus</td><td>Mengubah logbook terverifikasi.</td><td>Buat logbook baru bila perlu.</td></tr>
+      <tr><td>Hanya supervisor rotasi ini yang dapat memverifikasi · Tidak dapat memverifikasi logbook sendiri</td><td>Verifikator tidak berwenang.</td><td>Verifikasi oleh supervisor rotasi.</td></tr>
+      <tr><td>Isi alasan (min. 5 karakter) · Isi penilaian (min. 5 karakter)</td><td>Penolakan/penilaian tanpa teks.</td><td>Tulis umpan balik.</td></tr>
+      <tr><td>Penilaian akhir rotasi diberikan oleh supervisor rotasi · Pembatalan rotasi oleh pengelola pendidikan</td><td>Peran tidak sesuai.</td><td>Minta pihak yang berwenang.</td></tr>
+      <tr><td>Lengkapi unit, topik, peserta &amp; durasi · Pendidik klinis wajib dipilih (akun Anda belum tertaut data tenaga kesehatan)</td><td>Isian kegiatan belum lengkap.</td><td>Lengkapi isian; pilih pendidik.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ================= PENELITIAN ================= -->
+  <section class="menu">
+    <h2 id="m-penelitian">Registrasi Penelitian</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Mendaftarkan penelitian di RS beserta izin Direktur, persetujuan etik dan masa berlakunya, tim peneliti, serta akses data rekam medis <b>tersamar</b> yang setiap pratinjau/unduhannya tercatat (Permenkes 6/2026 Ps. 33–34; UU PDP).</dd>
+      <dt>Siapa</dt><dd>Peneliti, Dokter, Perawat / Bidan, Admin RS (mengajukan); Manajemen/Direktur (memutuskan izin); Admin RS (mengelola: etik, selesai/hentikan); Super Admin, Komite Mutu &amp; PPI, Rekam Medis, Komite Medik (melihat).</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Pendidikan &amp; Penelitian › Registrasi Penelitian</span></dd>
+      <dt>Sebelum mulai</dt><dd>Siapkan dokumen persetujuan etik (wajib bila melibatkan pasien, spesimen, atau data RM) dan akun SIMRS peneliti yang akan mengakses data.</dd>
+    </dl>
+    <figure class="lebar"><img src="img/akademik/teliti-01-menu.jpg" alt=""><figcaption>Menu (1), saringan Status (2), Cari (3), daftar penelitian (4).</figcaption></figure>
+    <h3>Mendaftarkan penelitian</h3>
+    <ol class="langkah">
+      <li>Klik <span class="ui">Registrasi penelitian</span>.</li>
+      <li><span class="no">1</span>Isi judul, jenis, dan <span class="no">2</span> kategori peneliti (Staf RS, Pendidik, Peserta didik, Peneliti luar RS).</li>
+      <li><span class="no">3</span>Tulis ringkasan tujuan, desain, dan populasi (min. 30 karakter).</li>
+      <li><span class="no">4</span>Isi peneliti utama, institusi, anggota, sponsor/pendanaan, serta <span class="no">5</span> masa penelitian (mulai–selesai).</li>
+      <li><span class="no">6</span>Isi bagian <b>Persetujuan etik</b>: komisi etik, nomor, tanggal terbit, berlaku sampai, dan registrasi nasional (SIKN/registri uji klinik) bila ada. Dapat dilengkapi sebelum keputusan.</li>
+      <li><span class="no">7</span>Pada <b>Data rekam medis yang dimohonkan</b>, isi periode data, jenis kunjungan (RI/RJ/IGD), awalan ICD-10 diagnosis utama (pisahkan koma), unit, dan centang hanya <b>variabel</b> yang diperlukan. Kosongkan variabel bila tidak memerlukan data RM.</li>
+      <li><span class="no">8</span>Tambahkan akun peneliti yang akan mengakses data.</li>
+      <li><span class="no">9</span>Klik <span class="ui">Ajukan</span> → pesan <i>"PNL-yyyymmdd-nnnn diajukan"</i>, status <i>Diajukan</i>.</li>
+    </ol>
+    <figure class="lebar"><img src="img/akademik/teliti-02-form.jpg" alt=""><figcaption>Formulir Registrasi penelitian.</figcaption></figure>
+    <table class="isian"><thead><tr><th>Kolom</th><th>Wajib</th><th>Format / contoh</th><th>Keterangan</th></tr></thead><tbody>
+      <tr><td>Judul</td><td class="wajib">Ya</td><td>Faktor risiko dehidrasi berat …</td><td>Maks. 300 karakter.</td></tr>
+      <tr><td>Jenis, Kategori peneliti</td><td class="wajib">Ya</td><td>Retrospektif rekam medis; Peneliti luar RS</td><td></td></tr>
+      <tr><td>Ringkasan</td><td class="wajib">Ya</td><td>Tujuan, desain, populasi</td><td>Min. 30 karakter.</td></tr>
+      <tr><td>Peneliti utama, Institusi</td><td class="wajib">Ya</td><td>Bayu Saputra, S.KM., M.Kes.; FKM USU</td><td></td></tr>
+      <tr><td>Anggota, Sponsor</td><td class="opsional">Tidak</td><td>Nama anggota; sumber dana</td><td></td></tr>
+      <tr><td>Mulai / Selesai</td><td class="wajib">Ya</td><td>01/12/2026 – 31/05/2027</td><td>Akses data hanya dalam rentang ini.</td></tr>
+      <tr><td>Persetujuan etik</td><td>Wajib bila memakai data pasien</td><td>KEPK/FKM-USU/2026/0412</td><td>Harus masih berlaku saat diputuskan.</td></tr>
+      <tr><td>Lingkup data RM &amp; variabel</td><td class="opsional">Tidak</td><td>2025-01-01 s.d. 2026-10-31; A09, E86</td><td>Dataset tanpa nama/NIK/No. RM/alamat; tanggal per bulan.</td></tr>
+      <tr><td>Akun peneliti</td><td>Wajib bila memohon data</td><td>@peneliti.bayu</td><td>Hanya akun ini yang dapat mengakses dataset.</td></tr>
+    </tbody></table>
+    <h3>Memutuskan izin (Direktur)</h3>
+    <ol class="langkah">
+      <li>Direktur membuka penelitian berstatus <i>Diajukan</i>. Panel detail memuat <span class="no">1</span> persetujuan etik, <span class="no">2</span> lingkup data RM dan perkiraan populasi, variabel, dan akun peneliti.</li>
+      <li><span class="no">3</span>Klik <span class="ui">Keputusan Direktur</span>.</li>
+    </ol>
+    <figure><img src="img/akademik/teliti-03-detail.jpg" alt=""><figcaption>Panel detail penelitian.</figcaption></figure>
+    <ol class="langkah" start="3">
+      <li><span class="no">1</span>Pilih keputusan <i>Setujui (izin Direktur)</i> atau <i>Tolak</i>.</li>
+      <li>Bila setuju: <span class="no">2</span> isi nomor izin Direktur dan <span class="no">3</span> tanggal izin. Bila menolak: isi alasan penolakan.</li>
+      <li><span class="no">4</span>Tambahkan catatan, lalu <span class="no">5</span> <span class="ui">Simpan</span> → <i>"Penelitian disetujui"</i>.</li>
+    </ol>
+    <figure class="kecil"><img src="img/akademik/teliti-05-keputusan.jpg" alt=""><figcaption>Dialog Keputusan izin penelitian.</figcaption></figure>
+    <div class="catatan penting"><b>Pemisahan tugas</b>Direktur tidak dapat memutuskan penelitian yang ia ajukan sendiri. Penelitian yang melibatkan pasien/data RM tidak dapat disetujui tanpa persetujuan etik yang masih berlaku.</div>
+    <h3>Mengakses dataset tersamar (peneliti)</h3>
+    <p>Setelah disetujui dan selama masa penelitian, akun peneliti melihat kartu <b>Dataset tersamar</b> di panel detail: <span class="ui">Pratinjau</span> menampilkan contoh baris, <span class="ui">Unduh CSV</span> mengunduh dataset (pesan <i>"Dataset diunduh — akses tercatat"</i>). Hanya variabel yang disetujui yang keluar, kode subjek pseudonim khusus penelitian tersebut, dan tanggal disamarkan per bulan. Setiap akses tercatat di <b>Jejak akses dataset</b>.</p>
+    <p>Di luar masa penelitian (sebelum tanggal mulai atau sesudah selesai), atau bila etik kedaluwarsa, kartu berganti menjadi peringatan berikut.</p>
+    <figure class="kecil"><img src="img/akademik/teliti-06-akses.jpg" alt=""><figcaption>Akses data belum tersedia — di luar masa penelitian yang disetujui.</figcaption></figure>
+    <h3>Memperbarui etik, menyelesaikan, atau menghentikan</h3>
+    <p>Pengelola (Admin RS) dapat klik <span class="ui">Perbarui etik</span> untuk memasukkan perpanjangan persetujuan etik, <span class="ui">Selesai</span> bila penelitian rampung, atau <span class="ui">Hentikan</span> bila dihentikan (dengan konfirmasi). Setelah itu akses data tertutup.</p>
+    <h3>Pesan galat</h3>
+    <figure class="kecil"><img src="img/akademik/teliti-04-galat.jpg" alt=""><figcaption>Registrasi diajukan tanpa data wajib.</figcaption></figure>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Lengkapi judul, ringkasan (≥ 30 karakter), peneliti &amp; institusi</td><td>Kolom wajib kosong/ringkasan terlalu pendek.</td><td>Lengkapi isian.</td></tr>
+      <tr><td>Masa penelitian tidak valid</td><td>Selesai sebelum mulai.</td><td>Perbaiki tanggal.</td></tr>
+      <tr><td>Tentukan akun peneliti yang akan mengakses data</td><td>Memohon variabel data RM tanpa akun peneliti.</td><td>Tambahkan akun peneliti.</td></tr>
+      <tr><td>Lengkapi data persetujuan etik</td><td>Perbarui etik dengan isian tidak lengkap.</td><td>Isi komisi, nomor, tanggal terbit, berlaku sampai.</td></tr>
+      <tr><td>Isi nomor &amp; tanggal izin Direktur · Isi alasan penolakan</td><td>Keputusan tanpa data pendukung.</td><td>Lengkapi isian keputusan.</td></tr>
+      <tr><td>Penelitian yang melibatkan pasien/data RM wajib memiliki persetujuan etik (nomor &amp; masa berlaku) — Ps. 33 ayat 3</td><td>Etik belum diisi.</td><td>Lengkapi persetujuan etik dahulu.</td></tr>
+      <tr><td>Persetujuan etik sudah kedaluwarsa</td><td>Masa berlaku etik lewat.</td><td>Perbarui etik.</td></tr>
+      <tr><td>Penelitian berstatus … — tidak menunggu keputusan</td><td>Sudah diputuskan.</td><td>Muat ulang halaman.</td></tr>
+      <tr><td>Penelitian yang sudah disetujui/selesai tidak dapat diubah — ajukan amandemen sebagai registrasi baru</td><td>Mengubah penelitian berjalan.</td><td>Ajukan registrasi baru.</td></tr>
+      <tr><td>Akses data belum tersedia — Di luar masa penelitian yang disetujui</td><td>Hari ini di luar masa penelitian.</td><td>Tunggu tanggal mulai, atau ajukan perpanjangan.</td></tr>
+    </tbody></table>
+  </section>
+</section>

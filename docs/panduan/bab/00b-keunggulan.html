@@ -1,0 +1,133 @@
+<section class="bab" id="bab-keunggulan">
+  <h1 id="bab-keunggulan-judul">Keunggulan &amp; Fitur Unggulan</h1>
+  <p class="pengantar">Bab ini merangkum hal-hal yang membuat SIMRS ini berbeda: prinsip rancangannya, pengaman keselamatan pasien yang
+    tertanam di alur kerja, kesiapan regulasi dan integrasi, serta keamanan dan ketangguhannya. Setelah itu, dua belas fitur unggulan
+    ditampilkan beserta contoh layarnya dan tautan ke penjelasan lengkap di bab penggunaan.</p>
+
+  <!-- ================================================================== -->
+  <h2 id="keunggulan-utama">Delapan keunggulan utama</h2>
+  <div class="kartu-grid">
+    <div class="kartu"><span class="ikon">1</span><h4>Satu alur, satu data</h4>
+      <p>Setiap kedatangan pasien adalah satu kunjungan yang dipakai bersama oleh semua unit. Order, hasil, resep, tagihan, klaim, dan
+        jurnal mengalir dari data yang sama — tidak ada input ulang antarunit, antaraplikasi, atau antarlaporan.</p></div>
+    <div class="kartu"><span class="ikon">2</span><h4>Tampilan dinamis per rumah sakit</h4>
+      <p>Logo, warna, huruf, gaya sidebar, kop surat, susunan menu, formulir asesmen, serta format 97 jenis dokumen cetak dan 82 jenis
+        ekspor diatur dari layar oleh administrator — tanpa mengubah kode dan tanpa membangun ulang aplikasi.</p></div>
+    <div class="kartu merah"><span class="ikon">3</span><h4>Keselamatan pasien tertanam</h4>
+      <p>Pemeriksaan alergi, interaksi, duplikasi, dan dosis maksimum pada resep; resep kontraindikasi dan dosis melebihi maksimum
+        <b>ditahan oleh server</b> sampai dokter menuliskan alasan klinis. Ditambah eMAR 6 benar, pencocokan transfusi, gelang alergi,
+        dan NEWS2 yang memicu tim reaksi cepat.</p></div>
+    <div class="kartu"><span class="ikon">4</span><h4>Rekam medis elektronik terstruktur</h4>
+      <p>Diagnosis ICD-10, prosedur ICD-9-CM, pemeriksaan ber-LOINC, obat ber-KFA, dan tanda vital bersatuan UCUM — sehingga data siap
+        dikirim ke SATUSEHAT, diklaim, dan dilaporkan tanpa dipetakan ulang.</p></div>
+    <div class="kartu biru"><span class="ikon">5</span><h4>Siap regulasi &amp; integrasi</h4>
+      <p>42 konektor integrasi (BPJS, SATUSEHAT, E-Klaim, SIRANAP, pelaporan program, TTE, e-Meterai, pembayaran, alat medis, dan lainnya).
+        Bila sebuah integrasi belum aktif atau sedang gangguan, pelayanan tetap berjalan dan data diantrekan untuk dikirim kemudian.</p></div>
+    <div class="kartu merah"><span class="ikon">6</span><h4>Keamanan berlapis &amp; jejak audit</h4>
+      <p>Verifikasi 2 langkah, hak akses yang ditegakkan di server, pembatasan per unit, pasien rahasia dengan akses darurat tercatat,
+        penyamaran data pribadi, jejak audit berantai hash yang tidak dapat diubah, dan cadangan terenkripsi.</p></div>
+    <div class="kartu kuning"><span class="ikon">7</span><h4>Tetap bekerja saat gangguan</h4>
+      <p>Mode downtime dengan snapshot luring terenkripsi (sensus pasien, alergi, obat aktif, jadwal), formulir kertas, dan input susulan
+        bertanda; didukung cadangan dengan pemulihan ke titik waktu serta pemantauan kesehatan sistem.</p></div>
+    <div class="kartu"><span class="ikon">8</span><h4>Melibatkan pasien, siap tumbuh</h4>
+      <p>Portal pasien, anjungan, layar TV, WhatsApp, dan telekonsultasi untuk pasien; federasi grup RS, API HL7 FHIR R4 baca-saja,
+        aplikasi petugas dengan notifikasi push, dan impor massal untuk rumah sakit yang berkembang.</p></div>
+  </div>
+  <div class="catatan info-biasa"><b>Kecerdasan buatan secara bertanggung jawab</b>SIMRS menyediakan saran koding ICD berbasis AI dan
+    <i>AI scribe</i> (draf CPPT dari rekaman suara), tetapi keduanya <b>nonaktif bawaan</b>. Fitur ini hanya dapat diaktifkan setelah penilaian
+    dampak pelindungan data (DPIA) disetujui petugas pelindungan data, teks klinis disamarkan sebelum diproses, dan setiap saran tetap
+    diputuskan oleh koder atau DPJP. Lihat <a href="#m-layanan-ai">Layanan AI</a>.</div>
+
+  <!-- ================================================================== -->
+  <h2 id="keunggulan-fitur">Dua belas fitur unggulan</h2>
+  <p>Fitur berikut disusun mengikuti perjalanan pasien, lalu dilanjutkan dengan fitur untuk manajemen dan pengelola sistem.
+    Gambar adalah tangkapan layar dari lingkungan pelatihan dengan data contoh.</p>
+
+  <h3>1. Ruang Kerja RME terpadu dengan NEWS2 otomatis</h3>
+  <p>Dokter dan perawat bekerja dalam satu ruang kerja per kunjungan: tanda vital, asesmen, CPPT, diagnosis, tindakan, order penunjang,
+    resep, persetujuan, dan konsultasi berada dalam tab yang sama. Kepala halaman selalu menampilkan identitas, penjamin, DPJP, dan
+    <b>pita merah alergi</b>. Saat tanda vital disimpan, skor peringatan dini NEWS2 dihitung otomatis, dan nilai yang mustahil
+    (misalnya diastolik lebih tinggi dari sistolik) ditolak sebelum tersimpan.</p>
+  <figure class="kecil"><img src="img/pelayanan/rme-14-ttv-tersimpan.jpg" alt="Ruang Kerja RME tab TTV"><figcaption>Ruang Kerja RME: tanda vital tersimpan dengan skor NEWS2 (1–2) dan pita alergi di kepala halaman.</figcaption></figure>
+  <p>Selengkapnya: <a href="#m-rawat-jalan">Rawat Jalan</a>, <a href="#m-igd">Gawat Darurat</a>, <a href="#m-rawat-inap">Rawat Inap</a>.</p>
+
+  <h3>2. Pemeriksaan keamanan resep (CDSS)</h3>
+  <p>Setiap resep diperiksa terhadap alergi pasien, interaksi obat, duplikasi zat atau kelas terapi, dan dosis maksimum per kali maupun
+    per hari (untuk anak dihitung per kilogram berat badan). Peringatan tampil berjenjang dari info sampai kontraindikasi. Resep
+    berkategori kontraindikasi — dan, sesuai kebijakan bawaan, dosis melebihi maksimum — <b>ditahan server</b> sampai dokter menuliskan
+    alasan klinis; setiap pengabaian tercatat di log untuk ditinjau Komite Farmasi dan Terapi. Aturan interaksi dan dosis dikelola sendiri
+    oleh apoteker rumah sakit.</p>
+  <figure class="kecil"><img src="img/pelayanan/rme-33-resep-alergi.jpg" alt="Peringatan alergi saat menulis resep"><figcaption>Amoxicillin pada pasien alergi Amoxicillin: peringatan merah (1) dan hasil pemeriksaan "Kontraindikasi · Alergi" (4).</figcaption></figure>
+  <p>Selengkapnya: <a href="#m-cdss">Aturan Keamanan Obat (CDSS)</a>, <a href="#m-farmasi-formularium">Formularium &amp; Keselamatan Obat</a>.</p>
+
+  <h3>3. eMAR dengan verifikasi 6 benar</h3>
+  <p>Perawat memberikan obat berdasarkan jadwal dari resep. Sebelum dosis dikonfirmasi, gelang pasien dipindai (kamera atau pemindai
+    barcode); gelang milik pasien lain langsung ditolak. Kemasan obat dapat dipindai (barcode GS1/EAN) dan obat kedaluwarsa ditolak. Nama
+    petugas dan waktu pemberian tercatat otomatis dan tidak dapat diubah.</p>
+  <figure class="kecil"><img src="img/pelayanan/emar-05-gelang-salah.jpg" alt="Pindaian gelang pasien lain ditolak"><figcaption>Pindaian gelang yang bukan milik pasien ditolak dengan pesan "Gelang tidak cocok" (1).</figcaption></figure>
+  <p>Selengkapnya: <a href="#m-emar">Pemberian Obat (eMAR)</a>, <a href="#m-transfusi">Transfusi di Samping Pasien</a>.</p>
+
+  <h3>4. Manajemen bed &amp; nurse call realtime</h3>
+  <p>Okupansi per ruang, bed siap pakai, bed kotor dan sedang dibersihkan, daftar tunggu, estimasi pulang, dan order pulang tampil dalam
+    satu layar. Panggilan nurse call dari tempat tidur muncul seketika lengkap dengan lama menunggu dan target waktu respons. Perubahan
+    status bed dapat dilaporkan otomatis ke Aplicares BPJS dan SIRANAP Kemenkes bila integrasinya aktif.</p>
+  <figure class="kecil"><img src="img/pelayanan/mb-01-menu.jpg" alt="Manajemen Bed"><figcaption>Manajemen Bed: panggilan nurse call aktif, BOR, bed siap, bed kotor, daftar tunggu, dan order pulang.</figcaption></figure>
+  <p>Selengkapnya: <a href="#m-rawat-inap-manajemen-bed">Manajemen Bed</a>, <a href="#m-perangkat-nurse-call">Nurse Call</a>.</p>
+
+  <h3>5. Klaim JKN dengan audit pra-kirim</h3>
+  <p>Sebelum klaim difinalkan, SIMRS memeriksanya secara otomatis: diagnosis utama, resume medis, CPPT terverifikasi, SEP dan tanggal
+    pulang, readmisi, aturan koding ICD-10, tagihan, dan kelengkapan berkas elektronik. Kesalahan memblokir finalisasi, peringatan
+    mengingatkan. Grouping INA-CBG/iDRG dilakukan lewat E-Klaim, dan umur klaim yang belum terkirim dipantau terhadap batas waktu.</p>
+  <figure class="kecil"><img src="img/rekam-medis/klaim-05-audit.jpg" alt="Audit pra-kirim klaim"><figcaption>Audit pra-kirim: daftar pemeriksaan otomatis beserta peringatan yang perlu ditindaklanjuti sebelum klaim dikirim.</figcaption></figure>
+  <p>Selengkapnya: <a href="#m-klaim">Klaim JKN</a>, <a href="#m-klaim-koding">Koding &amp; Kelengkapan</a>, <a href="#m-klaim-berkas">Berkas Klaim Elektronik</a>.</p>
+
+  <h3>6. Portal Pasien</h3>
+  <p>Pasien masuk dengan identitas, tanggal lahir, dan kode sekali pakai, lalu dapat memesan jadwal poli, melihat antrean, hasil
+    laboratorium dan radiologi yang sudah dirilis, riwayat berobat, tagihan, surat keterangan, meminta resep ulang, mengikuti
+    telekonsultasi, menyampaikan pengaduan, dan memberi akses kepada keluarga. Tampilan tersedia dalam bahasa Indonesia dan Inggris.</p>
+  <figure class="kecil"><img src="img/portal/portal-03-beranda.jpg" alt="Beranda Portal Pasien"><figcaption>Beranda Portal Pasien di ponsel.</figcaption></figure>
+  <p>Selengkapnya: <a href="#m-portal-pasien">Portal Pasien &amp; Booking</a> dan bab <a href="#bab-portal-publik-judul">Layanan untuk Pasien &amp; Publik</a>.</p>
+
+  <h3>7. Dashboard Direksi dengan kepatuhan regulasi</h3>
+  <p>Pimpinan melihat efisiensi rawat inap (BOR, ALOS, TOI, BTO, NDR, GDR dengan rentang idealnya), tren kunjungan dan pendapatan, klaim
+    dan case-mix, umur piutang, serta tab <b>Kepatuhan regulasi</b>: resume ber-TTE, klaim dengan berkas elektronik, kunjungan terkirim ke
+    SATUSEHAT, tenaga kesehatan dengan SIP berlaku, kamar KRIS, dan capaian INM — masing-masing dengan target dan dasar aturannya.</p>
+  <figure class="kecil"><img src="img/utama/direksi-07-kepatuhan.jpg" alt="Tab Kepatuhan regulasi Dashboard Direksi"><figcaption>Dashboard Direksi, tab Kepatuhan regulasi (1).</figcaption></figure>
+  <p>Selengkapnya: <a href="#m-direksi">Dashboard Direksi</a>.</p>
+
+  <h3>8. Tampilan dinamis per rumah sakit</h3>
+  <p>Super Admin mengunggah logo, memilih warna utama dan aksen (dengan pemeriksaan kontras agar tetap terbaca), huruf, bentuk sudut,
+    gaya sidebar, tema bawaan, dan slogan — lalu melihat pratinjaunya langsung. Perubahan berlaku seketika di seluruh aplikasi dan
+    dokumen cetak tanpa membangun ulang aplikasi.</p>
+  <figure class="kecil"><img src="img/sistem/konsol-04-tampilan.jpg" alt="Tab Tampilan Konsol Super Admin"><figcaption>Tab Tampilan: logo (1), warna (2), tipografi &amp; bentuk (3), dan pratinjau langsung (4).</figcaption></figure>
+  <p>Selengkapnya: <a href="#m-sistem">Konsol Super Admin</a>, <a href="#m-pengaturan-format-dokumen">Format Dokumen &amp; Ekspor</a>.</p>
+
+  <h3>9. Formulir asesmen yang dapat disusun sendiri</h3>
+  <p>Formulir klinis — asesmen awal, skrining gizi, risiko jatuh, dan lainnya — disusun lewat editor visual: bagian, kolom, pilihan,
+    skor otomatis dengan interpretasi berwarna, dan pratinjau persis seperti di RME. Setiap penyimpanan menaikkan nomor versi, sehingga
+    rumah sakit dapat menyesuaikan formulir dengan standar dan kebijakannya sendiri.</p>
+  <figure class="kecil"><img src="img/pengaturan/formulir-02-editor.jpg" alt="Editor formulir asesmen"><figcaption>Editor formulir Skrining Gizi (MST) dengan skor otomatis dan pratinjau (4).</figcaption></figure>
+  <p>Selengkapnya: <a href="#m-pengaturan-formulir">Formulir Asesmen</a>.</p>
+
+  <h3>10. Integrasi siap pakai dari satu konsol</h3>
+  <p>Seluruh kredensial integrasi diisi Super Admin pada satu halaman. Setiap kartu menjelaskan dari mana kredensial diperoleh,
+    menyediakan tombol uji koneksi, dan mode pengembangan/produksi. Kredensial disimpan terenkripsi dan tidak pernah dikirim ke peramban.
+    Setiap permintaan ke layanan luar tercatat di Log Integrasi.</p>
+  <figure class="kecil"><img src="img/sistem/konsol-05-integrasi.jpg" alt="Daftar integrasi"><figcaption>Tab Integrasi &amp; Kredensial (1) berisi 42 kartu integrasi, mis. SATUSEHAT (2).</figcaption></figure>
+  <p>Selengkapnya: bab <a href="#bab-integrasi-judul">Integrasi &amp; Interoperabilitas</a> dan <a href="#m-sistem">Konsol Super Admin</a>.</p>
+
+  <h3>11. Jejak audit berantai yang dapat diverifikasi</h3>
+  <p>Setiap aksi penting — tambah, ubah, hapus, login, cetak, ekspor — tercatat dengan nilai sebelum dan sesudah. Catatan disambung
+    menjadi rantai hash dan dikunci di tingkat basis data, sehingga satu catatan pun yang diubah, dihapus, atau disisipkan akan terdeteksi
+    saat pemeriksaan integritas. Setiap pembukaan rekam medis juga tercatat, sehingga rumah sakit dapat menjawab pertanyaan pasien
+    "siapa yang membuka data saya".</p>
+  <figure class="kecil"><img src="img/sistem/keamanan-05-integritas.jpg" alt="Pemeriksaan integritas jejak audit"><figcaption>Pemeriksaan integritas: "Rantai audit utuh" berarti tidak ada catatan yang diubah atau dihapus.</figcaption></figure>
+  <p>Selengkapnya: <a href="#m-keamanan">Keamanan &amp; Audit</a>, <a href="#m-pengaturan-audit">Jejak Audit</a>.</p>
+
+  <h3>12. Mode downtime untuk kelangsungan layanan</h3>
+  <p>Saat SIMRS, jaringan, atau listrik terganggu, pelayanan tidak berhenti. Snapshot luring berisi sensus pasien, alergi, obat aktif,
+    dan jadwal diunduh berkala sebagai berkas terenkripsi yang dapat dibuka di peramban tanpa jaringan dengan frasa sandi. Formulir kertas
+    siap cetak, dan setelah sistem pulih data diinput susulan dengan waktu asli serta penanda khusus.</p>
+  <figure class="kecil"><img src="img/sistem/downtime-03-snapshot.jpg" alt="Snapshot luring mode downtime"><figcaption>Tab snapshot luring: buat snapshot sekarang (1) untuk dibuka tanpa jaringan.</figcaption></figure>
+  <p>Selengkapnya: <a href="#m-downtime">Mode Downtime</a>.</p>
+</section>

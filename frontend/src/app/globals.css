@@ -1,0 +1,237 @@
+/* =============================================================================
+   SIMRS v2 — SISTEM DESAIN
+   -----------------------------------------------------------------------------
+   Semua warna berasal dari CSS variable. Warna utama (--brand) & aksen
+   (--accent) diisi dari Pengaturan → Branding (lihat components/providers/
+   branding.tsx), sehingga setiap RS penyewa punya identitas warnanya sendiri
+   tanpa build ulang. Gradasi 50–900 dihitung otomatis dengan color-mix().
+   ========================================================================== */
+@import "tailwindcss";
+
+/* Mode gelap berbasis class `.dark` di <html> (bisa dipilih pengguna). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  /* ---- Warna brand (default, ditimpa oleh pengaturan RS) ---- */
+  --brand: #0e7c86;
+  --accent: #f59e0b;
+
+  /* ---- Permukaan & teks (mode terang) ---- */
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-2: #f1f3f6;
+  --surface-3: #e7eaef;
+  --border: #e3e6eb;
+  --border-strong: #cfd4dc;
+  --text: #0f172a;
+  --text-muted: #5b6475;
+  /* ≥4,5:1 (WCAG AA teks kecil) pada --surface/--bg/--surface-2; dulu #8a93a3 = 2,9:1 */
+  --text-subtle: #646c7c;
+  --ring: color-mix(in oklab, var(--brand) 45%, transparent);
+
+  /* ---- Warna status ---- */
+  --success: #16a34a;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --info: #2563eb;
+
+  /* ---- Sudut (dari pengaturan: kecil/sedang/besar) ---- */
+  --radius: 0.75rem;
+
+  --shadow-sm: 0 1px 2px rgb(15 23 42 / 0.05);
+  --shadow-md: 0 4px 16px -4px rgb(15 23 42 / 0.08), 0 2px 4px -2px rgb(15 23 42 / 0.05);
+  --shadow-lg: 0 24px 48px -12px rgb(15 23 42 / 0.18);
+}
+
+.dark {
+  --bg: #0b0f17;
+  --surface: #111827;
+  --surface-2: #161f2e;
+  --surface-3: #1f2a3c;
+  --border: #233046;
+  --border-strong: #31405a;
+  --text: #e6eaf2;
+  --text-muted: #9aa5b8;
+  /* ≥4,5:1 (WCAG AA) pada semua permukaan gelap; dulu #6b778c = 3,9:1 di --surface */
+  --text-subtle: #8b96aa;
+  --ring: color-mix(in oklab, var(--brand) 60%, transparent);
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-md: 0 4px 16px -4px rgb(0 0 0 / 0.5);
+  --shadow-lg: 0 24px 48px -12px rgb(0 0 0 / 0.6);
+}
+
+/* Variabel di atas dipetakan menjadi utility Tailwind:
+   bg-primary-600, text-muted, border-border, bg-surface, dst. */
+@theme inline {
+  --font-sans: var(--font-app), ui-sans-serif, system-ui, sans-serif;
+
+  --color-primary-50: color-mix(in oklab, var(--brand) 7%, white);
+  --color-primary-100: color-mix(in oklab, var(--brand) 14%, white);
+  --color-primary-200: color-mix(in oklab, var(--brand) 28%, white);
+  --color-primary-300: color-mix(in oklab, var(--brand) 46%, white);
+  --color-primary-400: color-mix(in oklab, var(--brand) 70%, white);
+  --color-primary-500: color-mix(in oklab, var(--brand) 88%, white);
+  --color-primary-600: var(--brand);
+  --color-primary-700: color-mix(in oklab, var(--brand) 82%, black);
+  --color-primary-800: color-mix(in oklab, var(--brand) 64%, black);
+  --color-primary-900: color-mix(in oklab, var(--brand) 46%, black);
+  --color-primary-soft: color-mix(in oklab, var(--brand) 12%, var(--surface));
+
+  --color-accent-500: var(--accent);
+  --color-accent-soft: color-mix(in oklab, var(--accent) 14%, var(--surface));
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-fg: var(--text);
+  --color-muted: var(--text-muted);
+  --color-subtle: var(--text-subtle);
+
+  --color-success: var(--success);
+  --color-success-soft: color-mix(in oklab, var(--success) 13%, var(--surface));
+  --color-warning: var(--warning);
+  --color-warning-soft: color-mix(in oklab, var(--warning) 14%, var(--surface));
+  --color-danger: var(--danger);
+  --color-danger-soft: color-mix(in oklab, var(--danger) 12%, var(--surface));
+  --color-info: var(--info);
+  --color-info-soft: color-mix(in oklab, var(--info) 12%, var(--surface));
+
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.33);
+  --radius-2xl: calc(var(--radius) * 1.75);
+
+  --shadow-soft: var(--shadow-sm);
+  --shadow-card: var(--shadow-md);
+  --shadow-pop: var(--shadow-lg);
+
+  --animate-fade-in: fade-in 160ms ease-out;
+  --animate-slide-up: slide-up 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-slide-in-right: slide-in-right 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes slide-in-right {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+/* Getar halus kartu login saat gagal masuk (hormati prefers-reduced-motion). */
+@keyframes login-getar {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-7px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(2px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  [class*="login-getar"] { animation: none !important; }
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-tap-highlight-color: transparent;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-feature-settings: "cv11", "ss01";
+  }
+  *,
+  ::before,
+  ::after {
+    border-color: var(--border);
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--brand) 25%, transparent);
+  }
+  /* Fokus keyboard yang jelas — penting untuk aksesibilitas. */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  /* Angka sejajar di tabel (rupiah, nomor RM). */
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Kontras TEKS status di mode gelap (WCAG AA ≥4,5:1). Token --danger/--info/--brand dipakai juga
+   untuk latar tombol berteks putih, jadi tokennya tidak diubah — hanya utilitas teksnya dicerahkan.
+   Mis. #dc2626 di --surface gelap = 3,7:1 → campuran 65% + putih ≈ 6:1. */
+@layer utilities {
+  .dark .text-danger {
+    color: color-mix(in oklab, var(--danger) 65%, white);
+  }
+  .dark .text-info {
+    color: color-mix(in oklab, var(--info) 65%, white);
+  }
+  .dark .text-success {
+    color: color-mix(in oklab, var(--success) 75%, white);
+  }
+  .dark .text-primary-600 {
+    color: color-mix(in oklab, var(--brand) 65%, white);
+  }
+}
+
+/* Scrollbar tipis & rapi */
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
+  }
+}
+
+/* =============================================================================
+   CETAK (print) — dokumen A4 rapi, tanpa elemen aplikasi.
+   ========================================================================== */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm 14mm;
+  }
+  html,
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  /* Mode gelap tidak boleh ikut tercetak: color-scheme gelap membuat area margin halaman
+     (kanvas) berwarna gelap di PDF/kertas. */
+  html,
+  html.dark {
+    color-scheme: light !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-page {
+    box-shadow: none !important;
+    margin: 0 !important;
+    width: auto !important;
+    min-height: auto !important;
+    padding: 0 !important;
+  }
+  .avoid-break {
+    break-inside: avoid;
+  }
+}
+
+/* Popup notifikasi (Sonner) tetap bisa diklik walau ada dialog modal terbuka — dialog Radix memberi
+   body `pointer-events: none`, sehingga tombol aksi toast (mis. "Lihat" pada alert sistem) ikut mati. */
+[data-sonner-toast] {
+  pointer-events: auto;
+}

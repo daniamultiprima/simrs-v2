@@ -1,0 +1,666 @@
+<section class="bab" id="bab-pengaturan-rs">
+  <h1 id="bab-pengaturan-rs-judul">Pengaturan RS</h1>
+  <p class="pengantar">Bab ini menjelaskan 13 menu di kelompok <span class="jalur">Pengaturan RS</span> — fondasi yang dipakai semua modul lain: data master (unit, tenaga kesehatan, jadwal dokter, kamar &amp; tempat tidur, layanan &amp; tarif, obat, penjamin, ICD), impor data massal saat migrasi, paket layanan, formulir asesmen RME, aturan keamanan obat (CDSS), koreksi data, pengguna &amp; hak akses, layar informasi TV, identitas &amp; dokumen RS, format cetak/ekspor, notifikasi WhatsApp &amp; email, jejak audit, dan layanan AI. Pemakai utamanya <span class="peran">Admin RS</span> dan <span class="peran">Super Admin</span>; beberapa menu juga dibuka peran lain sesuai bidangnya.</p>
+  <div class="catatan info-biasa"><b>Urutan kerja saat RS mulai memakai SIMRS</b>(1) Isi <a href="#m-pengaturan">Identitas &amp; Dokumen RS</a> → (2) <a href="#m-master">Master Data</a>: unit layanan, kelas, kamar, tempat tidur, tenaga kesehatan, jadwal dokter, layanan &amp; tarif, obat, penjamin → (3) <a href="#m-impor">Impor Data</a> pasien &amp; stok awal dari sistem lama → (4) <a href="#m-pengguna">Pengguna &amp; Akses</a> untuk setiap petugas → (5) <a href="#m-pengaturan-format-dokumen">Format Dokumen</a>, <a href="#m-notifikasi">Notifikasi</a>, <a href="#m-pengaturan-layar-informasi">Layar TV</a> sesuai kebutuhan.</div>
+
+  <!-- =========================================================== MASTER -->
+  <section class="menu">
+    <h2 id="m-master">Master Data</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Data dasar yang dipakai seluruh modul: ubah di sini, semua layar ikut menyesuaikan. Data master yang rapi membuat pendaftaran, tagihan, klaim, dan pelaporan benar.</dd>
+      <dt>Siapa</dt><dd><span class="peran">Super Admin</span>, <span class="peran">Admin RS</span> (izin <code>master.kelola</code> untuk menambah/mengubah).</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Pengaturan RS › Master Data</span></dd>
+    </dl>
+    <figure><img src="img/pengaturan/master-01-menu.jpg" alt=""><figcaption>Menu Master Data (1). Klik kartu, mis. Unit Layanan (2), untuk membuka daftarnya.</figcaption></figure>
+    <p>Halaman Master Data berisi kartu yang dikelompokkan: <b>Struktur Layanan &amp; Tarif</b> (Unit Layanan, Tenaga Kesehatan, Jadwal Dokter, Kelas Perawatan, Kamar Rawat Inap, Tempat Tidur, Layanan &amp; Tindakan, Tarif Layanan, Kompetensi Layanan RS), <b>Klinis</b> (Parameter Laboratorium, Formulir Asesmen, ICD-10 &amp; ICD-9-CM), <b>Farmasi</b> (Obat &amp; Barang Farmasi), dan <b>Umum &amp; Referensi</b> (Penjamin / Cara Bayar, Referensi Umum).</p>
+    <figure class="lebar"><img src="img/pengaturan/master-02-hub.jpg" alt=""><figcaption>Kartu master data. Urutan pengisian yang disarankan mengikuti nomor 1–8.</figcaption></figure>
+    <div class="catatan penting"><b>Urutan pengisian</b>Kamar membutuhkan Unit (ruang rawat) dan Kelas; Tempat Tidur membutuhkan Kamar; Jadwal Dokter membutuhkan Tenaga Kesehatan dan Unit poli; Tarif membutuhkan Layanan (dan Kelas bila tarif per kelas). Isi dari kiri atas ke kanan bawah.</div>
+
+    <h3>Mencari &amp; menyaring data master</h3>
+    <figure><img src="img/pengaturan/master-03-unit.jpg" alt=""><figcaption>Daftar Unit Layanan: tombol Tambah (1), kotak cari (2), dan baris data (3).</figcaption></figure>
+    <p>Setiap daftar master memakai pola yang sama: kotak <span class="ui">Cari</span>, saringan (mis. <i>Semua jenis</i>, <i>Semua status</i>), tombol <span class="ui">Ekspor</span> ke Excel, sakelar <b>Aktif</b>, serta ikon pensil (ubah) dan tempat sampah (hapus) di setiap baris. Klik baris atau ikon pensil untuk mengubah data.</p>
+
+    <h3>Menambah data master (contoh: Unit Layanan)</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Klik <span class="ui">Tambah unit</span> (nama tombol mengikuti jenis data, mis. <i>Tambah tenaga kesehatan</i>, <i>Tambah jadwal dokter</i>).</li>
+      <li>Isi kolom bertanda <b>*</b> (wajib) dan kolom lain yang diperlukan.</li>
+      <li>Klik <span class="ui">Simpan</span>. Data langsung muncul di daftar dan dapat dipilih di layar lain.</li>
+    </ol>
+    <div class="kolom2">
+      <figure><img src="img/pengaturan/master-04-unit-galat.jpg" alt=""><figcaption>Formulir unit yang dikirim kosong.</figcaption></figure>
+      <figure><img src="img/pengaturan/master-05-unit-ubah.jpg" alt=""><figcaption>Mengubah unit — bagian SATUSEHAT (Location) muncul di formulir ubah.</figcaption></figure>
+    </div>
+
+    <h3>Mengubah &amp; menonaktifkan data master</h3>
+    <ol class="langkah">
+      <li>Klik baris data, ubah isiannya, lalu klik <span class="ui">Simpan</span>.</li>
+      <li>Untuk berhenti memakai data (mis. poli tutup), matikan sakelar <span class="ui">Aktif</span> — jangan dihapus. Data nonaktif tidak muncul di pilihan, tetapi riwayat transaksi lama tetap utuh.</li>
+    </ol>
+    <div class="catatan tips"><b>Kode otomatis huruf besar</b>Kolom kode (unit, kelas, kamar, layanan, obat) otomatis diubah ke huruf besar dan harus unik.</div>
+
+    <h3>Jadwal Dokter</h3>
+    <figure><img src="img/pengaturan/master-08-jadwal-galat.jpg" alt=""><figcaption>Formulir jadwal dokter yang dikirim kosong.</figcaption></figure>
+    <p>Satu baris jadwal = satu dokter, satu poli, satu hari, jam mulai–selesai, kuota total, dan kuota Mobile JKN (bagian dari kuota total untuk antrean online BPJS). Jadwal ini dipakai di pendaftaran, Antrean Online BPJS, dan layar Jadwal Dokter di TV.</p>
+
+    <h3>Tempat Tidur</h3>
+    <figure><img src="img/pengaturan/master-09-bed.jpg" alt=""><figcaption>Daftar tempat tidur beserta statusnya (Kosong, Terisi, Dibersihkan, Dipesan, Rusak).</figcaption></figure>
+    <p>Status tempat tidur sehari-hari berubah otomatis dari modul Rawat Inap &amp; Manajemen Bed; di sini cukup menambah bed baru atau menandai <i>Rusak</i>. Bed yang sedang terisi pasien tidak dapat diubah dari master.</p>
+
+    <h3>Layanan &amp; Tindakan beserta tarifnya</h3>
+    <figure><img src="img/pengaturan/master-10-layanan-tarif.jpg" alt=""><figcaption>Formulir ubah layanan dengan panel Tarif di bagian bawah.</figcaption></figure>
+    <p>Saat mengubah layanan, panel <b>Tarif</b> menampilkan riwayat tarif per kelas: jasa sarana, jasa pelayanan, bahan/BMHP, dan total. Tarif yang dipakai adalah tarif dengan tanggal berlaku terbaru (≤ hari ini); tarif per kelas mengalahkan tarif "semua kelas". Untuk menaikkan tarif, tambah baris baru dengan tanggal berlaku mendatang — jangan mengubah baris lama agar tagihan lama tetap benar.</p>
+
+    <h3>Obat &amp; Barang Farmasi</h3>
+    <figure><img src="img/pengaturan/master-11-barang-form.jpg" alt=""><figcaption>Formulir obat/barang farmasi.</figcaption></figure>
+    <p>Harga jual dihitung otomatis dari harga beli + margin bila harga jual diisi 0. Isi kode KFA agar data obat dapat dikirim ke SATUSEHAT, dan GTIN untuk pemindaian barcode di eMAR, penerimaan barang &amp; implan.</p>
+
+    <h3>ICD-10 &amp; ICD-9-CM</h3>
+    <figure><img src="img/pengaturan/master-12-icd.jpg" alt=""><figcaption>Halaman ICD: Tambah kode, Sinkron BPJS, Impor ICD, dan saringan flag koding.</figcaption></figure>
+    <p>Gunakan <span class="ui">Impor ICD</span> untuk memuat berkas resmi (.txt, .csv, .tsv, atau .gz; Excel disimpan sebagai CSV), <span class="ui">Sinkron BPJS</span> untuk mencocokkan referensi diagnosis BPJS, dan <span class="ui">Tambah kode</span> untuk kode tunggal. Flag koding (asterisk, tidak boleh diagnosis utama, khusus jenis kelamin, dll.) dipakai pemeriksaan koding klaim. Nama yang diubah RS tidak ditimpa saat impor ulang.</p>
+
+    <h3>Isian setiap jenis data master</h3>
+    <p>Tabel berikut merangkum kolom formulir untuk setiap kartu master (Kompetensi Layanan RS dijelaskan di <a href="#m-rujukan-kompetensi">Kompetensi Layanan RS</a>; Formulir Asesmen di <a href="#m-pengaturan-formulir">Formulir Asesmen</a>).</p>
+    
+<h4>Unit Layanan</h4>
+<table class="isian"><thead><tr><th>Kolom</th><th>Wajib</th><th>Format / contoh</th><th>Keterangan</th></tr></thead><tbody>
+<tr><td>Kode</td><td class="wajib">Ya</td><td>Teks; maks. 20 karakter; otomatis huruf besar</td><td></td></tr>
+<tr><td>Nama unit</td><td class="wajib">Ya</td><td>Teks; maks. 120 karakter</td><td></td></tr>
+<tr><td>Jenis</td><td class="wajib">Ya</td><td>Pilihan</td><td></td></tr>
+<tr><td>Kode poli BPJS</td><td class="opsional">Tidak</td><td>Teks; maks. 10 karakter; otomatis huruf besar</td><td>Untuk SEP &amp; antrean online (mis. INT, ANA)</td></tr>
+<tr><td>Huruf antrean</td><td class="opsional">Tidak</td><td>Teks; maks. 3 karakter; otomatis huruf besar</td><td>Awalan nomor antrean, mis. B → B-001 Huruf A–Z, maksimal 3</td></tr>
+<tr><td>Lokasi</td><td class="opsional">Tidak</td><td>Teks; maks. 120 karakter; mis. Gedung A Lt. 2</td><td></td></tr>
+<tr><td>Aktif</td><td class="opsional">Tidak</td><td>Sakelar, bawaan Ya</td><td>Data nonaktif tidak muncul di pilihan layar lain, tetapi riwayatnya tetap tersimpan.</td></tr>
+</tbody></table>
+
+<h4>Tenaga Kesehatan</h4>
+<table class="isian"><thead><tr><th>Kolom</th><th>Wajib</th><th>Format / contoh</th><th>Keterangan</th></tr></thead><tbody>
+<tr><td>Kode</td><td class="wajib">Ya</td><td>Teks; maks. 20 karakter; otomatis huruf besar</td><td></td></tr>
+<tr><td>Profesi</td><td class="wajib">Ya</td><td>Pilihan</td><td></td></tr>
+<tr><td>Gelar depan</td><td class="opsional">Tidak</td><td>Teks; maks. 30 karakter; mis. dr.</td><td></td></tr>
+<tr><td>Nama (tanpa gelar)</td><td class="wajib">Ya</td><td>Teks; maks. 150 karakter</td><td></td></tr>
+<tr><td>Gelar belakang</td><td class="opsional">Tidak</td><td>Teks; maks. 60 karakter; mis. Sp.PD</td><td></td></tr>
+<tr><td>Jenis kelamin</td><td class="opsional">Tidak</td><td>Pilihan</td><td></td></tr>
+<tr><td>Spesialisasi</td><td class="opsional">Tidak</td><td>Teks; maks. 100 karakter</td><td></td></tr>
+<tr><td>NIK</td><td class="opsional">Tidak</td><td>Teks; maks. 16 karakter</td><td>16 digit sesuai KTP</td></tr>
+<tr><td>No. STR</td><td class="opsional">Tidak</td><td>Teks; maks. 50 karakter</td><td>STR seumur hidup dari KKI (UU 17/2023)</td></tr>
+<tr><td>No. SIP</td><td class="opsional">Tidak</td><td>Teks; maks. 50 karakter</td><td>Per tempat praktik, berlaku 5 tahun</td></tr>
+<tr><td>SIP berlaku s/d</td><td class="opsional">Tidak</td><td>Tanggal</td><td></td></tr>
+<tr><td>Kode DPJP BPJS</td><td class="opsional">Tidak</td><td>Teks; maks. 20 karakter</td><td></td></tr>
+<tr><td>ID SATUSEHAT (IHS)</td><td class="opsional">Tidak</td><td>Teks; maks. 30 karakter</td><td></td></tr>
+<tr><td>No. HP</td><td class="opsional">Tidak</td><td>Teks; maks. 20 karakter; mis. 08xxxxxxxxxx</td><td></td></tr>
+<tr><td>Aktif</td><td class="opsional">Tidak</td><td>Sakelar, bawaan Ya</td><td>Data nonaktif tidak muncul di pilihan layar lain, tetapi riwayatnya tetap tersimpan.</td></tr>
+</tbody></table>
+
+<h4>Jadwal Dokter</h4>
+<table class="isian"><thead><tr><th>Kolom</th><th>Wajib</th><th>Format / contoh</th><th>Keterangan</th></tr></thead><tbody>
+<tr><td>Dokter</td><td class="wajib">Ya</td><td>Pilih dari daftar (ketik untuk mencari)</td><td></td></tr>
+<tr><td>Poli</td><td class="wajib">Ya</td><td>Pilih dari daftar (ketik untuk mencari)</td><td></td></tr>
+<tr><td>Hari</td><td class="wajib">Ya</td><td>Pilihan</td><td></td></tr>
+<tr><td>Jam mulai</td><td class="wajib">Ya</td><td>Jam (JJ:MM)</td><td></td></tr>
+<tr><td>Jam selesai</td><td class="wajib">Ya</td><td>Jam (JJ:MM)</td><td></td></tr>
+<tr><td>Kuota total</td><td class="opsional">Tidak</td><td>Angka</td><td></td></tr>
+<tr><td>Kuota Mobile JKN</td><td class="opsional">Tidak</td><td>Angka</td><td>Bagian dari kuota total untuk antrean online</td></tr>
+<tr><td>Aktif</td><td class="opsional">Tidak</td><td>Sakelar, bawaan Ya</td><td>Data nonaktif tidak muncul di pilihan layar lain, tetapi riwayatnya tetap tersimpan.</td></tr>
+</tbody></table>
+
+<h4>Penjamin / Cara Bayar</h4>
+<table class="isian"><thead><tr><th>Kolom</th><th>Wajib</th><th>Format / contoh</th><th>Keterangan</th></tr></thead><tbody>
+<tr><td>Kode</td><td class="wajib">Ya</td><td>Teks; maks. 20 karakter; otomatis huruf besar</td><td></td></tr>
+<tr><td>Nama</td><td class="wajib">Ya</td><td>Teks; maks. 120 karakter</td><td></td></tr>
+<tr><td>Jenis</td><td class="wajib">Ya</td><td>Pilihan</td><td>Jenis BPJS mengaktifkan SEP, SPRI &amp; bridging VClaim</td></tr>
+<tr><td>No. kontrak / PKS</td><td class="opsional">Tidak</td><td>Teks; maks. 60 karakter</td><td></td></tr>
+<tr><td>Aktif</td><td class="opsional">Tidak</td><td>Sakelar, bawaan Ya</td><td>Data nonaktif tidak muncul di pilihan layar lain, tetapi riwayatnya tetap tersimpan.</td></tr>
+</tbody></table>
+
+<h4>Kelas Perawatan</h4>
+<table class="isian"><thead><tr><th>Kolom</th><th>Wajib</th><th>Format / contoh</th><th>Keterangan</th></tr></thead><tbody>
+<tr><td>Kode</td><td class="wajib">Ya</td><td>Teks; maks. 20 karakter; otomatis huruf besar</td><td></td></tr>
+<tr><td>Nama</td><td class="wajib">Ya</td><td>Teks; maks. 60 karakter</td><td></td></tr>
+<tr><td>Kode kelas BPJS</td><td class="opsional">Tidak</td><td>Pilihan</td><td></td></tr>
+<tr><td>Urutan tampil</td><td class="opsional">Tidak</td><td>Angka</td><td></td></tr>
+<tr><td>Aktif</td><td class="opsional">Tidak</td><td>Sakelar, bawaan Ya</td><td>Data nonaktif tidak muncul di pilihan layar lain, tetapi riwayatnya tetap tersimpan.</td></tr>
+</tbody></table>
+
+<h4>Kamar Rawat Inap</h4>
+<table class="isian"><thead><tr><th>Kolom</th><th>Wajib</th><th>Format / contoh</th><th>Keterangan</th></tr></thead><tbody>
+<tr><td>Ruang rawat</td><td class="wajib">Ya</td><td>Pilih dari daftar (ketik untuk mencari)</td><td></td></tr>
+<tr><td>Kelas</td><td class="wajib">Ya</td><td>Pilih dari daftar (ketik untuk mencari)</td><td></td></tr>
+<tr><td>Kode</td><td class="wajib">Ya</td><td>Teks; maks. 20 karakter; otomatis huruf besar</td><td></td></tr>
+<tr><td>Nama kamar</td><td class="wajib">Ya</td><td>Teks; maks. 80 karakter</td><td></td></tr>
+<tr><td>Tarif per hari</td><td class="wajib">Ya</td><td>Rupiah</td><td></td></tr>
+<tr><td>Kamar isolasi</td><td class="opsional">Tidak</td><td>Sakelar Ya/Tidak</td><td></td></tr>
+<tr><td>Aktif</td><td class="opsional">Tidak</td><td>Sakelar, bawaan Ya</td><td>Data nonaktif tidak muncul di pilihan layar lain, tetapi riwayatnya tetap tersimpan.</td></tr>
+</tbody></table>
+
+<h4>Tempat Tidur</h4>
+<table class="isian"><thead><tr><th>Kolom</th><th>Wajib</th><th>Format / contoh</th><th>Keterangan</th></tr></thead><tbody>
+<tr><td>Kamar</td><td class="wajib">Ya</td><td>Pilih dari daftar (ketik untuk mencari)</td><td></td></tr>
+<tr><td>Kode bed</td><td class="wajib">Ya</td><td>Teks; maks. 20 karakter; otomatis huruf besar; mis. TT-A</td><td></td></tr>
+<tr><td>Status</td><td class="wajib">Ya</td><td>Pilihan</td><td>Status TERISI diatur otomatis oleh modul rawat inap</td></tr>
+<tr><td>Aktif</td><td class="opsional">Tidak</td><td>Sakelar, bawaan Ya</td><td>Data nonaktif tidak muncul di pilihan layar lain, tetapi riwayatnya tetap tersimpan.</td></tr>
+</tbody></table>
+
+<h4>Layanan &amp; Tindakan</h4>
+<table class="isian"><thead><tr><th>Kolom</th><th>Wajib</th><th>Format / contoh</th><th>Keterangan</th></tr></thead><tbody>
+<tr><td>Kode</td><td class="wajib">Ya</td><td>Teks; maks. 30 karakter; otomatis huruf besar</td><td></td></tr>
+<tr><td>Nama layanan</td><td class="wajib">Ya</td><td>Teks; maks. 200 karakter</td><td></td></tr>
+<tr><td>Kategori</td><td class="wajib">Ya</td><td>Pilihan</td><td></td></tr>
+<tr><td>Kode ICD-9-CM</td><td class="opsional">Tidak</td><td>Pilih dari daftar (ketik untuk mencari)</td><td>Untuk koding klaim (opsional)</td></tr>
+<tr><td>Baris RL (SIRS 6.3)</td><td class="opsional">Tidak</td><td>Pilihan</td><td>Untuk RL 3.11 Gigi, 3.13 Rehab Medik, 3.14 Pelayanan Khusus, 3.15 Kesehatan Jiwa. Kosongkan bila tidak dilaporkan di formulir tsb.</td></tr>
+<tr><td>Khusus unit</td><td class="opsional">Tidak</td><td>Pilih dari daftar (ketik untuk mencari)</td><td>Kosongkan jika bisa dipakai di semua unit</td></tr>
+<tr><td>Aktif</td><td class="opsional">Tidak</td><td>Sakelar, bawaan Ya</td><td>Data nonaktif tidak muncul di pilihan layar lain, tetapi riwayatnya tetap tersimpan.</td></tr>
+</tbody></table>
+
+<h4>Tarif Layanan</h4>
+<table class="isian"><thead><tr><th>Kolom</th><th>Wajib</th><th>Format / contoh</th><th>Keterangan</th></tr></thead><tbody>
+<tr><td>Layanan</td><td class="wajib">Ya</td><td>Pilih dari daftar (ketik untuk mencari)</td><td></td></tr>
+<tr><td>Kelas</td><td class="opsional">Tidak</td><td>Pilih dari daftar (ketik untuk mencari)</td><td>Kosongkan = berlaku semua kelas</td></tr>
+<tr><td>Berlaku mulai</td><td class="wajib">Ya</td><td>Tanggal</td><td></td></tr>
+<tr><td>Jasa sarana</td><td class="opsional">Tidak</td><td>Rupiah</td><td></td></tr>
+<tr><td>Jasa pelayanan</td><td class="opsional">Tidak</td><td>Rupiah</td><td></td></tr>
+<tr><td>Bahan / BMHP</td><td class="opsional">Tidak</td><td>Rupiah</td><td></td></tr>
+</tbody></table>
+
+<h4>Parameter Laboratorium</h4>
+<table class="isian"><thead><tr><th>Kolom</th><th>Wajib</th><th>Format / contoh</th><th>Keterangan</th></tr></thead><tbody>
+<tr><td>Pemeriksaan</td><td class="wajib">Ya</td><td>Pilih dari daftar (ketik untuk mencari)</td><td></td></tr>
+<tr><td>Kode</td><td class="wajib">Ya</td><td>Teks; maks. 30 karakter; otomatis huruf besar</td><td></td></tr>
+<tr><td>Nama parameter</td><td class="wajib">Ya</td><td>Teks; maks. 150 karakter</td><td></td></tr>
+<tr><td>Satuan</td><td class="opsional">Tidak</td><td>Teks; maks. 30 karakter; mis. g/dL</td><td></td></tr>
+<tr><td>Satuan UCUM</td><td class="opsional">Tidak</td><td>Teks; maks. 30 karakter; mis. 10*3/uL</td><td>Kosongkan = otomatis dari satuan (SATUSEHAT/LIS)</td></tr>
+<tr><td>Tipe hasil</td><td class="wajib">Ya</td><td>Pilihan; pilihan: ANGKA / TEKS / PILIHAN</td><td></td></tr>
+<tr><td>Rujukan min</td><td class="opsional">Tidak</td><td>Angka</td><td></td></tr>
+<tr><td>Rujukan maks</td><td class="opsional">Tidak</td><td>Angka</td><td></td></tr>
+<tr><td>Nilai kritis bawah</td><td class="opsional">Tidak</td><td>Angka</td><td></td></tr>
+<tr><td>Nilai kritis atas</td><td class="opsional">Tidak</td><td>Angka</td><td></td></tr>
+<tr><td>Rujukan (teks)</td><td class="opsional">Tidak</td><td>Teks; maks. 150 karakter; mis. Negatif</td><td></td></tr>
+<tr><td>Kode LOINC</td><td class="opsional">Tidak</td><td>Teks; maks. 20 karakter; mis. 2345-7</td><td>Untuk SATUSEHAT — digit cek diperiksa</td></tr>
+<tr><td>Urutan</td><td class="opsional">Tidak</td><td>Angka</td><td></td></tr>
+<tr><td>Aktif</td><td class="opsional">Tidak</td><td>Sakelar, bawaan Ya</td><td>Data nonaktif tidak muncul di pilihan layar lain, tetapi riwayatnya tetap tersimpan.</td></tr>
+</tbody></table>
+
+<h4>Obat &amp; Barang Farmasi</h4>
+<table class="isian"><thead><tr><th>Kolom</th><th>Wajib</th><th>Format / contoh</th><th>Keterangan</th></tr></thead><tbody>
+<tr><td>Kode</td><td class="wajib">Ya</td><td>Teks; maks. 30 karakter; otomatis huruf besar</td><td></td></tr>
+<tr><td>Jenis</td><td class="wajib">Ya</td><td>Pilihan; pilihan: OBAT / ALKES / BMHP / NON MEDIS / LINEN / GIZI</td><td></td></tr>
+<tr><td>Nama dagang</td><td class="wajib">Ya</td><td>Teks; maks. 200 karakter</td><td></td></tr>
+<tr><td>Nama generik / zat aktif</td><td class="opsional">Tidak</td><td>Teks; maks. 200 karakter</td><td></td></tr>
+<tr><td>Bentuk sediaan</td><td class="opsional">Tidak</td><td>Teks; maks. 40 karakter; mis. Tablet</td><td></td></tr>
+<tr><td>Kekuatan</td><td class="opsional">Tidak</td><td>Teks; maks. 40 karakter; mis. 500 mg</td><td></td></tr>
+<tr><td>Satuan</td><td class="wajib">Ya</td><td>Teks; maks. 20 karakter; mis. Tablet</td><td></td></tr>
+<tr><td>Golongan</td><td class="wajib">Ya</td><td>Pilihan</td><td></td></tr>
+<tr><td>Harga beli</td><td class="opsional">Tidak</td><td>Rupiah</td><td>Per satuan terkecil; boleh 2 desimal</td></tr>
+<tr><td>Margin (%)</td><td class="opsional">Tidak</td><td>Angka; 0–500</td><td></td></tr>
+<tr><td>Harga jual</td><td class="opsional">Tidak</td><td>Rupiah</td><td>Isi 0 agar dihitung otomatis dari harga beli + margin</td></tr>
+<tr><td>Stok minimum</td><td class="opsional">Tidak</td><td>Angka</td><td></td></tr>
+<tr><td>Kode KFA (SATUSEHAT)</td><td class="opsional">Tidak</td><td>Teks; maks. 30 karakter; mis. 93000123</td><td>8 digit: 92 produk virtual / 93 produk aktual / 8x alkes</td></tr>
+<tr><td>GTIN / barcode kemasan (GS1)</td><td class="opsional">Tidak</td><td>Teks; maks. 512 karakter; mis. 8991234567892</td><td>Ketik EAN-13/GTIN-14 atau pindai barcode GS1 kemasan — disimpan sebagai GTIN-14; dipakai pindai eMAR, penerimaan &amp; implan</td></tr>
+<tr><td>Formularium Nasional</td><td class="opsional">Tidak</td><td>Sakelar Ya/Tidak</td><td></td></tr>
+<tr><td>Obat generik (RL 3.17/3.18)</td><td class="opsional">Tidak</td><td>Pilihan</td><td>Kosongkan = otomatis (nama dagang diawali nama generik)</td></tr>
+<tr><td>Obat kronis / PRB</td><td class="opsional">Tidak</td><td>Sakelar Ya/Tidak</td><td></td></tr>
+<tr><td>Aktif</td><td class="opsional">Tidak</td><td>Sakelar, bawaan Ya</td><td>Data nonaktif tidak muncul di pilihan layar lain, tetapi riwayatnya tetap tersimpan.</td></tr>
+</tbody></table>
+
+<h4>Referensi Umum</h4>
+<table class="isian"><thead><tr><th>Kolom</th><th>Wajib</th><th>Format / contoh</th><th>Keterangan</th></tr></thead><tbody>
+<tr><td>Kategori</td><td class="wajib">Ya</td><td>Pilihan</td><td></td></tr>
+<tr><td>Kode</td><td class="wajib">Ya</td><td>Teks; maks. 40 karakter; otomatis huruf besar</td><td>Dipakai oleh data lain — tidak bisa diubah setelah dibuat</td></tr>
+<tr><td>Nama tampil</td><td class="wajib">Ya</td><td>Teks; maks. 150 karakter</td><td></td></tr>
+<tr><td>Urutan</td><td class="opsional">Tidak</td><td>Angka</td><td></td></tr>
+<tr><td>Aktif</td><td class="opsional">Tidak</td><td>Sakelar, bawaan Ya</td><td>Data nonaktif tidak muncul di pilihan layar lain, tetapi riwayatnya tetap tersimpan.</td></tr>
+</tbody></table>
+
+
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Kode wajib diisi / Nama unit wajib diisi / Jenis wajib diisi</td><td>Kolom bertanda * kosong.</td><td>Lengkapi kolom merah.</td></tr>
+      <tr><td>Dokter wajib diisi / Poli wajib diisi / Hari wajib diisi / Jam mulai wajib diisi / Jam selesai wajib diisi</td><td>Formulir jadwal belum lengkap.</td><td>Lengkapi.</td></tr>
+      <tr><td>Huruf A–Z, maksimal 3</td><td>Huruf antrean berisi angka/simbol.</td><td>Isi 1–3 huruf, mis. B.</td></tr>
+      <tr><td>Kode … sudah ada</td><td>Kode sudah dipakai data lain.</td><td>Gunakan kode lain atau aktifkan kembali data lama.</td></tr>
+      <tr><td>Bed sedang terisi pasien. Pulangkan atau pindahkan pasien terlebih dahulu (modul Rawat Inap).</td><td>Mengubah status bed yang terisi.</td><td>Selesaikan dari modul Rawat Inap.</td></tr>
+      <tr><td>Format berkas harus .txt, .csv, .tsv, atau .gz (Excel: simpan sebagai CSV) / Ukuran berkas maksimal … MB</td><td>Berkas impor ICD tidak sesuai.</td><td>Simpan ulang sebagai CSV, kompres bila perlu.</td></tr>
+      <tr><td>Data bawaan hanya tersedia untuk ICD-9-CM (ICD-10 WHO berhak cipta — impor dari berkas resmi RS)</td><td>Meminta data bawaan ICD-10.</td><td>Impor ICD-10 dari berkas resmi milik RS.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- =========================================================== IMPOR -->
+  <section class="menu">
+    <h2 id="m-impor">Impor Data</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Migrasi &amp; pemutakhiran data massal dari Excel/CSV: pasien, obat &amp; stok awal, layanan &amp; tarif, ICD, tenaga kesehatan, pegawai, pemasok, bagan akun (COA), dan saldo awal akuntansi — tanpa mengetik satu per satu.</dd>
+      <dt>Siapa</dt><dd><span class="peran">Super Admin</span>, <span class="peran">Admin RS</span>, <span class="peran">Rekam Medis</span>, <span class="peran">Staf Keuangan &amp; Akuntansi</span>, <span class="peran">Staf Logistik &amp; Pengadaan</span>, <span class="peran">Staf SDM &amp; Kepegawaian</span>. Setiap jenis impor juga memerlukan izin modulnya (mis. impor pasien butuh izin tambah pasien).</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Pengaturan RS › Impor Data</span></dd>
+      <dt>Sebelum mulai</dt><dd>Lengkapi master yang dirujuk berkas (unit, kelas, penjamin). Untuk COA, letakkan akun induk di atas akun anak.</dd>
+    </dl>
+    <figure><img src="img/pengaturan/impor-01-menu.jpg" alt=""><figcaption>Menu Impor Data (1) dan daftar jenis data (2).</figcaption></figure>
+    <h3>Mengimpor data (contoh: pasien dari sistem lama)</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Pilih jenis data, mis. <span class="ui">Pasien (Master Patient Index)</span>. Penjelasan aturan duplikat tampil di kanan.</li>
+      <li><span class="no">2</span>Klik <span class="ui">Templat Excel</span> (atau <span class="ui">CSV</span>), isi data sesuai kolom. Buka <span class="ui">Struktur kolom</span> untuk melihat kolom WAJIB, format, dan contohnya.</li>
+      <li><span class="no">3</span>Pilih <span class="ui">Mode</span>: <i>Tambah saja</i> (data yang sudah ada dilewati) atau <i>Tambah &amp; perbarui</i>. Centang <i>Lewati baris bergalat, simpan yang valid</i> bila ingin baris benar tetap masuk; tanpa centang, satu galat menolak seluruh impor.</li>
+      <li><span class="no">4</span>Seret berkas ke kotak unggah, klik <i>pilih file</i>, atau tempel (<kbd>Ctrl</kbd>+<kbd>V</kbd>) dari Excel.</li>
+      <li><span class="no">5</span>Klik <span class="ui">1. Periksa</span>, perbaiki baris bergalat, lalu <span class="ui">2. Uji coba (tanpa menyimpan)</span>, dan terakhir <span class="ui">3. Proses impor</span>.</li>
+      <li>Hasil tercatat di <b>Riwayat impor</b> (jumlah baris berhasil, dilewati, gagal), dan laporan galat dapat diunduh.</li>
+    </ol>
+    <figure class="lebar"><img src="img/pengaturan/impor-02-pasien.jpg" alt=""><figcaption>Impor pasien: jenis data (1), templat (2), mode (3), kotak unggah (4), dan tombol Periksa (5).</figcaption></figure>
+    <figure class="lebar"><img src="img/pengaturan/impor-03-periksa.jpg" alt=""><figcaption>Hasil pemeriksaan berkas contoh (3 baris): 2 valid, 1 bergalat. Tabel merah menyebut baris, kolom, dan galatnya; pratinjau menandai sel yang salah.</figcaption></figure>
+    <div class="catatan penting"><b>Aturan berkas</b>.xlsx, .csv, atau .txt, maksimal 5 MB. CSV boleh berpemisah koma/titik koma/TAB, encoding UTF-8 atau ANSI. Nilai yang diawali <code>= + - @</code> ditolak (perlindungan rumus). No. RM pasien dibuat otomatis; simpan No. RM lama di kolom Catatan.</div>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Pilih berkas .xlsx atau .csv terlebih dahulu / Format berkas harus .xlsx atau .csv</td><td>Belum ada berkas atau format salah.</td><td>Unggah berkas templat.</td></tr>
+      <tr><td>Baris judul kolom tidak ditemukan. Gunakan templat dari tombol …</td><td>Baris judul diubah/dihapus.</td><td>Unduh templat baru dan salin data ke dalamnya.</td></tr>
+      <tr><td>Kolom wajib tidak ada di berkas: …</td><td>Kolom WAJIB dihapus.</td><td>Tambahkan kolomnya kembali.</td></tr>
+      <tr><td>NIK harus 16 digit angka / Jenis kelamin wajib dipilih / Tanggal lahir tidak valid / Nomor HP harus 10–13 digit (contoh 0812-3456-7890)</td><td>Isian baris tidak sesuai format (tampil di tabel Hasil pemeriksaan per baris &amp; kolom).</td><td>Perbaiki baris tersebut di berkas, lalu Periksa ulang; atau centang Lewati baris bergalat.</td></tr>
+      <tr><td>Tidak ada baris valid untuk diimpor</td><td>Semua baris bergalat.</td><td>Perbaiki sesuai laporan galat per baris.</td></tr>
+      <tr><td>NIK wajib diisi untuk WNI berusia ≥ 1 tahun (sesuai pengaturan RS)</td><td>Aturan NIK wajib aktif.</td><td>Lengkapi NIK, atau isi kewarganegaraan untuk WNA.</td></tr>
+      <tr><td>No. BPJS … sudah terdaftar atas No. RM …</td><td>No. BPJS ganda.</td><td>Periksa pasien tersebut; mungkin data ganda.</td></tr>
+      <tr><td>Akun induk … belum ada — letakkan baris induk di atas baris anak</td><td>Urutan COA salah.</td><td>Urutkan akun induk lebih dulu.</td></tr>
+      <tr><td>Sudah ada jurnal saldo awal hasil impor per … Batalkan jurnal tersebut sebelum mengimpor ulang.</td><td>Saldo awal sudah pernah diimpor.</td><td>Batalkan jurnal lama di Akuntansi.</td></tr>
+      <tr><td>Ukuran berkas maksimal 5 MB / Berkas berisi … baris (maksimal …)</td><td>Berkas terlalu besar.</td><td>Pecah menjadi beberapa berkas.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- =========================================================== PAKET -->
+  <section class="menu">
+    <h2 id="m-paket">Paket Layanan</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Menyusun kumpulan pemeriksaan &amp; tindakan (bundle) untuk order cepat, Medical Check Up, atau tarif paket — satu klik di kunjungan langsung membuat order lab/radiologi dan tindakan.</dd>
+      <dt>Siapa</dt><dd><span class="peran">Super Admin</span>, <span class="peran">Admin RS</span>, <span class="peran">Dokter</span>, <span class="peran">Perawat / Bidan</span> (dokter &amp; perawat menerapkan paket; pengelolaan butuh izin <code>paket.kelola</code>).</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Pengaturan RS › Paket Layanan</span></dd>
+      <dt>Sebelum mulai</dt><dd>Layanan yang akan dimasukkan harus aktif di Master Data › Layanan &amp; Tindakan.</dd>
+    </dl>
+    <figure><img src="img/pengaturan/paket-01-menu.jpg" alt=""><figcaption>Menu Paket Layanan (1) dan tombol Paket Baru (2). Kolom TAGIHAN menunjukkan harga paket atau "per item".</figcaption></figure>
+    <h3>Membuat paket</h3>
+    <ol class="langkah">
+      <li>Klik <span class="ui">Paket Baru</span>.</li>
+      <li>Isi <b>Kode</b> (2–30 karakter: huruf, angka, titik, strip; tidak dapat diubah kemudian) dan <b>Nama paket</b>, pilih <b>Jenis</b> (Umum / Medical Check Up) dan status.</li>
+      <li>Pilih <b>Cara penagihan</b>: <i>Tarif per item</i> (tiap layanan ditagih sesuai tarif kelas pasien) atau <i>Harga paket (1 baris)</i> (satu baris tagihan seharga paket; isi <b>Harga paket</b>).</li>
+      <li>Di <b>Isi paket</b>, ketik di kotak <span class="ui">+ Tambah layanan…</span> dan pilih layanan; atur jumlah. Pemeriksaan lab/radiologi/PA/mikro/endoskopi menjadi order ke unitnya; layanan lain menjadi tindakan.</li>
+      <li>Klik <span class="ui">Simpan</span>.</li>
+    </ol>
+    <div class="kolom2">
+      <figure><img src="img/pengaturan/paket-02-baru-galat.jpg" alt=""><figcaption>Paket baru yang disimpan kosong.</figcaption></figure>
+      <figure><img src="img/pengaturan/paket-03-ubah.jpg" alt=""><figcaption>Paket MCU Dasar: harga paket Rp 350.000, isi 2 layanan.</figcaption></figure>
+    </div>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Kode 2–30 karakter: huruf, angka, titik, strip / Nama wajib diisi</td><td>Kolom wajib kosong/salah.</td><td>Lengkapi.</td></tr>
+      <tr><td>Paket minimal berisi satu layanan / Paket belum memiliki isi layanan</td><td>Isi paket kosong.</td><td>Tambahkan layanan.</td></tr>
+      <tr><td>Harga paket wajib diisi untuk mode tarif paket</td><td>Mode harga paket tanpa harga.</td><td>Isi harga paket.</td></tr>
+      <tr><td>Ada layanan ganda dalam paket</td><td>Layanan sama dimasukkan dua kali.</td><td>Hapus salah satu, ubah jumlahnya.</td></tr>
+      <tr><td>Layanan dalam paket tidak aktif: …</td><td>Layanan sudah dinonaktifkan di master.</td><td>Aktifkan atau ganti layanan.</td></tr>
+      <tr><td>Belum ada unit … yang aktif untuk paket ini</td><td>Unit lab/radiologi tujuan tidak ada.</td><td>Aktifkan unit di Master Data.</td></tr>
+      <tr><td>Paket tidak aktif</td><td>Menerapkan paket nonaktif.</td><td>Aktifkan paket.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- =========================================================== FORMULIR -->
+  <section class="menu">
+    <h2 id="m-pengaturan-formulir">Formulir Asesmen</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Mengatur isi formulir asesmen yang dipakai di RME (asesmen awal medis &amp; keperawatan, skrining gizi, rencana pulang, pra-anestesi, dll.) tanpa mengubah kode program — termasuk skor otomatis dan interpretasinya.</dd>
+      <dt>Siapa</dt><dd><span class="peran">Super Admin</span>, <span class="peran">Admin RS</span>.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Pengaturan RS › Formulir Asesmen</span></dd>
+    </dl>
+    <figure><img src="img/pengaturan/formulir-01-menu.jpg" alt=""><figcaption>Daftar template formulir (1) dan tombol Template baru (2). Kolom ISI menunjukkan jumlah bagian &amp; field, VERSI naik setiap disimpan.</figcaption></figure>
+    <h3>Mengubah formulir</h3>
+    <ol class="langkah">
+      <li>Klik baris formulir untuk membuka editor.</li>
+      <li><span class="no">1</span>Di tab <span class="ui">Builder</span>, atur kode, nama, kategori, berlaku untuk (Rawat Jalan / IGD / Rawat Inap), urutan, jumlah kolom, dan skor otomatis beserta rentang interpretasinya (warna Hijau/Kuning/Merah).</li>
+      <li><span class="no">2</span>Klik <span class="ui">Tambah field</span> untuk menambah pertanyaan (teks, angka, pilihan tunggal/ganda, dll.),</li>
+      <li><span class="no">3</span>atau <span class="ui">Tambah bagian</span> untuk kelompok pertanyaan baru.</li>
+      <li><span class="no">4</span>Periksa <b>Pratinjau (seperti di RME)</b>; tombol <span class="ui">Uji validasi</span> mencoba aturan wajib isi.</li>
+      <li><span class="no">5</span>Klik <span class="ui">Simpan</span>. Versi baru dipakai untuk asesmen berikutnya; asesmen lama tetap tersimpan dengan versinya.</li>
+    </ol>
+    <figure class="lebar"><img src="img/pengaturan/formulir-02-editor.jpg" alt=""><figcaption>Editor formulir Skrining Gizi (MST) dengan pratinjau dan skor otomatis.</figcaption></figure>
+    <div class="catatan tips"><b>Tab JSON</b>Tab <span class="ui">JSON</span> menampilkan definisi formulir dalam bentuk teks untuk disalin ke RS lain atau disimpan sebagai cadangan.</div>
+    <div class="catatan penting"><b>Formulir standar akreditasi</b>Ubah isi formulir bawaan hanya atas persetujuan Komite Medik/Keperawatan dan Rekam Medis, karena formulir ini menjadi bukti dokumen akreditasi.</div>
+  </section>
+
+  <!-- =========================================================== CDSS -->
+  <section class="menu">
+    <h2 id="m-cdss">Aturan Keamanan Obat (CDSS)</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Basis pengetahuan pemeriksaan resep otomatis: interaksi obat, dosis maksimum, duplikasi terapi, dan penanda obat high-alert. Peringatan muncul saat dokter menulis resep dan apoteker menelaah.</dd>
+      <dt>Siapa</dt><dd><span class="peran">Super Admin</span>, <span class="peran">Admin RS</span>, <span class="peran">Apoteker / TTK</span>, <span class="peran">Kepala Instalasi Farmasi</span> (mengubah aturan: izin <code>cdss.kelola</code>).</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Pengaturan RS › Aturan Keamanan Obat (CDSS)</span></dd>
+    </dl>
+    <figure><img src="img/pengaturan/cdss-01-menu.jpg" alt=""><figcaption>Menu CDSS (1), empat tab (2), dan tombol Tambah aturan (3).</figcaption></figure>
+    <div class="catatan bahaya"><b>Alat bantu, bukan pengganti penilaian klinis</b>Isi aturan bawaan adalah ringkasan referensi umum dan WAJIB diverifikasi apoteker klinis / Komite Farmasi &amp; Terapi sebelum dipakai sebagai dasar keputusan.</div>
+    <h3>Tab Interaksi</h3>
+    <ol class="langkah">
+      <li>Klik <span class="ui">Tambah aturan</span>.</li>
+      <li>Isi <b>Zat aktif A</b> dan <b>Zat aktif B</b> (mis. warfarin + aspirin; nama zat dinormalisasi otomatis), pilih <b>Level</b> (MINOR / MODERAT / MAYOR / KONTRAINDIKASI), isi <b>Keterangan efek</b> dan <b>Rekomendasi tata laksana</b>.</li>
+      <li>Klik <span class="ui">Simpan</span>.</li>
+    </ol>
+    <figure><img src="img/pengaturan/cdss-02-interaksi-galat.jpg" alt=""><figcaption>Formulir aturan interaksi yang dikirim kosong.</figcaption></figure>
+    <h3>Tab Dosis maksimum</h3>
+    <p>Klik <span class="ui">Tambah batas dosis</span>: isi zat aktif dan minimal satu batas — maksimal sekali minum, maksimal harian, dan/atau dosis anak (mg/kg/hari).</p>
+    <figure><img src="img/pengaturan/cdss-03-dosis-galat.jpg" alt=""><figcaption>Formulir batas dosis yang dikirim kosong: "Wajib" dan "Isi minimal satu batas".</figcaption></figure>
+    <h3>Tab Atribut obat</h3>
+    <figure><img src="img/pengaturan/cdss-04-atribut.jpg" alt=""><figcaption>Atribut obat: kelas terapi (untuk deteksi duplikasi) dan penanda high-alert.</figcaption></figure>
+    <h3>Tab Log override</h3>
+    <figure><img src="img/pengaturan/cdss-05-log.jpg" alt=""><figcaption>Log override: peringatan berat yang tetap dilanjutkan dokter beserta alasannya.</figcaption></figure>
+    <p>Tinjau log ini secara berkala di rapat Komite Farmasi &amp; Terapi.</p>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Wajib</td><td>Zat aktif atau keterangan efek kosong.</td><td>Lengkapi kolom merah.</td></tr>
+      <tr><td>Isi minimal satu batas</td><td>Batas dosis tidak diisi sama sekali.</td><td>Isi maks sekali, maks harian, atau dosis anak.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- =========================================================== KOREKSI -->
+  <section class="menu">
+    <h2 id="m-koreksi-data">Koreksi Data</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Memperbaiki waktu registrasi, waktu mulai dilayani, waktu selesai/pulang, dan waktu tindakan yang salah input — dengan alasan dan jejak audit lengkap (nilai lama &amp; baru tersimpan permanen).</dd>
+      <dt>Siapa</dt><dd><span class="peran">Super Admin</span>, <span class="peran">Admin RS</span>, <span class="peran">Rekam Medis</span>.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Pengaturan RS › Koreksi Data</span></dd>
+    </dl>
+    <figure><img src="img/pengaturan/koreksi-01-menu.jpg" alt=""><figcaption>Menu Koreksi Data.</figcaption></figure>
+    <ol class="langkah">
+      <li><span class="no">1</span>Ketik nama pasien, No. RM, atau nomor kunjungan (minimal 2 karakter) di kotak cari, lalu pilih kunjungan.</li>
+      <li><span class="no">2</span>Klik <span class="ui">Koreksi</span> di samping waktu yang salah.</li>
+      <li>Isi <b>Waktu yang benar</b> dan <b>Alasan koreksi</b> (minimal 10 karakter — jelaskan kesalahan &amp; dasar koreksi), lalu simpan.</li>
+      <li>Koreksi tampil di <b>Riwayat koreksi</b> (waktu, data, lama → baru, alasan, oleh siapa).</li>
+    </ol>
+    <figure><img src="img/pengaturan/koreksi-03-pilih.jpg" alt=""><figcaption>Kunjungan terpilih (1) dan tombol Koreksi per waktu (2).</figcaption></figure>
+    <figure class="kecil"><img src="img/pengaturan/koreksi-04-dialog.jpg" alt=""><figcaption>Dialog koreksi waktu yang dikirim tanpa alasan.</figcaption></figure>
+    <div class="catatan penting"><b>Data yang terkunci</b>Kunjungan yang tagihannya sudah final atau klaimnya sudah diajukan tidak dapat dikoreksi oleh Admin RS; hanya Super Admin yang dapat melakukannya dan koreksi ditandai sebagai <i>override</i>.</div>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Minimal 10 karakter — jelaskan kesalahan &amp; dasar koreksi</td><td>Alasan terlalu pendek.</td><td>Tulis alasan lengkap, mis. "Salah input jam di loket; sesuai lembar antrean 08.15".</td></tr>
+      <tr><td>Data tidak dapat dikoreksi karena … Hubungi Super Admin.</td><td>Tagihan final / klaim terkirim.</td><td>Ajukan ke Super Admin.</td></tr>
+      <tr><td>Kunjungan belum mulai dilayani — waktu mulai diisi saat pelayanan dimulai</td><td>Mengoreksi waktu yang belum ada.</td><td>Tunggu pelayanan dimulai.</td></tr>
+      <tr><td>Kunjungan belum selesai — waktu selesai diisi saat pemulangan</td><td>Kunjungan masih berjalan.</td><td>Pulangkan pasien dari modul pelayanan.</td></tr>
+      <tr><td>Waktu pembatalan kunjungan tidak dapat dikoreksi</td><td>Kunjungan batal.</td><td>—</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- =========================================================== PENGGUNA -->
+  <section class="menu">
+    <h2 id="m-pengguna">Pengguna &amp; Akses</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Mengelola akun petugas dan peran (hak akses): membuat pengguna, menetapkan peran, membatasi unit kerja, menautkan ke tenaga kesehatan, izin khusus per orang, reset password, menonaktifkan/menghapus akun, serta menyusun peran &amp; izinnya.</dd>
+      <dt>Siapa</dt><dd><span class="peran">Super Admin</span>, <span class="peran">Admin RS</span>. Anda hanya dapat mengelola pengguna &amp; peran di bawah tingkat Anda (Super Admin L100 › Admin RS L80 › Kepala Unit/Manajemen L60 › Staf L40 › Terbatas L20).</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Pengaturan RS › Pengguna &amp; Akses</span></dd>
+      <dt>Sebelum mulai</dt><dd>Untuk dokter/perawat, data tenaga kesehatannya harus sudah ada di Master Data › Tenaga Kesehatan agar namanya tercatat di RME.</dd>
+    </dl>
+    <figure><img src="img/pengaturan/pengguna-01-menu.jpg" alt=""><figcaption>Menu Pengguna &amp; Akses (1), tab Pengguna / Peran &amp; Izin (2), tombol Tambah pengguna (3), dan kolom daftar (4).</figcaption></figure>
+    <p>Daftar pengguna menampilkan peran, atasan, tenaga kesehatan yang ditautkan, akses unit, login terakhir, dan status. Saring dengan kotak cari (nama/username) dan pilihan peran.</p>
+
+    <h3>Membuat pengguna baru</h3>
+    <ol class="langkah">
+      <li>Klik <span class="ui">Tambah pengguna</span>. Panel <i>Tambah Pengguna</i> terbuka di kanan.</li>
+      <li><span class="no">1</span>Isi <b>Username</b> (huruf kecil, mis. <code>rina.kartika</code>) dan <span class="no">2</span><b>Nama lengkap</b>.</li>
+      <li>Isi <b>Password awal</b> (atau klik <span class="ui">Acak</span>), email, dan No. HP.</li>
+      <li><span class="no">3</span>Pilih <b>Peran</b>, atasan langsung (untuk persetujuan berjenjang), dan tautkan ke tenaga kesehatan bila petugas klinis.</li>
+      <li><span class="no">4</span>Di <b>Unit yang boleh diakses</b>, ketik nama unit lalu klik unitnya. Kosong = semua unit. Untuk petugas farmasi pilih DEPO tempat ia bertugas.</li>
+      <li><span class="no">5</span>Pastikan sakelar <span class="ui">Akun aktif</span> menyala.</li>
+      <li><span class="no">6</span>Bila perlu, atur <b>Penyesuaian Khusus Pengguna</b>: <i>Izin tambahan</i>, <i>Izin dicabut</i>, atau <i>Sembunyikan menu</i>; pratinjau menu pengguna tampil di kanan.</li>
+      <li>Klik <span class="ui">Simpan</span>. Muncul pesan <i>Pengguna "rina.kartika" dibuat</i>. Sampaikan username &amp; password awal langsung kepada petugas.</li>
+    </ol>
+    <div class="kolom2">
+      <figure><img src="img/pengaturan/pengguna-03-isi.jpg" alt=""><figcaption>Contoh akun Rina Kartika (Petugas Pendaftaran): username (1), nama (2), peran (3).</figcaption></figure>
+      <figure><img src="img/pengaturan/pengguna-03c-khusus.jpg" alt=""><figcaption>Penyesuaian khusus pengguna (6) dan pratinjau menu.</figcaption></figure>
+    </div>
+    <figure><img src="img/pengaturan/pengguna-03b-unit.jpg" alt=""><figcaption>Akses dibatasi ke unit Admisi / Pendaftaran (4); sakelar Akun aktif (5).</figcaption></figure>
+    <figure><img src="img/pengaturan/pengguna-02-galat.jpg" alt=""><figcaption>Formulir pengguna yang disimpan kosong.</figcaption></figure>
+    <table class="isian"><thead><tr><th>Kolom</th><th>Wajib</th><th>Format / contoh</th><th>Keterangan</th></tr></thead><tbody>
+      <tr><td>Username</td><td class="wajib">Ya</td><td>3–50 karakter: huruf kecil, angka, titik, strip; mis. <code>rina.kartika</code></td><td>Tidak bisa diubah setelah dibuat; username akun yang dihapus tetap dicadangkan.</td></tr>
+      <tr><td>Nama lengkap</td><td class="wajib">Ya</td><td>Maks. 150, mis. Rina Kartika</td><td>Tampil di dokumen &amp; jejak audit.</td></tr>
+      <tr><td>Password awal</td><td class="wajib">Ya</td><td>Minimal 8 karakter (atau sesuai kebijakan), berisi huruf &amp; angka</td><td>Indikator kekuatan tampil di bawah kolom.</td></tr>
+      <tr><td>Email</td><td class="opsional">Tidak</td><td>Format email valid</td><td></td></tr>
+      <tr><td>No. HP</td><td class="opsional">Tidak</td><td>Maks. 20, mis. 0812…</td><td></td></tr>
+      <tr><td>Peran</td><td class="wajib">Ya</td><td>Pilihan, mis. Petugas Pendaftaran (L40)</td><td>Hanya peran di bawah tingkat Anda yang dapat dipilih.</td></tr>
+      <tr><td>Atasan langsung</td><td class="opsional">Tidak</td><td>Cari nama</td><td>Untuk persetujuan cuti, permintaan barang, jurnal.</td></tr>
+      <tr><td>Tautkan ke tenaga kesehatan</td><td class="opsional">Tidak*</td><td>Cari nama nakes</td><td>*Wajib untuk dokter/perawat agar namanya tercatat di RME &amp; dokumen.</td></tr>
+      <tr><td>Unit yang boleh diakses</td><td class="opsional">Tidak</td><td>Klik unit</td><td>Kosong = semua unit.</td></tr>
+      <tr><td>Akun aktif</td><td class="opsional">Tidak</td><td>Sakelar</td><td>Nonaktif = tidak bisa login.</td></tr>
+    </tbody></table>
+
+    <h3>Mengubah, reset password, menonaktifkan &amp; menghapus</h3>
+    <figure><img src="img/pengaturan/pengguna-04-hasil.jpg" alt=""><figcaption>Baris pengguna: Ubah (1), Reset password (2), Hapus (3).</figcaption></figure>
+    <ul>
+      <li><span class="no">1</span><span class="ui">Ubah</span>: membuka panel yang sama. Untuk <b>menonaktifkan</b> akun (petugas cuti panjang/pindah), matikan sakelar <span class="ui">Akun aktif</span> lalu simpan.</li>
+      <li><span class="no">2</span><span class="ui">Reset password</span>: isi password baru atau klik ikon acak, salin, lalu klik <span class="ui">Reset password</span>. Pengguna keluar dari semua perangkat; sampaikan password langsung &amp; minta segera diganti.</li>
+      <li><span class="no">3</span><span class="ui">Hapus</span>: akun dinonaktifkan &amp; tidak bisa login; jejak audit tetap tersimpan.</li>
+    </ul>
+    <figure class="kecil"><img src="img/pengaturan/pengguna-05-reset.jpg" alt=""><figcaption>Dialog Reset Password (contoh dibuka lalu dibatalkan).</figcaption></figure>
+    <p>Saat menekan <span class="ui">Hapus</span>, muncul konfirmasi <i>"Hapus pengguna? Akun @… dinonaktifkan &amp; tidak bisa login. Jejak audit tetap tersimpan."</i> — klik <span class="ui">Hapus</span> untuk melanjutkan atau <span class="ui">Batal</span>.</p>
+    <div class="catatan penting"><b>Akun sendiri</b>Anda tidak dapat mengubah peran, unit, tautan nakes, menonaktifkan, menghapus, atau me-reset password akun sendiri dari sini — gunakan menu Akun → Ganti Password. Pengguna dengan tingkat setara/lebih tinggi hanya bisa dilihat (ikon gembok).</div>
+
+    <h3>Tab Peran &amp; Izin — menyusun peran</h3>
+    <figure><img src="img/pengaturan/pengguna-07-peran.jpg" alt=""><figcaption>Tab Peran &amp; Izin (1): tangga hak akses dan kartu setiap peran; tombol Tambah peran (2).</figcaption></figure>
+    <ol class="langkah">
+      <li>Klik <span class="ui">Tambah peran</span> (atau <span class="ui">Atur izin &amp; menu</span> pada kartu peran).</li>
+      <li><span class="no">1</span>Isi <b>Kode</b> (2–40 karakter: huruf besar, angka, garis bawah, mis. <code>PETUGAS_HUMAS</code>), <span class="no">2</span><b>Nama peran</b>, dan deskripsi.</li>
+      <li><span class="no">3</span>Pilih <b>Tingkatan</b> (Level 20/40/60/80/100) — menentukan siapa yang boleh mengelola peran ini.</li>
+      <li><span class="no">4</span>Di tab <span class="ui">Izin</span>, klik tombol aksi (Lihat, Tambah, Ubah, Kelola, …) per modul, atau centang <i>Semua</i> per kelompok. Izin bergembok tidak Anda miliki sehingga tidak dapat diberikan.</li>
+      <li>Di tab <span class="ui">Menu peran</span>, pilih <i>Otomatis dari izin</i> atau <i>Pilih manual</i>; periksa pratinjau menu.</li>
+      <li>Klik <span class="ui">Simpan</span>. Muncul pesan <i>Peran dibuat</i>; perubahan peran berlaku untuk semua pengguna dengan peran tersebut.</li>
+    </ol>
+    <figure class="lebar"><img src="img/pengaturan/pengguna-09-peran-isi.jpg" alt=""><figcaption>Contoh peran baru "Petugas Humas &amp; Informasi" (Level 40) dengan izin survei kepuasan &amp; pengaduan.</figcaption></figure>
+    <figure><img src="img/pengaturan/pengguna-08-peran-galat.jpg" alt=""><figcaption>Formulir peran yang disimpan kosong.</figcaption></figure>
+    <div class="catatan bahaya"><b>Peran bawaan &amp; akses penuh</b>Peran bawaan (bertanda <i>Bawaan</i>) tidak bisa dihapus dan kodenya terkunci. Mengubah izin peran bawaan langsung berdampak ke semua petugas dengan peran tersebut — lakukan atas persetujuan manajemen. Sakelar <i>Semua akses (*)</i> hanya tersedia bagi Super Admin.</div>
+
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Username wajib diisi / Nama wajib diisi / Password awal wajib diisi / Peran wajib dipilih</td><td>Kolom wajib kosong.</td><td>Lengkapi.</td></tr>
+      <tr><td>3–50 karakter: huruf kecil, angka, titik, strip</td><td>Username memakai spasi/huruf besar.</td><td>Mis. <code>budi.santoso</code>.</td></tr>
+      <tr><td>Minimal 8 karakter / Harus mengandung huruf / Harus mengandung angka / Minimal … karakter (kebijakan keamanan RS)</td><td>Password tidak memenuhi aturan.</td><td>Gunakan password lebih panjang berisi huruf &amp; angka, atau klik Acak.</td></tr>
+      <tr><td>Username "…" sudah dipakai (tampil di kolom Username, mis. <i>Username "rina.kartika" sudah dipakai</i>)</td><td>Username sudah ada.</td><td>Gunakan username lain.</td></tr>
+      <tr><td>Username "…" pernah dipakai akun yang sudah dihapus — gunakan username lain</td><td>Username dicadangkan untuk jejak audit.</td><td>Tambahkan angka/inisial.</td></tr>
+      <tr><td>Email tidak valid</td><td>Format email salah.</td><td>Perbaiki.</td></tr>
+      <tr><td>Anda tidak dapat mengelola … dengan tingkat setara atau lebih tinggi dari Anda</td><td>Mengelola akun/peran setingkat.</td><td>Minta Super Admin.</td></tr>
+      <tr><td>Anda tidak dapat memberikan izin yang tidak Anda miliki: …</td><td>Memberi izin di luar milik Anda.</td><td>Hapus izin tersebut atau minta Super Admin.</td></tr>
+      <tr><td>Tidak bisa menonaktifkan akun sendiri / Tidak bisa mengubah peran Anda sendiri / Tidak bisa menghapus akun sendiri</td><td>Mengubah akun sendiri.</td><td>Minta admin lain.</td></tr>
+      <tr><td>Untuk akun sendiri gunakan menu Ganti Password (memerlukan password lama)</td><td>Reset password akun sendiri.</td><td>Gunakan menu Akun.</td></tr>
+      <tr><td>Atasan tidak boleh diri sendiri</td><td>Atasan diisi pengguna yang sama.</td><td>Pilih atasan lain.</td></tr>
+      <tr><td>2–40 karakter: huruf besar, angka, garis bawah / Pilih minimal satu izin</td><td>Formulir peran belum lengkap.</td><td>Lengkapi kode &amp; centang izin.</td></tr>
+      <tr><td>Peran masih dipakai … pengguna</td><td>Menghapus peran yang dipakai.</td><td>Pindahkan penggunanya ke peran lain dulu.</td></tr>
+      <tr><td>Peran bawaan sistem tidak boleh dihapus / Kode peran bawaan tidak boleh diubah</td><td>Mengubah peran bawaan.</td><td>Buat peran baru bila perlu variasi.</td></tr>
+      <tr><td>Hanya Super Admin yang dapat memberikan akses penuh (*)</td><td>Admin RS memberi akses penuh.</td><td>Minta Super Admin.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- =========================================================== LAYAR TV -->
+  <section class="menu">
+    <h2 id="m-pengaturan-layar-informasi">Layar Informasi (TV)</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Menampilkan antrean poli/loket, antrean farmasi, jadwal dokter, ketersediaan kamar, status IGD, dan pengumuman secara realtime di TV ruang tunggu — tanpa data pribadi pasien.</dd>
+      <dt>Siapa</dt><dd><span class="peran">Super Admin</span>, <span class="peran">Admin RS</span>.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Pengaturan RS › Layar Informasi (TV)</span></dd>
+      <dt>Sebelum mulai</dt><dd>Siapkan TV/PC mini dengan peramban (Chrome) yang terhubung ke jaringan RS.</dd>
+    </dl>
+    <figure><img src="img/pengaturan/layar-01-menu.jpg" alt=""><figcaption>Menu Layar Informasi (1), tiga tab (2), Tambah profil TV (3), serta Salin (4) &amp; QR (5) tautan layar standar.</figcaption></figure>
+    <h3>Tab Layar &amp; Tautan — memasang layar di TV</h3>
+    <ol class="langkah">
+      <li><span class="no">4</span>Untuk layar standar (semua poli/ruang), klik <span class="ui">Salin</span> pada jenis layar (Antrean Poli/Loket, Antrean Farmasi, Jadwal Dokter, Ketersediaan Kamar, Informasi &amp; Pengumuman, Status IGD, Layar Gabungan), lalu buka tautannya di peramban TV dan tekan <kbd>F11</kbd> (layar penuh).</li>
+      <li><span class="no">5</span>Atau klik <span class="ui">QR</span> dan pindai dari perangkat TV.</li>
+      <li><span class="no">3</span>Untuk TV dengan pengaturan khusus (mis. hanya Poli Anak), klik <span class="ui">Tambah</span> pada <b>Profil TV</b>, isi formulir, lalu simpan. Setiap profil mendapat tautan pendek &amp; QR sendiri; perubahan profil membuat TV terkait memuat ulang otomatis.</li>
+      <li>Klik <span class="ui">Muat ulang semua TV</span> setelah mengubah tampilan.</li>
+    </ol>
+    <figure><img src="img/pengaturan/layar-02-profil-galat.jpg" alt=""><figcaption>Formulir Tambah profil layar yang dikirim kosong.</figcaption></figure>
+    <table class="isian"><thead><tr><th>Kolom</th><th>Wajib</th><th>Format / contoh</th><th>Keterangan</th></tr></thead><tbody>
+      <tr><td>Nama layar</td><td class="wajib">Ya</td><td>mis. TV Lobi Utama</td><td></td></tr>
+      <tr><td>Kode (untuk tautan)</td><td class="wajib">Ya</td><td>Huruf kecil, angka, tanda minus, mis. <code>lobi-utama</code></td><td>Menjadi bagian tautan pendek.</td></tr>
+      <tr><td>Jenis layar</td><td class="wajib">Ya</td><td>mis. Layar Gabungan</td><td></td></tr>
+      <tr><td>Lokasi TV</td><td class="opsional">Tidak</td><td>mis. Ruang tunggu lantai 1</td><td>Catatan.</td></tr>
+      <tr><td>Panel</td><td class="opsional">Tidak</td><td>Maks. 4: Antrean, Farmasi, Jadwal dokter, Kamar, Informasi, IGD</td><td>Urutan sesuai pilihan.</td></tr>
+      <tr><td>Poli yang ditampilkan</td><td class="opsional">Tidak</td><td>Centang poli</td><td>Kosong = semua.</td></tr>
+      <tr><td>Tema, Ganti halaman (detik), Skala huruf</td><td class="opsional">Tidak</td><td>Skala 0,7–1,6 (1 = bawaan); ganti halaman 5–120 detik</td><td>Kosong = pengaturan umum.</td></tr>
+      <tr><td>Jenis antrean, Jadwal dokter, Suara panggilan</td><td class="opsional">Tidak</td><td>Pilihan; sakelar</td><td></td></tr>
+      <tr><td>Teks berjalan khusus TV ini</td><td class="opsional">Tidak</td><td>Teks</td><td>Kosong = teks berjalan umum.</td></tr>
+    </tbody></table>
+    <h3>Tab Slide &amp; Pengumuman</h3>
+    <figure><img src="img/pengaturan/layar-03-slide.jpg" alt=""><figcaption>Daftar slide informasi yang diputar bergilir.</figcaption></figure>
+    <p>Klik <span class="ui">Tambah slide</span>: isi <b>Judul</b> (wajib), lalu isi teks, unggah gambar (PNG/JPG/WEBP), atau tempel tautan video YouTube / berkas .mp4 / .webm (https://). Klik <span class="ui">Pratinjau</span> untuk melihat hasilnya.</p>
+    <h3>Tab Pengaturan Umum</h3>
+    <figure class="lebar"><img src="img/pengaturan/layar-05-umum.jpg" alt=""><figcaption>Pengaturan yang berlaku untuk semua TV.</figcaption></figure>
+    <p>Atur teks berjalan (maks. 500 karakter; kosong = slogan RS), pengumuman penting (pita merah di semua layar), jam kunjung rawat inap, tema bawaan (Gelap disarankan untuk TV), lama ganti halaman (5–60 detik), durasi slide (5–120 detik), kapasitas IGD, suara panggilan antrean (TTS), geser isi berkala untuk mencegah <i>burn-in</i>, dan tampil/tidaknya inisial pasien di layar farmasi. Klik <span class="ui">Simpan</span>.</p>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Nama layar wajib diisi</td><td>Nama kosong.</td><td>Isi nama TV.</td></tr>
+      <tr><td>Huruf kecil, angka, dan tanda minus (mis. lobi-utama)</td><td>Kode berisi spasi/huruf besar.</td><td>Perbaiki kode.</td></tr>
+      <tr><td>Judul wajib diisi</td><td>Slide tanpa judul.</td><td>Isi judul.</td></tr>
+      <tr><td>URL video harus https:// — tautan YouTube atau berkas .mp4 / .webm</td><td>Tautan video tidak didukung.</td><td>Gunakan tautan https YouTube/MP4.</td></tr>
+      <tr><td>Isi file bukan gambar PNG/JPG/WEBP yang valid</td><td>Berkas gambar rusak/format lain.</td><td>Simpan ulang sebagai PNG/JPG.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- =========================================================== IDENTITAS -->
+  <section class="menu">
+    <h2 id="m-pengaturan">Identitas &amp; Dokumen RS</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Identitas rumah sakit (nama, kode Kemenkes &amp; BPJS, alamat, pimpinan), klasifikasi RS (Permenkes 6/2026, kelas tarif JKN), kop &amp; format dokumen cetak, dan aturan layanan (No. RM, batas jam pendaftaran, NIK wajib, usia dewasa consent, biaya administrasi otomatis, depo farmasi default).</dd>
+      <dt>Siapa</dt><dd><span class="peran">Super Admin</span>, <span class="peran">Admin RS</span>.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Pengaturan RS › Identitas &amp; Dokumen RS</span></dd>
+    </dl>
+    <figure><img src="img/pengaturan/identitas-01-menu.jpg" alt=""><figcaption>Menu Identitas &amp; Dokumen RS (1) dan empat tab (2). Tautan pintas di kanan atas: Logo &amp; warna, Format Dokumen &amp; Ekspor, Formulir, Layar TV, Audit.</figcaption></figure>
+    <div class="catatan penting"><b>Pengaturan global</b>Nama RS, alamat, dan kop dipakai di kop surat, kuitansi, layar antrean, halaman login, dan pengiriman data ke BPJS/Kemenkes. Pastikan sesuai izin operasional sebelum menyimpan.</div>
+    <h3>Tab Identitas RS</h3>
+    <figure class="lebar"><img src="img/pengaturan/identitas-02-form.jpg" alt=""><figcaption>Profil RS. Pada contoh ini nama RS dikosongkan dan tombol Simpan ditekan — muncul pesan "Nama rumah sakit wajib diisi" (lalu dibatalkan).</figcaption></figure>
+    <ol class="langkah">
+      <li><span class="no">1</span>Isi <b>Nama rumah sakit</b> (wajib) dan nama singkat.</li>
+      <li><span class="no">2</span>Isi <b>Kode RS (Kemenkes / SIRS)</b> dan <span class="no">3</span><b>Kode PPK BPJS</b> sesuai dokumen resmi.</li>
+      <li>Lengkapi pemilik/badan penyelenggara, No. izin operasional, NPWP, alamat, kota, provinsi, kode pos, telepon, email, website.</li>
+      <li><span class="no">4</span><span class="ui">Kelola kompetensi</span> membuka master Kompetensi Layanan (tingkat Dasar/Madya/Utama/Paripurna per kelompok layanan).</li>
+      <li><span class="no">5</span>Isi <b>Nama direktur</b> dan NIK/No. induk direktur untuk dokumen bertanda tangan direktur.</li>
+      <li><span class="no">6</span>Klik <span class="ui">Simpan perubahan</span>; nama RS di sidebar/login langsung ikut berubah.</li>
+    </ol>
+    <h3>Tab Klasifikasi RS</h3>
+    <figure class="lebar"><img src="img/pengaturan/identitas-03-klasifikasi.jpg" alt=""><figcaption>Klasifikasi RS: kotak "Perlu dilengkapi", kemampuan pelayanan, kelas JKN, jenis &amp; perizinan, pelayanan unggulan.</figcaption></figure>
+    <p>Isi <b>Kelas JKN</b> (A/B/C/D/D Pratama) beserta nomor, tanggal &amp; penerbit dokumen keterangan kelas (SE Dirjen Keslan 7066/2026) dan pola tarif; penyelenggara, penanaman modal (RS masyarakat), bentuk, jenis RS, status RS pendidikan; serta pelayanan unggulan (nama, dasar, kelompok kompetensi). Klik <span class="ui">Simpan</span>.</p>
+    <h3>Tab Dokumen &amp; Kop</h3>
+    <figure class="lebar"><img src="img/pengaturan/identitas-04-kop.jpg" alt=""><figcaption>Kop surat, format dokumen, dan pratinjau cetak.</figcaption></figure>
+    <p>Atur baris kop 1 &amp; 2, warna kop (kode hex, mis. #0E7C86), logo di kop &amp; logo kanan, ukuran kertas (A4 / F4 / Letter), font dokumen, kota tanda tangan, QR verifikasi dokumen, dan teks footer. Pratinjau surat contoh langsung berubah. Pengaturan rinci per dokumen ada di <a href="#m-pengaturan-format-dokumen">Format Dokumen &amp; Ekspor</a>.</p>
+    <h3>Tab Aturan Layanan</h3>
+    <figure class="lebar"><img src="img/pengaturan/identitas-05-aturan.jpg" alt=""><figcaption>Aturan layanan: rekam medis &amp; pendaftaran, persetujuan, biaya administrasi otomatis, depo farmasi default.</figcaption></figure>
+    <table class="isian"><thead><tr><th>Kolom</th><th>Wajib</th><th>Format / contoh</th><th>Keterangan</th></tr></thead><tbody>
+      <tr><td>Panjang No. RM</td><td class="wajib">Ya</td><td>Angka, contoh 00000001</td><td>Hanya berlaku untuk pasien baru.</td></tr>
+      <tr><td>Batas jam pendaftaran RJ</td><td class="wajib">Ya</td><td>Jam, mis. 14:00</td><td>Setelah jam ini pendaftaran poli diarahkan ke hari berikutnya.</td></tr>
+      <tr><td>NIK wajib (WNI ≥ 1 tahun)</td><td class="opsional">Tidak</td><td>Sakelar</td><td>Berlaku juga saat impor pasien.</td></tr>
+      <tr><td>Usia dewasa penanda tangan</td><td class="wajib">Ya</td><td>18 / 19 / 20 / 21 tahun</td><td>18 = UU Perlindungan Anak; 21 = KUHPerdata Ps. 330.</td></tr>
+      <tr><td>Biaya administrasi otomatis (RJ, IGD, RI)</td><td class="opsional">Tidak</td><td>Pilih layanan kategori Administrasi</td><td>Ditagihkan otomatis saat kunjungan didaftarkan; tarif dari master Layanan.</td></tr>
+      <tr><td>Depo farmasi default</td><td class="opsional">Tidak</td><td>Pilih depo per jenis kunjungan</td><td>Tempat stok obat dipotong untuk resep.</td></tr>
+    </tbody></table>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Nama rumah sakit wajib diisi</td><td>Nama RS kosong.</td><td>Isi nama RS atau klik Batalkan.</td></tr>
+      <tr><td>Warna kop harus kode hex 6 digit, mis. #0E7C86</td><td>Format warna salah.</td><td>Pilih dari pemilih warna.</td></tr>
+      <tr><td>Nama pelayanan unggulan wajib diisi</td><td>Baris unggulan kosong.</td><td>Isi atau hapus barisnya.</td></tr>
+      <tr><td>Ada nilai yang belum benar — periksa kolom bertanda merah</td><td>Isian aturan layanan di luar batas.</td><td>Perbaiki kolom merah.</td></tr>
+      <tr><td>Format gambar harus PNG, JPG, WEBP, atau SVG / Ukuran gambar maksimal 2 MB</td><td>Logo tidak sesuai.</td><td>Ganti berkas.</td></tr>
+      <tr><td>Pengaturan ini hanya dapat diubah oleh Super Admin</td><td>Admin RS mengubah bagian khusus Super Admin.</td><td>Minta Super Admin.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- =========================================================== FORMAT DOKUMEN -->
+  <section class="menu">
+    <h2 id="m-pengaturan-format-dokumen">Format Dokumen &amp; Ekspor</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Mengatur tampilan setiap dokumen cetak (97 jenis: tiket antrean, gelang pasien, resume medis, CPPT, kuitansi, surat keterangan, dll.) dan format setiap ekspor data (82 jenis) — kertas, margin, font, kop, judul, tanda tangan, bagian yang ditampilkan, watermark.</dd>
+      <dt>Siapa</dt><dd><span class="peran">Super Admin</span>, <span class="peran">Admin RS</span>.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Pengaturan RS › Format Dokumen &amp; Ekspor</span></dd>
+    </dl>
+    <figure><img src="img/pengaturan/format-01-menu.jpg" alt=""><figcaption>Menu Format Dokumen &amp; Ekspor (1) dan tiga tab (2).</figcaption></figure>
+    <h3>Tab Dokumen Cetak</h3>
+    <ol class="langkah">
+      <li>Pilih dokumen di daftar kiri (centang <i>Hanya yang diubah</i> untuk melihat yang sudah disesuaikan).</li>
+      <li>Atur <b>Kertas &amp; tata letak</b> (ukuran, orientasi, margin dalam mm, font, ukuran huruf, saran jumlah rangkap), <b>Kop, judul &amp; kaki dokumen</b> (kop surat, logo, QR verifikasi keaslian, judul kustom, watermark, nomor halaman), <b>Tanda tangan</b> (kota-tanggal, nama &amp; NIP penanda tangan), dan <b>Bagian yang ditampilkan</b>.</li>
+      <li>Periksa <b>Pratinjau langsung</b> di kanan, lalu simpan. Tombol kembalikan ke bawaan tersedia untuk setiap dokumen.</li>
+    </ol>
+    <figure class="lebar"><img src="img/pengaturan/format-02-dokumen.jpg" alt=""><figcaption>Pengaturan format Resume Medis dengan pratinjau langsung.</figcaption></figure>
+    <h3>Tab Ekspor Data</h3>
+    <figure class="lebar"><img src="img/pengaturan/format-03-ekspor.jpg" alt=""><figcaption>Format ekspor: pengaturan umum untuk semua ekspor dan per jenis data (diekspor dari server).</figcaption></figure>
+    <h3>Tab Profil (JSON)</h3>
+    <figure><img src="img/pengaturan/format-04-profil.jpg" alt=""><figcaption>Unduh atau impor profil format dalam satu berkas JSON.</figcaption></figure>
+    <p><span class="ui">Unduh JSON</span> menyimpan seluruh format dokumen &amp; ekspor sebagai cadangan atau untuk disalin ke RS lain. <span class="ui">Impor profil format</span> menerapkan berkas JSON dengan mode <i>Gabung</i> (timpa yang ada di berkas saja) atau <i>Ganti</i> (hapus semua format lalu terapkan berkas). Kode dokumen yang tidak dikenal dilewati; isian tidak valid ditolak seluruhnya.</p>
+    <div class="catatan bahaya"><b>Mode Ganti</b>Mode <i>Ganti</i> menghapus semua penyesuaian format yang ada. Unduh JSON cadangan lebih dulu.</div>
+  </section>
+
+  <!-- =========================================================== NOTIFIKASI -->
+  <section class="menu">
+    <h2 id="m-notifikasi">Notifikasi WA &amp; Email</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Pesan WhatsApp &amp; email otomatis ke pasien dan pegawai: pengingat kontrol, hasil siap, tagihan, slip gaji, kode OTP portal, giliran antrean, obat siap, survei kepuasan — hanya ke pasien yang memberi izin.</dd>
+      <dt>Siapa</dt><dd><span class="peran">Super Admin</span>, <span class="peran">Admin RS</span>.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Pengaturan RS › Notifikasi WA &amp; Email</span></dd>
+      <dt>Sebelum mulai</dt><dd>Super Admin mengaktifkan gateway WhatsApp / WhatsApp Cloud API dan Email (SMTP) di <a href="#m-sistem">Konsol Super Admin</a> › Integrasi &amp; Kredensial (tautan <i>Atur WhatsApp Cloud API / gateway &amp; SMTP</i> di kanan atas).</dd>
+    </dl>
+    <figure><img src="img/pengaturan/notif-01-menu.jpg" alt=""><figcaption>Menu Notifikasi (1) dan lima tab (2): Template, Log Pengiriman, Notifikasi Proaktif, Opt-out (STOP), Kirim Uji.</figcaption></figure>
+    <h3>Tab Template — mengubah isi pesan</h3>
+    <ol class="langkah">
+      <li>Klik baris template.</li>
+      <li>Ubah <b>Isi pesan</b> memakai placeholder dalam kurung kurawal, mis. <code>{nama}</code>, <code>{no_tagihan}</code>, <code>{jatuh_tempo}</code>. Template OTP wajib memuat <code>{kode}</code>.</li>
+      <li>Bila memakai WhatsApp Cloud API, isi <b>Nama template di Meta</b> (sesuai template yang DISETUJUI di WhatsApp Manager), bahasa, urutan parameter, dan kategori — wajib untuk pesan di luar jendela layanan 24 jam.</li>
+      <li>Klik <span class="ui">Simpan</span>.</li>
+    </ol>
+    <figure><img src="img/pengaturan/notif-02-template.jpg" alt=""><figcaption>Mengubah template pengingat angsuran tagihan.</figcaption></figure>
+    <div class="catatan penting"><b>Perhatikan kolom Pemicu</b>Untuk template pengingat angsuran (CICILAN_JATUH_TEMPO), kolom Pemicu saat ini tampil sebagai "Pengingat kontrol (H-1)" karena pemicu angsuran belum ada di daftar pilihan. Jangan mengubah kolom Pemicu pada template ini; cukup ubah isi pesan lalu simpan.</div>
+    <h3>Tab Log Pengiriman</h3>
+    <figure><img src="img/pengaturan/notif-03-log.jpg" alt=""><figcaption>Log pengiriman: status Menunggu/Terkirim/Gagal/Dibatalkan dan keterangan penyebab.</figcaption></figure>
+    <p>Saring per status dan kanal. Pesan <i>Gagal</i> dapat dikirim ulang. Keterangan seperti <i>WhatsApp gateway belum diaktifkan</i> atau <i>Email (SMTP) belum diaktifkan</i> berarti integrasinya belum dikonfigurasi.</p>
+    <h3>Tab Notifikasi Proaktif</h3>
+    <figure class="lebar"><img src="img/pengaturan/notif-04-proaktif.jpg" alt=""><figcaption>Pengaturan pesan proaktif ke pasien.</figcaption></figure>
+    <p>Aktifkan notifikasi giliran (kirim saat sisa antrean ≤ N), survei kepuasan otomatis (jeda menit setelah kunjungan, masa berlaku tautan), batas pesan per pasien per hari, jam tenang, URL publik SIMRS (wajib untuk tautan survei), dan pengingat minum obat. Klik <span class="ui">Simpan</span>.</p>
+    <h3>Tab Opt-out (STOP)</h3>
+    <figure><img src="img/pengaturan/notif-05-optout.jpg" alt=""><figcaption>Mencatat permintaan berhenti menerima pesan.</figcaption></figure>
+    <p>Balasan STOP di WhatsApp tercatat otomatis. Untuk permintaan lisan/tertulis, pilih kanal, isi nomor WhatsApp/email dan alasan, lalu klik <span class="ui">Catat opt-out</span>.</p>
+    <h3>Tab Kirim Uji</h3>
+    <figure><img src="img/pengaturan/notif-06-uji.jpg" alt=""><figcaption>Kirim pesan uji untuk memastikan gateway/SMTP benar (contoh: dikirim kosong).</figcaption></figure>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Nomor WhatsApp tidak valid / Alamat email tidak valid</td><td>Tujuan salah format.</td><td>Gunakan 08… / +62… atau email benar.</td></tr>
+      <tr><td>Template OTP wajib memuat {kode}</td><td>Placeholder kode hilang.</td><td>Tambahkan <code>{kode}</code>.</td></tr>
+      <tr><td>Email (SMTP) belum diaktifkan / Endpoint WhatsApp belum diisi / Host SMTP belum diisi</td><td>Integrasi belum dikonfigurasi.</td><td>Minta Super Admin mengisi kredensial.</td></tr>
+      <tr><td>SMTP: tidak dapat terhubung (timeout) / SMTP port 587 wajib STARTTLS, tetapi server tidak menawarkannya</td><td>Pengaturan server email salah.</td><td>Periksa host, port, dan enkripsi dengan penyedia email.</td></tr>
+      <tr><td>Hanya pesan GAGAL yang bisa dikirim ulang</td><td>Mengirim ulang pesan yang tidak gagal.</td><td>—</td></tr>
+      <tr><td>Kode OTP kedaluwarsa tidak dikirim ulang — pasien meminta kode baru</td><td>OTP sudah kedaluwarsa.</td><td>Minta pasien meminta kode baru di portal.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- =========================================================== AUDIT -->
+  <section class="menu">
+    <h2 id="m-pengaturan-audit">Jejak Audit</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Melihat catatan otomatis setiap aksi penting — tambah, ubah, hapus, login, login gagal, cetak, ekspor, impor — lengkap dengan nilai sebelum &amp; sesudah. Data sensitif (password/token) disensor. Dasar: Permenkes 24/2022.</dd>
+      <dt>Siapa</dt><dd><span class="peran">Super Admin</span>, <span class="peran">Admin RS</span>, <span class="peran">Manajemen</span>.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Pengaturan RS › Jejak Audit</span></dd>
+    </dl>
+    <figure><img src="img/pengaturan/audit-01-menu.jpg" alt=""><figcaption>Menu Jejak Audit (1), saringan (2), dan tombol Ekspor (3).</figcaption></figure>
+    <ol class="langkah">
+      <li><span class="no">2</span>Isi saringan: <b>Dari</b>–<b>Sampai</b> (rentang maksimal dibatasi), <b>Aksi</b> (CREATE/UPDATE/DELETE/LOGIN/LOGIN GAGAL/PRINT …), <b>Entitas</b> (jenis data, mis. <code>kunjungan</code>, <code>stok_opname</code>), <b>ID data</b>, dan <b>Pengguna</b>.</li>
+      <li>Klik baris untuk melihat <b>Detail Audit</b>: waktu, pengguna, alamat IP, dan data sebelum/sesudah. Tautan <i>Lihat semua riwayat data ini</i> menyaring semua perubahan pada data yang sama.</li>
+      <li><span class="no">3</span>Klik <span class="ui">Ekspor</span> untuk mengunduh hasil saringan.</li>
+    </ol>
+    <figure><img src="img/pengaturan/audit-02-detail.jpg" alt=""><figcaption>Detail audit perubahan stok opname: nilai sebelum, selisih, sesudah, dan alasan.</figcaption></figure>
+    <div class="catatan info-biasa"><b>Integritas</b>Jejak audit berantai hash dan tidak dapat diubah. Pemeriksaan keutuhannya ada di <a href="#m-keamanan">Keamanan &amp; Audit</a> › Integritas audit.</div>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Rentang tanggal maksimal … hari</td><td>Periode saringan terlalu panjang.</td><td>Persempit periode atau ekspor bertahap.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- =========================================================== AI -->
+  <section class="menu">
+    <h2 id="m-layanan-ai">Layanan AI</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Mengatur fitur AI: saran koding ICD-10/ICD-9-CM, AI scribe (transkripsi suara), dan draf ringkasan pulang. Keluaran AI selalu berupa saran yang diverifikasi manusia — tidak pernah tersimpan otomatis ke RME/klaim.</dd>
+      <dt>Siapa</dt><dd><span class="peran">Super Admin</span>, <span class="peran">Admin RS</span>, <span class="peran">Komite Mutu &amp; PPI</span>, <span class="peran">Manajemen</span>.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Pengaturan RS › Layanan AI</span></dd>
+      <dt>Sebelum mulai</dt><dd>DPIA berpemicu "Teknologi baru (AI)" harus DISETUJUI DPO di <a href="#m-pelindungan-data">Pelindungan Data Pribadi</a>, dan penyedia AI diisi Super Admin di Konsol › Integrasi.</dd>
+    </dl>
+    <figure><img src="img/pengaturan/ai-01-menu.jpg" alt=""><figcaption>Menu Layanan AI (1) dan tiga tab (2).</figcaption></figure>
+    <h3>Tab Pengaturan &amp; gerbang</h3>
+    <figure class="lebar"><img src="img/pengaturan/ai-02-pengaturan.jpg" alt=""><figcaption>Gerbang pelindungan data, batas laju &amp; biaya, fitur, dan penyedia.</figcaption></figure>
+    <ul>
+      <li><b>Gerbang pelindungan data</b>: pilih DPIA dasar pemrosesan AI; pilih <i>Hanya penyedia on-premise</i> (disarankan) atau <i>Izinkan penyedia eksternal</i> (teks klinis tetap disamarkan tanpa nama/NIK/No. RM/alamat); atur penyimpanan prompt di log dan masa retensinya, serta retensi audio scribe (0 = dihapus segera).</li>
+      <li><b>Batas laju &amp; biaya</b>: maks. permintaan per pengguna per jam, kuota token per hari, biaya per 1.000 token/menit audio, dan anggaran bulanan (0 = tanpa batas).</li>
+      <li><b>Fitur</b>: nyalakan saran koding, draf ringkasan pulang, dan AI scribe sesuai kebutuhan.</li>
+    </ul>
+    <p>Klik <span class="ui">Simpan pengaturan</span>.</p>
+    <h3>Tab Log panggilan &amp; Evaluasi saran koding</h3>
+    <div class="kolom2">
+      <figure><img src="img/pengaturan/ai-03-log.jpg" alt=""><figcaption>Log panggilan AI per fitur, pengguna, status (OK/GAGAL/DITOLAK), lokasi, dan token.</figcaption></figure>
+      <figure><img src="img/pengaturan/ai-04-evaluasi.jpg" alt=""><figcaption>Evaluasi saran koding: diterima vs ditolak koder, kalibrasi keyakinan, kode paling sering ditolak.</figcaption></figure>
+    </div>
+    <p>Evaluasi menjadi dasar pemantauan kinerja AI (KMK 951/2026): bila keyakinan tinggi tetapi sering ditolak, tinjau ulang penyedia atau matikan fitur.</p>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>DPIA belum memenuhi syarat — DPIA untuk pemrosesan AI belum dipilih</td><td>Belum ada DPIA AI yang disetujui.</td><td>Susun &amp; ajukan DPIA di Pelindungan Data Pribadi.</td></tr>
+      <tr><td>Persetujuan perekaman sudah dicabut — audio tidak boleh diproses</td><td>Pasien mencabut persetujuan AI scribe.</td><td>Dokumentasikan manual.</td></tr>
+      <tr><td>Berkas harus audio (webm, ogg, wav, mp3, m4a) / Ukuran audio maksimal … MB</td><td>Berkas audio tidak sesuai.</td><td>Rekam ulang dengan format didukung.</td></tr>
+    </tbody></table>
+  </section>
+</section>

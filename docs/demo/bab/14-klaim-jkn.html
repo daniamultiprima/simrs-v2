@@ -1,0 +1,86 @@
+<section class="bab" id="t12">
+  <h1 id="t12-judul">Tahap 12 — Klaim JKN: koding, audit, grouping</h1>
+  <p class="pengantar">Kunjungan Pak Tigor sudah selesai, jadi klaimnya otomatis muncul di daftar kerja koder dengan status <i>Belum dikoding</i>.
+    Diagnosis dari dokter sudah terisi. Koder memeriksa kode, sistem mengaudit kelengkapan sebelum klaim dikirim, lalu klaim di-grouping lewat E-Klaim
+    dan difinalkan. Peringatan batas waktu membantu agar tidak ada klaim yang kedaluwarsa.</p>
+  <dl class="info">
+    <dt>Login sebagai</dt><dd>Koder &amp; Klaim JKN <span class="akun">koder.maya</span></dd>
+    <dt>Menu</dt><dd><span class="jalur">Rekam Medis &amp; Klaim › Koding &amp; Kelengkapan</span>; <span class="jalur">Rekam Medis &amp; Klaim › Klaim JKN</span>;
+      <span class="jalur">Bridging BPJS › Monitoring VClaim</span></dd>
+    <dt>Waktu demo</dt><dd>± 6 menit</dd>
+    <dt>Paling menarik untuk</dt><dd>Keuangan &amp; klaim, Direksi, Rekam Medis</dd>
+  </dl>
+  <div class="catatan penting"><b>Sampaikan dengan jujur</b>Grouping, kirim klaim, dan unggah berkas memerlukan integrasi E-Klaim (INA-CBG/iDRG) yang dikonfigurasi
+    Super Admin. Di lingkungan demo integrasi ini belum aktif, sehingga grouping ditunjukkan dengan jalur <span class="ui">Input hasil grouping manual</span>.
+    Setelah integrasi aktif, tombol "via E-Klaim" bekerja langsung.</div>
+
+  <h2 id="t12-langkah">Langkah demo</h2>
+  <ol class="langkah">
+    <li><span class="no">1</span>Buka <span class="jalur">Rekam Medis &amp; Klaim › Koding &amp; Kelengkapan</span>. Tunjukkan kotak merah <b>Batas waktu pengajuan klaim</b>
+      (bawaan 10 hari kerja sejak pulang), lalu klik kotak status <i>Belum dikoding</i> dan klik baris klaim pasien.</li>
+    <li><span class="no">2</span>Kartu <b>Koding</b> sudah terisi dari diagnosis dan prosedur di RME. Tambah atau ubah kode ICD-10 / ICD-9-CM bila perlu.
+      Perubahan di sini hanya menjadi koding klaim; RME tidak berubah.</li>
+    <li><span class="no">3</span>Klik <span class="ui">Simpan koding</span>. Muncul <i>"Koding tersimpan"</i> dan riwayat status mencatat nama koder.</li>
+  </ol>
+  <figure><img src="img/rekam-medis/klaim-06-koding-awal.jpg" alt=""><figcaption>Kartu Koding: diagnosis dari RME (1), tambah diagnosis (2), tambah prosedur (3), saran AI (4).</figcaption></figure>
+  <div class="catatan info-biasa"><b>Saran koding AI</b>Tombol <span class="ui">Minta saran</span> memberi usulan kode sebagai alat bantu. Koder tetap wajib memverifikasi.
+    Tersedia setelah Admin mengaktifkan Layanan AI.</div>
+  <ol class="langkah">
+    <li><span class="no">4</span>Tunjukkan kartu <b>Audit pra-kirim</b>: pemeriksaan otomatis No. SEP, resume medis &amp; TTE DPJP, status tagihan, diagnosis utama,
+      CPPT terverifikasi, durasi wajar, readmisi ≤ 30 hari, SEP ganda, obat FORNAS, hasil penunjang, dan aturan koding ICD-10.
+      Butir merah memblokir; butir kuning boleh dilanjutkan setelah diperiksa.</li>
+    <li><span class="no">5</span>Setelah audit <b>Lolos</b> (0 kesalahan), klik <span class="ui">Tandai siap</span>. Status menjadi <i>Siap grouping</i>.</li>
+  </ol>
+  <div class="kolom2">
+    <figure><img src="img/rekam-medis/klaim-05-audit.jpg" alt=""><figcaption>Audit pra-kirim dengan 1 kesalahan (Nomor SEP belum ada): klaim tidak bisa difinalkan.</figcaption></figure>
+    <figure><img src="img/rekam-medis/klaim-09-audit-lolos.jpg" alt=""><figcaption>Audit pra-kirim lolos (0 kesalahan, beberapa peringatan).</figcaption></figure>
+  </div>
+  <ol class="langkah">
+    <li><span class="no">6</span>Klik <span class="ui">Grouping via E-Klaim</span> (bila integrasi aktif), atau <span class="ui">Input hasil grouping manual</span>: isi kode CBG/iDRG
+      dan tarif klaim. Hasil grouping tampil di halaman klaim; berkas klaim elektronik dibangkitkan.</li>
+    <li><span class="no">7</span>Klik <span class="ui">Finalkan klaim</span>. Syaratnya audit tanpa kesalahan <b>dan</b> tagihan sudah difinalkan kasir (Tahap 8).
+      Bila belum, sistem menolak; ini cara menunjukkan bahwa keuangan dan klaim saling terkunci.</li>
+  </ol>
+  <figure><img src="img/rekam-medis/klaim-12-sudah-grouping.jpg" alt=""><figcaption>Hasil grouping tampil (1); tombol Finalkan klaim (2).</figcaption></figure>
+  <figure class="kecil"><img src="img/rekam-medis/klaim-13-finalkan.jpg" alt=""><figcaption>Finalisasi ditolak karena tagihan belum difinalkan kasir (1).</figcaption></figure>
+  <ol class="langkah">
+    <li><span class="no">8</span>Klaim <i>Final</i> dikirim lewat <span class="ui">Kirim via E-Klaim</span>, atau <span class="ui">Tandai terkirim (kolektif)</span> bila dikirim
+      berkelompok dari aplikasi E-Klaim. Hasil verifikasi BPJS (Layak/Pending/Dispute/Tidak layak) dan pembayaran dicatat di halaman yang sama.</li>
+    <li><span class="no">9</span>Buka <span class="jalur">Rekam Medis &amp; Klaim › Klaim JKN</span>. Tunjukkan peringatan batas waktu dan klaim hampir kedaluwarsa (bawaan 6 bulan sejak pulang),
+      kartu metrik bulan ini (nilai klaim, selisih klaim − tarif RS, pending rate, indeks case-mix), dan grafik umur klaim belum terkirim.</li>
+  </ol>
+  <figure><img src="img/rekam-medis/klaim-02-klaim-menu.jpg" alt=""><figcaption>Klaim JKN: menu (1), peringatan batas waktu (2), kartu metrik (3), kotak status (4).</figcaption></figure>
+  <div class="catatan info-biasa"><b>Pemantauan langsung dari BPJS (sebut singkat)</b><span class="jalur">Bridging BPJS › Monitoring VClaim</span>, tab <b>Klaim</b>,
+    menampilkan status klaim langsung dari server BPJS (proses verifikasi, pending, klaim) untuk dicocokkan dengan data SIMRS. Bila TaskID antrean belum dibahas
+    di tahap awal, tunjukkan juga <span class="jalur">Bridging BPJS › Antrean Online</span> tab <b>Status TaskID</b> (login <span class="akun">admin.rs</span>):
+    waktu layanan T1–T7 tiap kunjungan terkirim ke BPJS di latar belakang, hijau = terkirim, merah = gagal, dan dicoba ulang otomatis.</div>
+
+  <h2 id="t12-katakan">Yang ditunjukkan &amp; dikatakan</h2>
+  <div class="catatan tips"><b>Kalimat kunci</b>"Koder tidak mulai dari nol. Diagnosis dokter sudah ada; koder tinggal memeriksa dan menyempurnakan."</div>
+  <div class="catatan tips"><b>Kalimat kunci</b>"Audit pra-kirim menangkap masalah kelengkapan yang bisa membuat klaim tertahan, seperti SEP belum ada, resume belum ditandatangani, atau diagnosis
+    utama ganda, sebelum klaim sampai ke verifikator BPJS."</div>
+  <div class="catatan tips"><b>Kalimat kunci</b>"Klaim yang lewat batas waktu tidak bisa ditagihkan. Di sini direksi dan tim klaim melihat umur setiap klaim, jadi uang RS tidak hilang
+    karena terlambat."</div>
+
+  <h2 id="t12-keluaran">Keluaran &amp; dokumen</h2>
+  <table>
+    <thead><tr><th>Keluaran / dokumen</th><th>Isi</th><th>Cetak / digital / terkirim ke</th></tr></thead>
+    <tbody>
+      <tr><td>Koding klaim</td><td>ICD-10 &amp; ICD-9-CM, nama koder, riwayat status</td><td>Digital</td></tr>
+      <tr><td>Hasil audit pra-kirim</td><td>Daftar butir error/peringatan</td><td>Digital</td></tr>
+      <tr><td>Hasil grouping</td><td>Kode CBG/iDRG, tarif klaim, severity</td><td>Dari/ke E-Klaim (bila aktif) atau input manual</td></tr>
+      <tr><td>Berkas klaim elektronik</td><td>Kumpulan dokumen pendukung klaim</td><td>Digital → unggah E-Klaim (bila aktif)</td></tr>
+      <tr><td>Lembar Pengajuan Klaim (LPK)</td><td>Lembar pengajuan klaim BPJS</td><td>Cetak</td></tr>
+      <tr><td>Status verifikasi &amp; pembayaran</td><td>Layak/Pending/Dispute, nominal disetujui &amp; dibayar, selisih</td><td>Digital → Akuntansi (piutang BPJS)</td></tr>
+      <tr><td>Metrik klaim</td><td>Nilai klaim, selisih, pending rate, CMI, umur klaim</td><td>Digital → Dashboard Direksi</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="t12-andalan">Fitur andalan</h2>
+  <div class="kartu-grid">
+    <div class="kartu merah"><h4>Audit pra-kirim</h4><p>Pemeriksaan otomatis kelengkapan dan aturan koding; butir error memblokir finalisasi agar klaim tidak dikembalikan.</p></div>
+    <div class="kartu kuning"><h4>Peringatan batas waktu</h4><p>Batas kirim (hari kerja) dan kedaluwarsa klaim dipantau, lengkap dengan umur klaim per kelompok hari.</p></div>
+    <div class="kartu biru"><h4>Grouping E-Klaim dari layar SIMRS</h4><p>Koding dikirim ke grouper INA-CBG/iDRG tanpa ketik ulang (setelah integrasi aktif); jalur manual tersedia sebagai cadangan.</p></div>
+    <div class="kartu"><h4>Klaim terkunci ke tagihan</h4><p>Klaim hanya bisa difinalkan setelah tagihan kasir final, sehingga tarif RS dan klaim selalu cocok untuk analisis selisih.</p></div>
+  </div>
+</section>

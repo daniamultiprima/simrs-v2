@@ -1,0 +1,436 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Naskah Demo RSIA SIMRS DMP</title>
+<link rel="stylesheet" href="gaya.css">
+<script>window.PagedConfig = { auto: true, after: () => { window.__pagedSelesai = true; } };</script>
+<script src="_paged.polyfill.js"></script></head><body>
+<section class="sampul"><div class="isi"><span class="label">Naskah Demo · Rumah Sakit Ibu &amp; Anak</span>
+      <div class="judul-buku" id="sampul" role="heading" aria-level="1">Naskah Demo<br>SIMRS DMP — RSIA</div>
+      <p class="tagline">RME ibu &amp; anak, telemedisin, SATUSEHAT, dan BPJS — dengan bukti data benar-benar terkirim</p>
+      <p class="sub">Panduan presenter 30–35 menit: apa yang diklik, apa yang ditunjukkan, dan kalimat kunci untuk klien</p></div>
+      <div class="gambar"><img src="_img-pdf/sampul.jpg" alt=""></div>
+      <div class="kaki"><span>SIMRS DMP Versi 2</span><span>November 2026</span></div></section><nav class="toc depan"><div class="judul-toc" id="daftar-isi" role="heading" aria-level="1">Daftar Isi</div><ol><li><a href="#persiapan-judul"><span class="t">Sebelum Demo</span></a><ol><li><a href="#persiapan-pesan"><span class="t">Tujuan &amp; tiga pesan utama</span></a></li><li><a href="#persiapan-siap"><span class="t">Persiapan</span></a></li><li><a href="#persiapan-akun"><span class="t">Akun demo</span></a></li><li><a href="#persiapan-acara"><span class="t">Susunan acara (± 35 menit)</span></a></li></ol></li><li><a href="#peta-judul"><span class="t">Peta Cerita: Keluarga RSIA</span></a><ol><li><a href="#peta-tokoh"><span class="t">Tokoh</span></a></li><li><a href="#peta-tabel"><span class="t">Tahap, akun, menu, keluaran</span></a></li></ol></li><li><a href="#t1-judul"><span class="t">Pendaftaran Ibu Hamil &amp; BPJS (live)</span></a><ol><li><a href="#t1-langkah"><span class="t">Langkah demo</span></a></li><li><a href="#t1-biometrik"><span class="t">Foto/sidik jari di loket = validasi biometrik BPJS</span></a></li></ol></li><li><a href="#t2-judul"><span class="t">RME ANC: Bidan &amp; Sp.OG (live)</span></a><ol><li><a href="#t2-bidan"><span class="t">A. Bidan: kartu ibu, KSPR, ANC 10T</span></a></li><li><a href="#t2-dokter"><span class="t">B. Sp.OG: CPPT, ICD-10, e-resep</span></a></li><li><a href="#t2-bukti"><span class="t">C. Bukti terkirim ke SATUSEHAT</span></a></li></ol></li><li><a href="#t3-judul"><span class="t">Persalinan SC &amp; Nifas: Ny. Ghina</span></a><ol><li><a href="#t3-langkah"><span class="t">Langkah demo</span></a></li></ol></li><li><a href="#t4-judul"><span class="t">Bayi Baru Lahir &amp; SATUSEHAT Bayi</span></a><ol><li><a href="#t4-langkah"><span class="t">Langkah demo</span></a></li></ol></li><li><a href="#t5-judul"><span class="t">Klaim JKN Persalinan SC (E-Klaim)</span></a><ol><li><a href="#t5-langkah"><span class="t">Langkah demo</span></a></li></ol></li><li><a href="#t6-judul"><span class="t">Telemedisin Nifas + RME: Ny. Sonia</span></a><ol><li><a href="#t6-langkah"><span class="t">Langkah demo</span></a></li><li><a href="#t6-bukti"><span class="t">Bukti terkirim &amp; kepatuhan</span></a></li></ol></li><li><a href="#t7-judul"><span class="t">Anak: Imunisasi &amp; Tumbuh Kembang</span></a><ol><li><a href="#t7-langkah"><span class="t">Langkah demo</span></a></li></ol></li><li><a href="#bukti-judul"><span class="t">Bukti Data Benar-Benar Terkirim &amp; Kepatuhan RME</span></a><ol><li><a href="#bukti-satusehat"><span class="t">SATUSEHAT: bundle, respons, ID</span></a></li><li><a href="#bukti-bpjs"><span class="t">BPJS: log per panggilan, TaskID, E-Klaim</span></a></li><li><a href="#bukti-rme"><span class="t">Kepatuhan RME (PMK 24/2022)</span></a></li></ol></li><li><a href="#penutup-judul"><span class="t">Penutup &amp; Jawaban Keberatan</span></a><ol><li><a href="#penutup-keberatan"><span class="t">Jawaban siap pakai</span></a></li><li><a href="#penutup-contekan"><span class="t">Lampiran A — Lembar contekan urutan klik</span></a></li><li><a href="#penutup-cadangan"><span class="t">Lampiran B — Rencana cadangan</span></a></li></ol></li></ol></nav>
+<section class="bab" id="persiapan">
+  <h1 id="persiapan-judul">Sebelum Demo</h1>
+  <p class="pengantar">Naskah ini untuk presenter PT Dania Multi Prima yang mendemokan SIMRS DMP kepada Rumah Sakit Ibu &amp; Anak.
+    Peserta: direksi, IT, klaim/keuangan, dokter Sp.OG/Sp.A, dan bidan. Durasi 30–35 menit. Setiap langkah sudah dicoba
+    klik demi klik di <code>https://demo-simrs.dania.id</code>.</p>
+
+  <h2 id="persiapan-pesan">Tujuan &amp; tiga pesan utama</h2>
+  <div class="kartu-grid tiga">
+    <div class="kartu"><h4>1. RME lengkap standar RSIA</h4><p>ANC 10T + skor Poedji Rochjati, persalinan SC + Robson, nifas KF1–KF4, bayi baru lahir (IMD, vit K1, SHK, KN), imunisasi &amp; tumbuh kembang anak.</p></div>
+    <div class="kartu biru"><h4>2. Telemedisin menyatu dengan RME</h4><p>Video dokter–pasien dari portal. Dokter menulis CPPT, diagnosis, dan e-resep di RME yang sama, sambil video tetap tampil.</p></div>
+    <div class="kartu merah"><h4>3. SATUSEHAT &amp; BPJS siap — ada buktinya</h4><p>Tunjukkan bundle FHIR yang dikirim, respons Kemenkes, ID resource, log VClaim/E-Klaim per panggilan.</p></div>
+  </div>
+  <div class="kutipan">"Hari ini kita ikuti satu keluarga RSIA: ibu hamil kontrol, ibu yang baru operasi sesar dan bayinya, ibu nifas yang konsultasi video, dan seorang bayi yang imunisasi. Setiap data yang dikirim ke SATUSEHAT dan BPJS akan saya tunjukkan buktinya."</div>
+
+  <h2 id="persiapan-siap">Persiapan</h2>
+  <ol class="langkah">
+    <li><span class="no">1</span><b>Jalankan skrip penyiapan 40–60 menit sebelum demo</b> (tim teknis): <code>/opt/simrs/bin/siapkan-demo-rsia.sh</code> (± 3 menit, harus berakhir <i>"✓ Selesai tanpa kegagalan"</i>). Skrip mengatur ulang data RSIA dan menjadwalkan telekonsultasi Sonia ± 45 menit setelah skrip selesai.</li>
+    <li><span class="no">2</span><b>Ruang video baru bisa dibuka 60 menit sebelum jadwal</b> dan hanya pada hari yang sama. Jangan menjalankan skrip mendekati tengah malam.</li>
+    <li><span class="no">3</span>Siapkan <b>dua jendela browser</b> (Chrome biasa + jendela Incognito, agar dua akun bisa login bersamaan) dan <b>satu HP</b> untuk portal pasien. Izinkan kamera &amp; mikrofon di keduanya.</li>
+    <li><span class="no">4</span>Catat hasil ringkasan skrip: No. RM, No. kunjungan, nomor sesi telekonsultasi. Tempel di lembar contekan (Lampiran).</li>
+    <li><span class="no">5</span>Pastikan tidak ada orang lain yang sedang memakai server demo. Saat uji coba, aktivitas penguji lain ikut muncul di log.</li>
+  </ol>
+  <div class="catatan penting"><b>Gladi bersih di hari lain</b>Sandbox SATUSEHAT dan simulator BPJS "mengingat" nomor registrasi dan bayi yang sudah didaftarkan. Bila Anda gladi bersih di hari yang sama lalu menjalankan skrip lagi, pencarian bayi atau nomor registrasi bisa bentrok. Lakukan gladi bersih minimal sehari sebelumnya, lalu jalankan skrip lagi pada hari demo.</div>
+
+  <h2 id="persiapan-akun">Akun demo</h2>
+  <p>Semua password staf: <code>demo12345</code>. Login staf di <code>/login</code>, portal pasien di <code>/portal</code>.</p>
+  <table class="rapat">
+    <thead><tr><th>Akun</th><th>Nama / peran</th><th>Dipakai di</th></tr></thead>
+    <tbody>
+      <tr><td><span class="akun">daftar.yusuf</span></td><td>Yusuf Maulana — Petugas Pendaftaran</td><td>Pasien baru, BPJS, SEP, IHS bayi</td></tr>
+      <tr><td><span class="akun">bd.nurhayati</span></td><td>Nurhayati Lubis, S.Tr.Keb. — Bidan</td><td>ANC 10T, KSPR</td></tr>
+      <tr><td><span class="akun">dr.rina</span></td><td>dr. Rina Wijaya, Sp.OG — Poli Kebidanan</td><td>CPPT, diagnosis, e-resep, resume, pulang, telekonsultasi</td></tr>
+      <tr><td><span class="akun">dr.budi</span></td><td>dr. Budi Santoso, Sp.A — Poli Anak</td><td>Imunisasi &amp; tumbuh kembang</td></tr>
+      <tr><td><span class="akun">apt.fajar</span></td><td>Apoteker</td><td>Telaah &amp; serah obat</td></tr>
+      <tr><td><span class="akun">kasir.lina</span></td><td>Lina Marlina — Kasir</td><td>Finalisasi tagihan JKN</td></tr>
+      <tr><td><span class="akun">koder.maya</span></td><td>Maya Anggraini — Koder Klaim JKN</td><td>Koding, grouping E-Klaim, kirim</td></tr>
+      <tr><td><span class="akun">direktur.hadi</span></td><td>Direktur</td><td>Laporan Robson &amp; SC</td></tr>
+      <tr><td><span class="akun">admin</span></td><td>Super Admin</td><td>SATUSEHAT, Konsol Sistem (integrasi &amp; log), audit</td></tr>
+      <tr><td>Portal Sonia</td><td colspan="2">Tab <span class="ui">Password</span> · NIK <code>9201394901000008</code> · tgl lahir <code>09-01-2000</code> · password <code>Sonia2026demo</code></td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="persiapan-acara">Susunan acara (± 35 menit)</h2>
+  <table class="rapat">
+    <thead><tr><th>Menit</th><th>Bagian</th><th>Isi singkat</th></tr></thead>
+    <tbody>
+      <tr><td>0–2</td><td>Pembukaan</td><td>Tiga pesan utama, peta cerita (Bab 2).</td></tr>
+      <tr><td>2–7</td><td>Pendaftaran &amp; BPJS</td><td>Salsabilla pasien baru: NIK → cek peserta → rujukan → SEP + status biometrik.</td></tr>
+      <tr><td>7–13</td><td>RME ANC</td><td>Bidan: kehamilan + KSPR + ANC 10T. Sp.OG: CPPT, ICD-10, e-resep. Pulang → SATUSEHAT.</td></tr>
+      <tr><td>13–18</td><td>SC &amp; nifas</td><td>Ghina: consent, laporan operasi, Robson, nifas, resume, pulang.</td></tr>
+      <tr><td>18–21</td><td>Bayi baru lahir</td><td>Esensial, SHK, KN; daftarkan bayi ke SATUSEHAT via NIK ibu.</td></tr>
+      <tr><td>21–24</td><td>Klaim JKN</td><td>Audit pra-kirim, grouping E-Klaim (O-6-10-I), kirim.</td></tr>
+      <tr><td>24–29</td><td>Telemedisin</td><td>Sonia dari HP, dr. Rina di RME, Encounter kelas virtual.</td></tr>
+      <tr><td>29–31</td><td>Anak</td><td>Alifa: imunisasi kejar, grafik WHO, KPSP.</td></tr>
+      <tr><td>31–35</td><td>Bukti &amp; kepatuhan RME</td><td>Bundle/respons SATUSEHAT, log BPJS, audit hash-chain. Lalu tanya jawab.</td></tr>
+    </tbody>
+  </table>
+  <div class="catatan tips"><b>Bila waktu telekonsultasi belum tiba</b>Tukar urutan: tampilkan Anak (Bab 9) lebih dulu, lalu Telemedisin.</div>
+</section>
+
+<section class="bab" id="peta">
+  <h1 id="peta-judul">Peta Cerita: Keluarga RSIA</h1>
+  <p class="pengantar">Empat pasien, satu cerita. Setiap tahap menghasilkan data RME yang terkirim ke SATUSEHAT dan, untuk pasien JKN, ke BPJS.
+    Tunjukkan tabel ini di awal agar peserta tahu arah demo.</p>
+
+  <h2 id="peta-tokoh">Tokoh</h2>
+  <div class="kartu-grid">
+    <div class="kartu"><h4>Ny. Salsabilla Anjani Rizki (26 th) — ANC live</h4><p>Pasien baru, BPJS PPU kelas 2, rujukan FKTP "Klinik Pratama Bunda Sehat" (O34.2 bekas SC). G2P1A0 hamil 37 minggu. Didaftarkan langsung saat demo.</p></div>
+    <div class="kartu merah"><h4>Ny. Ghina Assyifa (RM 00000050) — SC → bayi → klaim</h4><p>BPJS. ANC H-7 sudah terkirim ke SATUSEHAT. Dirawat H-1, SC elektif a.i. letak sungsang, nifas KF1. Dipulangkan saat demo, lalu klaim E-Klaim.</p></div>
+    <div class="kartu kuning"><h4>By. Ny. Ghina Assyifa (RM 00000051) — bayi baru lahir</h4><p>Rawat gabung. IMD, vit K1, salep mata, HB0, sampel SHK, KN1. Belum punya IHS SATUSEHAT — didaftarkan saat demo.</p></div>
+    <div class="kartu biru"><h4>Ny. Sonia Herdianti (RM 00000052) — telemedisin nifas</h4><p>Pasien umum. Sesi telekonsultasi dengan dr. Rina (sudah setuju di portal). Keluhan payudara nyeri → mastitis laktasi.</p></div>
+  </div>
+  <p>Ditambah <b>Alifa Zahra</b> (RM 00000022, bayi ± 3,5 bulan) untuk imunisasi kejar, grafik pertumbuhan WHO, dan KPSP.</p>
+
+  <h2 id="peta-tabel">Tahap, akun, menu, keluaran</h2>
+  <table class="rapat">
+    <thead><tr><th>Tahap</th><th>Menit</th><th>Akun</th><th>Menu</th><th>Keluaran</th></tr></thead>
+    <tbody>
+      <tr><td><b><a href="#t1">3</a></b> Pendaftaran &amp; BPJS</td><td>5</td><td><span class="akun">daftar.yusuf</span></td><td><span class="jalur">Pendaftaran › Pendaftaran Kunjungan</span></td><td>No. RM, No. registrasi, antrean poli, SEP, TaskID</td></tr>
+      <tr><td><b><a href="#t2">4</a></b> RME ANC</td><td>6</td><td><span class="akun">bd.nurhayati</span> <span class="akun">dr.rina</span> <span class="akun">apt.fajar</span></td><td><span class="jalur">Pelayanan › Rawat Jalan</span> › RME › KIA &amp; KB, CPPT, Diagnosis, Resep</td><td>Kartu ibu, KSPR, ANC 10T, CPPT, ICD-10, e-resep → SATUSEHAT</td></tr>
+      <tr><td><b><a href="#t3">5</a></b> SC &amp; nifas</td><td>5</td><td><span class="akun">dr.rina</span></td><td><span class="jalur">Pelayanan › Rawat Inap</span> › RME</td><td>Consent, laporan operasi, Robson, KF1, resume, pulang → SATUSEHAT</td></tr>
+      <tr><td><b><a href="#t4">6</a></b> Bayi baru lahir</td><td>3</td><td><span class="akun">daftar.yusuf</span> <span class="akun">dr.rina</span></td><td><span class="jalur">Pendaftaran › Data Pasien</span>; RME bayi › KIA &amp; KB</td><td>IHS bayi, BBL esensial, SHK, KN → SATUSEHAT</td></tr>
+      <tr><td><b><a href="#t5">7</a></b> Klaim JKN</td><td>3</td><td><span class="akun">koder.maya</span> <span class="akun">kasir.lina</span></td><td><span class="jalur">Rekam Medis &amp; Klaim › Klaim JKN</span></td><td>Audit pra-kirim, grouping INA-CBG, berkas, klaim terkirim</td></tr>
+      <tr><td><b><a href="#t6">8</a></b> Telemedisin</td><td>5</td><td><span class="akun">dr.rina</span> + HP Sonia</td><td><span class="jalur">Pelayanan › Telekonsultasi</span>; Portal › Telekonsultasi</td><td>Video, CPPT, O91.2, e-resep, Encounter kelas VR</td></tr>
+      <tr><td><b><a href="#t7">9</a></b> Anak</td><td>2</td><td><span class="akun">dr.budi</span></td><td><span class="jalur">Data Pasien</span> › tab Imunisasi &amp; Tumbuh Kembang</td><td>Jadwal imunisasi + kejar, z-skor WHO, KPSP</td></tr>
+      <tr><td><b><a href="#bukti">10</a></b> Bukti &amp; RME</td><td>4</td><td><span class="akun">admin</span></td><td><span class="jalur">Integrasi Nasional › SATUSEHAT</span>; Konsol Sistem › Log Integrasi; Keamanan &amp; Audit</td><td>Bundle FHIR, respons Kemenkes, log BPJS, rantai audit utuh</td></tr>
+    </tbody>
+  </table>
+
+  <p>Rincian tujuan pengiriman (SATUSEHAT sandbox resmi Kemenkes; BPJS lewat simulator) ada di <a href="#bukti">Bab 10</a>.</p>
+</section>
+
+<section class="bab" id="t1">
+  <h1 id="t1-judul">Pendaftaran Ibu Hamil &amp; BPJS (live)</h1>
+  <p class="pengantar">Ny. Salsabilla datang pertama kali dengan rujukan FKTP. Petugas cukup mengetik NIK dan nomor BPJS; data peserta,
+    rujukan, dan SEP diambil dari BPJS tanpa mengetik ulang.</p>
+  <dl class="info">
+    <dt>Login</dt><dd><span class="akun">daftar.yusuf</span></dd>
+    <dt>Menu</dt><dd><span class="jalur">Pendaftaran › Pendaftaran Kunjungan</span>; <span class="jalur">Bridging BPJS › Kepatuhan Biometrik SEP</span></dd>
+    <dt>Waktu</dt><dd>± 5 menit</dd>
+    <dt>Data</dt><dd>NIK <code>9204014804000002</code> · No. BPJS <code>0002214477001</code></dd>
+  </dl>
+
+  <h2 id="t1-langkah">Langkah demo</h2>
+  <ol class="langkah">
+    <li><span class="no">1</span>Klik <span class="ui">Pasien Baru</span>. Ketik NIK: sistem langsung membaca <i>lahir 08/04/2000 · perempuan</i>.</li>
+    <li><span class="no">2</span>Ketik No. kartu BPJS → <span class="ui">Cek peserta BPJS</span>: AKTIF, PPU, Kelas II, faskes "Klinik Pratama Bunda Sehat". Klik <span class="ui">Isi otomatis dari BPJS</span> (nama, jenis kelamin, tanggal lahir, No. HP terisi).</li>
+    <li><span class="no">3</span>Lengkapi tempat lahir/alamat bila mau, lalu <span class="ui">Simpan &amp; Daftarkan Kunjungan</span>. No. RM terbit otomatis.</li>
+    <li><span class="no">4</span>Langkah Kunjungan: klik kartu <b>dr. Rina Wijaya, Sp.OG</b> (Poli Kebidanan &amp; Kandungan). Penjamin <span class="ui">BPJS Kesehatan</span> → No. kartu terisi.</li>
+    <li><span class="no">5</span><span class="ui">Cek Kepesertaan BPJS</span> → <span class="ui">Pilih rujukan</span> → pilih <code>1013U0011001P000001</code> (O34.2). Isi keluhan, centang <span class="ui">Pasien prioritas (lansia / disabilitas / ibu hamil)</span>.</li>
+    <li><span class="no">6</span><span class="ui">Lanjut</span> → periksa ringkasan → <span class="ui">Simpan Pendaftaran</span>. Tampil No. registrasi <code>RJ-…</code> dan antrean poli (mis. <b>E-002</b>).</li>
+    <li><span class="no">7</span>Klik <span class="ui">Terbitkan SEP</span>. Form terisi dari kunjungan dan rujukan. Di <span class="ui">Diagnosis awal (ICD-10)</span> ketik <code>O34.2</code>, pilih, lalu <span class="ui">Terbitkan SEP</span>.</li>
+  </ol>
+  <div class="kolom2">
+    <figure><img src="_img-pdf/daftar-cek-bpjs.jpg" alt=""><figcaption>Cek peserta BPJS dari form pasien baru; data siap diisi otomatis.</figcaption></figure>
+    <figure><img src="_img-pdf/daftar-hasil.jpg" alt=""><figcaption>Pendaftaran berhasil; SEP diterbitkan dari layar yang sama.</figcaption></figure>
+  </div>
+  <div class="catatan info-biasa"><b>Yang mungkin muncul</b>NIK sandbox berkode wilayah 9104 memunculkan peringatan <i>"Kode kabupaten/kota pada NIK (9104) tidak ada di data wilayah Kemendagri terbaru"</i>. Katakan: "Sistem memeriksa NIK terhadap data wilayah resmi; NIK uji ini memang fiktif." Bila demo malam hari, kartu dokter bertuliskan <i>jam praktik sudah lewat</i>, tetapi tetap bisa dipilih.</div>
+
+  <h2 id="t1-biometrik">Foto/sidik jari di loket = validasi biometrik BPJS</h2>
+  <p>Klien mungkin melihat pasien RJ difoto di loket sebelum SEP. Itu <b>FRISTA</b> (pengenalan wajah) atau sidik jari: aplikasi milik BPJS.
+    SIMRS tidak menggantikannya, tetapi <b>membaca statusnya</b> dan menjaga kepatuhan. Alurnya: loket (FRISTA/sidik jari) → SEP dicetak + bukti pendaftaran → bidan/perawat (TTV) → dokter.</p>
+  <ol class="langkah">
+    <li><span class="no">1</span>Di form <span class="ui">Terbitkan SEP</span> tampil kotak <b>Validasi biometrik</b> (dibaca dari VClaim), mis. <i>"Peserta belum melakukan validasi Finger Print … arahkan pasien ke FRISTA / sidik jari"</i>.</li>
+    <li><span class="no">2</span>Buka <span class="jalur">Bridging BPJS › Kepatuhan Biometrik SEP</span>. Tunjukkan <span class="ui">Atur gerbang</span>: mode <b>Nonaktif / Peringatan / Blokir</b>, wajib untuk RI/RJ, umur minimum, pengecualian beralasan.</li>
+    <li><span class="no">3</span>Kartu <b>Cek gerbang biometrik peserta</b>: isi No. kartu, jenis <i>Rawat inap</i> → <span class="ui">Cek</span>. Tabel per hari &amp; per loket menunjukkan kepatuhan setiap petugas.</li>
+    <li><span class="no">4</span>Bonus: di <span class="jalur">Data Pasien</span>, foto pasien tersimpan di profil (klik avatar). Verifikasi wajah ke Dukcapil tersedia opsional bila RS punya akses Dukcapil.</li>
+  </ol>
+  <div class="kolom2">
+    <figure><img src="_img-pdf/sep-biometrik.jpg" alt=""><figcaption>Form SEP terisi otomatis + status biometrik peserta.</figcaption></figure>
+    <figure><img src="_img-pdf/bio-cek.jpg" alt=""><figcaption>Cek gerbang: peserta sudah validasi → "Tervalidasi".</figcaption></figure>
+  </div>
+  <div class="catatan info-biasa"><b>Status biometrik di simulator</b>Bawaan simulator: peserta <i>belum</i> validasi. Untuk menampilkan status <i>Tervalidasi</i>, tim teknis menjalankan
+    <code>curl -s -X POST 127.0.0.1:4990/__atur -H 'content-type: application/json' -d '{"biometrik":{"0002214477001":"1"}}'</code> di server demo. Kembali bersih setelah skrip penyiapan dijalankan ulang.</div>
+
+  <div class="kalimat"><b>Kalimat kunci</b>
+    <p>"Petugas tidak membuka aplikasi BPJS terpisah. Cek peserta, rujukan, dan SEP dari satu layar; datanya terisi sendiri."</p>
+    <p>"FRISTA tetap dipakai di loket. Bedanya, SIMRS tahu apakah pasien sudah validasi, dan RS bisa memilih: cukup diingatkan atau diblokir."</p></div>
+  <div class="bukti"><b>Bukti terkirim</b><span class="jalur">Konsol Super Admin › Log Integrasi</span>: baris <code>GET /Peserta/…</code>, <code>/Rujukan/…</code>, <code>/SEP/FingerPrint/…</code>, <code>POST /SEP/2.0/insert</code> beserta request/response. <span class="jalur">Antrean Online › Status TaskID</span>: kunjungan Salsabilla dengan kode booking dan T3–T7.</div>
+</section>
+
+<section class="bab" id="t2">
+  <h1 id="t2-judul">RME ANC: Bidan &amp; Sp.OG (live)</h1>
+  <p class="pengantar">Bidan mencatat kartu ibu, skor Poedji Rochjati, dan pemeriksaan ANC 10T. dr. Rina menulis CPPT, diagnosis ICD-10, dan e-resep.
+    Saat pasien pulang, semuanya terkirim ke SATUSEHAT dalam hitungan detik.</p>
+  <dl class="info">
+    <dt>Login</dt><dd><span class="akun">bd.nurhayati</span> → <span class="akun">dr.rina</span> → <span class="akun">apt.fajar</span> → <span class="akun">admin</span></dd>
+    <dt>Menu</dt><dd><span class="jalur">Pelayanan › Rawat Jalan</span> › pasien › RME (tab <span class="ui">KIA &amp; KB</span>, <span class="ui">CPPT</span>, <span class="ui">Diagnosis</span>, <span class="ui">Resep</span>); <span class="jalur">Penunjang › Farmasi</span></dd>
+    <dt>Waktu</dt><dd>± 6 menit</dd>
+  </dl>
+
+  <h2 id="t2-bidan">A. Bidan: kartu ibu, KSPR, ANC 10T</h2>
+  <ol class="langkah">
+    <li><span class="no">1</span><span class="jalur">Rawat Jalan</span> → baris Salsabilla → <span class="ui">Layani</span> → <span class="ui">Mulai Layani</span>. Tab <span class="ui">KIA &amp; KB</span> → <span class="ui">Catat kehamilan</span>.</li>
+    <li><span class="no">2</span>Isi G <b>2</b>, P <b>1</b>, A <b>0</b>, anak hidup 1. HPHT = hari demo dikurangi 37 minggu (mis. demo 26-11-2026 → <code>12/03/2026</code>): HPL dan usia kehamilan dihitung otomatis (Naegele). Isi TB, BB pra-hamil, golongan darah, jarak kehamilan.</li>
+    <li><span class="no">3</span>Di KSPR centang <b>10. Pernah operasi sesar (8)</b> → <i>Skor 10 — Kehamilan risiko tinggi</i>. Item objektif (umur, TB, paritas) dicentang sistem. <span class="ui">Simpan</span>.</li>
+    <li><span class="no">4</span><span class="ui">Catat ANC kunjungan ini</span>: BB, TD, LiLA, TFU, DJJ, presentasi (T1–T5), status Td &amp; TTD (T6–T7), Hb, protein urin, GDS, HIV/sifilis/HBsAg (T8), USG, skrining jiwa EPDS, topik konseling &amp; tatalaksana (T9–T10) → <span class="ui">Simpan</span>.</li>
+    <li><span class="no">5</span>Tunjukkan kartu: checklist <b>10T</b>, K1–K6 per trimester, TTD kumulatif, dan <i>Kunjungan berikutnya</i>.</li>
+  </ol>
+  <figure><img src="_img-pdf/anc-kohort.jpg" alt=""><figcaption>Kohort ibu setelah K1: checklist 10T, cakupan kunjungan, jadwal kunjungan berikutnya.</figcaption></figure>
+
+  <h2 id="t2-dokter">B. Sp.OG: CPPT, ICD-10, e-resep</h2>
+  <ol class="langkah">
+    <li><span class="no">1</span>Login <span class="akun">dr.rina</span>, buka kunjungan yang sama. Tab <span class="ui">CPPT</span>: isi S-O-A-P (ada <span class="ui">Templat</span>, <span class="ui">Teks cepat</span>, <span class="ui">Salin CPPT sebelumnya</span>) → <span class="ui">Simpan CPPT</span>.</li>
+    <li><span class="no">2</span>Tab <span class="ui">Diagnosis</span>: cari <code>O34.2</code> → <span class="ui">Tambah</span> (otomatis primer); cari <code>Z34.8</code> → <span class="ui">Tambah</span> (sekunder).</li>
+    <li><span class="no">3</span>Tab <span class="ui">Resep</span>: <span class="ui">Cari obat / alkes...</span> ketik <code>tambah darah</code> → <i>Tablet Tambah Darah Fe 60 mg + asam folat 0,4 mg</i>, jumlah 30, <span class="ui">1x1 malam</span>. <span class="ui">Tambah obat</span> → <code>kalsium</code> → <i>Kalsium Karbonat 500 mg</i>, 30, <span class="ui">1x1</span>.</li>
+    <li><span class="no">4</span><span class="ui">Periksa keamanan</span> (CDSS: alergi, interaksi, duplikasi, dosis, formularium, LASA) → <span class="ui">Kirim Resep</span>. Sampaikan rencana: SC elektif usia 38–39 minggu, SPRI lewat <span class="jalur">Bridging BPJS › Rencana Kontrol &amp; SPRI</span>.</li>
+    <li><span class="no">5</span><span class="akun">apt.fajar</span>: <span class="jalur">Farmasi</span> → resep → <span class="ui">Semua sesuai</span> → <span class="ui">Simpan Telaah</span> → <span class="ui">Obat Siap</span> → tab <span class="ui">Siap Diserahkan</span> → centang identitas &amp; PIO → <span class="ui">Serahkan Obat</span>.</li>
+    <li><span class="no">6</span><span class="akun">dr.rina</span>: <span class="ui">Pulangkan</span> → <i>Kontrol Ulang</i>, <i>Membaik</i>, tanggal kontrol → <span class="ui">Selesaikan Pelayanan</span>.</li>
+  </ol>
+  <div class="catatan penting"><b>Jangan hapus centang BPJS di dialog Pulangkan</b>Kotak <i>Terbitkan surat kontrol BPJS</i> (dan untuk rawat inap <i>Perbarui tanggal pulang di SEP</i>) sudah tercentang otomatis. Biarkan. Bila dihapus, surat kontrol tidak terbit dan audit klaim akan menandai kesalahan.</div>
+  <div class="catatan tips"><b>Tips pencarian obat</b>Ketik nama obat saja (<code>paracetamol</code>, <code>cefadroxil</code>), lalu pilih kekuatan dari daftar. Mengetik "paracetamol 500" tidak memberi hasil.</div>
+
+  <h2 id="t2-bukti">C. Bukti terkirim ke SATUSEHAT</h2>
+  <p><span class="akun">admin</span> → <span class="jalur">Integrasi Nasional › SATUSEHAT</span> → tab <span class="ui">Antrean Kirim</span> → klik nama Salsabilla (atau buka <code>/satusehat/kunjungan/&lt;id&gt;</code>).
+    Saat uji: <b>28 resource diterima</b> dalam hitungan detik — Encounter, 2 Condition, MedicationRequest/Dispense, QuestionnaireResponse (telaah resep), EpisodeOfCare ANC, dan 18 Observation ANC (BB, TD, LiLA, TFU, DJJ, Hb …). IHS pasien ditemukan otomatis dari NIK.</p>
+  <div class="kolom2">
+    <figure class="kecil"><img src="_img-pdf/ss-kunjungan-84.jpg" alt=""><figcaption>Status kirim per fase untuk kunjungan ANC Salsabilla.</figcaption></figure>
+    <figure class="kecil"><img src="_img-pdf/ss-respons-84.jpg" alt=""><figcaption>Lihat respons: "201 Created" dari api-satusehat-stg.dto.kemkes.go.id.</figcaption></figure>
+  </div>
+  <div class="catatan info-biasa"><b>Jujur soal catatan kirim</b>Kartu fase ANC menulis apa yang <i>tidak</i> dikirim dan alasannya, mis. hasil lab yang diisi manual (dikirim lewat fase Lab bila diperiksa di lab RS) dan skor KSPR (kode playbook belum tersedia). Ini nilai tambah: tidak ada data yang "diam-diam hilang".</div>
+  <div class="kalimat"><b>Kalimat kunci</b>
+    <p>"Bidan mengisi sekali; kartu ibu, 10T, dan risiko kehamilan langsung terlihat oleh dokter, dan langsung menjadi laporan RL serta data SATUSEHAT."</p>
+    <p>"Ini bukan janji: ini respons Kemenkes untuk data yang baru saja kita isi."</p></div>
+</section>
+
+<section class="bab" id="t3">
+  <h1 id="t3-judul">Persalinan SC &amp; Nifas: Ny. Ghina</h1>
+  <p class="pengantar">Ny. Ghina (G1, letak sungsang) menjalani SC elektif kemarin. Semua dokumen sudah ada di RME: persetujuan tindakan,
+    laporan operasi, ringkasan persalinan dengan klasifikasi Robson, catatan bayi, dan nifas KF1. Hari ini dr. Rina memulangkannya.</p>
+  <dl class="info">
+    <dt>Login</dt><dd><span class="akun">dr.rina</span> (laporan Robson: <span class="akun">direktur.hadi</span>)</dd>
+    <dt>Menu</dt><dd><span class="jalur">Pelayanan › Rawat Inap</span> › GHINA ASSYIFA (RM 00000050) › RME; <span class="jalur">Mutu &amp; Keselamatan › Robson &amp; Persalinan (SC)</span></dd>
+    <dt>Waktu</dt><dd>± 5 menit</dd>
+  </dl>
+
+  <h2 id="t3-langkah">Langkah demo</h2>
+  <ol class="langkah">
+    <li><span class="no">1</span>Tab <span class="ui">Persetujuan</span>: <i>Persetujuan Tindakan Obstetri: Sectio Caesarea</i> dan <i>Persetujuan Tindakan Anestesi</i> — status <b>Ditandatangani</b>, bisa <span class="ui">Cetak</span>.</li>
+    <li><span class="no">2</span>Tab <span class="ui">Operasi</span> → klik baris SC (status <b>Selesai</b>): operator dr. Rina, anestesi <i>SPINAL</i>, mulai/selesai 09.30 → 10.20, tombol <span class="ui">Checklist WHO</span> dan <span class="ui">Cetak laporan</span>.</li>
+    <li><span class="no">3</span>Tab <span class="ui">KIA &amp; KB</span>: kartu <b>Ringkasan Persalinan</b> — <i>Robson 6</i>, <i>SC kategori 4</i>, <i>Keputusan → insisi 70 mnt</i>, kala III–IV, perdarahan 450 ml. Kartu <b>Kelahiran</b>: bayi lahir 09.40, APGAR 8/9, IMD, sudah terdaftar sebagai pasien bayi. Kartu <b>Kunjungan nifas</b>: KF1 selesai, KF2–KF4 terjadwal.</li>
+    <li><span class="no">4</span>Tab <span class="ui">Asesmen</span> → pilih <i>Resume Medis / Ringkasan Pulang</i> → tombol <span class="ui">+</span> (Mulai isi) → isi indikasi dirawat, perjalanan penyakit, kondisi pulang, instruksi &amp; edukasi, tanggal kontrol → <span class="ui">Simpan Asesmen</span>.</li>
+    <li><span class="no">5</span><span class="ui">Pulangkan</span> → <i>Kontrol Ulang</i>, <i>Membaik</i>, tanggal kontrol. Biarkan tercentang <span class="ui">Perbarui tanggal pulang di SEP</span> dan <span class="ui">Terbitkan surat kontrol BPJS</span> → <span class="ui">Selesaikan Pelayanan</span>. Bed dibebaskan, biaya kamar dihitung final.</li>
+    <li><span class="no">6</span>Untuk direksi (<span class="akun">direktur.hadi</span>): <span class="jalur">Robson &amp; Persalinan (SC)</span> — 10 grup Robson, angka SC, decision-to-incision.</li>
+  </ol>
+  <figure class="kecil"><img src="_img-pdf/sc-ringkasan.jpg" alt=""><figcaption>Ringkasan Persalinan: Robson, kategori SC, decision-to-incision, kala, perdarahan.</figcaption></figure>
+
+  <div class="bukti"><b>SATUSEHAT — kunjungan rawat inap Ghina</b>Saat uji, begitu pasien dipulangkan: fase Kunjungan <b>42 resource</b> (Encounter, Condition, Observation, Procedure), rencana rawat (CarePlan), SPRI (ServiceRequest), <b>Resume medis (Composition)</b>, INC (4 Observation), dan PNC nifas (6 Observation) — semuanya <i>Terkirim</i>. Fase status Encounter sudah terkirim sejak pasien masuk.</div>
+  <div class="kalimat"><b>Kalimat kunci</b>
+    <p>"Begitu dokter klik Pulangkan, resume medis dan data persalinan berangkat ke SATUSEHAT, dan tanggal pulang di SEP BPJS ikut diperbarui."</p></div>
+</section>
+
+<section class="bab" id="t4">
+  <h1 id="t4-judul">Bayi Baru Lahir &amp; SATUSEHAT Bayi</h1>
+  <p class="pengantar">Bayi Ny. Ghina dirawat gabung. Pelayanan esensial 0–6 jam, skrining SHK, dan KN1 sudah tercatat. Bayi belum punya NIK,
+    jadi IHS SATUSEHAT-nya dicari/didaftarkan lewat NIK ibu. Lalu bayi dipulangkan bersama ibunya.</p>
+  <dl class="info">
+    <dt>Login</dt><dd><span class="akun">daftar.yusuf</span> (IHS bayi) · <span class="akun">dr.rina</span> atau <span class="akun">bd.nurhayati</span> (RME bayi)</dd>
+    <dt>Menu</dt><dd><span class="jalur">Pendaftaran › Data Pasien</span> › BY NY GHINA ASSYIFA (RM 00000051); <span class="jalur">Rawat Inap</span> › RME bayi › <span class="ui">KIA &amp; KB</span>; <span class="jalur">Skrining Bayi Baru Lahir</span></dd>
+    <dt>Waktu</dt><dd>± 3 menit</dd>
+  </dl>
+
+  <h2 id="t4-langkah">Langkah demo</h2>
+  <ol class="langkah">
+    <li><span class="no">1</span>RME bayi, tab <span class="ui">KIA &amp; KB</span>: panel <b>Bayi baru lahir</b> — IMD 60 menit, vitamin K1, salep mata, HB0 (<i>Selesai</i>); SHK <i>Menunggu hasil</i> dengan batas waktu; KN1 selesai, KN2/KN3 terjadwal.</li>
+    <li><span class="no">2</span>Login <span class="akun">daftar.yusuf</span> → <span class="jalur">Data Pasien</span> → bayi → tab <span class="ui">Profil</span>. Panel <b>SATUSEHAT</b>: <i>Belum ada IHS Number</i> → klik <span class="ui">Cari IHS (NIK ibu)</span>.</li>
+    <li><span class="no">3</span>Bila belum terdaftar: isi urutan kelahiran <code>0</code> (tunggal) → <span class="ui">Daftarkan bayi ke SATUSEHAT</span>. Bila muncul daftar kandidat → klik <span class="ui">Pilih</span>. Muncul <i>"IHS Number tersimpan"</i>.</li>
+    <li><span class="no">4</span>Kembali ke RME bayi → <span class="ui">Pulangkan</span> → <i>Kontrol Ulang</i>, <i>Sembuh</i>, tanggal kontrol (KN2 + hasil SHK) → <span class="ui">Selesaikan Pelayanan</span>.</li>
+  </ol>
+  <figure class="kecil"><img src="_img-pdf/bbl-panel.jpg" alt=""><figcaption>Panel Bayi baru lahir: esensial 0–6 jam, skrining (KMK 84/2026), kunjungan neonatal.</figcaption></figure>
+  <div class="catatan penting"><b>Kandidat bayi di sandbox — sampaikan terus terang</b>NIK uji SATUSEHAT dipakai bersama semua penguji, jadi pencarian bisa menampilkan bayi penguji lain dengan NIK ibu &amp; tanggal lahir sama; sistem meminta memilih (fitur bayi kembar). Katakan: "Di produksi NIK ibu milik pasien Anda sendiri, jadi kandidat seperti ini hanya muncul untuk bayi kembar." Untuk demo, klik <span class="ui">Pilih</span> pada kandidat pertama (mis. "Ditemukan 2 bayi dengan NIK ibu &amp; tanggal lahir yang sama (kembar) — pilih salah satu").</div>
+
+  <div class="bukti"><b>SATUSEHAT — kunjungan bayi</b>Setelah bayi dipulangkan (uji coba): <b>26 resource</b>. Fase <i>Persalinan (INC), neonatus &amp; SHK</i>: 8 resource (Observation APGAR dsb., Procedure). Fase <i>ANC, nifas &amp; bayi baru lahir</i>: 9 resource — <b>ServiceRequest + Specimen SHK</b>, Procedure vitamin K1, Observation KN. Plus Encounter, Condition Z38.0, dan tanda vital.</div>
+
+  <div class="kalimat"><b>Kalimat kunci</b>
+    <p>"Bayi tanpa NIK tetap punya identitas SATUSEHAT lewat NIK ibunya, dan sampel SHK-nya tercatat sampai ke spesimen."</p>
+</div>
+</section>
+
+<section class="bab" id="t5">
+  <h1 id="t5-judul">Klaim JKN Persalinan SC (E-Klaim)</h1>
+  <p class="pengantar">Koder membuka klaim Ny. Ghina. Diagnosis dan prosedur sudah terambil dari RME, audit pra-kirim memeriksa kelengkapan,
+    lalu grouping INA-CBG berjalan lewat web service E-Klaim.</p>
+  <dl class="info">
+    <dt>Login</dt><dd><span class="akun">koder.maya</span> (finalisasi tagihan: <span class="akun">kasir.lina</span>)</dd>
+    <dt>Menu</dt><dd><span class="jalur">Rekam Medis &amp; Klaim › Klaim JKN</span> › GHINA ASSYIFA; <span class="jalur">Kasir</span></dd>
+    <dt>Waktu</dt><dd>± 3 menit</dd>
+  </dl>
+
+  <h2 id="t5-langkah">Langkah demo</h2>
+  <ol class="langkah">
+    <li><span class="no">1</span>Tunjukkan <b>Audit pra-kirim</b>: diagnosis utama O32.1, resume tersedia, SEP, tanggal pulang SEP, lama rawat, readmisi, SEP ganda, FORNAS, aturan koding ICD-10. Peringatan (CPPT belum diverifikasi, TTE resume) tidak menghalangi.</li>
+    <li><span class="no">2</span>Kartu <b>Koding</b> (O32.1, Z37.0, 74.1 dari RME) → <span class="ui">Tandai siap</span> → <span class="ui">Grouping via E-Klaim</span>. Hasil: <b>O-6-10-I — PROSEDUR BEDAH SESAR RINGAN (Rp 6.855.600)</b>, dibandingkan tarif RS.</li>
+    <li><span class="no">3</span>(Bila waktu cukup) <span class="ui">Bangkitkan berkas</span> → <span class="ui">Bangkitkan (8)</span> (resume, ruang rawat, resep, tagihan, SEP … sebagai PDF) → <span class="ui">Kirim ke E-Klaim</span>.</li>
+    <li><span class="no">4</span>Finalisasi: <span class="akun">kasir.lina</span> → <span class="jalur">Kasir</span> tab <span class="ui">Masih terbuka</span> → tagihan Ghina → <span class="ui">Tanggung penuh</span> → <span class="ui">Simpan</span> → <span class="ui">Finalkan</span> → <span class="ui">Ya, lanjutkan</span>. Lalu koder: <span class="ui">Finalkan klaim</span> → <span class="ui">Kirim via E-Klaim</span> → status <b>Terkirim</b>.</li>
+  </ol>
+  <div class="kolom2">
+  <figure><img src="_img-pdf/klaim-terkirim.jpg" alt=""><figcaption>Hasil grouping O-6-10-I (Rp 6.855.600) dan status Terkirim.</figcaption></figure>
+  <figure><img src="_img-pdf/klaim-audit.jpg" alt=""><figcaption>Audit pra-kirim menahan klaim bila tanggal pulang SEP belum diperbarui.</figcaption></figure>
+  </div>
+  <div class="catatan penting"><b>Urutan yang sering membuat macet</b><span class="ui">Finalkan klaim</span> ditolak bila tagihan kasir belum final (<i>"Tagihan kunjungan ini belum difinalkan di kasir"</i>) → langkah 4. Audit <b>error</b> "Tanggal pulang di SEP belum diperbarui" muncul bila centang SEP dihapus saat Pulangkan → tombol <span class="ui">Tgl. pulang SEP</span> → <span class="ui">Simpan ke VClaim</span> (akun berhak SEP, mis. <span class="akun">admin</span>; tidak tampil untuk koder).</div>
+  <div class="bukti"><b>Bukti terkirim</b><span class="jalur">Konsol Super Admin › Log Integrasi</span>, filter <i>E-Klaim</i>: baris <code>grouper</code>, <code>file_upload</code> (5×), <code>claim_final</code>, <code>send_claim_individual</code>. Klik baris <code>grouper</code>: request <code>{"method":"grouper","nomor_sep":"…"}</code> dan respons berisi kode CBG, tarif, versi INA-CBG (lihat Bab 10).</div>
+  <div class="kalimat"><b>Kalimat kunci</b>
+    <p>"Koder tidak mengetik ulang diagnosis ke aplikasi E-Klaim. Kodingnya dari RME, audit memeriksa sebelum dikirim, dan hasil grouping langsung terlihat dibanding tarif RS. Di demo E-Klaim memakai simulator."</p>
+</div>
+</section>
+
+<section class="bab" id="t6">
+  <h1 id="t6-judul">Telemedisin Nifas + RME: Ny. Sonia</h1>
+  <p class="pengantar">Ny. Sonia (nifas hari ke-10) mengeluh payudara nyeri dan demam. Ia sudah memesan telekonsultasi dan menyetujui
+    persetujuan telemedis di portal. Dokter membuka ruang video, pasien bergabung dari HP, dan dokter menulis RME sambil video tetap tampil.</p>
+  <dl class="info">
+    <dt>Login</dt><dd><span class="akun">dr.rina</span> (laptop) · HP: portal Sonia (tab <span class="ui">Password</span>, NIK <code>9201394901000008</code>, tgl lahir 09-01-2000, <code>Sonia2026demo</code>)</dd>
+    <dt>Menu</dt><dd><span class="jalur">Pelayanan › Telekonsultasi</span>; Portal › <span class="ui">Telekonsultasi</span></dd>
+    <dt>Waktu</dt><dd>± 5 menit — ruang bisa dibuka mulai 60 menit sebelum jadwal sesi</dd>
+  </dl>
+
+  <h2 id="t6-langkah">Langkah demo</h2>
+  <ol class="langkah">
+    <li><span class="no">1</span><span class="akun">dr.rina</span> → <span class="jalur">Telekonsultasi</span>: baris SONIA HERDIANTI, status <i>Terjadwal</i>, lencana <i>Setuju</i> → <span class="ui">Buka ruang</span>. Muncul <i>"Ruang dibuka — kunjungan rawat jalan terbentuk"</i>; jendela video melayang tampil.</li>
+    <li><span class="no">2</span>HP: portal → <span class="ui">Telekonsultasi</span> → <span class="ui">Masuk ruang video</span>. Sesi otomatis <i>Berlangsung</i> dan durasi mulai dihitung. Di HP pasien ada tombol Hasil, Resep, Riwayat, Tagihan.</li>
+    <li><span class="no">3</span>Di jendela video dokter klik <span class="ui">Buka RME</span> → <span class="ui">Mulai Layani</span>. Video tetap melayang di pojok.</li>
+    <li><span class="no">4</span>Tab <span class="ui">CPPT</span>: S (nifas hari ke-10, payudara kanan nyeri, merah, demam), O (inspeksi lewat kamera; keterbatasan tanpa palpasi), A, P → <span class="ui">Simpan CPPT</span>.</li>
+    <li><span class="no">5</span>Tab <span class="ui">Diagnosis</span>: cari <code>O91.2</code> (<i>Mastitis nonpurulen terkait persalinan</i>) → <span class="ui">Tambah</span>.</li>
+    <li><span class="no">6</span>Tab <span class="ui">Resep</span>: <code>cefadroxil</code> → <i>Cefadroxil 500 mg</i> (lencana AWaRe Access) 14, <span class="ui">2x1</span>; <span class="ui">Tambah obat</span> → <code>paracetamol</code> → <i>Paracetamol 500 mg</i> 10, <span class="ui">k/p (bila perlu)</span> → <span class="ui">Periksa keamanan</span> → <span class="ui">Kirim Resep</span>.</li>
+    <li><span class="no">7</span><span class="ui">Selesaikan sesi</span> → <span class="ui">Ya, lanjutkan</span> (video berakhir untuk keduanya). Lalu <span class="ui">Pulangkan</span> → <i>Pulang Atas Persetujuan Dokter</i> → <span class="ui">Selesaikan Pelayanan</span>.</li>
+  </ol>
+  <figure><img src="_img-pdf/tele-cppt.jpg" alt=""><figcaption>Dokter menulis CPPT sambil video melayang tetap aktif (gambar hijau = kamera uji peramban; saat demo tampil wajah).</figcaption></figure>
+
+  <h2 id="t6-bukti">Bukti terkirim &amp; kepatuhan</h2>
+  <div class="kolom2">
+    <div>
+      <div class="bukti"><b>SATUSEHAT — Encounter kelas virtual</b>Kunjungan telekonsultasi dikirim dengan <code>"class": {"code": "VR", "display": "virtual"}</code>, lengkap dengan Condition O91.2, MedicationRequest/Dispense, dan telaah resep. Kelas ini diatur di <span class="jalur">Telekonsultasi</span> tab <span class="ui">Pengaturan</span> (akun pengelola) (<i>Kelas kunjungan di SATUSEHAT</i>).</div>
+      <div class="catatan tips"><b>Regulasi yang tampil di layar</b>Persetujuan telemedis pasien wajib sebelum ruang dibuka (tercatat waktu &amp; versi teks). Form jadwal menegaskan: <i>"JKN tidak menjamin telekonsultasi RS"</i>, sehingga sesi memakai cara bayar Umum; tagihan terbit saat ruang dibuka.</div>
+    </div>
+    <div class="kolom2"><figure class="hp"><img src="_img-pdf/tele-portal.jpg" alt=""><figcaption>HP pasien saat video.</figcaption></figure>
+    <figure class="hp"><img src="_img-pdf/tele-encounter-vr.jpg" alt=""><figcaption>Encounter terkirim: kelas VR.</figcaption></figure></div>
+  </div>
+  <div class="kalimat"><b>Kalimat kunci</b>
+    <p>"Telemedisin di sini bukan aplikasi video terpisah. Video, CPPT, diagnosis, dan e-resep ada di satu layar, dan rekam medisnya sama dengan pasien yang datang langsung."</p>
+    <p>"SATUSEHAT menerima kunjungan ini sebagai kunjungan virtual, sesuai kodenya."</p></div>
+</section>
+
+<section class="bab" id="t7">
+  <h1 id="t7-judul">Anak: Imunisasi &amp; Tumbuh Kembang</h1>
+  <p class="pengantar">Alifa Zahra (lahir 5 Agustus 2026) datang ke Poli Anak. dr. Budi melihat dalam satu tab: jadwal imunisasi nasional
+    beserta imunisasi kejar, grafik pertumbuhan WHO dengan z-skor otomatis, dan skrining perkembangan KPSP.</p>
+  <dl class="info">
+    <dt>Login</dt><dd><span class="akun">dr.budi</span></dd>
+    <dt>Menu</dt><dd><span class="jalur">Pendaftaran › Data Pasien</span> › ALIFA ZAHRA (RM 00000022) › tab <span class="ui">Imunisasi &amp; Tumbuh Kembang</span>; <span class="jalur">Pelayanan › Register Tumbuh Kembang</span></dd>
+    <dt>Waktu</dt><dd>± 2 menit</dd>
+  </dl>
+
+  <h2 id="t7-langkah">Langkah demo</h2>
+  <ol class="langkah">
+    <li><span class="no">1</span>Kartu <b>Jadwal Imunisasi</b> (jadwal nasional KMK 1098/2024): status IDL dan Baduta, kotak <i>Dapat diberikan hari ini</i> (mis. Rotavirus 2) dan <i>Imunisasi kejar berikutnya</i> dengan tanggal paling cepat. Warna: selesai, jatuh tempo, terlambat — kejar, akan datang. Centang <span class="ui">Tampilkan rekomendasi IDAI (opsional)</span> untuk jadwal IDAI. Riwayat dari Posyandu/bidan dicatat lewat <span class="ui">Riwayat luar RS</span>.</li>
+    <li><span class="no">2</span>Kartu <b>Grafik Pertumbuhan</b>: z-skor WHO BB/U, PB/U, BB/PB, IMT/U, LK/U dengan kategori (Permenkes 2/2020). <span class="ui">Catat pengukuran</span> untuk menambah titik.</li>
+    <li><span class="no">3</span>Kartu <b>Skrining Perkembangan (SDIDTK)</b>: KPSP 3 bulan "Sesuai umur", skor 9, beserta tindak lanjut.</li>
+    <li><span class="no">4</span>(Opsional) <span class="jalur">Register Tumbuh Kembang</span>: rekap stunting, wasting, underweight, gizi buruk per periode. Di portal, orang tua membuka menu <span class="ui">Imunisasi anak</span> dan <span class="ui">Tumbuh kembang anak</span>.</li>
+  </ol>
+  <div class="kolom2">
+    <figure class="kecil"><img src="_img-pdf/anak-imunisasi.jpg" alt=""><figcaption>Jadwal imunisasi nasional + saran imunisasi kejar.</figcaption></figure>
+    <div>
+      <figure class="kecil"><img src="_img-pdf/anak-grafik.jpg" alt=""><figcaption>Grafik pertumbuhan WHO dengan z-skor otomatis.</figcaption></figure>
+    </div>
+  </div>
+  <div class="catatan info-biasa"><b>Yang berubah menurut tanggal demo</b>Saran "dapat diberikan hari ini" dan "kejar" dihitung dari umur Alifa pada hari demo, jadi isinya bisa berbeda dari gambar. Di menu <span class="jalur">Imunisasi</span>, vaksin Alifa tampil <i>Antre lapor</i> karena kunjungan lamanya belum punya Encounter SATUSEHAT; jangan buka menu itu sebagai bukti kirim.</div>
+  <div class="bukti"><b>Bukti terkirim</b>Vaksin dari RS dikirim sebagai <i>Immunization</i> (kode KFA) setelah Encounter kunjungannya terkirim → tampil di ASIK &amp; SATUSEHAT Mobile; cadangan: <span class="ui">Ekspor ASIK</span>.</div>
+  <div class="kalimat"><b>Kalimat kunci</b>
+    <p>"Dokter anak tidak menghitung jadwal kejar atau z-skor manual. Sistem memberi tahu vaksin apa yang boleh diberikan hari ini."</p></div>
+</section>
+
+<section class="bab" id="bukti">
+  <h1 id="bukti-judul">Bukti Data Benar-Benar Terkirim &amp; Kepatuhan RME</h1>
+  <p class="pengantar">Klien ingin bukti, bukan janji. Bab ini dipakai di menit 31–35 dan saat tanya jawab. Login <span class="akun">admin</span>.</p>
+
+  <h2 id="bukti-satusehat">SATUSEHAT: bundle, respons, ID</h2>
+  <ol class="langkah">
+    <li><span class="no">1</span><span class="jalur">Integrasi Nasional › SATUSEHAT</span>: banner <i>"Integrasi SATUSEHAT aktif (Staging/Dev)"</i> dengan Organization ID sandbox RS demo. Tab <span class="ui">Ringkasan</span>, <span class="ui">Antrean Kirim</span>, <span class="ui">Prasyarat</span>, <span class="ui">Mapping</span>, <span class="ui">Sinkron IHS</span>, <span class="ui">Terminologi</span>.</li>
+    <li><span class="no">2</span><span class="ui">Antrean Kirim</span> → klik nama pasien → halaman kunjungan: per fase ada <span class="ui">Lihat bundle</span> (FHIR JSON yang dikirim) dan <span class="ui">Lihat respons</span> (jawaban Kemenkes: <code>201 Created</code>, <code>location</code> di <code>api-satusehat-stg.dto.kemkes.go.id</code>). Tabel <b>Resource di SATUSEHAT</b> berisi ID setiap resource.</li>
+    <li><span class="no">3</span><span class="jalur">Use Case Program SATUSEHAT</span>: ANC &amp; PNC, Bayi Baru Lahir (SHK, vit K1, KN), INC/Neonatus aktif; Data Kelahiran masih sandbox.</li>
+    <li><span class="no">4</span><span class="jalur">Kepatuhan SATUSEHAT</span>: lima modul wajib per unit dan alarm. Pilih filter unit <i>Poli Kebidanan &amp; Kandungan</i> agar fokus.</li>
+  </ol>
+  <figure class="kecil"><img src="_img-pdf/ss-resource-84.jpg" alt=""><figcaption>ID resource yang diterima SATUSEHAT untuk kunjungan ANC.</figcaption></figure>
+  <div class="catatan tips"><b>Fakta yang boleh disampaikan</b>Integrasi ke <b>sandbox resmi Kemenkes</b> dengan Organization sandbox RS demo; lebih dari 270 resource FHIR sudah diterima; IHS pasien, dokter, dan lokasi; KFA (obat &amp; vaksin) dan LOINC sudah dipetakan. Selama uji, sandbox Kemenkes menemukan beberapa kesalahan format yang lalu diperbaiki: "Diuji langsung ke Kemenkes, bukan hanya simulasi."</div>
+  <div class="catatan penting"><b>Angka ringkasan berisi data uji lain</b>Tab Ringkasan dan Kepatuhan juga menghitung pasien uji lama (mis. unit Hemodialisis 0%). Jangan buka tanpa filter; atau katakan: "Halaman ini justru jujur menunjukkan kunjungan yang belum lengkap beserta alasannya."</div>
+
+  <h2 id="bukti-bpjs">BPJS: log per panggilan, TaskID, E-Klaim</h2>
+  <ol class="langkah">
+    <li><span class="no">1</span><span class="jalur">Konsol Super Admin</span> tab <span class="ui">Integrasi &amp; Kredensial</span>: kartu VClaim 2.0, Antrean RS, Aplicares, Apotek Online, SATUSEHAT, E-Klaim — <i>Aktif · DEV · Uji OK</i>.</li>
+    <li><span class="no">2</span>Tab <span class="ui">Log Integrasi</span>: setiap panggilan (waktu, endpoint, kode, durasi). Klik baris untuk melihat request &amp; response. No. kartu dan NIK disamarkan.</li>
+    <li><span class="no">3</span><span class="jalur">Bridging BPJS › Antrean Online</span> tab <span class="ui">Status TaskID</span>: kode booking dan T3–T7 per kunjungan; gagal dicoba ulang tiap 2 menit.</li>
+  </ol>
+  <div class="kolom2">
+    <figure><img src="_img-pdf/bukti-log.jpg" alt=""><figcaption>Log Integrasi: VClaim, E-Klaim, SATUSEHAT per panggilan.</figcaption></figure>
+    <figure class="kecil"><img src="_img-pdf/log-grouper.jpg" alt=""><figcaption>Detail log grouper E-Klaim.</figcaption></figure>
+  </div>
+  <div class="catatan penting"><b>Katakan terus terang</b>"Di demo, VClaim, Antrean RS, Aplicares, Apotek Online, dan E-Klaim memakai <b>simulator</b> yang meniru API resmi, termasuk tanda tangan HMAC, enkripsi AES-256 + LZ-string, dan validasi payload. Kredensial BPJS hanya diterbitkan untuk RS. Di RS Anda cukup isi Consumer ID, Secret, dan User Key resmi di Konsol Sistem, lalu klik uji koneksi."</div>
+
+  <h2 id="bukti-rme">Kepatuhan RME (PMK 24/2022)</h2>
+  <table class="rapat">
+    <thead><tr><th>Ketentuan</th><th>Di SIMRS DMP</th><th>Menu</th></tr></thead>
+    <tbody>
+      <tr><td>Hak akses per peran</td><td>Peran &amp; izin; halaman tanpa izin menampilkan "Anda tidak memiliki akses" (mis. dr. Rina tidak bisa buka laporan Robson)</td><td><span class="jalur">Pengguna &amp; Akses</span></td></tr>
+      <tr><td>Jejak audit tak bisa diubah</td><td>Setiap aksi tercatat; rantai hash: <i>"Rantai audit utuh — 2.919 catatan diverifikasi"</i></td><td><span class="jalur">Jejak Audit</span>; <span class="jalur">Keamanan &amp; Audit › Integritas audit</span></td></tr>
+      <tr><td>Log akses rekam medis</td><td>Siapa membaca/menulis RM pasien mana, kapan, dari IP mana; akses darurat ditinjau</td><td><span class="jalur">Keamanan &amp; Audit › Log akses RM</span></td></tr>
+      <tr><td>Tanda tangan elektronik</td><td>TTE tersertifikasi (PSrE) untuk resume, ringkasan pulang, surat; dokumen cetak ber-QR dicek keasliannya ("Dokumen asli ✔")</td><td><span class="jalur">Tanda Tangan Elektronik</span>; <code>/verifikasi/&lt;token&gt;</code></td></tr>
+      <tr><td>Retensi 25 tahun</td><td>RME aktif 5 th + inaktif 20 th sejak kunjungan terakhir; usulan &amp; berita acara pemusnahan</td><td><span class="jalur">Retensi &amp; Pemusnahan RM</span></td></tr>
+      <tr><td>Pembukaan isi RM</td><td>Permintaan salinan/akses RM dengan tenggat layanan</td><td><span class="jalur">Permintaan Data &amp; Salinan RM</span></td></tr>
+      <tr><td>Kelangsungan layanan</td><td>Formulir kertas, log gangguan, snapshot luring, input susulan; backup terenkripsi harian</td><td><span class="jalur">Mode Downtime</span>; <span class="jalur">Keamanan &amp; Audit › Backup</span></td></tr>
+      <tr><td>Integrasi SATUSEHAT</td><td>Otomatis saat daftar/pulang, kirim ulang, kepatuhan per modul</td><td><span class="jalur">SATUSEHAT</span>, <span class="jalur">Kepatuhan SATUSEHAT</span></td></tr>
+    </tbody>
+  </table>
+  <div class="catatan info-biasa"><b>Di server demo</b>Tab Backup menulis <i>"Belum ada backup tercatat"</i> dan TTE belum punya penanda tangan terdaftar (resume Ghina tampil "Akun DPJP belum terdaftar sebagai penanda tangan TTE"). Keduanya diaktifkan saat implementasi: jadwal backup di server RS dan akun PSrE dokter. Jangan membuka tab itu sebagai bukti.</div>
+</section>
+
+<section class="bab" id="penutup">
+  <h1 id="penutup-judul">Penutup &amp; Jawaban Keberatan</h1>
+  <div class="kutipan">"Satu sistem untuk ibu dan anak: RME lengkap sesuai standar, telemedisin yang menyatu dengan RME, dan SATUSEHAT serta BPJS yang bisa Anda periksa sendiri buktinya — bundle, respons, dan log per panggilan."</div>
+
+  <h2 id="penutup-keberatan">Jawaban siap pakai</h2>
+  <table class="rapat">
+    <thead><tr><th>Pertanyaan klien</th><th>Jawaban</th></tr></thead>
+    <tbody>
+      <tr><td>"Apakah BPJS sudah bridging?"</td><td>Sudah dibangun sesuai spesifikasi resmi (VClaim 2.0, Antrean RS/TaskID, Aplicares, Apotek Online, E-Klaim). Di demo memakai simulator yang meniru tanda tangan, enkripsi, dan validasi BPJS. Di RS Anda cukup isi Consumer ID/Secret/User Key resmi milik RS, lalu uji koneksi di Konsol Sistem.</td></tr>
+      <tr><td>"Sudah terhubung SATUSEHAT?"</td><td>Sudah diuji langsung ke sandbox resmi Kemenkes (lebih dari 270 resource diterima; bundle &amp; respons bisa dilihat). Untuk produksi RS memakai Organization ID dan kredensial SATUSEHAT milik RS sendiri.</td></tr>
+      <tr><td>"ICD-10 lengkap?"</td><td>Pencarian ICD-10/ICD-9-CM dipakai di diagnosis, SEP, dan koding. RS mengimpor berkas ICD-10 berlisensi miliknya lewat menu <span class="jalur">Impor Data</span> (templat ICD).</td></tr>
+      <tr><td>"Telemedisin ditanggung JKN?"</td><td>Tidak. Form jadwal sendiri menulis "JKN tidak menjamin telekonsultasi RS", jadi telekonsultasi memakai cara bayar Umum/asuransi. Persetujuan telemedis pasien wajib sebelum ruang dibuka.</td></tr>
+      <tr><td>"Pasien difoto di loket BPJS?"</td><td>Itu FRISTA/sidik jari milik BPJS. SIMRS membaca status validasinya saat SEP, dengan gerbang Nonaktif/Peringatan/Blokir dan laporan kepatuhan per loket.</td></tr>
+      <tr><td>"Bayi tanpa NIK ke SATUSEHAT?"</td><td>Didaftarkan lewat NIK ibu dan urutan kelahiran (kembar didukung).</td></tr>
+      <tr><td>"Kalau server mati?"</td><td>Mode Downtime: formulir kertas siap cetak, log gangguan, snapshot luring terenkripsi, input susulan; backup terenkripsi harian.</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="penutup-contekan">Lampiran A — Lembar contekan urutan klik</h2>
+  <table class="rapat">
+    <thead><tr><th>#</th><th>Akun</th><th>Urutan klik</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>daftar.yusuf</td><td>Pendaftaran Kunjungan › Pasien Baru › NIK 9204014804000002 › BPJS 0002214477001 › Cek peserta BPJS › Isi otomatis dari BPJS › Simpan &amp; Daftarkan Kunjungan › dr. Rina › BPJS Kesehatan › Cek Kepesertaan › Pilih rujukan › prioritas › Lanjut › Simpan Pendaftaran › Terbitkan SEP (O34.2)</td></tr>
+      <tr><td>2</td><td>bd.nurhayati</td><td>Rawat Jalan › Layani › Mulai Layani › KIA &amp; KB › Catat kehamilan (G2P1A0, HPHT −37 mg, KSPR no. 10) › Simpan › Catat ANC kunjungan ini › Simpan</td></tr>
+      <tr><td>3</td><td>dr.rina</td><td>CPPT › Simpan CPPT › Diagnosis O34.2 + Z34.8 › Resep: tambah darah 30 (1x1 malam), kalsium 30 (1x1) › Periksa keamanan › Kirim Resep</td></tr>
+      <tr><td>4</td><td>apt.fajar</td><td>Farmasi › resep › Semua sesuai › Simpan Telaah › Obat Siap › Siap Diserahkan › centang 2 › Serahkan Obat</td></tr>
+      <tr><td>5</td><td>dr.rina</td><td>Salsabilla: Pulangkan (Kontrol Ulang) · Ghina RI: Asesmen › Resume Medis › + › Simpan Asesmen › Pulangkan (biarkan 2 centang BPJS)</td></tr>
+      <tr><td>6</td><td>daftar.yusuf → dr.rina</td><td>Data Pasien › BY NY GHINA › Cari IHS (NIK ibu) › Daftarkan bayi / Pilih › RME bayi › Pulangkan</td></tr>
+      <tr><td>7</td><td>koder.maya (+ kasir.lina)</td><td>Klaim JKN › GHINA › Tandai siap › Grouping via E-Klaim › (kasir: Finalkan tagihan) › Finalkan klaim › Kirim via E-Klaim</td></tr>
+      <tr><td>8</td><td>dr.rina + HP</td><td>Telekonsultasi › Buka ruang · HP: Telekonsultasi › Masuk ruang video · Buka RME › Mulai Layani › CPPT › O91.2 › Cefadroxil + Paracetamol › Kirim Resep › Selesaikan sesi › Pulangkan</td></tr>
+      <tr><td>9</td><td>dr.budi</td><td>Data Pasien › ALIFA ZAHRA › Imunisasi &amp; Tumbuh Kembang</td></tr>
+      <tr><td>10</td><td>admin</td><td>SATUSEHAT › Antrean Kirim › pasien › Lihat bundle / Lihat respons · Konsol Super Admin › Log Integrasi · Keamanan &amp; Audit › Integritas audit › Periksa sekarang</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="penutup-cadangan">Lampiran B — Rencana cadangan</h2>
+  <table class="rapat">
+    <thead><tr><th>Masalah</th><th>Tindakan</th></tr></thead>
+    <tbody>
+      <tr><td>Tombol <i>Buka ruang</i> ditolak (terlalu awal)</td><td>Ruang terbuka 60 menit sebelum jadwal (atur di Pengaturan Telekonsultasi). Tukar urutan: tampilkan Anak dulu. Bila sesi sudah lewat/hari berganti: tim teknis jalankan ulang skrip penyiapan.</td></tr>
+      <tr><td>Video tidak tersambung</td><td>Periksa izin kamera/mikrofon dan jaringan HP; lanjutkan dengan <span class="ui">Buka RME</span> — inti demo adalah RME + Encounter virtual.</td></tr>
+      <tr><td>Kunjungan SATUSEHAT masih "Menunggu"</td><td>Worker berjalan tiap 2 menit; klik <span class="ui">Kirim sekarang</span> di halaman kunjungan, atau tunjukkan kunjungan ANC Ghina H-7 yang sudah terkirim semua.</td></tr>
+      <tr><td>Kandidat bayi di sandbox</td><td>Jelaskan NIK uji dipakai bersama penguji lain; klik <span class="ui">Pilih</span> kandidat pertama.</td></tr>
+      <tr><td><i>Finalkan klaim</i> ditolak</td><td>Finalkan tagihan di kasir dulu; bila audit error tanggal pulang SEP, pakai <span class="ui">Tgl. pulang SEP</span> (akun admin).</td></tr>
+      <tr><td>Data rusak di tengah demo</td><td>Tim teknis menjalankan <code>/opt/simrs/bin/siapkan-demo-rsia.sh</code> (± 3 menit, akhir: "✓ Selesai tanpa kegagalan").</td></tr>
+    </tbody>
+  </table>
+</section>
+
+</body></html>

@@ -1,0 +1,213 @@
+<section class="bab" id="bab-mengenal-simrs">
+  <h1 id="bab-mengenal-simrs-judul">Mengenal SIMRS</h1>
+  <p class="pengantar">Sebelum masuk ke cara pakai setiap menu, bab ini mengajak Anda mengenal SIMRS secara utuh: apa itu SIMRS,
+    mengapa rumah sakit membutuhkannya, bagaimana bagian-bagiannya saling terhubung, siapa saja penggunanya, dan manfaat
+    nyata yang diperoleh setiap pihak di rumah sakit Anda.</p>
+
+  <div class="kutipan">Satu pasien, satu rekam medis, satu sistem — dari pasien mengambil antrean sampai klaim dibayar dan laporan terkirim.</div>
+
+  <!-- ================================================================== -->
+  <h2 id="mengenal-apa-itu">Apa itu SIMRS</h2>
+  <p><b>SIMRS (Sistem Informasi Manajemen Rumah Sakit)</b> adalah aplikasi berbasis web yang menyatukan seluruh pelayanan klinis,
+    penunjang, administrasi, keuangan, dan manajemen rumah sakit dalam satu basis data. SIMRS dibuka cukup melalui peramban
+    (Chrome, Edge, Firefox, atau Safari) di komputer, tablet, maupun ponsel, tanpa perlu memasang program di setiap komputer.</p>
+  <p>SIMRS disusun <b>mengikuti perjalanan pasien</b>, bukan mengikuti tabel atau formulir kertas. Setiap kedatangan pasien dicatat sebagai
+    satu <i>kunjungan</i> yang statusnya bergerak dari terdaftar, menunggu, triase, dilayani, sampai selesai — selaras dengan konsep
+    <i>Encounter</i> pada standar HL7 FHIR yang dipakai platform SATUSEHAT Kementerian Kesehatan. Karena semua unit bekerja pada kunjungan
+    yang sama, data yang dicatat sekali di satu unit langsung tersedia bagi unit lain yang berhak:</p>
+  <ul>
+    <li>Pasien memiliki <b>satu Nomor Rekam Medis seumur hidup</b> (Master Pasien Index) dengan riwayat alergi yang terbawa ke semua layanan.</li>
+    <li>Order laboratorium, radiologi, dan resep dari dokter langsung masuk ke daftar kerja unit tujuan, lalu hasilnya kembali ke rekam medis.</li>
+    <li>Setiap tindakan, obat, dan pemeriksaan membentuk <b>tagihan otomatis</b>; pembayaran di kasir membentuk <b>jurnal akuntansi otomatis</b>.</li>
+    <li>Data pelayanan yang sama menjadi bahan klaim JKN, pelaporan ke Kementerian Kesehatan, indikator mutu, dan dasbor pimpinan — tanpa input ulang.</li>
+  </ul>
+
+  <!-- ================================================================== -->
+  <h2 id="mengenal-mengapa">Mengapa rumah sakit membutuhkan SIMRS</h2>
+  <p>Rumah sakit di Indonesia kini dituntut bekerja secara elektronik dan terhubung. Beberapa kewajiban yang paling berpengaruh:</p>
+  <table>
+    <thead><tr><th>Tuntutan</th><th>Dasar / acuan</th><th>Peran SIMRS</th></tr></thead>
+    <tbody>
+      <tr><td>Rekam medis elektronik (RME) yang rahasia, utuh, dan tersedia, serta terhubung ke SATUSEHAT</td><td>Permenkes 24/2022 tentang Rekam Medis</td><td>RME terstruktur, jejak audit, dan pengiriman otomatis ke SATUSEHAT (HL7 FHIR R4).</td></tr>
+      <tr><td>Penjaminan dan klaim JKN</td><td>Ketentuan BPJS Kesehatan (VClaim, Antrean RS/Mobile JKN, Aplicares); E-Klaim INA-CBG/iDRG</td><td>Bridging SEP, rujukan, antrean &amp; TaskID, serta klaim elektronik dengan audit pra-kirim.</td></tr>
+      <tr><td>Pelaporan rumah sakit dan indikator mutu</td><td>Permenkes 6/2026 tentang Rumah Sakit; SIRS revisi 6.3; Permenkes 30/2022 (INM)</td><td>Laporan RL, SIRANAP, dan 13 Indikator Mutu Nasional disusun dari data pelayanan.</td></tr>
+      <tr><td>Akreditasi rumah sakit</td><td>Standar Akreditasi RS (STARKES, KMK 1596/2024)</td><td>Sasaran keselamatan pasien, MRMIK, PPI, PMKP, MFK didukung menu dan formulir terkait.</td></tr>
+      <tr><td>Pelindungan data pribadi pasien</td><td>UU 27/2022 tentang Pelindungan Data Pribadi</td><td>Hak akses per peran, penyamaran data, log akses rekam medis, dan menu pelindungan data.</td></tr>
+    </tbody>
+  </table>
+  <p>Di luar kewajiban, SIMRS menghapus pekerjaan ganda: petugas tidak lagi menyalin data yang sama ke buku register, aplikasi BPJS,
+    aplikasi Kemenkes, dan lembar kerja keuangan secara terpisah. Rincian regulasi dan standar ada di bab
+    <a href="#bab-standar-keamanan-judul">Standar, Regulasi &amp; Keamanan</a>.</p>
+
+  <!-- ================================================================== -->
+  <h2 id="mengenal-gambaran">Gambaran besar</h2>
+  <p>Diagram berikut menunjukkan bagaimana bagian-bagian SIMRS saling terhubung: pasien masuk melalui berbagai pintu, dilayani
+    di sepanjang alur pelayanan yang berbagi satu data kunjungan, lalu data yang sama mengalir ke mitra nasional — semuanya berdiri
+    di atas fondasi keamanan dan keandalan yang sama.</p>
+  <div class="diagram">
+    <svg viewBox="0 0 760 420" xmlns="http://www.w3.org/2000/svg" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" role="img" aria-label="Gambaran besar SIMRS">
+      <defs>
+        <marker id="mengenal-panah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#0a5c63"/>
+        </marker>
+      </defs>
+      <!-- Pintu masuk pasien -->
+      <rect x="2" y="4" width="756" height="58" rx="10" fill="#e6f4f5" stroke="#b7e0e3"/>
+      <text x="16" y="26" font-size="12" font-weight="800" fill="#0a5c63">PASIEN &amp; PUBLIK</text>
+      <text x="16" y="46" font-size="12" fill="#1f2937">Portal Pasien &amp; booking · Mobile JKN · Anjungan mandiri · Layar TV antrean · WhatsApp · Telekonsultasi · Survei kepuasan</text>
+      <line x1="380" y1="64" x2="380" y2="88" stroke="#0a5c63" stroke-width="2" marker-end="url(#mengenal-panah)"/>
+      <!-- Alur pelayanan -->
+      <g font-size="12">
+        <rect x="2" y="92" width="136" height="78" rx="10" fill="#0e7c86"/>
+        <text x="70" y="118" text-anchor="middle" fill="#fff" font-weight="800">Pendaftaran</text>
+        <text x="70" y="136" text-anchor="middle" fill="#fff">antrean, pasien,</text>
+        <text x="70" y="152" text-anchor="middle" fill="#fff">SEP, penjamin</text>
+        <rect x="157" y="92" width="136" height="78" rx="10" fill="#0e7c86"/>
+        <text x="225" y="118" text-anchor="middle" fill="#fff" font-weight="800">Pelayanan klinis</text>
+        <text x="225" y="136" text-anchor="middle" fill="#fff">RME: RJ, IGD, RI,</text>
+        <text x="225" y="152" text-anchor="middle" fill="#fff">ICU, OK, eMAR</text>
+        <rect x="312" y="92" width="136" height="78" rx="10" fill="#0e7c86"/>
+        <text x="380" y="118" text-anchor="middle" fill="#fff" font-weight="800">Penunjang</text>
+        <text x="380" y="136" text-anchor="middle" fill="#fff">lab, radiologi,</text>
+        <text x="380" y="152" text-anchor="middle" fill="#fff">farmasi, gizi, CSSD</text>
+        <rect x="467" y="92" width="136" height="78" rx="10" fill="#0e7c86"/>
+        <text x="535" y="118" text-anchor="middle" fill="#fff" font-weight="800">Kasir &amp; klaim</text>
+        <text x="535" y="136" text-anchor="middle" fill="#fff">tagihan, bayar,</text>
+        <text x="535" y="152" text-anchor="middle" fill="#fff">koding, E-Klaim</text>
+        <rect x="622" y="92" width="136" height="78" rx="10" fill="#0a5c63"/>
+        <text x="690" y="118" text-anchor="middle" fill="#fff" font-weight="800">Manajemen</text>
+        <text x="690" y="136" text-anchor="middle" fill="#fff">akuntansi, SDM,</text>
+        <text x="690" y="152" text-anchor="middle" fill="#fff">logistik, mutu</text>
+      </g>
+      <g stroke="#0a5c63" stroke-width="2">
+        <line x1="139" y1="131" x2="154" y2="131" marker-end="url(#mengenal-panah)"/>
+        <line x1="294" y1="131" x2="309" y2="131" marker-end="url(#mengenal-panah)"/>
+        <line x1="449" y1="131" x2="464" y2="131" marker-end="url(#mengenal-panah)"/>
+        <line x1="604" y1="131" x2="619" y2="131" marker-end="url(#mengenal-panah)"/>
+      </g>
+      <!-- Data terpadu -->
+      <rect x="2" y="184" width="756" height="44" rx="10" fill="#fff" stroke="#0e7c86" stroke-width="2" stroke-dasharray="6 4"/>
+      <text x="380" y="211" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0a5c63">SATU DATA KUNJUNGAN · satu No. RM seumur hidup · tagihan &amp; jurnal terbentuk otomatis</text>
+      <line x1="380" y1="230" x2="380" y2="254" stroke="#0a5c63" stroke-width="2" marker-start="url(#mengenal-panah)" marker-end="url(#mengenal-panah)"/>
+      <!-- Integrasi nasional -->
+      <rect x="2" y="258" width="756" height="94" rx="10" fill="#fff1f2" stroke="#fecdd3"/>
+      <text x="16" y="280" font-size="12" font-weight="800" fill="#e11d48">INTEGRASI NASIONAL &amp; MITRA</text>
+      <g font-size="11.5" fill="#1f2937">
+        <rect x="16" y="290" width="170" height="24" rx="12" fill="#fff" stroke="#fda4af"/><text x="101" y="306" text-anchor="middle">BPJS Kesehatan</text>
+        <rect x="200" y="290" width="170" height="24" rx="12" fill="#fff" stroke="#fda4af"/><text x="285" y="306" text-anchor="middle">SATUSEHAT Kemenkes</text>
+        <rect x="384" y="290" width="170" height="24" rx="12" fill="#fff" stroke="#fda4af"/><text x="469" y="306" text-anchor="middle">E-Klaim INA-CBG / iDRG</text>
+        <rect x="568" y="290" width="176" height="24" rx="12" fill="#fff" stroke="#fda4af"/><text x="656" y="306" text-anchor="middle">SIRANAP &amp; SIRS (RL)</text>
+        <rect x="16" y="320" width="170" height="24" rx="12" fill="#fff" stroke="#fda4af"/><text x="101" y="336" text-anchor="middle">Dukcapil · TTE · e-Meterai</text>
+        <rect x="200" y="320" width="170" height="24" rx="12" fill="#fff" stroke="#fda4af"/><text x="285" y="336" text-anchor="middle">Bank, QRIS &amp; EDC</text>
+        <rect x="384" y="320" width="170" height="24" rx="12" fill="#fff" stroke="#fda4af"/><text x="469" y="336" text-anchor="middle">LIS, PACS &amp; alat medis</text>
+        <rect x="568" y="320" width="176" height="24" rx="12" fill="#fff" stroke="#fda4af"/><text x="656" y="336" text-anchor="middle">Asuransi/TPA &amp; grup RS</text>
+      </g>
+      <!-- Fondasi -->
+      <rect x="2" y="364" width="756" height="50" rx="10" fill="#0a5c63"/>
+      <text x="380" y="385" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">FONDASI</text>
+      <text x="380" y="403" text-anchor="middle" font-size="11.5" fill="#fff">hak akses per peran · verifikasi 2 langkah · jejak audit berantai · cadangan terenkripsi · mode downtime</text>
+    </svg>
+  </div>
+  <p>Setiap kotak alur pelayanan dijabarkan sebagai kelompok menu di sidebar. Peta lengkap seluruh menu ada di bab
+    <a href="#bab-peta-fitur-judul">Peta Fitur Lengkap</a>, dan seluruh sambungan ke sistem luar dijelaskan di bab
+    <a href="#bab-integrasi-judul">Integrasi &amp; Interoperabilitas</a>.</p>
+
+  <!-- ================================================================== -->
+  <h2 id="mengenal-angka">SIMRS dalam angka</h2>
+  <div class="angka-grid">
+    <div class="angka"><b>214</b><span>menu</span></div>
+    <div class="angka"><b>17</b><span>kelompok modul</span></div>
+    <div class="angka"><b>31</b><span>peran pengguna bawaan</span></div>
+    <div class="angka"><b>42</b><span>konektor integrasi</span></div>
+  </div>
+  <table>
+    <thead><tr><th>Angka</th><th>Artinya</th></tr></thead>
+    <tbody>
+      <tr><td><b>214 menu</b></td><td>Seluruh halaman kerja di sidebar — dari pendaftaran, pelayanan, penunjang, klaim, keuangan, logistik, SDM, mutu, hingga pengaturan sistem.</td></tr>
+      <tr><td><b>17 kelompok modul</b></td><td>Utama, Pendaftaran, Pelayanan, Penunjang, Bridging BPJS, Rekam Medis &amp; Klaim, Integrasi Nasional, Keuangan &amp; Dokumen, Penjamin &amp; Jaminan, Akuntansi &amp; Keuangan, Logistik &amp; Aset, SDM &amp; Kepegawaian, Pendidikan &amp; Penelitian, Mutu &amp; Keselamatan, Pengaturan RS, Grup RS, dan Sistem.</td></tr>
+      <tr><td><b>31 peran bawaan</b></td><td>Setiap peran hanya melihat menu yang sesuai tugasnya. Peran dapat disesuaikan dan ditambah oleh rumah sakit.</td></tr>
+      <tr><td><b>42 konektor integrasi</b></td><td>Kartu integrasi di <span class="jalur">Konsol Super Admin › Integrasi &amp; Kredensial</span>: BPJS, SATUSEHAT, E-Klaim, SIRANAP, pelaporan program, Dukcapil, TTE, e-Meterai, pembayaran, alat medis, notifikasi, TPA asuransi, dan lain-lain. Di luar itu tersedia API FHIR, federasi grup RS, dan ekspor berkas untuk aplikasi pemerintah yang tidak menyediakan API.</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ================================================================== -->
+  <h2 id="mengenal-pengguna">Siapa penggunanya</h2>
+  <p>SIMRS dipakai hampir semua petugas rumah sakit. Ke-31 peran bawaan dapat dikelompokkan sebagai berikut:</p>
+  <div class="kartu-grid tiga">
+    <div class="kartu"><span class="ikon">K</span><h4>Pelayanan klinis</h4>
+      <ul><li>Dokter</li><li>Perawat / Bidan</li><li>Kepala Instalasi / Ruangan</li><li>Manajer Pelayanan Pasien (MPP)</li><li>Fisioterapis / Terapis Rehab Medik</li></ul></div>
+    <div class="kartu"><span class="ikon">P</span><h4>Penunjang &amp; layanan</h4>
+      <ul><li>Petugas Laboratorium, Petugas Radiologi</li><li>Apoteker / TTK, Kepala Instalasi Farmasi</li><li>Nutrisionis / Gizi</li><li>Petugas CSSD, Ambulans, Pemulasaraan Jenazah</li><li>Petugas Kebersihan Ruang Rawat</li></ul></div>
+    <div class="kartu"><span class="ikon">A</span><h4>Administrasi &amp; keuangan</h4>
+      <ul><li>Petugas Pendaftaran, Kasir</li><li>Rekam Medis, Koder &amp; Klaim JKN</li><li>Staf Keuangan &amp; Akuntansi</li><li>Staf Logistik &amp; Pengadaan</li><li>Staf SDM &amp; Kepegawaian</li></ul></div>
+    <div class="kartu kuning"><span class="ikon">M</span><h4>Komite &amp; manajemen</h4>
+      <ul><li>Manajemen / direksi</li><li>Komite Mutu &amp; PPI, Komite Medik</li><li>Tim PPRA, Tim Pencegahan Kecurangan JKN</li><li>Petugas K3RS &amp; Kesehatan Lingkungan</li></ul></div>
+    <div class="kartu biru"><span class="ikon">D</span><h4>Pendidikan &amp; penelitian</h4>
+      <ul><li>Peserta Didik (pendidikan klinik)</li><li>Peneliti</li></ul></div>
+    <div class="kartu merah"><span class="ikon">S</span><h4>Administrator</h4>
+      <ul><li>Admin RS — master data, pengguna, formulir, dokumen</li><li>Super Admin — konsol sistem, integrasi, keamanan</li></ul></div>
+  </div>
+  <p>Hak akses berjenjang: Super Admin (level 100) di atas Admin RS (80), kepala instalasi/manajemen (60), dan staf (40). Seorang administrator
+    tidak dapat mengelola akun yang setara atau lebih tinggi, dan tidak dapat memberi izin yang tidak ia miliki. Selain petugas, <b>pasien
+    dan masyarakat</b> memakai layanan tanpa akun petugas: Portal Pasien, anjungan antrean &amp; SEP mandiri, layar TV, survei kepuasan, dan
+    verifikasi keaslian dokumen. Daftar menu per peran ada di bab <a href="#bab-peran-judul">Peran Pengguna &amp; Akun</a>.</p>
+
+  <!-- ================================================================== -->
+  <h2 id="mengenal-manfaat">Manfaat bagi setiap pemangku kepentingan</h2>
+  <p>SIMRS memberi manfaat yang berbeda bagi setiap pihak, tetapi bersumber dari data yang sama:</p>
+  <div class="kartu-grid">
+    <div class="kartu kuning"><span class="ikon">DR</span><h4>Direksi &amp; manajemen</h4>
+      <ul>
+        <li><a href="#m-direksi">Dashboard Direksi</a>: BOR, ALOS, TOI, BTO (rumus RL 3.1), pendapatan, klaim &amp; case-mix, umur piutang, dan kepatuhan regulasi.</li>
+        <li>Laporan keuangan SAK EP dan laporan SAP BLU/BLUD tersusun dari jurnal otomatis.</li>
+        <li><a href="#m-akuntansi-unit-cost">Unit cost</a> dan <a href="#m-akuntansi-costing">biaya per pasien</a> sebagai dasar penetapan tarif dan evaluasi margin per kasus.</li>
+        <li>Untuk grup RS: KPI agregat seluruh rumah sakit di <a href="#m-grup-rs">Dashboard Grup RS</a>.</li>
+      </ul></div>
+    <div class="kartu"><span class="ikon">Dr</span><h4>Dokter</h4>
+      <ul>
+        <li>Ruang Kerja RME satu layar: TTV, asesmen, CPPT, diagnosis ICD-10, tindakan, order penunjang, dan resep.</li>
+        <li>Peringatan alergi, interaksi, duplikasi, dan dosis maksimum saat menulis resep (<a href="#m-cdss">CDSS</a>).</li>
+        <li><a href="#m-dokumentasi-cepat">Templat CPPT &amp; resep favorit</a> mempercepat dokumentasi.</li>
+        <li>Verifikasi CPPT dan instruksi lisan (TBaK) dari satu daftar.</li>
+      </ul></div>
+    <div class="kartu"><span class="ikon">Pr</span><h4>Perawat / bidan</h4>
+      <ul>
+        <li><a href="#m-emar">eMAR</a> dengan verifikasi 6 benar dan pindai gelang pasien.</li>
+        <li>Skor NEWS2 dihitung otomatis dari TTV; skor tinggi dapat memicu <a href="#m-rrt">RRT</a>.</li>
+        <li><a href="#m-serah-terima">Serah terima SBAR</a>, <a href="#m-rawat-inap-manajemen-bed">manajemen bed</a>, dan nurse call realtime.</li>
+      </ul></div>
+    <div class="kartu"><span class="ikon">Fa</span><h4>Farmasi &amp; penunjang</h4>
+      <ul>
+        <li>Resep elektronik langsung ke depo: telaah, penyiapan FEFO, penyerahan, dan etiket.</li>
+        <li>Formularium, obat high-alert &amp; LASA, PPRA, MESO, dan UDD dalam satu modul.</li>
+        <li>Laboratorium dengan penanda nilai kritis; radiologi dengan PACS/DICOM; gateway HL7 untuk alat.</li>
+      </ul></div>
+    <div class="kartu biru"><span class="ikon">Rp</span><h4>Keuangan &amp; klaim</h4>
+      <ul>
+        <li>Tagihan terbentuk otomatis dari layanan; diskon dan pembatalan wajib beralasan.</li>
+        <li><a href="#m-klaim">Audit pra-kirim</a> klaim JKN sebelum final, lalu grouping lewat E-Klaim.</li>
+        <li>Pembayaran QRIS/VA tercatat otomatis dengan kuitansi dan jurnal.</li>
+        <li>Piutang, utang, pajak (e-Bupot Coretax), aset, dan anggaran terhubung ke jurnal.</li>
+      </ul></div>
+    <div class="kartu merah"><span class="ikon">Mu</span><h4>Mutu &amp; keselamatan</h4>
+      <ul>
+        <li><a href="#m-mutu">13 Indikator Mutu Nasional</a> dengan hitung otomatis dari data pelayanan bila datanya tersedia.</li>
+        <li><a href="#m-lapor-insiden">Lapor insiden</a> oleh semua petugas, investigasi, dan manajemen risiko.</li>
+        <li>Luaran klinis, audit klinis, PPI, kepuasan &amp; pengaduan, serta MFK untuk akreditasi.</li>
+      </ul></div>
+    <div class="kartu"><span class="ikon">Ps</span><h4>Pasien &amp; keluarga</h4>
+      <ul>
+        <li>Portal Pasien: booking poli, antrean, hasil pemeriksaan, riwayat berobat, tagihan, surat, dan resep ulang.</li>
+        <li>Anjungan mandiri, layar TV antrean, pengingat WhatsApp, dan telekonsultasi.</li>
+        <li>Dokumen ber-QR yang dapat diverifikasi keasliannya; data pribadi dilindungi.</li>
+      </ul></div>
+    <div class="kartu biru"><span class="ikon">TI</span><h4>Tim IT rumah sakit</h4>
+      <ul>
+        <li>Identitas, tampilan, menu, dan format dokumen diatur dari layar — tanpa mengubah kode.</li>
+        <li>Kredensial integrasi tersimpan terenkripsi; log integrasi dan kesehatan sistem di satu konsol.</li>
+        <li>Cadangan terenkripsi, mode downtime, dan impor massal untuk migrasi data.</li>
+      </ul></div>
+  </div>
+  <div class="catatan tips"><b>Lanjutkan membaca</b>Bab <a href="#bab-keunggulan-judul">Keunggulan &amp; Fitur Unggulan</a> menyorot fitur-fitur yang paling
+    membedakan SIMRS ini, lengkap dengan contoh tampilannya.</div>
+</section>

@@ -1,0 +1,48 @@
+<section class="bab" id="t1">
+  <h1 id="t1-judul">Pendaftaran Ibu Hamil &amp; BPJS (live)</h1>
+  <p class="pengantar">Ny. Salsabilla datang pertama kali dengan rujukan FKTP. Petugas cukup mengetik NIK dan nomor BPJS; data peserta,
+    rujukan, dan SEP diambil dari BPJS tanpa mengetik ulang.</p>
+  <dl class="info">
+    <dt>Login</dt><dd><span class="akun">daftar.yusuf</span></dd>
+    <dt>Menu</dt><dd><span class="jalur">Pendaftaran › Pendaftaran Kunjungan</span>; <span class="jalur">Bridging BPJS › Kepatuhan Biometrik SEP</span></dd>
+    <dt>Waktu</dt><dd>± 5 menit</dd>
+    <dt>Data</dt><dd>NIK <code>9204014804000002</code> · No. BPJS <code>0002214477001</code></dd>
+  </dl>
+
+  <h2 id="t1-langkah">Langkah demo</h2>
+  <ol class="langkah">
+    <li><span class="no">1</span>Klik <span class="ui">Pasien Baru</span>. Ketik NIK: sistem langsung membaca <i>lahir 08/04/2000 · perempuan</i>.</li>
+    <li><span class="no">2</span>Ketik No. kartu BPJS → <span class="ui">Cek peserta BPJS</span>: AKTIF, PPU, Kelas II, faskes "Klinik Pratama Bunda Sehat". Klik <span class="ui">Isi otomatis dari BPJS</span> (nama, jenis kelamin, tanggal lahir, No. HP terisi).</li>
+    <li><span class="no">3</span>Lengkapi tempat lahir/alamat bila mau, lalu <span class="ui">Simpan &amp; Daftarkan Kunjungan</span>. No. RM terbit otomatis.</li>
+    <li><span class="no">4</span>Langkah Kunjungan: klik kartu <b>dr. Rina Wijaya, Sp.OG</b> (Poli Kebidanan &amp; Kandungan). Penjamin <span class="ui">BPJS Kesehatan</span> → No. kartu terisi.</li>
+    <li><span class="no">5</span><span class="ui">Cek Kepesertaan BPJS</span> → <span class="ui">Pilih rujukan</span> → pilih <code>1013U0011001P000001</code> (O34.2). Isi keluhan, centang <span class="ui">Pasien prioritas (lansia / disabilitas / ibu hamil)</span>.</li>
+    <li><span class="no">6</span><span class="ui">Lanjut</span> → periksa ringkasan → <span class="ui">Simpan Pendaftaran</span>. Tampil No. registrasi <code>RJ-…</code> dan antrean poli (mis. <b>E-002</b>).</li>
+    <li><span class="no">7</span>Klik <span class="ui">Terbitkan SEP</span>. Form terisi dari kunjungan dan rujukan. Di <span class="ui">Diagnosis awal (ICD-10)</span> ketik <code>O34.2</code>, pilih, lalu <span class="ui">Terbitkan SEP</span>.</li>
+  </ol>
+  <div class="kolom2">
+    <figure><img src="img/daftar-cek-bpjs.png" alt=""><figcaption>Cek peserta BPJS dari form pasien baru; data siap diisi otomatis.</figcaption></figure>
+    <figure><img src="img/daftar-hasil.png" alt=""><figcaption>Pendaftaran berhasil; SEP diterbitkan dari layar yang sama.</figcaption></figure>
+  </div>
+  <div class="catatan info-biasa"><b>Yang mungkin muncul</b>NIK sandbox berkode wilayah 9104 memunculkan peringatan <i>"Kode kabupaten/kota pada NIK (9104) tidak ada di data wilayah Kemendagri terbaru"</i>. Katakan: "Sistem memeriksa NIK terhadap data wilayah resmi; NIK uji ini memang fiktif." Bila demo malam hari, kartu dokter bertuliskan <i>jam praktik sudah lewat</i>, tetapi tetap bisa dipilih.</div>
+
+  <h2 id="t1-biometrik">Foto/sidik jari di loket = validasi biometrik BPJS</h2>
+  <p>Klien mungkin melihat pasien RJ difoto di loket sebelum SEP. Itu <b>FRISTA</b> (pengenalan wajah) atau sidik jari: aplikasi milik BPJS.
+    SIMRS tidak menggantikannya, tetapi <b>membaca statusnya</b> dan menjaga kepatuhan. Alurnya: loket (FRISTA/sidik jari) → SEP dicetak + bukti pendaftaran → bidan/perawat (TTV) → dokter.</p>
+  <ol class="langkah">
+    <li><span class="no">1</span>Di form <span class="ui">Terbitkan SEP</span> tampil kotak <b>Validasi biometrik</b> (dibaca dari VClaim), mis. <i>"Peserta belum melakukan validasi Finger Print … arahkan pasien ke FRISTA / sidik jari"</i>.</li>
+    <li><span class="no">2</span>Buka <span class="jalur">Bridging BPJS › Kepatuhan Biometrik SEP</span>. Tunjukkan <span class="ui">Atur gerbang</span>: mode <b>Nonaktif / Peringatan / Blokir</b>, wajib untuk RI/RJ, umur minimum, pengecualian beralasan.</li>
+    <li><span class="no">3</span>Kartu <b>Cek gerbang biometrik peserta</b>: isi No. kartu, jenis <i>Rawat inap</i> → <span class="ui">Cek</span>. Tabel per hari &amp; per loket menunjukkan kepatuhan setiap petugas.</li>
+    <li><span class="no">4</span>Bonus: di <span class="jalur">Data Pasien</span>, foto pasien tersimpan di profil (klik avatar). Verifikasi wajah ke Dukcapil tersedia opsional bila RS punya akses Dukcapil.</li>
+  </ol>
+  <div class="kolom2">
+    <figure><img src="img/sep-biometrik.png" alt=""><figcaption>Form SEP terisi otomatis + status biometrik peserta.</figcaption></figure>
+    <figure><img src="img/bio-cek.png" alt=""><figcaption>Cek gerbang: peserta sudah validasi → "Tervalidasi".</figcaption></figure>
+  </div>
+  <div class="catatan info-biasa"><b>Status biometrik di simulator</b>Bawaan simulator: peserta <i>belum</i> validasi. Untuk menampilkan status <i>Tervalidasi</i>, tim teknis menjalankan
+    <code>curl -s -X POST 127.0.0.1:4990/__atur -H 'content-type: application/json' -d '{"biometrik":{"0002214477001":"1"}}'</code> di server demo. Kembali bersih setelah skrip penyiapan dijalankan ulang.</div>
+
+  <div class="kalimat"><b>Kalimat kunci</b>
+    <p>"Petugas tidak membuka aplikasi BPJS terpisah. Cek peserta, rujukan, dan SEP dari satu layar; datanya terisi sendiri."</p>
+    <p>"FRISTA tetap dipakai di loket. Bedanya, SIMRS tahu apakah pasien sudah validasi, dan RS bisa memilih: cukup diingatkan atau diblokir."</p></div>
+  <div class="bukti"><b>Bukti terkirim</b><span class="jalur">Konsol Super Admin › Log Integrasi</span>: baris <code>GET /Peserta/…</code>, <code>/Rujukan/…</code>, <code>/SEP/FingerPrint/…</code>, <code>POST /SEP/2.0/insert</code> beserta request/response. <span class="jalur">Antrean Online › Status TaskID</span>: kunjungan Salsabilla dengan kode booking dan T3–T7.</div>
+</section>

@@ -1,0 +1,83 @@
+<section class="bab" id="t8">
+  <h1 id="t8-judul">Tahap 8 — Kasir: tagihan sudah jadi sendiri</h1>
+  <p class="pengantar">Pak Tigor menuju kasir. Petugas tidak perlu mengumpulkan nota dari poli, laboratorium, dan apotek: semua biaya sudah
+    masuk ke satu tagihan sejak ia didaftarkan. Karena Pak Tigor peserta JKN, layanan yang dijamin tidak dibayar di loket; tagihannya tetap
+    dicatat lengkap sebagai dasar klaim ke BPJS.</p>
+  <dl class="info">
+    <dt>Login sebagai</dt><dd>Kasir <span class="akun">kasir.lina</span></dd>
+    <dt>Menu</dt><dd><span class="jalur">Keuangan &amp; Dokumen › Kasir</span></dd>
+    <dt>Waktu demo</dt><dd>± 4 menit</dd>
+    <dt>Paling menarik untuk</dt><dd>Keuangan, Direksi</dd>
+  </dl>
+
+  <h2 id="t8-langkah">Langkah demo</h2>
+  <ol class="langkah">
+    <li><span class="no">1</span>Klik menu <span class="ui">Kasir</span>. Tunjukkan tiga tab: <span class="ui">Siap dibayar</span>, <span class="ui">Masih terbuka</span>,
+      dan <span class="ui">Lunas</span>, serta tombol <span class="ui">Deposit</span> dan <span class="ui">Rekap / Tutup Shift</span>.</li>
+    <li><span class="no">2</span>Buka tab <span class="ui">Masih terbuka</span>, ketik nama atau No. RM pasien di kotak cari (tekan <kbd>/</kbd> untuk langsung ke kotak cari),
+      lalu klik barisnya.</li>
+  </ol>
+  <figure><img src="img/keuangan/kasir-01-menu.jpg" alt=""><figcaption>Halaman Kasir: (1) menu Kasir, (2) tab status tagihan, (3) kotak pencarian, (4) Deposit, (5) Rekap / Tutup Shift.</figcaption></figure>
+  <ol class="langkah">
+    <li><span class="no">3</span>Panel tagihan terbuka. Tunjukkan rincian per kelompok: Administrasi, Tindakan &amp; Konsultasi, Laboratorium, Obat.
+      Bacakan pesan biru <i>"Tagihan masih terbuka — item bertambah otomatis dari pelayanan"</i>.</li>
+    <li><span class="no">4</span>Untuk pasien JKN, kotak <b>Penyesuaian</b> memuat kolom <b>Ditanggung BPJS</b> (mis. tarif INA-CBG) dengan tautan <i>Tanggung penuh</i>.</li>
+    <li><span class="no">5</span>Klik <span class="ui">Finalkan</span>, baca pesan konfirmasi, lalu <span class="ui">Ya, lanjutkan</span>. Item terkunci dan status menjadi <b>Belum lunas</b>.
+      Bila sisa Rp 0 karena seluruh biaya ditanggung, klik <span class="ui">Lunaskan (ditanggung)</span> untuk menutup tagihan tanpa uang masuk dari pasien.</li>
+  </ol>
+  <figure><img src="img/keuangan/kasir-11-final.jpg" alt=""><figcaption>Tagihan FINAL siap dibayar: tombol Buka kembali, Bayar online / QRIS, dan Bayar.</figcaption></figure>
+
+  <h3>Variasi pasien umum: bayar QRIS, tunai, atau debit</h3>
+  <ol class="langkah">
+    <li><span class="no">6</span>Klik <span class="ui">Bayar Rp …</span>. Dialog <b>Terima Pembayaran</b> terbuka dengan nominal sebesar sisa tagihan.</li>
+    <li><span class="no">7</span><b>QRIS / Debit / Kredit / Transfer</b>: pilih metode, isi <b>No. referensi / approval</b> (ID transaksi QRIS atau nomor approval EDC).
+      Tombol simpan tetap nonaktif selama nomor referensi kosong.</li>
+    <li><span class="no">8</span><b>Tunai</b>: isi <b>Uang diterima</b> atau klik tombol cepat <span class="ui">Uang pas</span>; kembalian dihitung otomatis.</li>
+    <li><span class="no">9</span>Klik <span class="ui">Simpan Pembayaran</span> (atau <kbd>Enter</kbd>). Muncul <i>"Pembayaran diterima — KW-…"</i> dan kuitansi terbuka untuk dicetak.</li>
+  </ol>
+  <div class="kolom2">
+    <figure><img src="img/keuangan/kasir-24-bayar-qris.jpg" alt=""><figcaption>Pelunasan dengan QRIS: (1) metode QRIS, (2) ID transaksi QRIS.</figcaption></figure>
+    <figure><img src="img/keuangan/kasir-12-bayar-tunai.jpg" alt=""><figcaption>Pembayaran tunai dengan kembalian dihitung otomatis.</figcaption></figure>
+  </div>
+  <figure class="kecil"><img src="img/keuangan/kasir-15-kuitansi.jpg" alt=""><figcaption>Kuitansi bernomor KW-… dengan nominal terbilang dan QR verifikasi.</figcaption></figure>
+  <div class="catatan info-biasa"><b>Catatan lingkungan demo</b>Tombol <span class="ui">Bayar online / QRIS</span> (QR dinamis lewat penyedia pembayaran) dan
+    kiriman nominal ke mesin EDC baru bekerja setelah Super Admin mengaktifkannya di Konsol. Di demo, tunjukkan QRIS dengan mengisi ID transaksi secara manual.</div>
+
+  <h3>Deposit &amp; estimasi biaya (sebut singkat)</h3>
+  <p>Untuk pasien umum yang akan dirawat atau dioperasi, kasir atau petugas pendaftaran dapat menyusun <b>Estimasi Biaya</b>
+    (<span class="jalur">Keuangan &amp; Dokumen › Estimasi Biaya</span>) dari tarif dan kontrak penjamin, menerbitkannya, dan mencatat persetujuan pasien.
+    Uang muka dicatat di <b>Deposit Pasien</b> dan dapat dipakai sebagai metode bayar saat pelunasan.</p>
+  <figure><img src="img/keuangan/estimasi-05-hasil.jpg" alt=""><figcaption>Hasil estimasi: perkiraan total, diskon dan tanggungan penjamin, serta perkiraan dibayar pasien (rentang min–maks).</figcaption></figure>
+
+  <h2 id="t8-katakan">Yang ditunjukkan &amp; dikatakan</h2>
+  <div class="catatan tips"><b>Kalimat kunci</b>"Kasir tidak mengetik ulang apa pun. Konsultasi, lab, dan obat sudah masuk sendiri dari unit yang melayani.
+    Harga juga tidak bisa diketik bebas; semuanya dari master tarif."</div>
+  <div class="catatan tips"><b>Kalimat kunci</b>"Untuk pasien BPJS, tagihan tetap dicatat lengkap. Inilah dasar klaim. Klaim tidak bisa difinalkan sebelum
+    tagihan difinalkan di kasir, jadi tidak ada biaya yang terlewat."</div>
+  <div class="catatan tips"><b>Kalimat kunci</b>"Setiap pembayaran langsung tercatat di jurnal akuntansi dan rekap shift. Kuitansi punya QR: siapa pun bisa
+    memindai untuk memastikan kuitansi itu asli."</div>
+
+  <h2 id="t8-keluaran">Keluaran &amp; dokumen</h2>
+  <table>
+    <thead><tr><th>Keluaran / dokumen</th><th>Isi</th><th>Cetak / digital / terkirim ke</th></tr></thead>
+    <tbody>
+      <tr><td>Rincian tagihan</td><td>Item per kelompok biaya, diskon, bagian ditanggung penjamin</td><td>Cetak / PDF (ber-QR)</td></tr>
+      <tr><td>Kuitansi <code>KW-…</code></td><td>Metode &amp; No. referensi, rincian, terbilang, tanda tangan kasir, QR verifikasi</td><td>Cetak A5 / PDF</td></tr>
+      <tr><td>Tagihan JKN final</td><td>Tarif RS dan bagian ditanggung BPJS</td><td>Digital → Klaim JKN (Tahap 12)</td></tr>
+      <tr><td>Jurnal penerimaan</td><td>Jurnal otomatis per pembayaran</td><td>Digital → Akuntansi</td></tr>
+      <tr><td>Rekap / Tutup Shift</td><td>Penerimaan per metode bayar, deposit, transaksi batal</td><td>Cetak / Excel</td></tr>
+      <tr><td>Estimasi biaya (variasi)</td><td>Perkiraan biaya &amp; persetujuan pasien</td><td>Cetak</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="t8-andalan">Fitur andalan</h2>
+  <div class="kartu-grid">
+    <div class="kartu"><h4>Tagihan terbentuk otomatis</h4><p>Dibuat saat pendaftaran dan bertambah dari setiap pelayanan. Item dari pelayanan tidak bisa
+      dihapus di kasir; harus dibatalkan di unit asalnya.</p></div>
+    <div class="kartu biru"><h4>QRIS, EDC, transfer, deposit</h4><p>Semua metode bayar dalam satu dialog. Nomor referensi wajib untuk non-tunai, dan
+      pembayaran aman dari klik ganda.</p></div>
+    <div class="kartu kuning"><h4>Diskon &amp; pembatalan terkendali</h4><p>Diskon dan pembatalan wajib beralasan, dibatasi hak akses, tercatat di jejak audit,
+      dan jurnal dibalik otomatis.</p></div>
+    <div class="kartu merah"><h4>Kuitansi ber-QR</h4><p>Kuitansi dan rincian tagihan dapat diverifikasi keasliannya dengan memindai QR, sehingga sulit dipalsukan.</p></div>
+  </div>
+</section>

@@ -1,0 +1,717 @@
+<section class="bab" id="bab-sdm">
+  <h1 id="bab-sdm-judul">SDM &amp; Kepegawaian</h1>
+  <p class="pengantar">Bab ini menjelaskan pengelolaan sumber daya manusia rumah sakit: data pegawai, kredensial STR/SIP dan kewenangan klinis,
+    evaluasi praktik dokter (OPPE), jadwal dinas, presensi, cuti/lembur/tukar dinas, diklat dan penilaian kinerja, sampai penggajian,
+    jasa pelayanan, dan data master SDM. Pemakai utamanya adalah <span class="peran">Staf SDM &amp; Kepegawaian</span>; kepala
+    ruangan/instalasi memakai menu yang sama untuk menyusun jadwal dan menyetujui pengajuan bawahannya, sedangkan Komite Medik memakai menu OPPE.</p>
+  <p>Alur besar kepegawaian: <b>Master SDM</b> (jabatan, grade, shift, hari libur, jenis cuti) → <b>Data Pegawai</b> (termasuk atasan langsung
+    dan komponen gaji) → <b>Kredensial</b> → <b>Jadwal Dinas</b> diterbitkan → <b>Presensi</b> dibandingkan dengan jadwal →
+    <b>Cuti/Lembur</b> disetujui atasan → <b>Penggajian</b> bulanan (lembur, jasa pelayanan, BPJS, PPh 21 dihitung otomatis).</p>
+
+  <!-- ================= DASHBOARD SDM ================= -->
+  <section class="menu">
+    <h2 id="m-sdm">Dashboard SDM</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Melihat ringkasan kepegawaian hari ini dalam satu layar: jumlah pegawai aktif, kehadiran, pengajuan yang menunggu persetujuan, dan STR/SIP yang perlu diperbarui.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Kepala Instalasi / Ruangan, Staf SDM &amp; Kepegawaian, Manajemen.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">SDM &amp; Kepegawaian › Dashboard SDM</span></dd>
+    </dl>
+    <figure class="lebar"><img src="img/sdm/dashboard-01-menu.jpg" alt=""><figcaption>Dashboard SDM: menu (1), kartu ringkasan (2), pintasan Data Pegawai (3) dan Jadwal Dinas (4).</figcaption></figure>
+    <h3>Membaca dashboard</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Klik menu <span class="ui">Dashboard SDM</span>.</li>
+      <li><span class="no">2</span>Baca empat kartu ringkasan: <span class="ui">Pegawai aktif</span>, <span class="ui">Hadir hari ini</span> (beserta jumlah terlambat dan cuti),
+        <span class="ui">Menunggu persetujuan</span> (cuti, lembur, tukar dinas), dan <span class="ui">STR/SIP perlu diperbarui</span> (kedaluwarsa dan ≤ 90 hari).</li>
+      <li><span class="no">3</span>Klik <span class="ui">Data Pegawai</span> atau <span class="no">4</span> <span class="ui">Jadwal Dinas</span> untuk langsung bekerja.</li>
+    </ol>
+    <p>Di bawah kartu terdapat grafik <b>Pegawai per unit</b> (12 unit terbesar) dan <b>Pegawai per status kepegawaian</b> (Tetap, Kontrak, Mitra, dsb.),
+      serta tombol pintasan berikut.</p>
+    <figure class="kecil"><img src="img/sdm/dashboard-02-pintasan.jpg" alt=""><figcaption>Pintasan: Lihat kredensial (1), Proses pengajuan (2), Rekap presensi (3).</figcaption></figure>
+    <div class="catatan tips"><b>Tips</b>Jadikan kartu <i>Menunggu persetujuan</i> dan <i>STR/SIP perlu diperbarui</i> sebagai daftar periksa harian. Angka yang tidak nol berarti ada pekerjaan yang harus ditindaklanjuti.</div>
+  </section>
+
+  <!-- ================= DATA PEGAWAI ================= -->
+  <section class="menu">
+    <h2 id="m-sdm-pegawai">Data Pegawai</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Menyimpan biodata, data kepegawaian, pajak &amp; BPJS, rekening gaji, kredensial, keluarga, pendidikan, riwayat jabatan, dan dokumen setiap pegawai. Data ini menjadi dasar jadwal, persetujuan cuti, dan penggajian.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Kepala Instalasi / Ruangan, Staf SDM &amp; Kepegawaian, Manajemen. Tombol <span class="ui">Tambah Pegawai</span>, <span class="ui">Ubah</span>, dan <span class="ui">Catat berhenti</span> hanya muncul bagi pemegang izin kelola SDM (Staf SDM, Super Admin).</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">SDM &amp; Kepegawaian › Data Pegawai</span></dd>
+      <dt>Sebelum mulai</dt><dd>Pastikan <a href="#m-sdm-master">Master SDM</a> (jabatan, grade gaji) dan master unit sudah terisi. Untuk layanan mandiri, akun pengguna pegawai sudah dibuat di menu Pengguna.</dd>
+    </dl>
+    <figure class="lebar"><img src="img/sdm/pegawai-01-menu.jpg" alt=""><figcaption>Daftar pegawai: menu (1), pencarian (2), saringan unit/status/aktif (3), ekspor Excel (4), Tambah Pegawai (5).</figcaption></figure>
+
+    <h3>Mencari &amp; menyaring pegawai</h3>
+    <ol class="langkah">
+      <li><span class="no">2</span>Ketik nama, NIP, atau NIK di kotak pencarian (tekan <kbd>/</kbd> untuk langsung ke kotak ini).</li>
+      <li><span class="no">3</span>Saring menurut <span class="ui">unit</span>, <span class="ui">status kepegawaian</span>, dan <span class="ui">Aktif/Berhenti</span>.</li>
+      <li><span class="no">4</span>Klik <span class="ui">Excel</span> untuk mengunduh daftar sesuai saringan.</li>
+      <li>Klik baris pegawai untuk membuka halaman detailnya.</li>
+    </ol>
+
+    <h3>Menambah pegawai baru</h3>
+    <ol class="langkah">
+      <li><span class="no">5</span>Klik <span class="ui">Tambah Pegawai</span>. Panel formulir terbuka di sisi kanan.</li>
+      <li>Isi bagian <b>Identitas</b>: <span class="no">1</span> NIP internal, <span class="no">2</span> NIK (sistem langsung membaca provinsi, tanggal lahir, dan jenis kelamin dari NIK),
+        <span class="no">3</span> jenis kelamin, <span class="no">4</span> nama tanpa gelar (gelar diisi di kolom terpisah), <span class="no">5</span> tanggal lahir, <span class="no">6</span> No. HP, lalu email dan alamat.</li>
+    </ol>
+    <figure class="lebar"><img src="img/sdm/pegawai-03-form-identitas.jpg" alt=""><figcaption>Bagian Identitas pada formulir Tambah Pegawai.</figcaption></figure>
+    <ol class="langkah" start="3">
+      <li>Isi bagian <b>Kepegawaian</b>: <span class="no">7</span> status (Tetap, Kontrak/PKWT, Mitra, dsb.), <span class="no">8</span> tanggal masuk, <span class="no">9</span> unit kerja,
+        <span class="no">10</span> jabatan, grade gaji, <span class="no">11</span> <b>atasan langsung</b>, data tenaga kesehatan (untuk dokter/perawat), dan <span class="no">12</span> akun pengguna.</li>
+    </ol>
+    <figure class="lebar"><img src="img/sdm/pegawai-03-form-kepegawaian.jpg" alt=""><figcaption>Bagian Kepegawaian. Atasan langsung (11) menentukan siapa yang menyetujui cuti dan lembur.</figcaption></figure>
+    <ol class="langkah" start="4">
+      <li>Isi bagian <b>Pajak, BPJS &amp; rekening gaji</b>: <span class="no">13</span> status PTKP, <span class="no">14</span> NPWP, nomor BPJS, bank, <span class="no">15</span> nomor rekening dan atas nama,
+        lalu <span class="no">16</span> atur sakelar kepesertaan BPJS Kesehatan, BPJS Ketenagakerjaan, dan Jaminan Pensiun.</li>
+      <li>Klik <span class="ui">Simpan</span>. Muncul pesan <i>"Pegawai ditambahkan"</i> dan halaman detail pegawai baru terbuka.</li>
+    </ol>
+    <figure class="lebar"><img src="img/sdm/pegawai-03-form-pajak.jpg" alt=""><figcaption>Bagian Pajak, BPJS &amp; rekening gaji.</figcaption></figure>
+    <table class="isian"><thead><tr><th>Kolom</th><th>Wajib</th><th>Format / contoh</th><th>Keterangan</th></tr></thead><tbody>
+      <tr><td>NIP internal</td><td class="wajib">Ya</td><td>3–30 karakter, mis. RS-2026-031</td><td>Huruf, angka, spasi, titik, garis miring, tanda hubung; otomatis huruf besar. Tidak boleh sama dengan pegawai lain.</td></tr>
+      <tr><td>NIK</td><td class="opsional">Tidak</td><td>16 digit, mis. 1271015203960004</td><td>Tidak boleh terdaftar untuk pegawai lain. Sistem memperingatkan bila tanggal lahir/jenis kelamin tidak sesuai NIK.</td></tr>
+      <tr><td>Jenis kelamin</td><td class="wajib">Ya</td><td>Laki-laki / Perempuan</td><td></td></tr>
+      <tr><td>Gelar depan / belakang</td><td class="opsional">Tidak</td><td>dr. / S.Kep., Ns.</td><td>Maks. 30 / 60 karakter. Nama lengkap tampil dengan gelar.</td></tr>
+      <tr><td>Nama (tanpa gelar)</td><td class="wajib">Ya</td><td>Rina Wulandari</td><td>Maks. 150 karakter.</td></tr>
+      <tr><td>Tempat &amp; tanggal lahir</td><td class="opsional">Tidak</td><td>Medan, 12/03/1996</td><td>Tanggal lahir tidak boleh di masa depan.</td></tr>
+      <tr><td>Agama, No. HP, Email, Alamat</td><td class="opsional">Tidak</td><td>0812-6543-0987; nama@rssehat.co.id</td><td>No. HP disimpan dalam format internasional (+62…).</td></tr>
+      <tr><td>Status</td><td class="wajib">Ya</td><td>Kontrak (PKWT) — bawaan</td><td>Menentukan pengelompokan di dashboard dan perhitungan gaji.</td></tr>
+      <tr><td>Tanggal masuk</td><td class="wajib">Ya</td><td>02/11/2026</td><td>Harus setelah tanggal lahir. Dipakai untuk hak cuti tahunan (setelah 12 bulan).</td></tr>
+      <tr><td>Unit kerja, Jabatan, Grade gaji</td><td class="opsional">Tidak</td><td>Pilih dari daftar</td><td>Unit menentukan baris pegawai di Jadwal Dinas. Perubahan unit/jabatan/grade/status tercatat otomatis di riwayat.</td></tr>
+      <tr><td>Atasan langsung</td><td class="opsional">Tidak</td><td>Lusiana Tanjung, S.Kep., Ns.</td><td>Penyetuju cuti, lembur, dan tukar dinas. Tidak boleh diri sendiri atau membentuk rantai melingkar.</td></tr>
+      <tr><td>Data tenaga kesehatan</td><td class="opsional">Tidak</td><td>Pilih nakes</td><td>Untuk dokter/perawat: menautkan jasa pelayanan, SIP, dan OPPE.</td></tr>
+      <tr><td>Akun pengguna</td><td class="opsional">Tidak</td><td>@ns.dewi</td><td>Wajib bila pegawai memakai Layanan Mandiri Pegawai. Satu akun hanya untuk satu pegawai.</td></tr>
+      <tr><td>Status PTKP</td><td class="opsional">Tidak</td><td>TK/0 (bawaan)</td><td>Menentukan kategori TER PPh 21.</td></tr>
+      <tr><td>NPWP</td><td class="opsional">Tidak</td><td>16 digit</td><td>Orang pribadi: NIK (PMK 112/2022).</td></tr>
+      <tr><td>No. BPJS Kesehatan / Ketenagakerjaan</td><td class="opsional">Tidak</td><td>13 digit / maks. 20 karakter</td><td></td></tr>
+      <tr><td>Bank, No. rekening, Atas nama</td><td class="opsional">Tidak</td><td>BRI, 0123-01-004455-50-1</td><td>Rekening 5–40 angka (boleh tanda hubung). Saat mengubah data, kosongkan bila rekening tidak diubah.</td></tr>
+      <tr><td>Ikut BPJS Kes / TK / JP</td><td class="opsional">Tidak</td><td>Sakelar, bawaan aktif</td><td>Menentukan potongan iuran saat proses gaji.</td></tr>
+    </tbody></table>
+
+    <h3>Mengubah data pegawai &amp; menetapkan atasan langsung</h3>
+    <ol class="langkah">
+      <li>Buka detail pegawai, klik <span class="ui">Ubah</span>.</li>
+      <li><span class="no">1</span>Pada bagian Kepegawaian pilih <span class="ui">Atasan langsung</span> (contoh: kepala ruangan untuk perawat ruangan).</li>
+      <li>Bila unit, jabatan, grade, atau status berubah, muncul kolom tambahan <span class="ui">No. SK perubahan</span> dan <span class="ui">Tanggal efektif</span> — isi agar riwayat jabatan lengkap.</li>
+      <li>Klik <span class="ui">Simpan</span>. Muncul pesan <i>"Data pegawai diperbarui"</i>.</li>
+    </ol>
+    <figure class="lebar"><img src="img/sdm/pegawai-12-ubah-atasan.jpg" alt=""><figcaption>Menetapkan atasan langsung (1) saat mengubah data pegawai.</figcaption></figure>
+    <div class="catatan penting"><b>Atasan langsung wajib diisi</b>Tanpa atasan langsung, pengajuan cuti/lembur pegawai hanya dapat diputuskan oleh pejabat dengan izin persetujuan SDM menurut hierarki umum. Isi atasan agar kepala ruangan melihat pengajuan bawahannya.</div>
+
+    <h3>Halaman detail pegawai</h3>
+    <figure class="lebar"><img src="img/sdm/pegawai-04-detail.jpg" alt=""><figcaption>Detail pegawai: deretan tab (1), Ubah (2), Catat berhenti (3).</figcaption></figure>
+    <h3>Tab Profil</h3>
+    <p>Menampilkan seluruh isian biodata, kepegawaian, pajak, BPJS, rekening (disamarkan), akun pengguna, serta kartu <b>Saldo cuti</b> tahun berjalan.</p>
+    <figure class="lebar"><img src="img/sdm/pegawai-05b-tab-profil.jpg" alt=""><figcaption>Tab Profil (1) dengan saldo cuti di kanan.</figcaption></figure>
+    <h3>Tab Gaji</h3>
+    <p>Mengisi <b>komponen gaji tetap</b> yang berulang setiap bulan (gaji pokok, tunjangan jabatan/fungsional/risiko, transport, makan, potongan koperasi, angsuran, dsb.).
+      Komponen bertanda <i>dasar BPJS</i> menjadi upah dasar iuran BPJS dan lembur; di bawah formulir tampil perkiraan upah sejam lembur (upah ÷ 173).</p>
+    <ol class="langkah">
+      <li><span class="no">1</span>Klik tab <span class="ui">Gaji</span>.</li>
+      <li><span class="no">2</span>Isi nominal tiap komponen (mis. Gaji pokok Rp 4.200.000).</li>
+      <li><span class="no">3</span>Klik <span class="ui">Simpan</span> → pesan <i>"Komponen gaji disimpan"</i>.</li>
+    </ol>
+    <figure class="lebar"><img src="img/sdm/pegawai-06-tab-gaji.jpg" alt=""><figcaption>Tab Gaji: komponen gaji tetap.</figcaption></figure>
+    <div class="catatan info-biasa"><b>Catatan</b>Lembur, jasa pelayanan, iuran BPJS, dan PPh 21 tidak diisi di sini — semuanya dihitung otomatis saat proses gaji. Tombol Simpan hanya aktif bagi pemegang izin proses gaji.</div>
+    <h3>Tab Kredensial</h3>
+    <p>Daftar STR, SIP, SIK, dan sertifikat milik pegawai beserta masa berlakunya. <span class="no">2</span> <span class="ui">Tambah</span> membuka formulir yang sama dengan menu <a href="#m-sdm-kredensial">Kredensial &amp; Kewenangan Klinis</a>. STR berlaku seumur hidup; SIP berlaku 5 tahun (UU 17/2023).</p>
+    <figure class="lebar"><img src="img/sdm/pegawai-06b-tab-kredensial.jpg" alt=""><figcaption>Tab Kredensial (1) dan tombol Tambah (2).</figcaption></figure>
+    <h3>Tab Keluarga &amp; Pendidikan</h3>
+    <ol class="langkah">
+      <li><span class="no">2</span>Klik <span class="ui">Tambah</span> pada kartu Keluarga: isi nama, hubungan (suami/istri/anak/orang tua/lainnya), NIK, tanggal lahir, dan centang <span class="ui">Tanggungan PTKP</span> bila menjadi tanggungan pajak (maks. 3 orang).</li>
+      <li><span class="no">3</span>Klik <span class="ui">Tambah</span> pada kartu Pendidikan: isi jenjang, institusi, jurusan, tahun lulus, dan nomor ijazah, lalu <span class="ui">Simpan</span>.</li>
+      <li>Hapus baris dengan ikon tempat sampah merah (ada konfirmasi).</li>
+    </ol>
+    <figure class="lebar"><img src="img/sdm/pegawai-08-tab-keluarga.jpg" alt=""><figcaption>Tab Keluarga &amp; Pendidikan (1); Tambah keluarga (2), Tambah pendidikan (3).</figcaption></figure>
+    <figure class="kecil"><img src="img/sdm/pegawai-07-pendidikan.jpg" alt=""><figcaption>Formulir riwayat pendidikan.</figcaption></figure>
+    <table class="isian"><thead><tr><th>Kolom</th><th>Wajib</th><th>Format / contoh</th><th>Keterangan</th></tr></thead><tbody>
+      <tr><td>Keluarga — Nama, Hubungan</td><td class="wajib">Ya</td><td>Ahmad Fauzi; Suami</td><td>NIK 16 digit dan tanggal lahir (tidak boleh masa depan) opsional.</td></tr>
+      <tr><td>Tanggungan PTKP</td><td class="opsional">Tidak</td><td>Centang</td><td>Maksimal 3 tanggungan.</td></tr>
+      <tr><td>Pendidikan — Jenjang, Institusi</td><td class="wajib">Ya</td><td>Profesi; Universitas Sumatera Utara</td><td>Jenjang: SMA/SMK, D3, D4, S1, Profesi, S2, Spesialis, S3.</td></tr>
+      <tr><td>Jurusan, Tahun lulus, No. ijazah</td><td class="opsional">Tidak</td><td>Profesi Ners; 2019</td><td>Tahun lulus 1950–2100.</td></tr>
+    </tbody></table>
+    <h3>Tab Riwayat</h3>
+    <p>Riwayat jabatan, mutasi, status, dan grade tercatat otomatis setiap kali data kepegawaian diubah (termasuk "Mulai bekerja" saat pegawai ditambahkan), lengkap dengan nomor SK.</p>
+    <figure class="lebar"><img src="img/sdm/pegawai-09-tab-riwayat.jpg" alt=""><figcaption>Tab Riwayat (1).</figcaption></figure>
+    <h3>Tab Dokumen</h3>
+    <p>Mengunggah ijazah, STR/SIP, sertifikat, kontrak kerja, atau foto. <span class="no">2</span> Isi keterangan dokumen, lalu <span class="no">3</span> seret berkas ke kotak unggah, klik <i>pilih file</i>, atau tempel (<kbd>Ctrl</kbd>+<kbd>V</kbd>).
+      Format gambar (PNG/JPEG/WEBP) atau PDF, maks. 10 MB. Klik dokumen untuk melihat (perbesar, putar, PDF).</p>
+    <figure class="lebar"><img src="img/sdm/pegawai-10-tab-dokumen.jpg" alt=""><figcaption>Tab Dokumen (1): keterangan (2), area unggah (3).</figcaption></figure>
+
+    <h3>Mencatat pegawai berhenti</h3>
+    <ol class="langkah">
+      <li>Pada detail pegawai klik <span class="ui">Catat berhenti</span>.</li>
+      <li>Isi <span class="ui">Tanggal berhenti</span> dan <span class="ui">Alasan</span> (mis. mengundurkan diri / kontrak berakhir), lalu <span class="ui">Simpan</span>. Untuk membatalkan, klik <span class="no">1</span> <span class="ui">Batal</span>.</li>
+    </ol>
+    <figure class="kecil"><img src="img/sdm/pegawai-11-berhenti.jpg" alt=""><figcaption>Dialog Catat pegawai berhenti.</figcaption></figure>
+    <div class="catatan bahaya"><b>Perhatian</b>Gaji pada bulan berhenti dihitung prorata dan PPh 21 dihitung ulang setahun (masa pajak terakhir). Pegawai berhenti tidak lagi muncul di jadwal. Pastikan tanggal benar sebelum menyimpan.</div>
+
+    <h3>Pesan galat</h3>
+    <figure><img src="img/sdm/pegawai-02-galat.jpg" alt=""><figcaption>Formulir disimpan kosong: NIP (1), jenis kelamin (2), dan nama (3) wajib diisi.</figcaption></figure>
+    <figure><img src="img/sdm/pegawai-05-galat-nik.jpg" alt=""><figcaption>NIK sudah dipakai pegawai lain (1); di atasnya peringatan tanggal lahir tidak sesuai NIK.</figcaption></figure>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>NIP wajib diisi / Nama wajib diisi / Jenis kelamin wajib dipilih / Tanggal masuk wajib diisi</td><td>Kolom wajib kosong.</td><td>Lengkapi kolom bertanda bintang merah.</td></tr>
+      <tr><td>NIP 3–30 karakter: huruf, angka, spasi, titik, garis miring, tanda hubung</td><td>NIP terlalu pendek atau memuat karakter lain.</td><td>Perbaiki format NIP.</td></tr>
+      <tr><td>NIP … sudah dipakai pegawai lain</td><td>NIP ganda.</td><td>Gunakan NIP lain atau cari pegawai lama (mungkin sudah terdaftar).</td></tr>
+      <tr><td>NIK sudah terdaftar atas nama …</td><td>NIK yang sama sudah dipakai pegawai lain.</td><td>Periksa KTP; jangan membuat pegawai ganda — ubah data pegawai yang sudah ada.</td></tr>
+      <tr><td>Tanggal lahir tidak sesuai NIK (NIK: …) — periksa kembali KTP/KK</td><td>Peringatan: tanggal lahir/jenis kelamin berbeda dari kode di NIK.</td><td>Cocokkan dengan KTP/KK. Data tetap bisa disimpan bila memang benar.</td></tr>
+      <tr><td>Tanggal masuk harus setelah tanggal lahir</td><td>Salah isi tanggal.</td><td>Perbaiki tanggal masuk atau tanggal lahir.</td></tr>
+      <tr><td>No. rekening hanya angka</td><td>Ada huruf/spasi pada nomor rekening.</td><td>Isi angka (boleh tanda hubung), 5–40 karakter.</td></tr>
+      <tr><td>Atasan tidak boleh diri sendiri</td><td>Pegawai dipilih sebagai atasannya sendiri.</td><td>Pilih pegawai lain.</td></tr>
+      <tr><td>Rantai atasan melingkar — pegawai ini tercatat sebagai atasan …</td><td>Atasan yang dipilih justru bawahan (langsung/tidak langsung) pegawai ini.</td><td>Periksa struktur atasan; pilih atasan yang benar.</td></tr>
+      <tr><td>Akun pengguna / Data tenaga kesehatan tersebut sudah terhubung ke pegawai …</td><td>Akun atau data nakes sudah dipakai pegawai lain.</td><td>Lepaskan dulu dari pegawai lain atau pilih akun yang benar.</td></tr>
+      <tr><td>Tanggungan PTKP maksimal 3 orang</td><td>Mencentang tanggungan keempat.</td><td>Hilangkan centang tanggungan pada anggota keluarga lain.</td></tr>
+      <tr><td>Tanggal keluar sebelum tanggal masuk</td><td>Salah isi tanggal berhenti.</td><td>Isi tanggal setelah tanggal masuk.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ================= KREDENSIAL ================= -->
+  <section class="menu">
+    <h2 id="m-sdm-kredensial">Kredensial &amp; Kewenangan Klinis</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Memantau masa berlaku STR/SIP/SIK seluruh tenaga kesehatan dan mengelola surat penugasan klinis (rincian kewenangan klinis) — syarat akreditasi dan UU 17/2023. Tenaga kesehatan tanpa SIP berlaku tidak boleh memberikan pelayanan mandiri.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Kepala Instalasi / Ruangan, Staf SDM &amp; Kepegawaian, Manajemen. Menambah/menghapus kredensial: Staf SDM. Menyetujui/menolak penugasan klinis: pemegang izin persetujuan SDM (mis. Kepala Instalasi / Ruangan).</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">SDM &amp; Kepegawaian › Kredensial &amp; Kewenangan Klinis</span></dd>
+      <dt>Sebelum mulai</dt><dd>Pegawai sudah terdaftar di <a href="#m-sdm-pegawai">Data Pegawai</a>.</dd>
+    </dl>
+    <figure class="lebar"><img src="img/sdm/kredensial-01-menu.jpg" alt=""><figcaption>Menu (1), tab Perlu tindakan (2), tombol Kredensial (3) dan Penugasan klinis (4).</figcaption></figure>
+    <h3>Tab Perlu tindakan</h3>
+    <p>Berisi dua tabel: <b>Kedaluwarsa &amp; akan kedaluwarsa (≤ 90 hari)</b> dengan sisa hari berwarna, serta <b>Tenaga kesehatan tanpa SIP/SIK berlaku</b>. Angka di tab menunjukkan jumlah yang perlu ditindaklanjuti. Ingatkan pegawai yang bersangkutan untuk memperpanjang, lalu catat kredensial barunya.</p>
+    <h3>Menambah kredensial (STR/SIP/SIK/sertifikat)</h3>
+    <ol class="langkah">
+      <li>Klik <span class="ui">Kredensial</span> (tombol bertanda +).</li>
+      <li><span class="no">1</span>Pilih pegawai, <span class="no">2</span> jenis, <span class="no">3</span> isi nomor.</li>
+      <li><span class="no">4</span>Isi penerbit dan <span class="no">5</span> tempat praktik (khusus SIP).</li>
+      <li><span class="no">6</span>Isi tanggal terbit dan <span class="no">7</span> berlaku sampai (wajib untuk SIP, 5 tahun; kosongkan untuk STR seumur hidup).</li>
+      <li><span class="no">8</span>Klik <span class="ui">Simpan</span> → pesan <i>"Kredensial disimpan"</i>.</li>
+    </ol>
+    <figure><img src="img/sdm/kredensial-02-form.jpg" alt=""><figcaption>Formulir Tambah kredensial.</figcaption></figure>
+    <table class="isian"><thead><tr><th>Kolom</th><th>Wajib</th><th>Format / contoh</th><th>Keterangan</th></tr></thead><tbody>
+      <tr><td>Pegawai</td><td class="wajib">Ya</td><td>Rina Wulandari, S.Kep., Ns.</td><td>Ketik nama/NIP untuk mencari.</td></tr>
+      <tr><td>Jenis</td><td class="wajib">Ya</td><td>STR, SIP, SIK, Sertifikat kompetensi, Sertifikat pelatihan, Lainnya</td><td>Bawaan SIP.</td></tr>
+      <tr><td>Nomor</td><td class="wajib">Ya</td><td>503/SIPP/1452/DPMPTSP/2026</td><td>Maks. 80 karakter.</td></tr>
+      <tr><td>Penerbit</td><td class="opsional">Tidak</td><td>Konsil/KKI (STR), DPMPTSP (SIP)</td><td></td></tr>
+      <tr><td>Tempat praktik</td><td class="opsional">Tidak</td><td>Nama fasilitas tempat praktik, mis. nama rumah sakit Anda</td><td>Hanya muncul untuk SIP.</td></tr>
+      <tr><td>Tanggal terbit</td><td class="opsional">Tidak</td><td>05/11/2026</td><td>Tidak boleh di masa depan.</td></tr>
+      <tr><td>Berlaku sampai</td><td>SIP: <span class="wajib">Ya</span></td><td>05/11/2031</td><td>Harus setelah tanggal terbit.</td></tr>
+    </tbody></table>
+    <h3>Tab Semua kredensial</h3>
+    <p>Daftar seluruh kredensial pegawai dengan status masa berlaku (Berlaku, sisa hari, Kedaluwarsa). Ikon tempat sampah menghapus kredensial yang salah input (ada konfirmasi).</p>
+    <figure class="lebar"><img src="img/sdm/kredensial-04-tab-semua.jpg" alt=""><figcaption>Tab Semua kredensial (1).</figcaption></figure>
+    <h3>Mengajukan surat penugasan klinis</h3>
+    <ol class="langkah">
+      <li>Klik <span class="ui">Penugasan klinis</span>.</li>
+      <li><span class="no">1</span>Pilih tenaga medis/kesehatan, <span class="no">2</span> isi nomor surat penugasan (opsional).</li>
+      <li><span class="no">3</span>Isi berlaku mulai dan <span class="no">4</span> berlaku sampai.</li>
+      <li><span class="no">5</span>Tulis <b>rincian kewenangan klinis</b>, satu kewenangan per baris. Awali dengan <code>[S]</code> bila kewenangan itu dilakukan di bawah supervisi.</li>
+      <li><span class="no">6</span>Klik <span class="ui">Ajukan</span> → pesan <i>"Pengajuan dibuat"</i>, status <i>Menunggu persetujuan</i>.</li>
+    </ol>
+    <figure><img src="img/sdm/kredensial-05-penugasan.jpg" alt=""><figcaption>Formulir Ajukan surat penugasan klinis.</figcaption></figure>
+    <h3>Tab Kewenangan klinis — menyetujui atau menolak</h3>
+    <ol class="langkah">
+      <li>Pejabat penyetuju (mis. kepala instalasi) membuka <span class="no">1</span> tab <span class="ui">Kewenangan klinis</span>.</li>
+      <li>Periksa rincian, lalu klik <span class="no">2</span> <span class="ui">Setujui</span>, atau <span class="no">3</span> <span class="ui">Tolak</span> dan tulis alasan penolakan.</li>
+      <li>Status berubah menjadi <i>Disetujui</i>; kewenangan ini tampil juga di OPPE dokter.</li>
+    </ol>
+    <figure class="lebar"><img src="img/sdm/kredensial-06-tab-kewenangan.jpg" alt=""><figcaption>Pengajuan menunggu persetujuan dengan tombol Setujui (2) dan Tolak (3).</figcaption></figure>
+    <figure class="lebar"><img src="img/sdm/kredensial-07-disetujui.jpg" alt=""><figcaption>Hasil: surat penugasan berstatus Disetujui (1).</figcaption></figure>
+    <h3>Pesan galat</h3>
+    <figure><img src="img/sdm/kredensial-03-galat.jpg" alt=""><figcaption>Masa berlaku sebelum tanggal terbit (1); tombol Simpan nonaktif (2).</figcaption></figure>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Tombol Simpan/Ajukan tidak bisa diklik</td><td>Pegawai, nomor, atau (untuk SIP) masa berlaku belum diisi; pada penugasan: rincian kosong.</td><td>Lengkapi kolom bertanda bintang.</td></tr>
+      <tr><td>Masa berlaku sebelum tanggal terbit</td><td>Tanggal berlaku sampai lebih awal dari tanggal terbit.</td><td>Perbaiki tanggal.</td></tr>
+      <tr><td>SIP wajib memiliki masa berlaku (5 tahun)</td><td>SIP tanpa tanggal berlaku.</td><td>Isi tanggal berlaku sampai.</td></tr>
+      <tr><td>Tanggal terbit tidak boleh di masa depan</td><td>Tanggal terbit lebih dari hari ini.</td><td>Isi tanggal sesuai dokumen.</td></tr>
+      <tr><td>Tanggal berlaku tidak valid</td><td>Berlaku sampai sebelum berlaku mulai pada penugasan klinis.</td><td>Perbaiki rentang tanggal.</td></tr>
+      <tr><td>Tidak dapat memutuskan kewenangan klinis diri sendiri</td><td>Penyetuju adalah pegawai yang diajukan.</td><td>Minta pejabat lain memutuskan.</td></tr>
+      <tr><td>Pengajuan sudah disetujui/ditolak</td><td>Pengajuan sudah diputuskan orang lain.</td><td>Muat ulang halaman.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ================= OPPE ================= -->
+  <section class="menu">
+    <h2 id="m-sdm-oppe">OPPE Dokter (Komite Medik)</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd><i>Ongoing Professional Practice Evaluation</i> — evaluasi praktik profesional berkelanjutan per dokter penanggung jawab (DPJP). Indikator dihitung otomatis dari RME, dilengkapi penilaian sejawat, lalu Komite Medik menetapkan rekomendasi atas kewenangan klinis (STARKES KPS).</dd>
+      <dt>Siapa</dt><dd>Komite Medik (membuat, menghitung, memfinalkan), Super Admin, Staf SDM, Komite Mutu &amp; PPI, Manajemen (melihat), Dokter (melihat OPPE sendiri dan memberi penilaian sejawat), Admin RS.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">SDM &amp; Kepegawaian › OPPE Dokter (Komite Medik)</span></dd>
+      <dt>Sebelum mulai</dt><dd>Dokter terdaftar sebagai tenaga kesehatan dan, agar kredensial tampil, tertaut ke Data Pegawai.</dd>
+    </dl>
+    <figure class="lebar"><img src="img/sdm/oppe-01-menu.jpg" alt=""><figcaption>Menu (1), Ambang indikator (2), Buat massal (3), OPPE baru (4).</figcaption></figure>
+    <h3>Membuat OPPE</h3>
+    <ol class="langkah">
+      <li>Klik <span class="ui">OPPE baru</span>.</li>
+      <li><span class="no">1</span>Pilih dokter, <span class="no">2</span> isi periode dari dan <span class="no">3</span> sampai (bawaan 6 bulan terakhir).</li>
+      <li><span class="no">4</span>Klik <span class="ui">Buat &amp; hitung</span>. Muncul pesan <i>"OPPE-yyyymmdd-nnnn dibuat &amp; dihitung"</i> dan panel detail terbuka.</li>
+    </ol>
+    <figure class="kecil"><img src="img/sdm/oppe-03-baru.jpg" alt=""><figcaption>Dialog OPPE baru.</figcaption></figure>
+    <p><span class="ui">Buat massal</span> membuat OPPE sekaligus untuk semua dokter aktif yang menjadi DPJP/operator pada periode tersebut (kecuali yang sudah punya OPPE periode itu).</p>
+    <h3>Membaca hasil OPPE</h3>
+    <p>Panel detail memuat status, periode, <span class="no">1</span> rekomendasi otomatis menurut ambang, keputusan Komite Medik, SIP, serta tabel indikator per kelompok
+      (<span class="no">4</span> Volume, Luaran klinis, Kepatuhan dokumentasi, Peresepan antibiotik) dengan nilai, numerator/denominator, dan status (<i>Sesuai</i>, <i>Kritis</i>, <i>Data kurang</i>, <i>Info</i>).
+      Di bawahnya ada ringkasan penilaian sejawat, kredensial &amp; kewenangan klinis dari SDM, dan riwayat OPPE sebelumnya.
+      <span class="no">2</span> <span class="ui">Hitung ulang</span> menarik ulang data RME bila ada data yang baru dilengkapi.</p>
+    <figure class="lebar"><img src="img/sdm/oppe-04-detail.jpg" alt=""><figcaption>Panel detail OPPE.</figcaption></figure>
+    <h3>Memberi penilaian sejawat (dokter)</h3>
+    <ol class="langkah">
+      <li>Dokter sejawat membuka OPPE dokter yang dinilai, klik <span class="ui">Beri penilaian sejawat</span>.</li>
+      <li><span class="no">1</span>Beri skor 1–5 (sangat kurang – sangat baik) untuk setiap aspek: pengetahuan medis, keterampilan klinis &amp; prosedural, komunikasi, profesionalisme, kerja sama interprofesional, etika &amp; disiplin. Tambahkan catatan bila perlu.</li>
+      <li><span class="no">2</span>Klik <span class="ui">Simpan</span> → <i>"Penilaian sejawat tersimpan"</i>. Identitas penilai hanya terlihat oleh Komite Medik.</li>
+    </ol>
+    <figure class="kecil"><img src="img/sdm/oppe-05-sejawat.jpg" alt=""><figcaption>Formulir penilaian sejawat.</figcaption></figure>
+    <h3>Rapat Komite &amp; finalisasi rekomendasi</h3>
+    <ol class="langkah">
+      <li>Klik <span class="ui">Ajukan ke rapat Komite</span> → status menjadi <i>Rapat Komite</i>.</li>
+      <li>Setelah rapat, klik <span class="ui">Finalkan rekomendasi</span>.</li>
+      <li><span class="no">1</span>Pilih rekomendasi (bawaan: hasil ambang). Bila berbeda dari hasil ambang, isi <b>alasan berbeda</b>.</li>
+      <li><span class="no">2</span>Tulis catatan rapat Komite Medik (min. 10 karakter).</li>
+      <li><span class="no">3</span>Isi tindak lanjut — wajib bila rekomendasi FPPE atau peninjauan kewenangan.</li>
+      <li><span class="no">4</span>Klik <span class="ui">Finalkan</span> → <i>"OPPE difinalkan"</i>; status <i>Final</i> dan keputusan tampil di detail.</li>
+    </ol>
+    <figure><img src="img/sdm/oppe-07-final.jpg" alt=""><figcaption>Dialog Rekomendasi Komite Medik.</figcaption></figure>
+    <figure><img src="img/sdm/oppe-08-hasil.jpg" alt=""><figcaption>Hasil: status Final dan Keputusan Komite Medik (1).</figcaption></figure>
+    <h3>Mengatur ambang indikator</h3>
+    <p><span class="ui">Ambang indikator</span> menampilkan target, ambang kritis, minimal kasus, dan status aktif setiap indikator. Perubahan berlaku untuk OPPE yang belum final; OPPE final menyimpan salinan ambangnya. Ubah hanya berdasarkan keputusan Komite Medik.</p>
+    <figure><img src="img/sdm/oppe-02-ambang.jpg" alt=""><figcaption>Dialog Ambang indikator OPPE.</figcaption></figure>
+    <h3>Pesan galat</h3>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Pilih dokter / Dokter wajib dipilih</td><td>Dokter belum dipilih pada OPPE baru.</td><td>Pilih dokter.</td></tr>
+      <tr><td>Periode tidak valid</td><td>Tanggal sampai sebelum tanggal dari.</td><td>Perbaiki periode.</td></tr>
+      <tr><td>OPPE … untuk periode ini sudah ada</td><td>OPPE dokter tersebut untuk periode yang sama sudah dibuat.</td><td>Buka OPPE yang sudah ada dari daftar.</td></tr>
+      <tr><td>Beri skor 1–5 untuk semua aspek</td><td>Ada aspek penilaian sejawat yang belum diberi skor.</td><td>Isi semua aspek.</td></tr>
+      <tr><td>Tidak dapat menilai diri sendiri / Tidak dapat memfinalkan OPPE diri sendiri</td><td>Dokter menilai atau memfinalkan OPPE miliknya.</td><td>Minta sejawat/anggota Komite lain.</td></tr>
+      <tr><td>Catatan Komite minimal 10 karakter</td><td>Catatan rapat kosong/terlalu pendek.</td><td>Tulis ringkasan hasil rapat.</td></tr>
+      <tr><td>Isi alasan bila berbeda dari rekomendasi ambang</td><td>Rekomendasi diubah tanpa alasan.</td><td>Tulis alasan (min. 10 karakter).</td></tr>
+      <tr><td>Isi tindak lanjut</td><td>Rekomendasi FPPE/peninjauan kewenangan tanpa rencana.</td><td>Tulis rencana FPPE atau peninjauan kewenangan.</td></tr>
+      <tr><td>OPPE harus diajukan ke rapat Komite Medik (status REVIU) sebelum difinalkan</td><td>Mencoba memfinalkan OPPE draf.</td><td>Klik Ajukan ke rapat Komite dahulu.</td></tr>
+      <tr><td>OPPE yang sudah final/batal tidak dapat dihitung ulang · Penilaian sejawat ditutup</td><td>OPPE sudah final/batal.</td><td>Buat OPPE periode berikutnya.</td></tr>
+      <tr><td>Untuk indikator "makin tinggi makin baik", ambang kritis harus ≤ target (dan sebaliknya) · Nilai persen maksimal 100</td><td>Isian ambang tidak logis.</td><td>Perbaiki angka ambang.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ================= JADWAL DINAS ================= -->
+  <section class="menu">
+    <h2 id="m-sdm-jadwal">Jadwal Dinas</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Menyusun jadwal shift bulanan per unit/ruangan, menyalin pola mingguan, lalu menerbitkannya agar pegawai dapat melihat jadwal di Layanan Mandiri Pegawai. Jadwal terbit menjadi acuan presensi dan tukar dinas.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Kepala Instalasi / Ruangan, Staf SDM &amp; Kepegawaian, Manajemen. Mengubah jadwal memerlukan izin jadwal SDM (Kepala Ruangan, Staf SDM).</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">SDM &amp; Kepegawaian › Jadwal Dinas</span></dd>
+      <dt>Sebelum mulai</dt><dd>Master <b>Shift</b> dan <b>Hari libur</b> sudah diisi di <a href="#m-sdm-master">Master SDM</a>; unit kerja pegawai sudah diatur di Data Pegawai.</dd>
+    </dl>
+    <figure class="lebar"><img src="img/sdm/jadwal-01-menu.jpg" alt=""><figcaption>Menu (1), pilihan Unit (2) dan Bulan (3).</figcaption></figure>
+    <h3>Menyusun jadwal</h3>
+    <ol class="langkah">
+      <li><span class="no">2</span>Pilih unit/ruangan dan <span class="no">3</span> bulan. Grid berisi baris pegawai unit tersebut dan kolom tanggal; Minggu dan hari libur berwarna merah.</li>
+      <li>Klik sel tanggal (<span class="no">1</span> pada gambar berikut) untuk berganti shift berurutan, atau tekan huruf kode shift pada keyboard
+        (mis. <kbd>P</kbd> Pagi, <kbd>S</kbd> Siang/Sore, <kbd>M</kbd> Malam, <kbd>N</kbd> Non-shift, <kbd>O</kbd> Libur). Kursor otomatis pindah ke tanggal berikutnya.
+        Gunakan tombol panah untuk berpindah sel dan <kbd>Delete</kbd> untuk mengosongkan.</li>
+      <li><span class="no">2</span>Keterangan kode, warna, dan jam setiap shift tampil di kanan atas. Kolom <b>Jam</b> di ujung kanan menjumlah jam kerja pegawai sebulan.</li>
+      <li>Setiap perubahan tersimpan otomatis (status <i>Draft (belum terbit)</i>). Bila jadwal melanggar aturan (mis. shift Pagi setelah Malam), muncul peringatan kuning.</li>
+    </ol>
+    <figure class="lebar"><img src="img/sdm/jadwal-02-grid.jpg" alt=""><figcaption>Grid jadwal: sel (1), kode shift (2), Salin minggu (3), Terbitkan (4).</figcaption></figure>
+    <h3>Menyalin pola satu minggu</h3>
+    <ol class="langkah">
+      <li><span class="no">3</span>Klik <span class="ui">Salin minggu</span>.</li>
+      <li><span class="no">1</span>Isi <span class="ui">Minggu sumber (Senin)</span> dan <span class="no">2</span> <span class="ui">Minggu tujuan (Senin)</span> — keduanya harus hari Senin.</li>
+      <li><span class="no">3</span>Klik <span class="ui">Salin</span> → pesan <i>"35 jadwal disalin (8 peringatan)"</i>. Periksa peringatannya pada grid.</li>
+    </ol>
+    <figure class="kecil"><img src="img/sdm/jadwal-03-salin.jpg" alt=""><figcaption>Dialog Salin pola satu minggu.</figcaption></figure>
+    <h3>Menerbitkan jadwal</h3>
+    <ol class="langkah">
+      <li><span class="no">4</span>Setelah jadwal sebulan lengkap, klik <span class="ui">Terbitkan</span>.</li>
+      <li>Muncul pesan <i>"… jadwal diterbitkan — pegawai dapat melihatnya di Layanan Mandiri"</i> dan lencana status berubah menjadi <span class="no">1</span> <i>Terbit</i>.</li>
+    </ol>
+    <figure class="lebar"><img src="img/sdm/jadwal-05-terbit.jpg" alt=""><figcaption>Jadwal berstatus Terbit (1) dan pesan berhasil (2).</figcaption></figure>
+    <div class="catatan penting"><b>Ubah setelah terbit</b>Sel yang diubah setelah terbit kembali berstatus Draft. Klik Terbitkan lagi agar perubahan terlihat oleh pegawai dan dipakai presensi.</div>
+    <h3>Pesan galat</h3>
+    <figure class="kecil"><img src="img/sdm/jadwal-04-galat-senin.jpg" alt=""><figcaption>Minggu tujuan bukan hari Senin (1).</figcaption></figure>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Tanggal "dari" dan "ke" harus hari Senin</td><td>Tanggal salin bukan Senin.</td><td>Pilih tanggal hari Senin.</td></tr>
+      <tr><td>Minggu sumber belum memiliki jadwal</td><td>Minggu yang disalin masih kosong.</td><td>Isi minggu sumber terlebih dahulu.</td></tr>
+      <tr><td>Masih ada jadwal bertabrakan: … (tanggal)</td><td>Saat terbit, ada pegawai dengan jadwal bentrok.</td><td>Perbaiki sel pada tanggal yang disebutkan, lalu terbitkan lagi.</td></tr>
+      <tr><td>Pegawai tidak aktif</td><td>Mengisi jadwal pegawai yang sudah berhenti.</td><td>Kosongkan sel; periksa status pegawai.</td></tr>
+      <tr><td>Belum ada pegawai di unit ini</td><td>Tidak ada pegawai dengan unit kerja tersebut.</td><td>Atur unit kerja pegawai di Data Pegawai.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ================= PRESENSI ================= -->
+  <section class="menu">
+    <h2 id="m-sdm-presensi">Presensi</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Mencatat dan memantau kehadiran pegawai dibandingkan dengan jadwal dinas yang sudah diterbitkan: hadir, terlambat, pulang cepat, tanpa keterangan, cuti, atau libur. Rekap bulanan menjadi dasar potongan/insentif kehadiran.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Kepala Instalasi / Ruangan, Staf SDM &amp; Kepegawaian, Manajemen. Tab <span class="ui">Impor mesin</span> dan koreksi hanya untuk pemegang izin presensi (Staf SDM).</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">SDM &amp; Kepegawaian › Presensi</span></dd>
+      <dt>Sebelum mulai</dt><dd>Jadwal dinas unit sudah <b>diterbitkan</b>; NIP pegawai di SIMRS sama dengan NIP di mesin presensi.</dd>
+    </dl>
+    <figure class="lebar"><img src="img/sdm/presensi-01-menu.jpg" alt=""><figcaption>Menu (1), Unit (2), Tanggal (3), tab (4), tombol Koreksi (5).</figcaption></figure>
+    <h3>Tab Harian</h3>
+    <ol class="langkah">
+      <li><span class="no">2</span>Pilih unit dan <span class="no">3</span> tanggal.</li>
+      <li>Tabel menampilkan setiap pegawai: shift hari itu, jam masuk (dengan <i>+menit</i> bila terlambat), jam pulang (<i>−menit</i> bila pulang cepat), status, dan keterangan.</li>
+    </ol>
+    <figure class="lebar"><img src="img/sdm/presensi-04-harian.jpg" alt=""><figcaption>Presensi harian: pegawai terlambat (1) dan presensi yang sudah dikoreksi beserta alasannya (2).</figcaption></figure>
+    <table class="isian"><thead><tr><th>Status</th><th>Arti</th></tr></thead><tbody>
+      <tr><td>Hadir</td><td>Ada scan masuk sesuai jadwal (dalam batas toleransi terlambat).</td></tr>
+      <tr><td>Terlambat</td><td>Scan masuk melewati jam mulai shift + toleransi.</td></tr>
+      <tr><td>Tanpa keterangan</td><td>Terjadwal masuk tetapi tidak ada scan dan tidak cuti.</td></tr>
+      <tr><td>Cuti</td><td>Ada cuti yang disetujui pada tanggal itu.</td></tr>
+      <tr><td>Libur</td><td>Shift libur (OFF) atau tidak terjadwal.</td></tr>
+      <tr><td>Belum</td><td>Shift belum dimulai (hari ini/mendatang).</td></tr>
+    </tbody></table>
+    <h3>Mengoreksi presensi</h3>
+    <ol class="langkah">
+      <li>Klik ikon pensil <span class="ui">Koreksi</span> pada baris pegawai (mis. lupa scan pulang).</li>
+      <li><span class="no">1</span>Isi atau perbaiki jam masuk dan <span class="no">2</span> jam pulang (jam pulang lebih kecil dari jam masuk berarti esok hari, untuk shift malam).</li>
+      <li><span class="no">3</span>Tulis alasan koreksi (min. 3 karakter), mis. "Lupa scan pulang, dikonfirmasi kepala ruangan".</li>
+      <li><span class="no">4</span>Klik <span class="ui">Simpan</span> → pesan <i>"Presensi dikoreksi"</i>; status dihitung ulang dan alasan tampil di kolom Keterangan.</li>
+    </ol>
+    <figure class="kecil"><img src="img/sdm/presensi-03-koreksi.jpg" alt=""><figcaption>Dialog Koreksi presensi.</figcaption></figure>
+    <h3>Tab Rekap bulanan</h3>
+    <p>Pilih bulan untuk melihat per pegawai jumlah hari kerja, hadir, terlambat, alpa (tanpa keterangan), cuti, dan deretan titik berwarna per tanggal (hijau hadir, oranye terlambat, merah tanpa keterangan, biru cuti, abu-abu libur). <span class="no">2</span> <span class="ui">Excel</span> mengunduh rekap.</p>
+    <figure class="lebar"><img src="img/sdm/presensi-05-rekap.jpg" alt=""><figcaption>Tab Rekap bulanan (1) dan ekspor Excel (2).</figcaption></figure>
+    <h3>Tab Impor mesin</h3>
+    <ol class="langkah">
+      <li>Ekspor data scan dari mesin sidik jari/pengenal wajah sebagai CSV dengan kolom <code>nip, tanggal (YYYY-MM-DD), jam (HH:mm)</code>, satu baris per scan. Baris judul boleh ada.</li>
+      <li><span class="no">1</span>Buka tab <span class="ui">Impor mesin</span>, lalu seret berkas CSV (maks. 3 MB) ke kotak unggah atau klik <i>pilih file</i>.</li>
+      <li><span class="no">3</span>Hasil tampil: jumlah hari-pegawai tersimpan dari jumlah baris. <span class="no">4</span> Baris yang gagal dicantumkan dengan alasannya.</li>
+    </ol>
+    <figure class="lebar"><img src="img/sdm/presensi-02-impor.jpg" alt=""><figcaption>Impor mesin: tab (1), ketentuan format (2), hasil (3), daftar baris gagal (4).</figcaption></figure>
+    <p>Contoh isi CSV:</p>
+    <p><code>nip,tanggal,jam<br>DEMO-010,2026-11-17,06:52<br>DEMO-010,2026-11-17,14:08<br>DEMO-014,2026-11-17,21:12<br>DEMO-014,2026-11-18,07:05</code></p>
+    <div class="catatan tips"><b>Tips</b>Scan pertama dianggap masuk, scan terakhir dianggap pulang. Shift malam yang pulang esok pagi otomatis dicatat pada tanggal mulai shift. Impor ulang berkas yang sama aman (tidak dobel).</div>
+    <h3>Pesan galat</h3>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Baris n: … — Format harus nip,YYYY-MM-DD,HH:mm</td><td>Baris CSV tidak sesuai format (mis. tanggal 17-11-2026).</td><td>Perbaiki format di berkas lalu impor ulang.</td></tr>
+      <tr><td>Tidak ada baris valid</td><td>Seluruh baris salah format atau berkas kosong.</td><td>Periksa pemisah kolom (koma/titik koma/tab) dan format tanggal.</td></tr>
+      <tr><td>Alasan koreksi wajib diisi (tombol Simpan nonaktif)</td><td>Alasan kosong atau kurang dari 3 karakter.</td><td>Tulis alasan koreksi.</td></tr>
+      <tr><td>Koreksi presensi diri sendiri harus dilakukan petugas lain</td><td>Petugas mengoreksi presensinya sendiri.</td><td>Minta petugas SDM lain.</td></tr>
+      <tr><td>Presensi tidak dapat diisi untuk tanggal yang akan datang</td><td>Koreksi pada tanggal mendatang.</td><td>Pilih tanggal hari ini atau sebelumnya.</td></tr>
+      <tr><td>Format jam HH:mm atau YYYY-MM-DD HH:mm</td><td>Jam tidak valid.</td><td>Isi jam dengan benar.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ================= PENGAJUAN ================= -->
+  <section class="menu">
+    <h2 id="m-sdm-pengajuan">Cuti, Lembur &amp; Tukar Dinas</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Mengajukan dan memutuskan cuti/izin, lembur, dan tukar dinas dengan persetujuan berjenjang mengikuti atasan langsung. Cuti yang disetujui mengurangi saldo dan tercatat di presensi; lembur yang disetujui dihitung otomatis dalam gaji.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Kepala Instalasi / Ruangan (memutuskan pengajuan bawahan), Staf SDM &amp; Kepegawaian (menginput atas nama pegawai, melihat semua), Manajemen. Pegawai sendiri mengajukan lewat <i>Layanan Mandiri Pegawai</i>.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">SDM &amp; Kepegawaian › Cuti, Lembur &amp; Tukar Dinas</span></dd>
+      <dt>Sebelum mulai</dt><dd><b>Atasan langsung</b> pegawai sudah diisi di Data Pegawai; jenis cuti tersedia di Master SDM; untuk tukar dinas, jadwal sudah diterbitkan.</dd>
+    </dl>
+    <figure class="lebar"><img src="img/sdm/pengajuan-01-menu.jpg" alt=""><figcaption>Menu (1), tab Cuti &amp; izin / Lembur / Tukar dinas (2), saringan status (3), tombol Lembur (4) dan Cuti (5).</figcaption></figure>
+    <p>Alur: <b>Pengajuan</b> (pegawai di Layanan Mandiri, atau petugas SDM) → status <i>Menunggu persetujuan</i> → <b>Atasan</b> klik Setujui/Tolak → status <i>Disetujui</i> / <i>Ditolak</i>. Pemohon tidak dapat menyetujui pengajuannya sendiri, dan petugas yang menginput pengajuan tidak dapat memutuskannya.</p>
+    <h3>Mengajukan cuti / izin</h3>
+    <ol class="langkah">
+      <li><span class="no">5</span>Klik <span class="ui">Cuti</span>.</li>
+      <li><span class="no">1</span>Pilih pegawai dan <span class="no">2</span> jenis cuti.</li>
+      <li><span class="no">3</span>Isi tanggal mulai dan <span class="no">4</span> sampai (kosong = 1 hari).</li>
+      <li><span class="no">5</span>Tulis alasan, <span class="no">6</span> pilih pegawai pengganti bila ada.</li>
+      <li><span class="no">7</span>Perhatikan kotak <b>Sisa</b> saldo cuti. Hari libur dan hari tidak terjadwal tidak dihitung.</li>
+      <li><span class="no">8</span>Klik <span class="ui">Ajukan</span> → pesan <i>"Cuti diajukan — menunggu persetujuan atasan"</i>.</li>
+    </ol>
+    <figure><img src="img/sdm/pengajuan-02-cuti.jpg" alt=""><figcaption>Formulir Ajukan cuti / izin.</figcaption></figure>
+    <table class="isian"><thead><tr><th>Kolom</th><th>Wajib</th><th>Format / contoh</th><th>Keterangan</th></tr></thead><tbody>
+      <tr><td>Pegawai</td><td class="wajib">Ya</td><td>Dewi Lestari, S.Kep., Ns.</td><td>Tidak tampil di Layanan Mandiri (otomatis diri sendiri).</td></tr>
+      <tr><td>Jenis</td><td class="wajib">Ya</td><td>Cuti tahunan, Cuti melahirkan, Anggota keluarga serumah meninggal, …</td><td>Kuota dan batas hari per pengajuan mengikuti master Jenis cuti.</td></tr>
+      <tr><td>Mulai / Sampai</td><td>Mulai: <span class="wajib">Ya</span></td><td>21/12/2026 – 23/12/2026</td><td>Tidak boleh melewati pergantian tahun.</td></tr>
+      <tr><td>Alasan</td><td class="wajib">Ya</td><td>Acara pernikahan saudara kandung</td><td>Min. 3 karakter, maks. 255.</td></tr>
+      <tr><td>Pegawai pengganti</td><td class="opsional">Tidak</td><td>Maria Fransiska Nainggolan</td><td>Tidak boleh diri sendiri.</td></tr>
+    </tbody></table>
+    <h3>Mengajukan lembur</h3>
+    <ol class="langkah">
+      <li><span class="no">4</span>Klik <span class="ui">Lembur</span>.</li>
+      <li><span class="no">1</span>Pilih pegawai, <span class="no">2</span> tanggal, <span class="no">3</span> jam mulai, <span class="no">4</span> jam selesai (lebih kecil dari jam mulai = melewati tengah malam).</li>
+      <li><span class="no">5</span>Tulis uraian pekerjaan.</li>
+      <li><span class="no">6</span>Klik <span class="ui">Ajukan</span> → pesan <i>"Lembur diajukan"</i>. Upah lembur dihitung otomatis saat disetujui.</li>
+    </ol>
+    <figure><img src="img/sdm/pengajuan-04-lembur.jpg" alt=""><figcaption>Formulir Ajukan lembur.</figcaption></figure>
+    <div class="catatan penting"><b>Batas lembur (PP 35/2021)</b>Maksimal 4 jam per hari pada hari kerja dan 18 jam per minggu; satu pengajuan maksimal 12 jam.</div>
+    <h3>Tukar dinas</h3>
+    <p>Pegawai mengajukan tukar dinas dari <i>Layanan Mandiri Pegawai</i>: memilih jadwal mendatang bulan ini yang akan ditukar, rekan satu unit sebagai pengganti, dan alasan.
+      Permintaan masuk ke tab <span class="ui">Tukar dinas</span> untuk diputuskan atasan/koordinator jadwal. Bila disetujui, jadwal berpindah ke pegawai pengganti.</p>
+    <figure class="lebar"><img src="img/sdm/pengajuan-11-tab-tukar.jpg" alt=""><figcaption>Tab Tukar dinas (1): permintaan (2) dengan tombol Setujui (3).</figcaption></figure>
+    <h3>Menyetujui atau menolak (atasan)</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Atasan (mis. kepala ruangan) membuka menu <span class="ui">Cuti, Lembur &amp; Tukar Dinas</span>. Daftar hanya berisi pengajuan bawahannya.</li>
+      <li><span class="no">2</span>Periksa pegawai, jenis, tanggal, jumlah hari, dan alasan.</li>
+      <li><span class="no">3</span>Klik <span class="ui">Setujui</span> → pesan <i>"Disetujui"</i>; saldo cuti berkurang.</li>
+      <li><span class="no">4</span>Atau klik <span class="ui">Tolak</span>, tulis <b>Alasan penolakan</b> (min. 3 karakter), lalu <span class="ui">Ya, lanjutkan</span>.</li>
+      <li>Lakukan hal yang sama pada tab <span class="ui">Lembur</span> dan <span class="ui">Tukar dinas</span>.</li>
+    </ol>
+    <figure class="lebar"><img src="img/sdm/pengajuan-06-setujui.jpg" alt=""><figcaption>Tampilan atasan: pengajuan bawahan (2), Setujui (3), Tolak (4).</figcaption></figure>
+    <div class="kolom2">
+      <figure><img src="img/sdm/pengajuan-07-tolak.jpg" alt=""><figcaption>Dialog Tolak pengajuan.</figcaption></figure>
+      <figure><img src="img/sdm/pengajuan-10-tab-lembur.jpg" alt=""><figcaption>Tab Lembur (1) dan Setujui (2).</figcaption></figure>
+    </div>
+    <h3>Membatalkan pengajuan</h3>
+    <p>Pengajuan berstatus menunggu atau disetujui dapat dibatalkan dari daftar (atau oleh pegawai di Layanan Mandiri) selama cuti belum berjalan; lembur tidak dapat dibatalkan bila sudah masuk periode gaji yang disetujui/dibayar.</p>
+    <h3>Pesan galat</h3>
+    <figure class="kecil"><img src="img/sdm/pengajuan-03-galat.jpg" alt=""><figcaption>Tanggal selesai sebelum tanggal mulai (1); tombol Ajukan nonaktif (2).</figcaption></figure>
+    <figure class="kecil"><img src="img/sdm/pengajuan-09-galat-sendiri.jpg" alt=""><figcaption>Petugas yang menginput pengajuan mencoba menyetujuinya.</figcaption></figure>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Tombol Ajukan nonaktif</td><td>Pegawai, jenis, tanggal mulai, atau alasan (min. 3 karakter) belum diisi; jam lembur sama.</td><td>Lengkapi kolom wajib.</td></tr>
+      <tr><td>Tanggal selesai sebelum tanggal mulai</td><td>Rentang terbalik.</td><td>Perbaiki tanggal.</td></tr>
+      <tr><td>Pengajuan cuti tidak boleh melewati pergantian tahun — pisahkan menjadi dua pengajuan</td><td>Cuti 30 Des – 2 Jan.</td><td>Buat dua pengajuan.</td></tr>
+      <tr><td>Sudah ada pengajuan cuti pada rentang tanggal tersebut</td><td>Tanggal bertumpuk dengan cuti lain.</td><td>Periksa daftar cuti pegawai.</td></tr>
+      <tr><td>Rentang tanggal tidak mengandung hari kerja</td><td>Semua tanggal libur/tidak terjadwal.</td><td>Periksa jadwal dinas.</td></tr>
+      <tr><td>… maksimal n hari per pengajuan</td><td>Melebihi batas jenis cuti.</td><td>Kurangi jumlah hari.</td></tr>
+      <tr><td>Hak cuti tahunan berlaku setelah masa kerja 12 bulan berturut-turut</td><td>Pegawai baru.</td><td>Gunakan jenis cuti lain bila memenuhi syarat.</td></tr>
+      <tr><td>Sisa saldo … tidak cukup (sisa n hari, diajukan m hari)</td><td>Saldo cuti kurang.</td><td>Kurangi hari atau pakai jenis cuti lain.</td></tr>
+      <tr><td>Lembur pada hari kerja maksimal 4 jam per hari (PP 35/2021)</td><td>Lembur hari kerja &gt; 4 jam.</td><td>Persingkat jam lembur.</td></tr>
+      <tr><td>Total lembur melebihi 18 jam dalam seminggu (PP 35/2021)</td><td>Akumulasi mingguan terlampaui.</td><td>Jadwalkan ulang.</td></tr>
+      <tr><td>Durasi lembur maksimal 12 jam · Jam mulai dan jam selesai lembur tidak boleh sama · Waktu lembur bertabrakan dengan pengajuan lain</td><td>Isian jam tidak sah.</td><td>Perbaiki jam.</td></tr>
+      <tr><td>Pengajuan yang Anda input sendiri harus diputuskan oleh pejabat lain</td><td>Petugas SDM menyetujui pengajuan yang ia input.</td><td>Minta atasan pegawai memutuskan.</td></tr>
+      <tr><td>Pengajuan untuk diri sendiri tidak dapat Anda setujui/tolak</td><td>Pemohon mencoba memutuskan pengajuannya.</td><td>Tunggu keputusan atasan.</td></tr>
+      <tr><td>Pengajuan sudah disetujui/ditolak</td><td>Sudah diputuskan orang lain.</td><td>Muat ulang halaman.</td></tr>
+      <tr><td>Saldo cuti tidak lagi mencukupi</td><td>Saldo berkurang sejak diajukan.</td><td>Tolak dan minta pegawai mengajukan ulang.</td></tr>
+      <tr><td>Alasan penolakan wajib diisi</td><td>Menolak tanpa alasan.</td><td>Tulis alasan.</td></tr>
+      <tr><td>Jadwal yang sudah lewat tidak bisa ditukar · Jadwal ini sudah diajukan untuk ditukar · Pengganti tidak boleh diri sendiri</td><td>Permintaan tukar dinas tidak sah.</td><td>Pilih jadwal/pengganti yang benar.</td></tr>
+      <tr><td>Pengganti sudah memiliki shift yang sama pada tanggal tsb · Pengganti bentrok jadwal: …</td><td>Pengganti sudah berdinas.</td><td>Tolak dan minta pegawai memilih rekan lain.</td></tr>
+      <tr><td>Pegawai pengganti tidak dapat memutuskan permintaan tukar dinas</td><td>Pengganti mencoba menyetujui.</td><td>Keputusan oleh atasan.</td></tr>
+      <tr><td>Cuti yang sudah berjalan tidak dapat dibatalkan · Lembur sudah masuk periode gaji yang disetujui/dibayar — tidak dapat dibatalkan</td><td>Pembatalan terlambat.</td><td>Hubungi bagian SDM/penggajian.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ================= DIKLAT & PENILAIAN ================= -->
+  <section class="menu">
+    <h2 id="m-sdm-pengembangan">Diklat &amp; Penilaian Kinerja</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Mencatat pendidikan dan pelatihan berkelanjutan (jam pelajaran/JPL) setiap pegawai, memantau pemenuhan target JPL per tahun, serta menyimpan penilaian kinerja berbasis indikator berbobot.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Kepala Instalasi / Ruangan, Staf SDM &amp; Kepegawaian, Manajemen. Penilaian kinerja hanya dapat dibuat oleh atasan pegawai atau petugas SDM.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">SDM &amp; Kepegawaian › Diklat &amp; Penilaian Kinerja</span></dd>
+    </dl>
+    <figure class="lebar"><img src="img/sdm/pengembangan-01-menu.jpg" alt=""><figcaption>Menu (1), tab (2), Tahun (3), Target JPL/tahun (4), tombol Diklat (5) dan Penilaian (6).</figcaption></figure>
+    <h3>Tab Rekap jam diklat</h3>
+    <p>Daftar pegawai dengan total JPL tahun terpilih (<span class="no">3</span>), bilah kemajuan terhadap <span class="no">4</span> target JPL per tahun (bawaan 20), dan status mis. <i>Kurang 20 JPL</i>. Gunakan untuk merencanakan pelatihan pegawai yang belum memenuhi target.</p>
+    <h3>Mencatat diklat / pelatihan</h3>
+    <ol class="langkah">
+      <li><span class="no">5</span>Klik <span class="ui">Diklat</span>.</li>
+      <li><span class="no">1</span>Pilih pegawai, <span class="no">2</span> nama pelatihan, <span class="no">3</span> penyelenggara, <span class="no">4</span> jenis (In-house, Eksternal, Daring).</li>
+      <li><span class="no">5</span>Isi tanggal mulai, <span class="no">6</span> selesai, <span class="no">7</span> jam pelajaran (JPL), <span class="no">8</span> nomor sertifikat.</li>
+      <li><span class="no">9</span>Klik <span class="ui">Simpan</span> → pesan <i>"Diklat dicatat"</i>; JPL bertambah di rekap.</li>
+    </ol>
+    <figure><img src="img/sdm/pengembangan-02-diklat.jpg" alt=""><figcaption>Formulir Catat diklat / pelatihan.</figcaption></figure>
+    <table class="isian"><thead><tr><th>Kolom</th><th>Wajib</th><th>Format / contoh</th><th>Keterangan</th></tr></thead><tbody>
+      <tr><td>Pegawai</td><td class="wajib">Ya</td><td>Rina Wulandari</td><td></td></tr>
+      <tr><td>Nama pelatihan</td><td class="wajib">Ya</td><td>BTCLS, PPI dasar, BHD</td><td></td></tr>
+      <tr><td>Penyelenggara</td><td class="opsional">Tidak</td><td>HIPGABI Sumatera Utara</td><td></td></tr>
+      <tr><td>Jenis</td><td class="opsional">Tidak</td><td>In-house / Eksternal / Daring (Plataran Sehat, dll.)</td><td></td></tr>
+      <tr><td>Mulai / Selesai</td><td>Mulai: <span class="wajib">Ya</span></td><td>09/11/2026 – 13/11/2026</td><td>Selesai kosong = sama dengan mulai.</td></tr>
+      <tr><td>Jam pelajaran (JPL)</td><td class="wajib">Ya</td><td>40, atau 1,5</td><td>Angka lebih dari 0.</td></tr>
+      <tr><td>No. sertifikat</td><td class="opsional">Tidak</td><td>BTCLS/HIPGABI-SU/XI/2026/0871</td><td></td></tr>
+    </tbody></table>
+    <h3>Tab Riwayat diklat</h3>
+    <p>Semua catatan diklat tahun terpilih: pegawai, pelatihan &amp; penyelenggara, tanggal, JPL. Ikon tempat sampah menghapus catatan yang salah (ada konfirmasi).</p>
+    <figure class="lebar"><img src="img/sdm/pengembangan-04-riwayat.jpg" alt=""><figcaption>Tab Riwayat diklat (1).</figcaption></figure>
+    <h3>Membuat penilaian kinerja</h3>
+    <ol class="langkah">
+      <li><span class="no">6</span>Klik <span class="ui">Penilaian</span>.</li>
+      <li><span class="no">1</span>Pilih pegawai dan <span class="no">2</span> isi periode (<code>2026</code>, <code>2026-S1</code>, atau <code>2026-Q1</code>).</li>
+      <li><span class="no">3</span>Periksa tabel indikator bawaan (Kepatuhan SOP &amp; keselamatan pasien, Kualitas pelayanan, Kedisiplinan &amp; kehadiran, Kerja sama tim). Ubah bobot/target bila perlu dan isi <b>capaian</b>. <span class="no">4</span> <span class="ui">Indikator</span> menambah baris; ikon tempat sampah menghapusnya.</li>
+      <li><span class="no">5</span>Centang <span class="ui">Finalkan</span> bila penilaian sudah tidak akan diubah.</li>
+      <li><span class="no">6</span>Nilai akhir dihitung otomatis: rata-rata berbobot dari (capaian ÷ target × 100), maks. 120 per indikator.</li>
+      <li><span class="no">7</span>Klik <span class="ui">Simpan</span> → pesan <i>"Penilaian disimpan"</i>.</li>
+    </ol>
+    <figure><img src="img/sdm/pengembangan-05-penilaian.jpg" alt=""><figcaption>Formulir Penilaian kinerja.</figcaption></figure>
+    <h3>Tab Penilaian kinerja</h3>
+    <p>Daftar penilaian per pegawai dan periode: nilai, predikat (mis. <i>Sangat baik</i>), status (Draf/Final), dan nama penilai.</p>
+    <figure class="lebar"><img src="img/sdm/pengembangan-06-tab-penilaian.jpg" alt=""><figcaption>Tab Penilaian kinerja (1).</figcaption></figure>
+    <h3>Pesan galat</h3>
+    <figure class="kecil"><img src="img/sdm/pengembangan-03-galat.jpg" alt=""><figcaption>JPL diisi 0 (1).</figcaption></figure>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Isi angka &gt; 0, mis. 2 atau 1,5</td><td>JPL kosong, nol, atau bukan angka.</td><td>Isi jumlah jam pelajaran.</td></tr>
+      <tr><td>Tanggal selesai sebelum tanggal mulai</td><td>Rentang tanggal terbalik.</td><td>Perbaiki tanggal.</td></tr>
+      <tr><td>Bobot/target/capaian harus angka</td><td>Ada huruf pada tabel indikator.</td><td>Isi angka.</td></tr>
+      <tr><td>Format 2026, 2026-S1, atau 2026-Q1</td><td>Periode tidak sesuai pola.</td><td>Perbaiki periode.</td></tr>
+      <tr><td>Total bobot harus lebih dari 0 · Target harus lebih dari 0 · Capaian tidak boleh negatif</td><td>Isian indikator tidak logis.</td><td>Perbaiki angka.</td></tr>
+      <tr><td>Hanya atasan pegawai atau petugas SDM yang dapat menilai · Tidak dapat menilai diri sendiri</td><td>Penilai tidak berwenang.</td><td>Minta atasan langsung/petugas SDM.</td></tr>
+      <tr><td>Penilaian periode ini sudah final</td><td>Mengubah penilaian yang sudah difinalkan.</td><td>Penilaian final tidak dapat diubah.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ================= PENGGAJIAN ================= -->
+  <section class="menu">
+    <h2 id="m-penggajian">Penggajian</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Memproses gaji bulanan seluruh pegawai: <b>hitung → periksa &amp; input manual → setujui → kunci &amp; posting jurnal</b>. Lembur yang disetujui, jasa pelayanan, iuran BPJS, dan PPh 21 (TER, PP 58/2023; dihitung ulang setahun pada Desember) dihitung otomatis. Menghasilkan slip gaji, rekap per unit, berkas transfer, dan ringkasan tahunan A1.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Staf SDM &amp; Kepegawaian (membuat periode, menghitung). Persetujuan dan penguncian hanya oleh pejabat pemegang izin persetujuan gaji, dan harus orang yang <b>berbeda</b> dari penghitung (pemisahan tugas).</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">SDM &amp; Kepegawaian › Penggajian</span></dd>
+      <dt>Sebelum mulai</dt><dd>Komponen gaji tetap setiap pegawai sudah diisi (Data Pegawai › tab Gaji); <a href="#m-penggajian-parameter">Parameter Gaji &amp; Pajak</a> sudah benar; lembur bulan itu sudah diputuskan; bila jasa pelayanan dibagikan, distribusinya sudah ditetapkan di <a href="#m-penggajian-jasa-pelayanan">Jasa Pelayanan</a>.</dd>
+    </dl>
+    <figure class="lebar"><img src="img/sdm/gaji-01-menu.jpg" alt=""><figcaption>Menu (1), tab Periode gaji / Ringkasan tahunan (2), baris periode (3), Periode baru (4).</figcaption></figure>
+    <h3>Membuat periode gaji</h3>
+    <ol class="langkah">
+      <li><span class="no">4</span>Klik <span class="ui">Periode baru</span>.</li>
+      <li><span class="no">1</span>Pilih bulan dan <span class="no">2</span> tahun.</li>
+      <li><span class="no">3</span>Isi tanggal bayar.</li>
+      <li><span class="no">4</span>Isi <b>% jasa pelayanan dibagikan</b> dari komponen jasa pelayanan tarif tindakan nakes (0 = tidak dibagikan; diabaikan bila aturan distribusi jasa pelayanan sudah ditetapkan).</li>
+      <li>Klik <span class="ui">Buat</span> → pesan <i>"Periode dibuat"</i>, status <i>Draf</i>. (Contoh pada gambar dibatalkan dengan <span class="no">5</span> <span class="ui">Batal</span>.)</li>
+    </ol>
+    <figure class="kecil"><img src="img/sdm/gaji-02-baru.jpg" alt=""><figcaption>Dialog Periode gaji baru.</figcaption></figure>
+    <h3>Menghitung &amp; memeriksa gaji</h3>
+    <ol class="langkah">
+      <li>Klik baris periode untuk membuka detailnya. <span class="no">1</span> Penanda langkah menunjukkan posisi proses: Hitung gaji → Periksa &amp; input manual → Persetujuan → Kunci &amp; posting jurnal.</li>
+      <li><span class="no">2</span>Klik <span class="ui">Hitung gaji</span> (atau <span class="ui">Hitung ulang</span> setelah ada perubahan) → pesan <i>"Gaji dihitung"</i>. Slip dibuat untuk setiap pegawai yang memiliki komponen gaji tetap.</li>
+      <li>Periksa kartu <b>Total pendapatan</b>, <b>Total potongan</b>, dan <b>Total ditransfer</b>, serta kotak <i>Perhatian</i> bila ada data yang memengaruhi PPh 21 (mis. NPWP/PTKP kosong).</li>
+      <li><span class="no">3</span><span class="ui">Excel</span> mengunduh daftar slip; <span class="no">4</span> <span class="ui">Cetak semua slip</span> mencetak seluruh slip periode; <span class="no">5</span> tab <span class="ui">Slip pegawai</span> / <span class="ui">Rekap per unit</span>.</li>
+    </ol>
+    <figure class="lebar"><img src="img/sdm/gaji-03-detail.jpg" alt=""><figcaption>Detail periode gaji.</figcaption></figure>
+    <h3>Memeriksa slip &amp; menambah input manual</h3>
+    <ol class="langkah">
+      <li>Klik baris pegawai pada tab Slip pegawai. Panel slip menampilkan rincian pendapatan dan potongan, <span class="no">1</span> jumlah diterima, dan <span class="no">2</span> rincian PPh 21 (bruto, tarif TER, iuran pemberi kerja).</li>
+      <li><span class="no">3</span>Untuk penghasilan/potongan tidak tetap bulan ini (mis. THR, bonus, angsuran koperasi), pilih <span class="ui">Komponen</span>, isi <span class="ui">Nominal</span> dan <span class="ui">Keterangan</span>, lalu klik <span class="ui">Tambah</span> → <i>"Ditambahkan &amp; dihitung ulang"</i>. Item manual dapat dihapus dengan ikon tempat sampah.</li>
+      <li><span class="no">4</span><span class="ui">Cetak slip</span> membuka slip siap cetak.</li>
+    </ol>
+    <figure><img src="img/sdm/gaji-04-slip.jpg" alt=""><figcaption>Panel slip gaji pegawai.</figcaption></figure>
+    <h3>Tab Rekap per unit</h3>
+    <p>Ringkasan per unit: jumlah pegawai, pendapatan, iuran perusahaan, PPh 21, dan total diterima — berguna untuk anggaran dan jurnal biaya per unit.</p>
+    <figure class="lebar"><img src="img/sdm/gaji-05-rekap.jpg" alt=""><figcaption>Tab Rekap per unit (1).</figcaption></figure>
+    <h3>Menyetujui, membatalkan persetujuan, dan mengunci</h3>
+    <ol class="langkah">
+      <li>Pejabat penyetuju (bukan penghitung) membuka periode berstatus <i>Dihitung</i> dan klik <span class="ui">Setujui</span> → <i>"Periode disetujui"</i>. Setelah disetujui, data tidak dapat diubah dan berkas transfer bank dapat diunduh.</li>
+      <li>Bila masih ada koreksi, klik <span class="ui">Batal setujui</span> → konfirmasi <i>"Batalkan persetujuan?"</i>; periode kembali ke <i>Dihitung</i>.</li>
+      <li>Setelah gaji dibayar, klik <span class="ui">Kunci &amp; posting</span> → konfirmasi <i>"Kunci periode gaji?"</i>. Data menjadi final, lembur ditandai terbayar, dan jurnal beban gaji dikirim ke akuntansi.</li>
+    </ol>
+    <div class="catatan bahaya"><b>Tidak dapat dibatalkan</b>Kunci &amp; posting bersifat final. Pastikan seluruh slip benar dan gaji sudah ditransfer sebelum mengunci. Bila ragu, klik <i>Batal</i> pada dialog konfirmasi.</div>
+    <h3>Tab Ringkasan tahunan (A1)</h3>
+    <p>Pilih tahun untuk melihat per pegawai bruto, neto, PKP, PPh terutang, PPh dipotong, dan selisih — dasar bukti potong 1721-A1. Dihitung dari slip periode yang sudah disetujui; selisih 0 berarti masa pajak terakhir (Desember) belum diproses atau penghasilan di luar slip. <span class="no">2</span> <span class="ui">Excel</span> mengunduhnya.</p>
+    <figure class="lebar"><img src="img/sdm/gaji-06-a1.jpg" alt=""><figcaption>Tab Ringkasan tahunan (A1).</figcaption></figure>
+    <h3>Pesan galat</h3>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Periode tersebut sudah ada</td><td>Bulan/tahun yang sama sudah dibuat.</td><td>Buka periode yang ada dari daftar.</td></tr>
+      <tr><td>Periode berstatus DISETUJUI/DIKUNCI — batalkan persetujuan terlebih dahulu untuk mengubah</td><td>Menghitung ulang/menambah item pada periode yang sudah disetujui.</td><td>Minta penyetuju klik Batal setujui (tidak bisa bila sudah dikunci).</td></tr>
+      <tr><td>Status PTKP … (nama) tidak ada di tabel PTKP</td><td>PTKP pegawai tidak terdaftar di parameter.</td><td>Perbaiki PTKP pegawai atau tabel PTKP.</td></tr>
+      <tr><td>Komponen ini dihitung otomatis oleh sistem</td><td>Menambah manual komponen otomatis (BPJS, PPh, lembur).</td><td>Pilih komponen lain.</td></tr>
+      <tr><td>Penyetuju harus berbeda dengan petugas yang menghitung gaji (pemisahan tugas)</td><td>Penghitung mencoba menyetujui (tombol Setujui nonaktif).</td><td>Minta pejabat lain menyetujui.</td></tr>
+      <tr><td>Hanya periode berstatus DIHITUNG yang dapat disetujui · Periode harus disetujui sebelum dikunci</td><td>Urutan proses tidak sesuai.</td><td>Ikuti urutan Hitung → Setujui → Kunci.</td></tr>
+      <tr><td>File transfer hanya untuk periode yang sudah disetujui</td><td>Mengunduh berkas transfer terlalu awal.</td><td>Setujui periode terlebih dahulu.</td></tr>
+      <tr><td>Slip gaji ini bukan milik Anda</td><td>Pegawai membuka slip orang lain (Layanan Mandiri).</td><td>Hanya slip sendiri yang dapat dilihat.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ================= JASA PELAYANAN ================= -->
+  <section class="menu">
+    <h2 id="m-penggajian-jasa-pelayanan">Jasa Pelayanan (Remunerasi)</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Mendistribusikan komponen jasa pelayanan dari tarif tindakan menurut aturan tim dan indeks/poin pegawai. Hasil yang ditetapkan masuk ke slip gaji sebagai komponen <i>Jasa pelayanan</i>; porsi dokter mitra (bukan pegawai) disalurkan terpisah beserta bukti potong PPh 21.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Staf Keuangan &amp; Akuntansi, Staf SDM &amp; Kepegawaian, Manajemen (melihat). Simulasi, penetapan, dan pengaturan memerlukan izin kelola jasa pelayanan (Staf SDM).</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">SDM &amp; Kepegawaian › Jasa Pelayanan (Remunerasi)</span></dd>
+      <dt>Sebelum mulai</dt><dd>Periode gaji bulan tersebut sudah dibuat dan belum disetujui; tarif tindakan memiliki komponen jasa pelayanan; aturan distribusi dan indeks pegawai sudah diatur.</dd>
+    </dl>
+    <figure class="lebar"><img src="img/sdm/jaspel-01-menu.jpg" alt=""><figcaption>Menu (1), tab (2), Periode gaji (3), Bulan layanan (4), Sumber pool (5), % dibagikan (6), Simulasikan (7).</figcaption></figure>
+    <h3>Tab Simulasi &amp; penetapan</h3>
+    <ol class="langkah">
+      <li><span class="no">3</span>Pilih periode gaji, <span class="no">4</span> bulan layanan (sama dengan bulan gaji atau bulan sebelumnya), <span class="no">5</span> sumber pool (<i>Ditagih</i> = semua tindakan; <i>Dibayar</i> = hanya tagihan lunas), dan <span class="no">6</span> % jasa pelayanan dibagikan.</li>
+      <li><span class="no">7</span>Klik <span class="ui">Simulasikan</span>. Simulasi tidak mengubah data apa pun.</li>
+      <li>Periksa <span class="no">1</span> kartu ringkasan (Pool dibagikan, Tersalur ke slip, Tidak tersalur), tabel pool per aturan, dan tabel pegawai penerima (poin, porsi tim, nominal).</li>
+      <li><span class="no">3</span><span class="ui">Excel</span> dan <span class="no">4</span> <span class="ui">Cetak rekap</span> untuk bahan rapat remunerasi.</li>
+      <li>Bila sudah sesuai, klik <span class="no">2</span> <span class="ui">Tetapkan ke periode</span> → konfirmasi <i>"Tetapkan distribusi jasa pelayanan?"</i> → <span class="ui">Ya, lanjutkan</span>. Pesan <i>"Distribusi ditetapkan — hitung ulang gaji periode ini"</i>. Buka Penggajian dan klik Hitung ulang.</li>
+      <li>Untuk mengoreksi, klik <span class="ui">Batalkan penetapan</span> (selama periode gaji belum disetujui).</li>
+    </ol>
+    <figure class="lebar"><img src="img/sdm/jaspel-02-simulasi.jpg" alt=""><figcaption>Hasil simulasi: ringkasan (1), Tetapkan ke periode (2), Excel (3), Cetak rekap (4).</figcaption></figure>
+    <figure class="kecil"><img src="img/sdm/jaspel-03-konfirmasi.jpg" alt=""><figcaption>Konfirmasi penetapan — slip periode akan memakai hasil distribusi; contoh ini dibatalkan (1).</figcaption></figure>
+    <p>Bagian <b>Jasa dokter mitra (bukan pegawai)</b> menampilkan porsi dokter mitra setelah penetapan. Klik <span class="ui">Bayar</span>/salurkan dengan tanggal penetapan (= tanggal pemotongan) untuk membuat jurnal dan bukti potong BP21, lalu catat pembayarannya (tanggal, rekening, referensi). Penyaluran yang belum dibayar dapat dibatalkan dengan alasan.</p>
+    <div class="catatan penting"><b>Tidak tersalur</b>Porsi yang tidak tersalur (nakes bukan pegawai atau tanpa penerima) tidak masuk slip gaji dan perlu ditindaklanjuti (dibayar di luar slip).</div>
+    <h3>Tab Aturan distribusi</h3>
+    <p>Aturan menentukan pembagian pool per kategori layanan/layanan tertentu/unit tindakan (yang paling spesifik dipakai). Klik <span class="ui">Aturan baru</span>, isi nama aturan, kategori layanan, layanan tertentu, unit tindakan, catatan, status, dan <b>porsi peran</b> (mis. Pelaksana tindakan 70%, Tim unit dibagi poin 20%, Kebersamaan RS 10% — total harus 100%), lalu <span class="ui">Simpan</span>. Tanpa aturan, penggajian memakai % jasa pelayanan per periode.</p>
+    <figure class="lebar"><img src="img/sdm/jaspel-04-aturan.jpg" alt=""><figcaption>Tab Aturan distribusi (1).</figcaption></figure>
+    <figure><img src="img/sdm/jaspel-07-aturan-form.jpg" alt=""><figcaption>Formulir Aturan distribusi baru.</figcaption></figure>
+    <h3>Tab Indeks pegawai</h3>
+    <p>Nilai tiap faktor indeks (dasar, posisi, risiko, kegawatdaruratan, kinerja, …) per pegawai dan total poinnya. Klik ikon pensil <span class="ui">Ubah indeks</span> untuk mengubah nilai seorang pegawai.</p>
+    <figure class="lebar"><img src="img/sdm/jaspel-05-indeks.jpg" alt=""><figcaption>Tab Indeks pegawai (1).</figcaption></figure>
+    <h3>Tab Faktor indeks</h3>
+    <p>Daftar faktor penilaian poin: kode, nama, bobot, sumber nilai bawaan (Nilai default, Grade pegawai, Jabatan pegawai), dan nilai default. <span class="ui">Faktor baru</span> menambah faktor; tombol <i>Nilai per grade/jabatan</i> mengatur nilai menurut grade atau jabatan.</p>
+    <figure class="lebar"><img src="img/sdm/jaspel-06-faktor.jpg" alt=""><figcaption>Tab Faktor indeks (1).</figcaption></figure>
+    <h3>Pesan galat</h3>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Periode gaji berstatus … — batalkan persetujuan gaji terlebih dahulu</td><td>Menetapkan/membatalkan pada periode yang sudah disetujui.</td><td>Minta penyetuju klik Batal setujui di Penggajian.</td></tr>
+      <tr><td>Belum ada aturan distribusi aktif — penggajian tetap memakai % jasa pelayanan periode</td><td>Belum ada aturan.</td><td>Buat aturan di tab Aturan distribusi.</td></tr>
+      <tr><td>Tidak ada pegawai penerima</td><td>Pegawai belum punya komponen gaji atau tidak ada tindakan bertarif jasa pelayanan.</td><td>Lengkapi komponen gaji pegawai; periksa tarif.</td></tr>
+      <tr><td>Kode faktor sudah dipakai · Faktor indeks tidak dikenal · Tidak ada perubahan</td><td>Isian faktor tidak sah.</td><td>Gunakan kode lain/periksa isian.</td></tr>
+      <tr><td>Layanan tidak ditemukan · Unit tidak ditemukan</td><td>Pilihan aturan tidak valid.</td><td>Pilih ulang dari daftar.</td></tr>
+      <tr><td>Jasa dokter mitra periode ini sudah disalurkan — batalkan penyaluran dokter mitra (yang belum dibayar) terlebih dahulu</td><td>Membatalkan penetapan setelah porsi mitra disalurkan.</td><td>Batalkan penyaluran mitra dahulu.</td></tr>
+      <tr><td>Bukti potong sudah diterbitkan di Coretax (…)</td><td>Membatalkan penyaluran yang bukti potongnya sudah terbit.</td><td>Batalkan/ganti di Coretax, kosongkan nomornya, lalu ulangi.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ================= PARAMETER ================= -->
+  <section class="menu">
+    <h2 id="m-penggajian-parameter">Parameter Gaji &amp; Pajak</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Menyimpan nilai acuan perhitungan gaji: iuran BPJS (persentase dan batas upah), biaya jabatan, toleransi terlambat, PTKP, tabel tarif efektif (TER) PPh 21, dan daftar komponen gaji. Semua perubahan tercatat di log audit.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Staf SDM &amp; Kepegawaian.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">SDM &amp; Kepegawaian › Parameter Gaji &amp; Pajak</span></dd>
+    </dl>
+    <figure class="lebar"><img src="img/sdm/param-01-menu.jpg" alt=""><figcaption>Menu (1), tab (2), tombol Ubah per parameter (3).</figcaption></figure>
+    <h3>Tab Iuran &amp; aturan — mengubah nilai</h3>
+    <ol class="langkah">
+      <li>Klik ikon pensil <span class="no">3</span> <span class="ui">Ubah</span> pada parameter (mis. Maks biaya jabatan per bulan).</li>
+      <li><span class="no">1</span>Isi nilai baru (terbaca di bawah kolom, mis. = 500.000).</li>
+      <li>Klik <span class="ui">Simpan</span> → <i>"Tersimpan"</i>, atau <span class="no">2</span> <span class="ui">Batal</span>.</li>
+    </ol>
+    <figure class="kecil"><img src="img/sdm/param-02-ubah.jpg" alt=""><figcaption>Dialog Ubah nilai.</figcaption></figure>
+    <div class="catatan bahaya"><b>Pengaturan global</b>Nilai parameter memengaruhi seluruh perhitungan gaji berikutnya. Ubah hanya bila ada perubahan regulasi (BPJS, PMK, PP) atau kebijakan direksi, dan hitung ulang periode yang belum disetujui.</div>
+    <h3>Tab PTKP</h3>
+    <p>Besaran penghasilan tidak kena pajak per status (TK/0 … K/3) dan kategori TER-nya (A, B, C). Ubah dengan ikon pensil bila ada perubahan regulasi.</p>
+    <figure class="lebar"><img src="img/sdm/param-03-ptkp.jpg" alt=""><figcaption>Tab PTKP (1).</figcaption></figure>
+    <h3>Tab Tabel TER PPh 21</h3>
+    <p>Rentang penghasilan bruto bulanan dan tarif efektif per kategori (pilih Kategori A/B/C) sesuai PP 58/2023.</p>
+    <figure class="lebar"><img src="img/sdm/param-04-ter.jpg" alt=""><figcaption>Tab Tabel TER PPh 21 (1).</figcaption></figure>
+    <h3>Tab Komponen gaji</h3>
+    <p>Daftar komponen pendapatan dan potongan. Klik <span class="ui">Komponen</span> untuk menambah, atau ikon pensil untuk mengubah.</p>
+    <figure class="lebar"><img src="img/sdm/param-05-komponen.jpg" alt=""><figcaption>Tab Komponen gaji (1).</figcaption></figure>
+    <figure class="kecil"><img src="img/sdm/param-06-komponen-form.jpg" alt=""><figcaption>Formulir Komponen baru.</figcaption></figure>
+    <table class="isian"><thead><tr><th>Kolom</th><th>Wajib</th><th>Format / contoh</th><th>Keterangan</th></tr></thead><tbody>
+      <tr><td>Kode</td><td class="wajib">Ya</td><td>TUNJ_SHIFT</td><td>Unik; tidak dapat diubah setelah dipakai.</td></tr>
+      <tr><td>Nama</td><td class="wajib">Ya</td><td>Tunjangan shift malam</td><td>Tampil di slip.</td></tr>
+      <tr><td>Jenis</td><td class="wajib">Ya</td><td>Pendapatan / Potongan</td><td></td></tr>
+      <tr><td>Sifat</td><td class="wajib">Ya</td><td>Tetap (diprorata) / Tidak tetap</td><td>Tetap diisi di tab Gaji pegawai; tidak tetap diinput per periode.</td></tr>
+      <tr><td>Urutan</td><td class="opsional">Tidak</td><td>100</td><td>Urutan tampil di slip.</td></tr>
+      <tr><td>Kena PPh 21 · Dasar upah BPJS &amp; lembur · Aktif</td><td class="opsional">Tidak</td><td>Sakelar</td><td>Menentukan perlakuan pajak dan iuran.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ================= MASTER SDM ================= -->
+  <section class="menu">
+    <h2 id="m-sdm-master">Master SDM</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Data acuan kepegawaian: jabatan, grade gaji, shift kerja, hari libur, dan jenis cuti. Hari libur diperbarui setiap tahun mengikuti SKB 3 Menteri.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Staf SDM &amp; Kepegawaian.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">SDM &amp; Kepegawaian › Master SDM</span></dd>
+    </dl>
+    <figure class="lebar"><img src="img/sdm/master-01-menu.jpg" alt=""><figcaption>Menu (1), tab Jabatan / Grade gaji / Shift / Hari libur / Jenis cuti (2), Tambah (3), Ubah (4).</figcaption></figure>
+    <h3>Menambah atau mengubah data master</h3>
+    <ol class="langkah">
+      <li>Pilih tab yang sesuai, lalu klik <span class="ui">Tambah</span> (atau ikon pensil <span class="ui">Ubah</span> pada baris).</li>
+      <li>Isi kolom (lihat tabel isian di bawah), lalu klik <span class="ui">Simpan</span> → pesan <i>"Tersimpan"</i>.</li>
+      <li>Ikon tempat sampah menghapus data (ada konfirmasi). Data yang sudah dipakai sebaiknya dinonaktifkan, bukan dihapus.</li>
+    </ol>
+    <p>Contoh menambah hari libur internal: <span class="no">1</span> tanggal, <span class="no">2</span> nama, <span class="no">3</span> jenis <i>Libur internal RS</i>, <span class="no">4</span> Simpan.</p>
+    <figure class="kecil"><img src="img/sdm/master-06-form.jpg" alt=""><figcaption>Formulir Tambah hari libur.</figcaption></figure>
+    <h3>Tab Shift</h3>
+    <p>Kode shift (huruf pertama dipakai sebagai pintasan keyboard di Jadwal Dinas), nama, jam mulai–selesai, warna, dan penanda shift libur (OFF).</p>
+    <figure class="lebar"><img src="img/sdm/master-03-shift.jpg" alt=""><figcaption>Tab Shift (1).</figcaption></figure>
+    <h3>Tab Hari libur</h3>
+    <p>Hari libur nasional, cuti bersama, dan libur internal RS. Tanggal ini berwarna merah di Jadwal Dinas dan tidak dihitung sebagai hari cuti.</p>
+    <figure class="lebar"><img src="img/sdm/master-04-libur.jpg" alt=""><figcaption>Tab Hari libur (1).</figcaption></figure>
+    <h3>Tab Jenis cuti</h3>
+    <p>Kuota per tahun, maksimal hari per pengajuan, cara hitung hari (hari kalender atau hari kerja terjadwal), wajib lampiran, dan apakah tetap dibayar.</p>
+    <figure class="lebar"><img src="img/sdm/master-05-cuti.jpg" alt=""><figcaption>Tab Jenis cuti (1).</figcaption></figure>
+    <table class="isian"><thead><tr><th>Tab · Kolom</th><th>Wajib</th><th>Format / contoh</th><th>Keterangan</th></tr></thead><tbody>
+      <tr><td>Jabatan · Kode, Nama, Jenis, Aktif</td><td class="wajib">Kode, Nama</td><td>KARU, Kepala Ruangan, Struktural</td><td>Jenis: Struktural / Fungsional / Pelaksana.</td></tr>
+      <tr><td>Grade gaji · Kode, Nama, Gaji pokok min–maks, Aktif</td><td class="wajib">Kode, Nama</td><td>III-A, Rp 4.000.000 – Rp 5.500.000</td><td>Angka tidak boleh negatif.</td></tr>
+      <tr><td>Shift · Kode, Nama, Jam mulai/selesai, Shift libur, Warna, Aktif</td><td class="wajib">Kode, Nama</td><td>M, Malam, 21:00–07:00, #6366F1</td><td>Jam selesai lebih kecil = lewat tengah malam. Warna format hex.</td></tr>
+      <tr><td>Hari libur · Tanggal, Nama, Jenis</td><td class="wajib">Ya</td><td>12/12/2026, HUT RS, Libur internal RS</td><td>Jenis: Libur nasional / Cuti bersama / Libur internal RS.</td></tr>
+      <tr><td>Jenis cuti · Kode, Nama, Kuota per tahun, Maks hari per pengajuan, Hitung hari kalender, Wajib lampiran, Tetap dibayar, Aktif</td><td class="wajib">Kode, Nama</td><td>TAHUNAN, Cuti tahunan, 12</td><td>Kuota kosong = tidak berkuota (mis. cuti melahirkan).</td></tr>
+    </tbody></table>
+    <h3>Pesan galat</h3>
+    <figure class="kecil"><img src="img/sdm/master-07-galat.jpg" alt=""><figcaption>Formulir disimpan kosong: pesan muncul pada notifikasi (1).</figcaption></figure>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Data yang diisi belum benar — Format tanggal YYYY-MM-DD · Nama: Wajib diisi</td><td>Kolom wajib kosong.</td><td>Lengkapi tanggal dan nama.</td></tr>
+      <tr><td>Isi angka yang valid, mis. 1.500 · Tidak boleh negatif</td><td>Isian angka (gaji pokok, kuota) tidak sah.</td><td>Isi angka ≥ 0.</td></tr>
+      <tr><td>Warna hex</td><td>Format warna shift salah.</td><td>Gunakan format #RRGGBB.</td></tr>
+      <tr><td>Data sudah ada / sudah dipakai</td><td>Kode ganda, atau menghapus data yang sudah dipakai.</td><td>Gunakan kode lain; nonaktifkan alih-alih menghapus.</td></tr>
+    </tbody></table>
+  </section>
+</section>

@@ -1,0 +1,539 @@
+<section class="bab" id="bab-bpjs">
+  <h1 id="bab-bpjs-judul">Bridging BPJS</h1>
+  <p class="pengantar">Bab ini menjelaskan kelompok menu <span class="jalur">Bridging BPJS</span>: tempat SIMRS bertukar data langsung dengan server BPJS Kesehatan (VClaim 2.0, Antrean RS/Mobile JKN, Aplicares). Dari sini petugas memeriksa kepesertaan JKN, menerbitkan Surat Eligibilitas Peserta (SEP), mengelola rujukan, surat kontrol, SPRI, Surat Rujuk Balik (PRB), Lembar Pengajuan Klaim (LPK), memantau klaim, antrean Mobile JKN, dan ketersediaan tempat tidur.</p>
+  <p>Pemakai utama: <b>Petugas Pendaftaran</b> (cek peserta, SEP, rujukan, surat kontrol, antrean online), <b>Dokter</b> (surat kontrol/SPRI), <b>Koder &amp; Klaim JKN</b> (LPK, monitoring klaim), <b>Rekam Medis</b>, <b>Admin RS</b>, dan <b>Super Admin</b> (mapping, Aplicares, kredensial).</p>
+  <p><b>Alur besar pasien JKN:</b></p>
+  <ol class="urut">
+    <li>Pasien didaftarkan dengan penjamin <i>BPJS Kesehatan</i> dan No. kartu 13 digit (bab Pendaftaran).</li>
+    <li>Petugas <b>mengecek kepesertaan</b> (status aktif, hak kelas, faskes tingkat 1) dan <b>rujukan</b> pasien.</li>
+    <li>Pasien melakukan validasi <b>biometrik</b> (sidik jari / FRISTA) bila diwajibkan, lalu petugas <b>menerbitkan SEP</b>.</li>
+    <li>Setelah pelayanan: dokter membuat <b>surat kontrol</b> (kontrol ulang), <b>SPRI</b> (rawat inap), <b>rujukan keluar</b> atau <b>Surat Rujuk Balik</b>.</li>
+    <li>Koder melengkapi <b>LPK</b> dan memantau status klaim di <b>Monitoring VClaim</b>.</li>
+  </ol>
+  <div class="catatan penting"><b>Bridging belum aktif di lingkungan contoh ini</b>Semua layar pada bab ini diambil dari SIMRS yang integrasi BPJS-nya belum diaktifkan. Karena itu setiap pencarian atau pengiriman ke BPJS menampilkan kotak kuning <span class="ui">Bridging belum aktif</span> atau pesan <i>"BPJS Kesehatan — VClaim 2.0 belum diaktifkan. Super Admin dapat mengisinya di Konsol Sistem → Integrasi."</i> Validasi isian (mis. No. kartu 13 digit) tetap berjalan sebelum data dikirim, sehingga pesan galat per kolom tetap dapat Anda kenali. Cara mengaktifkan bridging dijelaskan pada bagian pertama di bawah.</div>
+
+  <!-- ===================================================== AKTIVASI -->
+  <section class="menu">
+    <h2 id="bpjs-aktivasi">Mengaktifkan bridging BPJS (Super Admin)</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Mengisi kredensial resmi dari BPJS Kesehatan agar semua menu Bridging BPJS dapat mengambil dan mengirim data ke server BPJS.</dd>
+      <dt>Siapa</dt><dd>Super Admin (izin pengaturan integrasi).</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Sistem › Konsol Super Admin › tab Integrasi &amp; Kredensial</span></dd>
+      <dt>Sebelum mulai</dt><dd>RS sudah menandatangani kerja sama bridging dengan BPJS Kesehatan dan menerima <b>Consumer ID</b>, <b>Consumer Secret</b>, <b>User Key</b> (VClaim &amp; Antrean), serta <b>Kode PPK</b> RS. Gunakan kredensial DEV untuk uji coba, lalu ganti ke Produksi.</dd>
+    </dl>
+    <h3>Mengisi kredensial VClaim 2.0</h3>
+    <ol class="langkah">
+      <li>Buka <span class="jalur">Konsol Super Admin</span>, pilih tab <span class="ui">Integrasi &amp; Kredensial</span>, lalu klik kartu <span class="ui">BPJS Kesehatan — VClaim 2.0</span> hingga terbuka.</li>
+      <li><span class="no">2</span>Pilih lingkungan <span class="ui">Development</span> (uji coba) atau <span class="ui">Produksi</span>. Tombol <span class="ui">Isi URL default DEV</span> mengisi alamat server uji BPJS secara otomatis.</li>
+      <li><span class="no">3</span>Isi <span class="ui">Base URL</span> server VClaim.</li>
+      <li><span class="no">4</span>Isi <span class="ui">Kode PPK / Faskes RS</span> — kode RS di BPJS. Tanpa kode ini SEP tidak dapat terbit.</li>
+      <li><span class="no">5</span>Isi <span class="ui">Consumer ID</span>, lalu <span><span class="no">6</span></span> <span class="ui">Consumer Secret</span> dan <span><span class="no">7</span></span> <span class="ui">User Key VClaim</span>. Nilai rahasia disimpan terenkripsi dan tidak ditampilkan kembali (tertulis <i>Belum diisi</i> / disamarkan).</li>
+      <li><span class="no">8</span>Klik <span class="ui">Uji koneksi</span> untuk memastikan kredensial diterima BPJS (uji boleh dilakukan walau integrasi belum aktif).</li>
+      <li><span class="no">1</span>Nyalakan sakelar <span class="ui">Integrasi nonaktif</span> sehingga berubah menjadi aktif.</li>
+      <li><span class="no">9</span>Klik <span class="ui">Simpan</span>. Perubahan tercatat di jejak audit (tanpa nilai kredensial).</li>
+    </ol>
+    <figure class="lebar"><img src="img/bpjs/integrasi-01-vclaim.jpg" alt=""><figcaption>Kartu integrasi BPJS Kesehatan — VClaim 2.0 di Konsol Super Admin (gambar diambil tanpa menyimpan perubahan).</figcaption></figure>
+    <p>Ulangi langkah yang sama untuk kartu lain sesuai kebutuhan:</p>
+    <ul>
+      <li><b>BPJS Kesehatan — Antrean RS (Mobile JKN)</b>: Base URL, User Key Antrean, serta <b>Username</b> dan <b>Password WS RS</b> (dibuat RS sendiri lalu didaftarkan ke BPJS; dipakai Mobile JKN saat memanggil SIMRS untuk ambil antrean dan check-in). Consumer ID/Secret boleh dikosongkan bila sama dengan VClaim. Ada pilihan <i>RS memakai antrean farmasi Mobile JKN</i>.</li>
+      <li><b>BPJS Kesehatan — Aplicares</b>: pelaporan ketersediaan tempat tidur.</li>
+      <li><b>BPJS Kesehatan — Apotek Online</b>: klaim obat kronis/PRB.</li>
+    </ul>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>BPJS Kesehatan — VClaim 2.0 belum diaktifkan. Super Admin dapat mengisinya di Konsol Sistem → Integrasi.</td><td>Sakelar integrasi masih nonaktif.</td><td>Super Admin mengisi kredensial dan menyalakan integrasi.</td></tr>
+      <tr><td>Konfigurasi BPJS_VCLAIM belum lengkap: Base URL, Consumer ID, …</td><td>Integrasi aktif, tetapi ada kolom wajib yang kosong.</td><td>Lengkapi kolom yang disebutkan dalam pesan, lalu Simpan.</td></tr>
+      <tr><td>Kode PPK RS belum diisi di Konsol Sistem → Integrasi BPJS VClaim</td><td>Kolom Kode PPK / Faskes RS kosong.</td><td>Isi kode PPK RS dari BPJS.</td></tr>
+      <tr><td>URL iCare JKN belum diisi di Konsol Sistem → Integrasi BPJS VClaim</td><td>Tombol iCare JKN dipakai, tetapi URL iCare kosong.</td><td>Isi <span class="ui">URL iCare JKN (validate)</span>.</td></tr>
+    </tbody></table>
+    <div class="catatan bahaya"><b>Jaga kerahasiaan kredensial</b>Consumer Secret dan User Key adalah kunci akses RS ke server BPJS. Jangan menuliskannya di catatan, chat, atau surel. Bila diduga bocor, minta kredensial baru ke BPJS dan ganti segera.</div>
+  </section>
+
+  <!-- ===================================================== RINGKASAN -->
+  <section class="menu">
+    <h2 id="m-bpjs">Ringkasan BPJS</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Halaman awal bridging: melihat kesiapan mapping kode BPJS, jumlah TaskID antrean yang tertunda, pintasan ke fitur yang sering dipakai, dan dokumen BPJS terbaru yang diterbitkan dari SIMRS.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Dokter, Petugas Pendaftaran, Koder &amp; Klaim JKN, Admin RS, Rekam Medis.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Bridging BPJS › Ringkasan BPJS</span></dd>
+    </dl>
+    <figure class="lebar"><img src="img/bpjs/ringkasan-01-menu.jpg" alt=""><figcaption>Halaman Ringkasan BPJS (akun Petugas Pendaftaran).</figcaption></figure>
+    <h3>Membaca halaman Ringkasan</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Klik <span class="ui">Ringkasan BPJS</span> di kelompok <span class="jalur">Bridging BPJS</span>.</li>
+      <li><span class="no">2</span>Baris tab di bawah judul (Ringkasan, Kepesertaan, SEP, … Mapping) adalah jalan pintas ke semua halaman BPJS. Tab yang tampil sama untuk semua peran; halaman yang bukan hak Anda akan menolak akses.</li>
+      <li><span class="no">3</span>Kotak <span class="ui">Mapping belum lengkap</span> muncul bila masih ada poli atau dokter yang belum memiliki kode BPJS. SEP dan antrean online memerlukan kode ini — klik <span class="ui">Lengkapi mapping</span> (khusus Super Admin, lihat <a href="#m-bpjs-mapping">Referensi &amp; Mapping</a>).</li>
+      <li><span class="no">4</span>Kartu angka: <b>Poli terpetakan</b>, <b>Dokter DPJP terpetakan</b>, <b>Ruang Aplicares</b>, dan <b>TaskID tertunda hari ini</b> (waktu layanan antrean yang belum terkirim ke BPJS; dikirim ulang otomatis tiap 2 menit).</li>
+      <li><span class="no">5</span>Tombol pintasan: Cek peserta, SEP, Rujukan, Surat kontrol / SPRI, Antrean online, Mapping.</li>
+    </ol>
+    <p>Di bagian bawah, tabel <span class="ui">Dokumen BPJS terbaru</span> menampilkan SEP, rujukan, surat kontrol, SPRI, PRB, dan LPK yang diterbitkan dari SIMRS, lengkap dengan jenis, nomor, pasien, status (<i>AKTIF</i>, <i>DIUBAH</i>, <i>DIHAPUS</i>), dan waktu dibuat.</p>
+    <div class="catatan tips"><b>Tips</b>Bila angka <i>TaskID tertunda</i> terus naik padahal bridging sudah aktif, buka <a href="#m-bpjs-antrean">Antrean Online</a> › tab <span class="ui">Status TaskID</span> untuk melihat penyebabnya.</div>
+  </section>
+
+  <!-- ===================================================== PESERTA -->
+  <section class="menu">
+    <h2 id="m-bpjs-peserta">Cek Kepesertaan</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Memastikan peserta JKN aktif sebelum dilayani: status kepesertaan, hak kelas, jenis peserta, faskes tingkat 1, status Prolanis/PRB, COB, serta rujukan aktif dan riwayat pelayanan.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Dokter, Petugas Pendaftaran, Koder &amp; Klaim JKN, Admin RS, Rekam Medis.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Bridging BPJS › Cek Kepesertaan</span></dd>
+      <dt>Sebelum mulai</dt><dd>Siapkan NIK (16 digit) atau nomor kartu JKN (13 digit) pasien. Bridging VClaim harus aktif.</dd>
+    </dl>
+    <figure class="lebar"><img src="img/bpjs/peserta-01-menu.jpg" alt=""><figcaption>Menu Cek Kepesertaan dan kotak pencarian peserta.</figcaption></figure>
+    <h3>Mengecek status peserta</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Ketik <span class="ui">NIK / No. kartu</span>. Sistem mengenali sendiri jenisnya dari jumlah digit: 16 digit = NIK, 13 digit = No. kartu.</li>
+      <li><span class="no">2</span>Periksa <span class="ui">Tanggal pelayanan</span> (bawaan: hari ini).</li>
+      <li><span class="no">3</span>Klik <span class="ui">Cek</span> atau tekan <kbd>Enter</kbd>. Tombol baru aktif bila jumlah digit tepat 13 atau 16.</li>
+    </ol>
+    <figure class="kecil"><img src="img/bpjs/peserta-02-kurang-digit.jpg" alt=""><figcaption>Nomor baru 12 digit: tombol Cek belum dapat diklik.</figcaption></figure>
+    <figure class="lebar"><img src="img/bpjs/peserta-03-nonaktif.jpg" alt=""><figcaption>Hasil pengecekan saat bridging belum aktif (4).</figcaption></figure>
+    <p><b>Hasil (bila bridging aktif):</b> kartu peserta berisi nama dan lencana status (hijau = aktif, merah = tidak aktif), No. kartu, NIK, tanggal lahir, jenis peserta, hak kelas, faskes tingkat 1, No. RM di BPJS, Prolanis/PRB, COB, status validasi sidik jari hari itu, dan tombol <span class="ui">iCare JKN</span> (riwayat pelayanan peserta di portal BPJS). Di bawahnya tampil panel <span class="ui">Rujukan aktif</span> (pilih asal FKTP / Rumah sakit) dan <span class="ui">Riwayat pelayanan peserta</span> (maksimal 90 hari per pencarian).</p>
+    <table class="isian"><thead><tr><th>Kolom</th><th>Wajib</th><th>Format / contoh</th><th>Keterangan</th></tr></thead><tbody>
+      <tr><td>NIK / No. kartu</td><td class="wajib">Ya</td><td>16 digit (3374061207800003) atau 13 digit (0001287345612)</td><td>Selain angka diabaikan.</td></tr>
+      <tr><td>Tanggal pelayanan</td><td class="wajib">Ya</td><td>dd/mm/yyyy</td><td>Status peserta pada tanggal tersebut.</td></tr>
+    </tbody></table>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Tombol <span class="ui">Cek</span> tidak dapat diklik</td><td>Jumlah digit bukan 13 atau 16.</td><td>Periksa kembali nomor pada kartu/KTP.</td></tr>
+      <tr><td>Isi NIK (16 digit) atau No. kartu (13 digit)</td><td>Nomor yang dikirim tidak sesuai format.</td><td>Ketik ulang nomor yang benar.</td></tr>
+      <tr><td>Bridging belum aktif — BPJS Kesehatan — VClaim 2.0 belum diaktifkan …</td><td>Integrasi VClaim belum diaktifkan.</td><td>Hubungi Super Admin (lihat <a href="#bpjs-aktivasi">Mengaktifkan bridging</a>).</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ===================================================== SEP -->
+  <section class="menu">
+    <h2 id="m-bpjs-sep">SEP</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Menerbitkan, mencari, mencetak, dan menghapus Surat Eligibilitas Peserta (SEP) — bukti penjaminan BPJS untuk setiap kunjungan pasien JKN. Juga untuk pengajuan penjaminan (SEP tanggal mundur atau peserta yang gagal validasi sidik jari) dan pembaruan tanggal pulang rawat inap.</dd>
+      <dt>Siapa</dt><dd>Melihat: Super Admin, Dokter, Petugas Pendaftaran, Koder &amp; Klaim JKN, Admin RS, Rekam Medis. Tombol <span class="ui">SEP baru</span>, <span class="ui">Pengajuan penjaminan</span>, dan <span class="ui">Hapus SEP</span> hanya untuk peran berizin SEP (Petugas Pendaftaran, Admin RS, Super Admin).</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Bridging BPJS › SEP</span></dd>
+      <dt>Sebelum mulai</dt><dd>Pasien sudah didaftarkan dengan penjamin BPJS Kesehatan dan No. kartu; poli dan dokter sudah dipetakan ke kode BPJS; Kode PPK RS terisi; peserta sudah validasi biometrik bila diwajibkan (lihat <a href="#m-bpjs-biometrik">Kepatuhan Biometrik SEP</a>).</dd>
+    </dl>
+    <figure class="lebar"><img src="img/bpjs/sep-01-menu.jpg" alt=""><figcaption>Halaman SEP: tombol SEP baru (2), Pengajuan penjaminan (3), dan tab (4).</figcaption></figure>
+    <h3>Tab di halaman SEP</h3>
+    <ul>
+      <li><b>Tab Diterbitkan dari SIMRS</b> — daftar SEP yang dibuat dari SIMRS. Cari dengan No. SEP, No. kartu, nama, atau No. RM. Di ujung baris ada tombol <span class="ui">Cetak</span> (ikon printer), <span class="ui">Update tanggal pulang</span> (ikon kalender, untuk SEP rawat inap) dan <span class="ui">Hapus SEP</span> (ikon tempat sampah).</li>
+      <li><b>Tab Cari SEP di BPJS</b> — mencari SEP langsung di server BPJS: SEP biasa, SEP internal (rujukan antar poli), dan data INA-CBG per SEP.</li>
+      <li><b>Tab Riwayat update pulang</b> — daftar SEP yang tanggal pulangnya sudah diperbarui, per bulan dan tahun.</li>
+      <li><b>Tab Persetujuan SEP</b> — daftar pengajuan/persetujuan penjaminan per bulan.</li>
+      <li><b>Tab Sidik jari / FRISTA</b> — status validasi biometrik per peserta (No. kartu 13 digit + tanggal) dan daftar peserta yang sudah validasi pada suatu tanggal.</li>
+    </ul>
+    <figure class="kecil"><img src="img/bpjs/sep-07-tab-cari.jpg" alt=""><figcaption>Tab Cari SEP di BPJS.</figcaption></figure>
+
+    <h3>Menerbitkan SEP dari kunjungan (cara yang dianjurkan)</h3>
+    <p>SEP sebaiknya diterbitkan dari kunjungan agar isian terisi otomatis (No. kartu, No. RM, telepon, rujukan, poli BPJS, DPJP, hak kelas, diagnosis awal bila sudah ada) dan SEP langsung terhubung ke kunjungan.</p>
+    <ol class="langkah">
+      <li>Buka kunjungan pasien JKN (dari daftar kunjungan/antrean, atau langsung setelah pendaftaran selesai).</li>
+      <li><span class="no">1</span>Klik <span class="ui">Terbitkan SEP</span> di kepala kunjungan. Tombol ini hanya muncul untuk kunjungan berpenjamin BPJS yang belum ber-SEP; setelah SEP terbit tombol berubah menjadi <span class="ui">Cetak SEP</span>.</li>
+    </ol>
+    <figure><img src="img/bpjs/sep-02-dari-kunjungan.jpg" alt=""><figcaption>Tombol Terbitkan SEP pada kepala kunjungan pasien JKN.</figcaption></figure>
+    <ol class="langkah">
+      <li><span class="no">1</span>Baca kotak peringatan di bagian atas form. Contoh: <i>Kode DPJP BPJS dokter belum dipetakan</i>, <i>Kode PPK RS belum diisi</i>, <i>Kode poli BPJS untuk unit ini belum dipetakan</i>, <i>SEP rawat inap memerlukan SPRI</i>, atau peringatan naik kelas. Selesaikan dulu penyebabnya agar SEP tidak ditolak.</li>
+      <li><span class="no">2</span>Periksa bagian <span class="ui">Peserta &amp; pelayanan</span>: No. kartu, Tanggal SEP, No. RM, Jenis pelayanan, Hak kelas, No. telepon.</li>
+      <li><span class="no">3</span>Lengkapi bagian <span class="ui">Rujukan / surat kontrol</span>. Klik <span class="ui">Pilih rujukan</span> untuk mengambil rujukan aktif peserta dari BPJS (asal, nomor, tanggal, PPK perujuk, diagnosis, dan poli terisi otomatis), atau <span class="ui">Pilih surat kontrol</span> (<span class="ui">Pilih SPRI</span> untuk rawat inap) bila pasien datang kontrol.</li>
+      <li><span class="no">4</span>Di bagian <span class="ui">Klinis</span>, pilih <span class="ui">Diagnosis awal (ICD-10)</span> (ketik minimal 2 huruf/kode), periksa Poli tujuan, DPJP yang melayani, dan Tujuan kunjungan.</li>
+      <li>Bila perlu, buka <span class="ui">Opsi lanjutan</span> (prosedur, COB, katarak, kecelakaan lalu lintas).</li>
+      <li><span class="no">5</span>Klik <span class="ui">Terbitkan SEP</span>. Tombol baru aktif setelah No. kartu dan Diagnosis awal terisi.</li>
+    </ol>
+    <figure class="lebar"><img src="img/bpjs/sep-03-form-draf.jpg" alt=""><figcaption>Form Terbitkan SEP yang terisi otomatis dari kunjungan.</figcaption></figure>
+    <p><b>Hasil:</b> muncul notifikasi <i>"SEP terbit: &lt;nomor&gt;"</i>, judul form berubah menjadi <span class="ui">SEP berhasil diterbitkan</span> dengan nomor SEP berukuran besar, dan tombol <span class="ui">Cetak SEP</span>. Nomor SEP tersimpan di kunjungan dan tampil di tab <span class="ui">Diterbitkan dari SIMRS</span>. Bila gerbang biometrik dalam mode Peringatan dan peserta belum validasi, muncul juga notifikasi kuning yang mencatat SEP terbit tanpa validasi.</p>
+    <p><b>SEP baru tanpa kunjungan:</b> klik <span class="ui">SEP baru</span> di halaman SEP. Form yang sama terbuka kosong (tanggal SEP = hari ini) dan semua kolom diisi manual.</p>
+
+    <h3>Isian form SEP</h3>
+    <table class="isian"><thead><tr><th>Kolom</th><th>Wajib</th><th>Format / contoh</th><th>Keterangan</th></tr></thead><tbody>
+      <tr><td>No. kartu</td><td class="wajib">Ya</td><td>13 digit angka, mis. 0001287345612</td><td>Hanya angka yang dapat diketik, maksimal 13.</td></tr>
+      <tr><td>Tanggal SEP</td><td class="wajib">Ya</td><td>dd/mm/yyyy</td><td>Bawaan hari ini. SEP tanggal mundur memerlukan pengajuan penjaminan.</td></tr>
+      <tr><td>No. RM</td><td class="wajib">Ya</td><td>00000011</td><td>Maks. 20 karakter.</td></tr>
+      <tr><td>Jenis pelayanan</td><td class="opsional">Tidak</td><td>Rawat jalan / Rawat inap</td><td>Rawat inap memerlukan SPRI; poli tujuan dikosongkan.</td></tr>
+      <tr><td>Hak kelas</td><td class="opsional">Tidak</td><td>Kelas 1 / 2 / 3</td><td>Hak kelas peserta JKN (bukan kelas kamar yang ditempati).</td></tr>
+      <tr><td>Naik kelas, Pembiayaan naik kelas, Penanggung jawab</td><td class="opsional">Tidak</td><td>VVIP, VIP, Kelas 1 … · Pribadi / Pemberi kerja / Asuransi tambahan</td><td>Hanya untuk rawat inap bila pasien naik kelas atas permintaan sendiri.</td></tr>
+      <tr><td>No. telepon</td><td class="wajib">Ya</td><td>6–15 angka, boleh diawali +, mis. 081325647781</td><td>Huruf dan spasi otomatis dibuang.</td></tr>
+      <tr><td>Asal rujukan</td><td class="opsional">Tidak</td><td>FKTP / Faskes lanjutan (RS)</td><td>Terisi dari <span class="ui">Pilih rujukan</span>.</td></tr>
+      <tr><td>No. rujukan, Tgl. rujukan, Kode PPK perujuk</td><td class="opsional">Tidak*</td><td>110302010925P000123</td><td>*Diperlukan BPJS untuk kunjungan rujukan baru.</td></tr>
+      <tr><td>No. surat kontrol / SPRI, DPJP pemberi surat</td><td class="opsional">Tidak*</td><td>Nomor surat dari BPJS, kode DPJP</td><td>*Wajib untuk kunjungan kontrol dan rawat inap.</td></tr>
+      <tr><td>Diagnosis awal (ICD-10)</td><td class="wajib">Ya</td><td>I10 — Hipertensi esensial</td><td>Pilih dari daftar; maks. 10 karakter.</td></tr>
+      <tr><td>Poli tujuan (kode BPJS)</td><td class="opsional">Tidak</td><td>INT</td><td>Terisi dari mapping poli. Kosong untuk rawat inap.</td></tr>
+      <tr><td>DPJP yang melayani (kode BPJS)</td><td class="opsional">Tidak</td><td>kode DPJP</td><td>Terisi dari mapping dokter.</td></tr>
+      <tr><td>Tujuan kunjungan</td><td class="opsional">Tidak</td><td>Normal / Prosedur / Konsul dokter</td><td>Prosedur dan Konsul membuka isian Flag prosedur &amp; Kode penunjang di Opsi lanjutan.</td></tr>
+      <tr><td>Poli eksekutif</td><td class="opsional">Tidak</td><td>Centang</td><td>Untuk layanan poli eksekutif.</td></tr>
+      <tr><td>Catatan</td><td class="opsional">Tidak</td><td>Teks</td><td>Maks. 200 karakter.</td></tr>
+      <tr><td>Flag prosedur, Kode penunjang, Asesmen pelayanan</td><td class="opsional">Tidak</td><td>Kode penunjang 1–12; asesmen 1–5</td><td>Sesuai katalog BPJS; asesmen diisi bila kunjungan bukan dari rujukan baru.</td></tr>
+      <tr><td>Peserta COB, Katarak</td><td class="opsional">Tidak</td><td>Centang</td><td>COB = koordinasi manfaat dengan asuransi lain.</td></tr>
+      <tr><td>Kecelakaan lalu lintas / kerja</td><td class="opsional">Tidak</td><td>Bukan kecelakaan / KLL &amp; bukan kecelakaan kerja / KLL &amp; kecelakaan kerja / Kecelakaan kerja</td><td>Bila dipilih, muncul No. laporan polisi, Tgl. kejadian, Keterangan kejadian, kode provinsi/kabupaten/kecamatan lokasi, dan Suplesi (No. SEP suplesi).</td></tr>
+    </tbody></table>
+    <figure><img src="img/bpjs/sep-06-lanjutan.jpg" alt=""><figcaption>Opsi lanjutan setelah memilih jenis kecelakaan (1).</figcaption></figure>
+
+    <h3>Pesan galat saat menerbitkan SEP</h3>
+    <p>Pesan per kolom tampil di bawah kolom yang salah, disertai notifikasi merah <i>"Data yang diisi belum benar"</i>. Isian bertingkat (mis. rujukan, kelas rawat) yang tidak memiliki tempat pesan ditampilkan sebagai rincian di notifikasi.</p>
+    <figure><img src="img/bpjs/sep-04-galat.jpg" alt=""><figcaption>No. kartu 12 digit (1) dan No. telepon kosong (2).</figcaption></figure>
+    <figure class="kecil"><img src="img/bpjs/sep-05-nonaktif.jpg" alt=""><figcaption>Isian sudah benar, tetapi bridging belum aktif.</figcaption></figure>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>No. kartu 13 digit</td><td>No. kartu kurang/lebih dari 13 angka.</td><td>Salin ulang dari kartu JKN atau hasil Cek Kepesertaan.</td></tr>
+      <tr><td>No. telepon tidak valid</td><td>Telepon kosong atau bukan 6–15 angka.</td><td>Isi nomor HP pasien, mis. 0813…</td></tr>
+      <tr><td>Diagnosis awal wajib</td><td>Diagnosis belum dipilih.</td><td>Pilih kode ICD-10 dari daftar.</td></tr>
+      <tr><td>Format YYYY-MM-DD</td><td>Tanggal tidak lengkap.</td><td>Pilih tanggal dari kalender.</td></tr>
+      <tr><td>BPJS Kesehatan — VClaim 2.0 belum diaktifkan. Super Admin dapat mengisinya di Konsol Sistem → Integrasi.</td><td>Bridging belum aktif.</td><td>Hubungi Super Admin.</td></tr>
+      <tr><td>Kode PPK RS belum diisi di Konsol Sistem → Integrasi BPJS VClaim</td><td>Kode PPK kosong.</td><td>Super Admin melengkapi kode PPK.</td></tr>
+      <tr><td>Kunjungan ini sudah memiliki SEP &lt;nomor&gt;. Hapus SEP lama bila perlu menerbitkan ulang.</td><td>SEP untuk kunjungan ini sudah terbit.</td><td>Cetak SEP yang ada; hapus hanya bila memang salah.</td></tr>
+      <tr><td>Permintaan yang sama sedang diproses, tunggu sebentar</td><td>Tombol diklik dua kali / dua tab.</td><td>Tunggu hasil permintaan pertama.</td></tr>
+      <tr><td>Peserta belum validasi biometrik (sidik jari / FRISTA) hari ini … Arahkan pasien ke alat biometrik, atau isi alasan pengecualian.</td><td>Gerbang biometrik mode <b>Blokir</b>.</td><td>Minta pasien validasi di alat FRISTA/sidik jari, lalu klik cek ulang; atau pilih <span class="ui">Alasan pengecualian</span> yang sesuai.</td></tr>
+      <tr><td>Jelaskan alasan pengecualian (minimal 10 karakter)</td><td>Alasan "Lainnya" tanpa keterangan memadai.</td><td>Tulis keterangan minimal 10 karakter.</td></tr>
+      <tr><td>BPJS tidak mengembalikan nomor SEP</td><td>Server BPJS menolak/menjawab tidak lengkap.</td><td>Baca pesan BPJS, perbaiki data, coba lagi.</td></tr>
+    </tbody></table>
+
+    <h3>Pengajuan penjaminan SEP</h3>
+    <p>Dipakai untuk SEP <b>backdate</b> (tanggal mundur) atau peserta yang <b>tidak dapat validasi sidik jari / FRISTA</b>. Pengajuan dikirim ke BPJS; setelah disetujui, kirim <i>Approval</i>.</p>
+    <ol class="langkah">
+      <li>Klik <span class="ui">Pengajuan penjaminan</span> di kanan atas halaman SEP.</li>
+      <li>Isi No. kartu, Tanggal SEP, Jenis pelayanan, Jenis pengajuan (<i>Backdate</i> / <i>Finger print</i>), dan Keterangan.</li>
+      <li>Pilih <span class="ui">Aksi</span>: <i>Ajukan penjaminan</i>, atau <i>Approval</i> bila pengajuan sudah disetujui BPJS.</li>
+      <li><span class="no">3</span>Klik <span class="ui">Simpan</span>. Hasil: notifikasi <i>"Pengajuan terkirim ke BPJS"</i> atau <i>"Approval penjaminan terkirim ke BPJS"</i>.</li>
+    </ol>
+    <figure><img src="img/bpjs/sep-08-pengajuan.jpg" alt=""><figcaption>Form pengajuan penjaminan yang dikirim kosong: pesan No. kartu (1) dan Keterangan (2).</figcaption></figure>
+
+    <h3>Memperbarui tanggal pulang (SEP rawat inap)</h3>
+    <ol class="langkah">
+      <li>Di tab <span class="ui">Diterbitkan dari SIMRS</span>, klik ikon kalender <span class="ui">Update tanggal pulang</span> pada baris SEP.</li>
+      <li>Pilih <span class="ui">Status pulang</span> (Atas persetujuan dokter / Atas permintaan sendiri / Meninggal / Lain-lain) dan <span class="ui">Tanggal pulang</span>.</li>
+      <li>Bila meninggal, isi <span class="ui">No. surat meninggal</span> dan <span class="ui">Tanggal meninggal</span>. Untuk kasus kecelakaan, isi No. LP manual bila ada.</li>
+      <li>Klik <span class="ui">Simpan</span>. Hasil: <i>"Tanggal pulang SEP diperbarui"</i>.</li>
+    </ol>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Status meninggal wajib mengisi No. surat &amp; tanggal meninggal</td><td>Status Meninggal tanpa data surat kematian.</td><td>Lengkapi nomor dan tanggal surat.</td></tr>
+      <tr><td>Tanggal meninggal tidak boleh setelah tanggal pulang</td><td>Urutan tanggal salah.</td><td>Perbaiki tanggal.</td></tr>
+    </tbody></table>
+    <div class="catatan penting"><b>Wajib sebelum klaim</b>SEP rawat inap harus diperbarui tanggal pulangnya sebelum klaim diajukan.</div>
+
+    <h3>Mencetak dan menghapus SEP</h3>
+    <p>Klik ikon printer untuk membuka lembar SEP siap cetak. Untuk menghapus, klik ikon tempat sampah lalu konfirmasi <span class="ui">Hapus SEP</span>; status baris berubah menjadi <i>DIHAPUS</i>.</p>
+    <div class="catatan bahaya"><b>Hapus SEP tidak dapat dibatalkan</b>SEP dihapus juga di server BPJS. Pastikan SEP memang salah terbit (mis. salah pasien/poli) sebelum menghapus, lalu terbitkan ulang dari kunjungan.</div>
+  </section>
+
+  <!-- ===================================================== BIOMETRIK -->
+  <section class="menu">
+    <h2 id="m-bpjs-biometrik">Kepatuhan Biometrik SEP</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>BPJS mewajibkan validasi biometrik (sidik jari / pengenalan wajah FRISTA) sebelum SEP diterbitkan. Halaman ini menampilkan aturan "gerbang" RS, laporan kepatuhan per hari dan per loket, alasan pengecualian, rincian setiap penerbitan SEP, serta cek cepat status peserta.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Dokter, Petugas Pendaftaran, Koder &amp; Klaim JKN, Admin RS, Rekam Medis. Tombol <span class="ui">Atur gerbang</span> hanya untuk Super Admin (izin mapping BPJS).</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Bridging BPJS › Kepatuhan Biometrik SEP</span></dd>
+    </dl>
+    <figure class="lebar"><img src="img/bpjs/biometrik-01-menu.jpg" alt=""><figcaption>Halaman Kepatuhan Biometrik SEP.</figcaption></figure>
+    <h3>Membaca laporan kepatuhan</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Klik <span class="ui">Kepatuhan Biometrik SEP</span>.</li>
+      <li><span class="no">2</span>Kotak <span class="ui">Gerbang biometrik</span> menjelaskan aturan yang berlaku: mode (Nonaktif / Peringatan / Blokir), cakupan (rawat inap, rawat jalan per poli), dan umur minimum peserta.</li>
+      <li><span class="no">3</span>Atur periode <span class="ui">Dari</span>–<span class="ui">Sampai</span> (bawaan: awal bulan sampai hari ini). Tanggal awal tidak boleh setelah tanggal akhir.</li>
+      <li><span class="no">4</span>Baca kartu angka: SEP tercatat, Kepatuhan (%), Tervalidasi, Terbit tanpa validasi, Diblokir. <b>Kepatuhan = (tervalidasi + pengecualian beralasan) ÷ SEP yang wajib biometrik.</b> Warna hijau ≥ 95 %, kuning ≥ 80 %, merah di bawahnya.</li>
+      <li>Gulir ke bawah untuk tabel <span class="ui">Per hari</span>, <span class="ui">Per loket</span> (petugas penerbit &amp; unit), <span class="ui">Alasan pengecualian</span>, dan <span class="ui">Rincian penerbitan SEP</span> (dapat disaring per keputusan; tidak dapat dihapus karena menjadi bukti kepatuhan).</li>
+    </ol>
+    <h3>Mengecek gerbang biometrik peserta</h3>
+    <p>Pratinjau keputusan gerbang sebelum SEP diterbitkan. Hasilnya tidak dicatat di laporan.</p>
+    <ol class="langkah">
+      <li><span class="no">1</span>Isi <span class="ui">No. kartu</span> (13 digit).</li>
+      <li><span class="no">2</span>Pilih <span class="ui">Tanggal pelayanan</span>.</li>
+      <li><span class="no">3</span>Pilih <span class="ui">Jenis</span> (Rawat jalan / Rawat inap). Untuk rawat jalan, isi juga Kode poli BPJS (mis. INT).</li>
+      <li><span class="no">4</span>Klik <span class="ui">Cek</span>.</li>
+      <li><span class="no">5</span>Baca hasil: <i>Sudah validasi</i> (SEP dapat diterbitkan), <i>Belum validasi</i>, atau <i>Tidak dapat dicek</i>, beserta keputusan gerbang (<i>Tervalidasi</i>, <i>Tanpa validasi</i>, <i>Diblokir</i>, <i>Tidak wajib</i>).</li>
+    </ol>
+    <figure><img src="img/bpjs/biometrik-02-cek.jpg" alt=""><figcaption>Saat bridging belum aktif, status "Tidak dapat dicek" dan keputusan "Tanpa validasi" (mode Peringatan).</figcaption></figure>
+    <h3>Mengatur gerbang biometrik (Super Admin)</h3>
+    <ol class="langkah">
+      <li>Klik <span class="ui">Atur gerbang</span> di kanan atas.</li>
+      <li><span class="no">1</span>Pilih <span class="ui">Mode</span>: <b>Nonaktif</b> (status tidak dicek, SEP tetap dicatat), <b>Peringatan</b> (SEP tetap terbit tetapi tercatat tidak patuh), atau <b>Blokir</b> (SEP ditolak sampai peserta validasi, kecuali petugas mengisi alasan pengecualian).</li>
+      <li><span class="no">2</span>Atur cakupan: Wajib untuk rawat inap, Wajib untuk rawat jalan, Kecualikan IGD.</li>
+      <li><span class="no">3</span>Isi <span class="ui">Umur minimum peserta</span> (0–100; ketentuan BPJS: rawat inap peserta ≥ 17 tahun yang sadar).</li>
+      <li><span class="no">4</span>Isi <span class="ui">Kode poli BPJS rawat jalan</span>, dipisah koma (mis. INT, JAN). Kosong = semua poli rawat jalan.</li>
+      <li>Klik <span class="ui">Simpan</span> — hasil: <i>"Aturan gerbang biometrik disimpan"</i>, tercatat di jejak audit.</li>
+    </ol>
+    <figure><img src="img/bpjs/biometrik-03-atur.jpg" alt=""><figcaption>Dialog Aturan gerbang biometrik SEP (ditutup dengan Batal, tanpa perubahan).</figcaption></figure>
+    <p><b>Alasan pengecualian</b> yang dapat dipilih petugas di form SEP: Pasien tidak sadar / kondisi kritis; Kegawatdaruratan medis; Disabilitas — sidik jari &amp; wajah tidak dapat dibaca; Gangguan jiwa / kognitif berat; Bayi / anak di bawah usia wajib biometrik; Alat FRISTA / sidik jari atau layanan VClaim gangguan; Sudah diajukan penjaminan (pengajuan SEP finger print) ke BPJS; Validasi alternatif (pertanyaan acak) berhasil; Lainnya (jelaskan, minimal 10 karakter).</p>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Periode tidak valid — tanggal awal harus sebelum atau sama dengan tanggal akhir.</td><td>Tanggal Dari setelah Sampai.</td><td>Perbaiki periode.</td></tr>
+      <tr><td>Kode poli BPJS 2–10 huruf/angka</td><td>Kode poli pada aturan gerbang salah format.</td><td>Tulis kode poli BPJS, pisahkan dengan koma.</td></tr>
+      <tr><td>Bridging VClaim belum aktif (di hasil cek)</td><td>Status sidik jari tidak dapat diambil dari BPJS.</td><td>Aktifkan bridging; sementara itu gunakan alasan pengecualian yang sesuai.</td></tr>
+      <tr><td>Alasan pengecualian biometrik tidak dikenal</td><td>Kode alasan tidak ada dalam daftar.</td><td>Pilih alasan dari daftar yang tersedia.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ===================================================== RUJUKAN -->
+  <section class="menu">
+    <h2 id="m-bpjs-rujukan">Rujukan</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Mencari rujukan masuk (dari FKTP atau RS lain), membuat rujukan keluar ke faskes lain, mencatat rujukan khusus (mis. thalasemia, hemofilia, kemoterapi), dan mencari spesialistik/sarana faskes tujuan. Rujukan berbasis kompetensi (Permenkes 16/2024): pastikan faskes tujuan sesuai kompetensi layanan.</dd>
+      <dt>Siapa</dt><dd>Melihat: Super Admin, Dokter, Petugas Pendaftaran, Koder &amp; Klaim JKN, Admin RS, Rekam Medis. Tombol <span class="ui">Rujukan keluar</span> dan <span class="ui">Rujukan khusus</span>: Petugas Pendaftaran, Admin RS, Super Admin.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Bridging BPJS › Rujukan</span></dd>
+    </dl>
+    <figure class="lebar"><img src="img/bpjs/rujukan-01-menu.jpg" alt=""><figcaption>Halaman Rujukan: Rujukan keluar (2), Rujukan khusus (3), dan tab (4).</figcaption></figure>
+    <h3>Tab Rujukan masuk — mencari rujukan</h3>
+    <ol class="langkah">
+      <li>Pada panel <span class="ui">Cari berdasarkan No. rujukan</span>: <span class="no">1</span>isi No. rujukan, <span><span class="no">2</span></span> pilih <span class="ui">Asal</span> (FKTP / Rumah sakit), <span><span class="no">3</span></span> klik <span class="ui">Cari</span>.</li>
+      <li>Atau pakai panel <span class="ui">Cari berdasarkan No. kartu (semua rujukan)</span> untuk melihat semua rujukan peserta (No. kartu wajib 13 digit).</li>
+      <li>Panel <span class="ui">Jumlah SEP per rujukan</span> menunjukkan berapa kali sebuah rujukan sudah dipakai menerbitkan SEP.</li>
+      <li><span class="no">4</span>Hasil tampil di bawah panel berupa tabel data dari BPJS; saat bridging nonaktif muncul kotak <span class="ui">Bridging belum aktif</span>.</li>
+    </ol>
+    <figure><img src="img/bpjs/rujukan-03-nonaktif.jpg" alt=""><figcaption>Pencarian rujukan berdasarkan nomor.</figcaption></figure>
+    <figure class="kecil"><img src="img/bpjs/rujukan-02-galat-kartu.jpg" alt=""><figcaption>Notifikasi bila No. kartu pada panel pencarian hanya 12 digit.</figcaption></figure>
+    <h3>Membuat rujukan keluar</h3>
+    <ol class="langkah">
+      <li>Klik <span class="ui">Rujukan keluar</span>.</li>
+      <li>Isi kolom sesuai tabel di bawah. Kode PPK tujuan dapat dicari di tab <span class="ui">Spesialistik &amp; sarana tujuan</span>.</li>
+      <li><span class="no">4</span>Klik <span class="ui">Simpan</span>. Hasil: notifikasi <i>"Rujukan dibuat: &lt;nomor&gt;"</i>; dokumen tercatat sebagai RUJUKAN KELUAR di Ringkasan BPJS.</li>
+    </ol>
+    <figure><img src="img/bpjs/rujukan-04-keluar.jpg" alt=""><figcaption>Form Buat rujukan keluar yang dikirim kosong: pesan (1)–(3).</figcaption></figure>
+    <table class="isian"><thead><tr><th>Kolom</th><th>Wajib</th><th>Format / contoh</th><th>Keterangan</th></tr></thead><tbody>
+      <tr><td>No. SEP asal</td><td class="wajib">Ya</td><td>1103R0011126V000045</td><td>SEP kunjungan yang dirujuk. Otomatis huruf besar.</td></tr>
+      <tr><td>Tanggal rujukan</td><td class="wajib">Ya</td><td>dd/mm/yyyy</td><td>Bawaan hari ini.</td></tr>
+      <tr><td>Rencana kunjungan</td><td class="wajib">Ya</td><td>dd/mm/yyyy</td><td>Tanggal pasien datang ke faskes tujuan.</td></tr>
+      <tr><td>Kode PPK dirujuk</td><td class="wajib">Ya</td><td>Kode faskes BPJS</td><td>Cari di tab Spesialistik &amp; sarana.</td></tr>
+      <tr><td>Jenis pelayanan</td><td class="opsional">Tidak</td><td>Rawat jalan / Rawat inap</td><td></td></tr>
+      <tr><td>Tipe rujukan</td><td class="opsional">Tidak</td><td>Penuh / Partial / Rujuk balik (non PRB)</td><td></td></tr>
+      <tr><td>Diagnosis rujukan</td><td class="wajib">Ya</td><td>ICD-10</td><td>Pilih dari daftar.</td></tr>
+      <tr><td>Poli tujuan (kode BPJS)</td><td class="opsional">Tidak</td><td>INT</td><td>Kosong bila rujuk balik.</td></tr>
+      <tr><td>Catatan</td><td class="opsional">Tidak</td><td>Teks</td><td>Maks. 200 karakter.</td></tr>
+    </tbody></table>
+    <h3>Rujukan khusus</h3>
+    <p>Klik <span class="ui">Rujukan khusus</span>, isi <span class="ui">No. rujukan</span> (wajib), <span class="ui">Diagnosis primer</span> (wajib), Diagnosis sekunder, dan Prosedur (ICD-9-CM), lalu <span class="ui">Simpan</span>. Hasil: <i>"Rujukan khusus tersimpan"</i>. Daftar rujukan khusus per bulan dapat dilihat di <b>Tab Rujukan khusus</b>.</p>
+    <figure class="kecil"><img src="img/bpjs/rujukan-05-khusus.jpg" alt=""><figcaption>Form Rujukan khusus.</figcaption></figure>
+    <h3>Tab Rujukan keluar dan Tab Spesialistik &amp; sarana tujuan</h3>
+    <p><b>Tab Rujukan keluar</b> menampilkan daftar rujukan keluar per rentang tanggal dan detail per nomor. <b>Tab Spesialistik &amp; sarana tujuan</b> berisi tiga panel: spesialistik yang tersedia di faskes tujuan (Kode PPK + tanggal), sarana di faskes tujuan, dan pencarian faskes berdasarkan nama/kode (FKTP atau FKRTL/RS).</p>
+    <figure class="kecil"><img src="img/bpjs/rujukan-06-tab-ref.jpg" alt=""><figcaption>Tab Spesialistik &amp; sarana tujuan.</figcaption></figure>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>No. kartu harus 13 digit angka</td><td>No. kartu pada panel pencarian bukan 13 angka.</td><td>Periksa nomor kartu.</td></tr>
+      <tr><td>&lt;Nama kolom&gt; wajib diisi (mis. No. rujukan wajib diisi)</td><td>Panel pencarian dikirim kosong.</td><td>Isi kolom pencarian.</td></tr>
+      <tr><td>No. SEP asal wajib diisi · Kode PPK dirujuk wajib diisi · Diagnosis rujukan wajib diisi</td><td>Kolom wajib rujukan keluar kosong.</td><td>Lengkapi kolom bertanda *.</td></tr>
+      <tr><td>Faskes tujuan wajib · Diagnosis wajib</td><td>Pemeriksaan server menolak isian kosong.</td><td>Lengkapi Kode PPK dan diagnosis.</td></tr>
+      <tr><td>Minimal satu diagnosis (format "P;A09" / "S;K30")</td><td>Rujukan khusus tanpa diagnosis primer.</td><td>Pilih diagnosis primer.</td></tr>
+      <tr><td>Permintaan yang sama sedang dikirim ke BPJS, tunggu sebentar</td><td>Tombol Simpan diklik berulang.</td><td>Tunggu notifikasi hasil.</td></tr>
+      <tr><td>Bridging belum aktif …</td><td>Integrasi VClaim nonaktif.</td><td>Hubungi Super Admin.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ===================================================== KONTROL -->
+  <section class="menu">
+    <h2 id="m-bpjs-kontrol">Rencana Kontrol &amp; SPRI</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Membuat <b>surat kontrol</b> (rencana kunjungan kontrol ulang ke poli) dan <b>SPRI</b> (Surat Perintah Rawat Inap) untuk peserta JKN, serta mencari, melihat, dan menghapusnya. Nomor surat ini dipakai saat menerbitkan SEP kunjungan berikutnya.</dd>
+      <dt>Siapa</dt><dd>Melihat: Super Admin, Dokter, Petugas Pendaftaran, Koder &amp; Klaim JKN, Admin RS, Rekam Medis. Tombol <span class="ui">Surat kontrol</span> dan <span class="ui">SPRI</span>: Dokter, Petugas Pendaftaran, Admin RS, Super Admin.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Bridging BPJS › Rencana Kontrol &amp; SPRI</span></dd>
+      <dt>Sebelum mulai</dt><dd>Surat kontrol memerlukan No. SEP kunjungan terakhir; SPRI memerlukan No. kartu. Kode poli dan kode dokter DPJP BPJS harus diketahui (lihat <a href="#m-bpjs-mapping">Referensi &amp; Mapping</a>).</dd>
+    </dl>
+    <figure class="lebar"><img src="img/bpjs/kontrol-01-menu.jpg" alt=""><figcaption>Halaman Rencana Kontrol &amp; SPRI. Daftar langsung dimuat saat halaman dibuka (5).</figcaption></figure>
+    <h3>Membuat surat kontrol</h3>
+    <ol class="langkah">
+      <li>Klik <span class="ui">Surat kontrol</span>.</li>
+      <li><span class="no">1</span>Isi <span class="ui">No. SEP terakhir</span>.</li>
+      <li><span class="no">2</span>Periksa <span class="ui">Tanggal kontrol</span> (bawaan: 7 hari dari hari ini).</li>
+      <li><span class="no">3</span>Isi <span class="ui">Kode poli kontrol (BPJS)</span>, mis. INT.</li>
+      <li><span class="no">4</span>Isi <span class="ui">Kode dokter (DPJP BPJS)</span>.</li>
+      <li>Klik <span class="ui">Simpan</span>. Hasil: notifikasi <i>"Surat kontrol: &lt;nomor&gt;"</i>.</li>
+    </ol>
+    <figure><img src="img/bpjs/kontrol-02-surat-galat.jpg" alt=""><figcaption>Form Buat surat kontrol yang dikirim kosong.</figcaption></figure>
+    <figure class="kecil"><img src="img/bpjs/kontrol-03-surat-nonaktif.jpg" alt=""><figcaption>Isian lengkap, tetapi bridging belum aktif.</figcaption></figure>
+    <div class="catatan tips"><b>Lebih cepat dari ruang kerja dokter</b>Surat kontrol dan SPRI juga dapat dibuat dari dialog pulang/admisi di ruang kerja kunjungan. Di sana No. SEP, No. kartu, kode poli, dan kode DPJP terisi otomatis dari kunjungan, sehingga dokter cukup memilih tanggal.</div>
+    <h3>Membuat SPRI</h3>
+    <ol class="langkah">
+      <li>Klik <span class="ui">SPRI</span>.</li>
+      <li><span class="no">1</span>Isi <span class="ui">No. kartu</span> (13 digit), <span class="ui">Rencana rawat inap</span> (bawaan hari ini), <span class="ui">Kode poli (BPJS)</span>, dan <span class="ui">Kode dokter (DPJP BPJS)</span>.</li>
+      <li>Klik <span class="ui">Simpan</span>. Hasil: <i>"SPRI: &lt;nomor&gt;"</i>. Nomor SPRI dipakai pada SEP rawat inap.</li>
+    </ol>
+    <figure class="kecil"><img src="img/bpjs/kontrol-04-spri.jpg" alt=""><figcaption>No. kartu 11 digit ditolak: "No. kartu 13 digit" (2).</figcaption></figure>
+    <h3>Tab di halaman Rencana Kontrol &amp; SPRI</h3>
+    <ul>
+      <li><b>Tab Daftar per tanggal</b> — surat kontrol dan SPRI dalam rentang tanggal, berdasarkan tanggal rencana kontrol atau tanggal entri.</li>
+      <li><b>Tab Per peserta</b> — surat milik satu No. kartu per bulan.</li>
+      <li><b>Tab Cari / hapus</b> — cari surat berdasarkan nomor, lihat data SEP untuk surat kontrol, dan kotak merah <span class="ui">Hapus surat kontrol / SPRI</span> (2).</li>
+      <li><b>Tab Poli &amp; jadwal dokter tujuan</b> — poli tujuan kontrol yang tersedia dan jadwal praktik dokter di BPJS.</li>
+    </ul>
+    <figure class="kecil"><img src="img/bpjs/kontrol-05-tab-cari.jpg" alt=""><figcaption>Tab Cari / hapus.</figcaption></figure>
+    <div class="catatan bahaya"><b>Menghapus surat</b>Ketik nomor surat, klik <span class="ui">Hapus</span>, lalu konfirmasi. Surat dihapus di server BPJS dan tidak dapat dikembalikan.</div>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>No. SEP terakhir wajib diisi · Kode poli kontrol (BPJS) wajib diisi · Kode dokter (DPJP BPJS) wajib diisi</td><td>Kolom wajib kosong.</td><td>Lengkapi kolom bertanda *.</td></tr>
+      <tr><td>No. kartu 13 digit</td><td>No. kartu SPRI bukan 13 angka.</td><td>Periksa nomor kartu.</td></tr>
+      <tr><td>Surat kontrol &lt;nomor&gt; sudah diterbitkan untuk data ini. Ubah/hapus dokumen lama bila perlu menerbitkan ulang.</td><td>Surat untuk SEP dan tanggal yang sama sudah ada (berlaku juga untuk SPRI: No. kartu + tanggal sama).</td><td>Pakai surat yang sudah ada.</td></tr>
+      <tr><td>SPRI hanya dapat diterbitkan untuk pasien dengan penjamin BPJS Kesehatan (JKN)</td><td>Kunjungan berpenjamin selain BPJS.</td><td>Ubah penjamin kunjungan bila memang pasien JKN.</td></tr>
+      <tr><td>BPJS Kesehatan — VClaim 2.0 belum diaktifkan …</td><td>Bridging nonaktif.</td><td>Hubungi Super Admin.</td></tr>
+    </tbody></table>
+    <div class="catatan info-biasa"><b>Catatan tampilan</b>Pada form isian sederhana (surat kontrol, SPRI, rujukan keluar, PRB, LPK), pesan merah di bawah kolom tidak langsung hilang setelah kolom diisi; pesan baru diperbarui ketika Anda menekan <span class="ui">Simpan</span> lagi.</div>
+  </section>
+
+  <!-- ===================================================== PRB -->
+  <section class="menu">
+    <h2 id="m-bpjs-prb">Program Rujuk Balik</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Membuat Surat Rujuk Balik (SRB) agar pasien penyakit kronis yang sudah stabil (mis. diabetes, hipertensi, jantung, asma, PPOK, epilepsi, skizofrenia, stroke, SLE) kembali dilayani dan mendapat obat di FKTP. Juga menampilkan daftar SRB, rekap peserta potensi PRB, serta referensi diagnosis dan obat PRB.</dd>
+      <dt>Siapa</dt><dd>Melihat: Super Admin, Dokter, Petugas Pendaftaran, Koder &amp; Klaim JKN, Admin RS, Rekam Medis. Tombol <span class="ui">SRB baru</span>: peran berizin PRB (bawaan: Super Admin; dapat ditambahkan ke peran lain oleh Super Admin di pengaturan peran).</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Bridging BPJS › Program Rujuk Balik</span></dd>
+    </dl>
+    <figure class="lebar"><img src="img/bpjs/prb-01-menu.jpg" alt=""><figcaption>Halaman Program Rujuk Balik (akun Super Admin).</figcaption></figure>
+    <p>Panel di halaman ini: <b>Daftar SRB</b> (per rentang tanggal, dimuat otomatis), <b>Cari SRB</b> (No. SRB + No. SEP), <b>Rekap peserta potensi PRB</b> (tanda dari BPJS berdasarkan klaim RS, per bulan), <b>Referensi diagnosis PRB</b>, dan <b>Referensi obat PRB</b> (cari nama obat).</p>
+    <h3>Membuat Surat Rujuk Balik</h3>
+    <ol class="langkah">
+      <li>Klik <span class="ui">SRB baru</span>.</li>
+      <li>Isi No. SEP, No. kartu, Program PRB (kode — lihat Referensi diagnosis PRB), Kode DPJP, dan Alamat pasien. Email, Keterangan, dan Saran bersifat pilihan.</li>
+      <li><span class="no">2</span>Di bagian <span class="ui">Obat PRB</span>, isi Kode obat (dari Referensi obat PRB), signa (x … dd …), dan jumlah. <span><span class="no">3</span></span> Klik <span class="ui">Tambah obat</span> untuk baris berikutnya; ikon tempat sampah menghapus baris.</li>
+      <li>Klik <span class="ui">Simpan</span>. Hasil: <i>"SRB tersimpan: &lt;No. SRB&gt;"</i>.</li>
+    </ol>
+    <figure><img src="img/bpjs/prb-02-form.jpg" alt=""><figcaption>Form Surat Rujuk Balik baru yang dikirim kosong.</figcaption></figure>
+    <div class="catatan tips"><b>Saran PRB otomatis</b>Saat dokter memulangkan pasien JKN yang diagnosisnya termasuk program PRB, SIMRS menyarankan penerbitan SRB dengan isian (No. SEP, No. kartu, program, DPJP, alamat) yang sudah terisi. Keputusan tetap pada DPJP.</div>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>No. SEP / No. kartu / Program PRB (kode) / Kode DPJP / Alamat wajib diisi</td><td>Kolom wajib kosong.</td><td>Lengkapi kolom bertanda *.</td></tr>
+      <tr><td>Minimal satu obat PRB</td><td>Belum ada baris obat dengan kode obat.</td><td>Isi minimal satu kode obat PRB.</td></tr>
+      <tr><td>Program PRB wajib (lihat referensi diagnosis PRB)</td><td>Kode program kosong.</td><td>Cari kode di Referensi diagnosis PRB.</td></tr>
+      <tr><td>SRB (PRB) &lt;nomor&gt; sudah diterbitkan untuk data ini …</td><td>SEP yang sama sudah memiliki SRB.</td><td>Gunakan SRB yang ada.</td></tr>
+      <tr><td>Bridging belum aktif …</td><td>Integrasi VClaim nonaktif.</td><td>Hubungi Super Admin.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ===================================================== LPK -->
+  <section class="menu">
+    <h2 id="m-bpjs-lpk">Lembar Pengajuan Klaim</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Mengirim ringkasan pelayanan per SEP (tanggal masuk–keluar, ruang &amp; kelas rawat, diagnosis, prosedur, cara keluar, rencana tindak lanjut) ke BPJS sebagai bagian pengajuan klaim.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Koder &amp; Klaim JKN, Admin RS.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Bridging BPJS › Lembar Pengajuan Klaim</span></dd>
+      <dt>Sebelum mulai</dt><dd>Pasien sudah pulang dan SEP-nya ada. Kode ruang rawat, kelas, spesialistik, cara keluar, dan kondisi pulang dapat dilihat di <a href="#m-bpjs-mapping">Referensi &amp; Mapping</a> › tab Referensi VClaim.</dd>
+    </dl>
+    <figure class="lebar"><img src="img/bpjs/lpk-01-menu.jpg" alt=""><figcaption>Halaman Lembar Pengajuan Klaim (akun Koder).</figcaption></figure>
+    <h3>Melihat daftar LPK</h3>
+    <p>Panel <span class="ui">Daftar LPK</span> (3) dimuat otomatis untuk tanggal masuk hari ini dan jenis Rawat inap. Ubah tanggal/jenis lalu klik <span class="ui">Cari</span>.</p>
+    <h3>Membuat LPK</h3>
+    <ol class="langkah">
+      <li>Klik <span class="ui">LPK baru</span>.</li>
+      <li><span class="no">1</span>Isi <span class="ui">No. SEP</span> dan <span><span class="no">2</span></span> <span class="ui">Kode DPJP</span>, lalu Tgl. masuk dan Tgl. keluar.</li>
+      <li>Isi kode poli, ruang rawat, kelas rawat, spesialistik, cara keluar, kondisi pulang.</li>
+      <li>Pilih Diagnosis primer (wajib), Diagnosis sekunder, dan Prosedur.</li>
+      <li><span class="no">3</span>Pilih <span class="ui">Tindak lanjut</span>: Diperbolehkan pulang, Pemeriksaan penunjang, Dirujuk ke (isi Kode PPK dirujuk), atau Kontrol kembali (isi Tgl. kontrol).</li>
+      <li>Klik <span class="ui">Simpan</span>. Hasil: <i>"LPK tersimpan"</i>.</li>
+    </ol>
+    <figure><img src="img/bpjs/lpk-02-form.jpg" alt=""><figcaption>Form LPK baru yang dikirim kosong.</figcaption></figure>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>No. SEP wajib diisi · Kode DPJP wajib diisi · Diagnosis primer wajib diisi</td><td>Kolom wajib kosong.</td><td>Lengkapi kolom bertanda *.</td></tr>
+      <tr><td>Minimal satu diagnosis (level 1 = primer)</td><td>Diagnosis tidak terkirim.</td><td>Pilih diagnosis primer.</td></tr>
+      <tr><td>Kunjungan belum memiliki SEP</td><td>Draf LPK diambil dari kunjungan tanpa SEP.</td><td>Terbitkan SEP terlebih dahulu.</td></tr>
+      <tr><td>Bridging belum aktif …</td><td>Integrasi VClaim nonaktif.</td><td>Hubungi Super Admin.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ===================================================== MONITORING -->
+  <section class="menu">
+    <h2 id="m-bpjs-monitoring">Monitoring VClaim</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Melihat data langsung dari server BPJS: kunjungan (SEP) per tanggal, status klaim, histori pelayanan peserta, dan klaim Jasa Raharja. Berguna untuk mencocokkan data SIMRS dengan BPJS dan memantau klaim yang pending.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Koder &amp; Klaim JKN, Admin RS, Rekam Medis.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Bridging BPJS › Monitoring VClaim</span></dd>
+    </dl>
+    <figure class="lebar"><img src="img/bpjs/monitoring-01-menu.jpg" alt=""><figcaption>Halaman Monitoring VClaim (akun Koder).</figcaption></figure>
+    <h3>Tab di halaman Monitoring VClaim</h3>
+    <ul>
+      <li><b>Tab Kunjungan</b> — data SEP per Tanggal SEP dan Jenis (Rawat jalan / Rawat inap); dimuat otomatis untuk hari ini.</li>
+      <li><b>Tab Klaim</b> — status klaim per Tanggal pulang, Jenis, dan Status (Proses verifikasi / Pending verifikasi / Klaim).</li>
+      <li><b>Tab Histori peserta</b> — riwayat pelayanan satu No. kartu (13 digit) dalam rentang tanggal.</li>
+      <li><b>Tab Jasa Raharja</b> — klaim yang dijamin Jasa Raharja (kecelakaan lalu lintas) per jenis dan rentang tanggal.</li>
+    </ul>
+    <h3>Mengecek status klaim</h3>
+    <ol class="langkah">
+      <li>Klik <b>Tab Klaim</b>.</li>
+      <li><span class="no">1</span>Pilih <span class="ui">Tanggal pulang</span>, <span><span class="no">2</span></span> <span class="ui">Jenis</span>, <span><span class="no">3</span></span> <span class="ui">Status</span>.</li>
+      <li><span class="no">4</span>Klik <span class="ui">Cari</span>. Hasil tampil sebagai tabel data dari BPJS.</li>
+    </ol>
+    <figure><img src="img/bpjs/monitoring-02-klaim.jpg" alt=""><figcaption>Panel Status klaim.</figcaption></figure>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>No. kartu harus 13 digit angka</td><td>No. kartu histori peserta salah.</td><td>Periksa nomor kartu.</td></tr>
+      <tr><td>Parameter dari wajib format YYYY-MM-DD</td><td>Tanggal kosong/tidak lengkap.</td><td>Pilih tanggal dari kalender.</td></tr>
+      <tr><td>Bridging belum aktif …</td><td>Integrasi VClaim nonaktif.</td><td>Hubungi Super Admin.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ===================================================== ANTREAN -->
+  <section class="menu">
+    <h2 id="m-bpjs-antrean">Antrean Online</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Memantau booking dari aplikasi Mobile JKN yang masuk lewat web service RS (WS RS), pengiriman waktu layanan <b>TaskID 1–7</b> ke BPJS, dashboard waktu tunggu BPJS, data antrean di server BPJS, dan mengirim jadwal praktik dokter ke Mobile JKN.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Petugas Pendaftaran, Admin RS.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Bridging BPJS › Antrean Online</span></dd>
+      <dt>Sebelum mulai</dt><dd>Integrasi <i>BPJS Kesehatan — Antrean RS</i> aktif; alamat WS RS sudah didaftarkan ke BPJS; mapping poli dan dokter lengkap.</dd>
+    </dl>
+    <figure class="lebar"><img src="img/bpjs/antrean-01-menu.jpg" alt=""><figcaption>Halaman Antrean Online (Mobile JKN).</figcaption></figure>
+    <h3>Cara kerja</h3>
+    <ol class="langkah">
+      <li><span class="no">2</span>Kotak biru menampilkan <b>alamat WS RS</b> yang harus didaftarkan ke BPJS (di lingkungan contoh tertulis <code>localhost</code>; di RS Anda tampil alamat domain RS). Username dan password WS RS diatur Super Admin di Konsol Sistem → Integrasi → Antrean RS.</li>
+      <li>Pasien memesan antrean di Mobile JKN → BPJS memanggil WS RS → booking tampil di <b>Tab Booking</b> dengan status BOOKING, CHECKIN, SELESAI, atau BATAL.</li>
+      <li>Setiap tahap layanan (tiba, mulai dilayani, dokter, farmasi, selesai) tercatat sebagai TaskID dan dikirim ke BPJS di latar belakang. Pelayanan tidak pernah menunggu BPJS; task yang gagal dicoba ulang otomatis tiap 2 menit (maksimal 10 kali).</li>
+      <li><span class="no">3</span>Ubah <span class="ui">Tanggal</span> untuk melihat hari lain. <span><span class="no">4</span></span> Pindah tab sesuai kebutuhan.</li>
+    </ol>
+    <h3>Tab Status TaskID</h3>
+    <p>Setiap baris adalah satu kunjungan: kode booking (atau label <i>Belum dilaporkan</i>) dan rangkaian task (T1 … T7, 99 = batal). Warna lencana: hijau = terkirim, merah = gagal dikirim, abu-abu = belum dicoba.</p>
+    <ol class="langkah">
+      <li><span class="no">1</span><span class="ui">Kirim semua tertunda</span> — mengirim ulang semua task yang belum terkirim pada tanggal itu. Hasil: notifikasi <i>"&lt;n&gt; task terkirim"</i>.</li>
+      <li><span class="no">2</span><span class="ui">Laporkan</span> — melaporkan kunjungan yang belum terdaftar di antrean BPJS (mis. pasien datang langsung tanpa booking). Hasil: <i>"Dilaporkan ke BPJS"</i>.</li>
+      <li><span class="no">3</span>Arahkan kursor ke lencana task untuk melihat waktu dan respons BPJS. <span class="ui">Kirim ulang</span> mengirim task satu kunjungan saja.</li>
+    </ol>
+    <figure class="lebar"><img src="img/bpjs/antrean-02-task.jpg" alt=""><figcaption>Tab Status TaskID.</figcaption></figure>
+    <figure class="kecil"><img src="img/bpjs/antrean-03-kirim.jpg" alt=""><figcaption>Saat bridging nonaktif, Kirim semua tertunda menghasilkan "0 task terkirim".</figcaption></figure>
+    <h3>Tab Dashboard BPJS dan Tab Data di BPJS</h3>
+    <p><b>Tab Dashboard BPJS</b> menampilkan waktu tunggu per tanggal atau per bulan (sumber waktu RS atau server BPJS). <b>Tab Data di BPJS</b> berisi antrean terdaftar per tanggal, pencarian kode booking, task tercatat di BPJS, jadwal dokter di BPJS, dan panel <span class="ui">Kirim jadwal dokter ke BPJS</span>: pilih Poli dan Dokter, isi Kode subspesialis bila berbeda dari kode poli, lalu klik <span class="ui">Kirim jadwal</span> (1). Jadwal diambil dari master jadwal dokter SIMRS dan menunggu persetujuan BPJS (otomatis setelah pukul 00.00).</p>
+    <figure><img src="img/bpjs/antrean-04-jadwal.jpg" alt=""><figcaption>Panel Kirim jadwal dokter ke BPJS.</figcaption></figure>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Belum dilaporkan (label kuning)</td><td>Kunjungan belum memiliki kode booking di BPJS.</td><td>Klik <span class="ui">Laporkan</span> setelah bridging aktif.</td></tr>
+      <tr><td>Lencana task merah</td><td>Pengiriman task gagal (lihat respons BPJS di keterangan lencana).</td><td>Perbaiki penyebab (mis. mapping), lalu <span class="ui">Kirim ulang</span>.</td></tr>
+      <tr><td>0 task terkirim</td><td>Bridging Antrean nonaktif atau semua pengiriman gagal.</td><td>Aktifkan integrasi Antrean RS.</td></tr>
+      <tr><td>BPJS Kesehatan — Antrean RS … belum diaktifkan …</td><td>Integrasi Antrean RS nonaktif.</td><td>Hubungi Super Admin.</td></tr>
+      <tr><td>Layanan WS RS belum diaktifkan (diterima Mobile JKN)</td><td>Integrasi atau username/password WS RS belum diisi.</td><td>Super Admin melengkapi kartu Antrean RS.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ===================================================== APLICARES -->
+  <section class="menu">
+    <h2 id="m-bpjs-aplicares">Aplicares</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Melaporkan ketersediaan tempat tidur (kapasitas dan tempat tidur kosong per kelas) ke BPJS. Setelah ruang dipetakan, data dikirim otomatis setiap kali status tempat tidur berubah (pasien masuk, pindah, pulang).</dd>
+      <dt>Siapa</dt><dd>Super Admin.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Bridging BPJS › Aplicares</span></dd>
+      <dt>Sebelum mulai</dt><dd>Integrasi Aplicares aktif; kamar dan tempat tidur sudah dibuat di Manajemen Bed. Hanya tempat tidur yang dialokasikan untuk peserta JKN yang dihitung.</dd>
+    </dl>
+    <figure class="lebar"><img src="img/bpjs/aplicares-01-menu.jpg" alt=""><figcaption>Halaman Aplicares.</figcaption></figure>
+    <h3>Memetakan ruang dan menyinkronkan</h3>
+    <ol class="langkah">
+      <li>Pada kartu <span class="ui">Belum dipetakan</span> tampil gabungan ruang rawat × kelas yang punya kamar aktif, lengkap dengan saran kode kelas (mis. Kelas III → KL3).</li>
+      <li><span class="no">1</span>Klik <span class="ui">Petakan</span>. Hasil: <i>"Ruang dipetakan ke Aplicares"</i>; ruang pindah ke tabel <span class="ui">Ruang terpetakan</span> (3).</li>
+      <li>Di tabel Ruang terpetakan, ubah <span class="ui">Kode kelas</span> bila perlu (VVP, VIP, UTM, KL1, KL2, KL3, ICU, ICCU, NIC, PIC, IGD, UGD, SAL, HCU, ISO). Kolom <i>Tersedia / kapasitas</i> dihitung dari tempat tidur kosong dan aktif; kolom <i>Sinkron terakhir</i> menunjukkan waktu dan status pengiriman.</li>
+      <li><span class="no">2</span>Klik <span class="ui">Sinkronkan sekarang</span> untuk mengirim semua ruang segera. Hasil: <i>"&lt;berhasil&gt;/&lt;total&gt; ruang tersinkron"</i>.</li>
+      <li>Ikon tempat sampah menghapus pemetaan (ruang juga dihapus dari Aplicares).</li>
+    </ol>
+    <figure><img src="img/bpjs/aplicares-02-petakan.jpg" alt=""><figcaption>Kartu Belum dipetakan dan tombol Petakan.</figcaption></figure>
+    <figure class="kecil"><img src="img/bpjs/aplicares-03-sinkron.jpg" alt=""><figcaption>Sinkronkan sekarang saat integrasi Aplicares belum aktif.</figcaption></figure>
+    <p>Panel <span class="ui">Data kamar di server Aplicares</span> di bagian bawah menampilkan data yang saat ini tercatat di BPJS, untuk dicocokkan.</p>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Integrasi Aplicares belum aktif</td><td>Kartu Aplicares di Konsol Sistem nonaktif.</td><td>Aktifkan integrasi Aplicares.</td></tr>
+      <tr><td>GAGAL: … (kolom Sinkron terakhir)</td><td>BPJS menolak data ruang.</td><td>Periksa kode kelas/ruang, lalu sinkronkan ulang.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ===================================================== MAPPING -->
+  <section class="menu">
+    <h2 id="m-bpjs-mapping">Referensi &amp; Mapping</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Menghubungkan poli dan dokter SIMRS dengan kode resmi BPJS (kode poli dan kode DPJP), serta mencari referensi VClaim (diagnosis, prosedur, kelas rawat, ruang rawat, spesialistik, cara keluar, kondisi pasca pulang, provinsi). Tanpa mapping, SEP, surat kontrol, dan antrean online tidak dapat terisi otomatis.</dd>
+      <dt>Siapa</dt><dd>Super Admin.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Bridging BPJS › Referensi &amp; Mapping</span></dd>
+    </dl>
+    <figure class="lebar"><img src="img/bpjs/mapping-01-menu.jpg" alt=""><figcaption>Tab Poli: semua poli contoh sudah terpetakan.</figcaption></figure>
+    <h3>Memetakan poli atau dokter</h3>
+    <ol class="langkah">
+      <li>Pilih <b>Tab Poli</b> atau <b>Tab Dokter DPJP</b> (baris tab nomor 2 pada gambar sebelumnya). Gunakan kotak cari untuk menyaring nama.</li>
+      <li><span class="no">1</span>Ketik kode BPJS di kolom <span class="ui">Kode poli BPJS</span> / <span class="ui">Kode DPJP BPJS</span> pada baris yang sesuai. Kode dapat dicari di panel di bawah tabel (<i>Cari poli di VClaim</i>, <i>Cari DPJP di VClaim</i>, referensi Antrean RS).</li>
+      <li><span class="no">2</span>Klik tombol centang (<span class="ui">Simpan</span>) yang muncul di samping kolom. Hasil: <i>"Tersimpan"</i>, <span><span class="no">3</span></span> lencana berubah dari <i>Belum</i> menjadi <i>Terpetakan</i>.</li>
+      <li>Untuk menghapus mapping, kosongkan kolom lalu klik centang.</li>
+    </ol>
+    <figure><img src="img/bpjs/mapping-02-dokter.jpg" alt=""><figcaption>Tab Dokter DPJP: kode diketik (1), tombol simpan (2), status (3).</figcaption></figure>
+    <figure class="kecil"><img src="img/bpjs/mapping-03-galat.jpg" alt=""><figcaption>Kode "12 34" (berisi spasi) ditolak dan tidak tersimpan.</figcaption></figure>
+    <h3>Tab Referensi VClaim</h3>
+    <p>Berisi panel pencarian Diagnosis dan Prosedur, serta daftar Kelas rawat, Ruang rawat, Spesialistik, Cara keluar, Kondisi pasca pulang, dan Provinsi. Kode-kode ini dipakai saat mengisi <a href="#m-bpjs-lpk">Lembar Pengajuan Klaim</a> dan opsi kecelakaan pada SEP. Semua panel memerlukan bridging aktif.</p>
+    <figure class="kecil"><img src="img/bpjs/mapping-04-referensi.jpg" alt=""><figcaption>Tab Referensi VClaim.</figcaption></figure>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Kode BPJS hanya huruf/angka (maks 20)</td><td>Kode berisi spasi/simbol atau terlalu panjang.</td><td>Ketik kode persis dari referensi BPJS.</td></tr>
+      <tr><td>Kode DPJP BPJS dokter belum dipetakan (Bridging BPJS → Referensi &amp; Mapping)</td><td>Muncul di SEP/iCare bila dokter belum punya kode.</td><td>Isi kode DPJP dokter di Tab Dokter DPJP.</td></tr>
+      <tr><td>Kode poli BPJS untuk unit ini belum dipetakan</td><td>Muncul di form SEP.</td><td>Isi kode poli di Tab Poli.</td></tr>
+    </tbody></table>
+    <div class="catatan penting"><b>Mapping memengaruhi semua petugas</b>Kode yang salah membuat SEP dan antrean ditolak BPJS untuk semua pasien di poli/dokter tersebut. Cocokkan kode dengan hasil pencarian referensi sebelum menyimpan.</div>
+  </section>
+</section>

@@ -1,0 +1,29 @@
+node_modules/
+.next/
+.env
+.env.local
+backend/uploads/
+backend/scripts/etl-report-*.json
+*.log
+
+# Repo terpisah (simrs-web, dideploy Vercel) — jangan ikut repo ini
+/web/
+
+# Backup basis data/unggahan (terenkripsi, tetap tidak boleh di-commit)
+backend/backups/
+*.sql.gz.enc
+*.bin.gz.enc
+
+# Kredensial & sesi
+vps.txt
+**/wa-baileys/
+*.pem
+*.key
+
+# Lain-lain
+coverage/
+.DS_Store
+Thumbs.db
+
+# Hasil render panduan (69 MB, dapat dibuat ulang; melebihi batas rekomendasi GitHub 50 MB)
+/docs/Sistem-Informasi-Manajemen-Rumah-Sakit.pdf

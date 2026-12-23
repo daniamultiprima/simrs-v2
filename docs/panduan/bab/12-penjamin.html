@@ -1,0 +1,545 @@
+<section class="bab" id="bab-penjamin">
+  <h1 id="bab-penjamin-judul">Penjamin &amp; Jaminan</h1>
+  <p class="pengantar">Bab ini menjelaskan cara rumah sakit mengelola pihak yang membayar biaya pasien selain pasien sendiri:
+    asuransi swasta, perusahaan, BPJS Kesehatan (JKN), Jasa Raharja, dan BPJS Ketenagakerjaan. Ada sepuluh menu di kelompok
+    <span class="jalur">Penjamin &amp; Jaminan</span>. Pemakainya terutama Staf Keuangan, Kasir, Petugas Pendaftaran, Koder &amp; Klaim JKN, dan Super Admin.</p>
+  <p>Alur besar untuk pasien asuransi atau perusahaan:</p>
+  <ol class="urut">
+    <li><b>Kontrak Penjamin</b>: Super Admin mencatat perjanjian kerja sama (PKS): masa berlaku, plafon, diskon, eksklusi, dan daftar peserta.</li>
+    <li><b>Cek Jaminan</b>: sebelum pelayanan, petugas pendaftaran memastikan pasien memang dijamin dan sisa plafonnya cukup.</li>
+    <li><b>Bridging TPA (GL/LOG)</b>: bila asuransi memakai TPA (pihak ketiga pengelola klaim), ajukan surat jaminan (GL), LOG final, lalu klaim.</li>
+    <li><b>Kasir</b> memfinalkan tagihan. Sistem menghitung bagian penjamin dan bagian pasien dari kontrak (lihat <a href="#m-kasir">Kasir</a>).</li>
+    <li><b>Tagihan ke Penjamin</b>: Staf Keuangan mengumpulkan tagihan final menjadi satu invoice kolektif, mengirimnya, lalu mencatat pembayarannya.</li>
+  </ol>
+  <p>Menu lain menangani kasus khusus: peserta JKN yang kepesertaannya nonaktif sementara, kasus kecelakaan lalu lintas dan kecelakaan kerja,
+    klaim alat bantu JKN di luar paket INA-CBG, harga obat per jenis penjamin, pemantauan biaya pasien JKN, dan obat kronis JKN.</p>
+  <div class="catatan info-biasa"><b>Data contoh di bab ini</b>Contoh memakai penjamin <i>PT Asuransi Cahaya Mandiri</i>, pasien <i>Rahmat Hidayat</i> (peserta asuransi),
+    <i>Agus Setiawan</i> (kasus kecelakaan), dan <i>Sumarni</i> (peserta JKN nonaktif sementara). Semua nama dan nomor adalah fiktif.</div>
+
+  <!-- ===================================================== KONTRAK PENJAMIN -->
+  <section class="menu">
+    <h2 id="m-kontrak-penjamin">Kontrak Penjamin</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Mencatat perjanjian kerja sama dengan asuransi, perusahaan, atau jaminan lain. Isi kontrak dipakai otomatis oleh kasir untuk menghitung diskon, plafon, dan bagian yang ditanggung penjamin, sehingga tagihan tidak perlu dihitung manual.</dd>
+      <dt>Siapa</dt><dd>Melihat: Super Admin, Admin RS, Kasir, Petugas Pendaftaran, Staf Keuangan &amp; Akuntansi. <b>Membuat dan mengubah kontrak hanya Super Admin</b> (izin <code>penjamin.kontrak</code>).</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Penjamin &amp; Jaminan › Kontrak Penjamin</span></dd>
+      <dt>Sebelum mulai</dt><dd>Penjamin harus sudah ada di Master Penjamin dengan jenis <i>Asuransi</i>, <i>Perusahaan</i>, atau <i>Jaminan Lain</i>. Siapkan salinan PKS dan daftar peserta dari penjamin.</dd>
+    </dl>
+    <figure><img src="img/penjamin/kontrak-01-menu.jpg" alt=""><figcaption>Daftar kontrak penjamin: menu (1), tombol Kontrak Baru (2), baris kontrak (3), tombol Ubah (4) dan Hapus (5).</figcaption></figure>
+    <p>Kolom daftar: nama dan nomor kontrak, penjamin, masa berlaku, cara penagihan, plafon, jumlah peserta (<i>Semua</i> bila tidak dibatasi), dan status
+      (<span class="lencana">Berlaku</span>, <span class="lencana">Belum mulai</span>, <span class="lencana">Kedaluwarsa</span>, <span class="lencana">Nonaktif</span>).
+      Klik baris untuk membuka detail kontrak.</p>
+
+    <h3>Membuat kontrak baru</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Klik <span class="ui">Kontrak Baru</span>. Panel <i>Kontrak Penjamin Baru</i> terbuka di sisi kanan.</li>
+      <li><span class="no">2</span>Isi bagian <b>Identitas kontrak</b>: penjamin (1), nomor PKS (2), nama kontrak (3), tanggal mulai (4) dan berakhir (5).</li>
+      <li><span class="no">3</span>Isi bagian <b>Penagihan &amp; hak</b>: cara penagihan (6), termin pembayaran (7), hak kelas rawat inap (8), plafon per kunjungan (9) dan per tahun (10).</li>
+      <li><span class="no">4</span>Atur sakelar syarat (11–12), risk sharing bila ada (13–14), lalu klik <span class="ui">Simpan</span> (15).</li>
+    </ol>
+    <figure class="lebar"><img src="img/penjamin/kontrak-03-form.jpg" alt=""><figcaption>Bagian atas formulir kontrak: identitas, penagihan, hak kelas, dan plafon.</figcaption></figure>
+    <figure><img src="img/penjamin/kontrak-04-form2.jpg" alt=""><figcaption>Bagian bawah formulir: syarat surat jaminan dan peserta (11–12), risk sharing (13–14), tombol Simpan (15).</figcaption></figure>
+    <table class="isian"><thead><tr><th>Kolom</th><th>Wajib</th><th>Format / contoh</th><th>Keterangan</th></tr></thead><tbody>
+      <tr><td>Penjamin</td><td class="wajib">Ya</td><td>PT Asuransi Cahaya Mandiri</td><td>Hanya penjamin jenis Asuransi, Perusahaan, atau Jaminan Lain yang bisa dipilih.</td></tr>
+      <tr><td>No. kontrak / PKS</td><td class="wajib">Ya</td><td>PKS/ACM/2026/021</td><td>Maksimal 60 karakter.</td></tr>
+      <tr><td>Nama kontrak</td><td class="wajib">Ya</td><td>Kerja sama layanan kesehatan PT …</td><td>Maksimal 150 karakter.</td></tr>
+      <tr><td>Berlaku mulai / sampai</td><td class="wajib">Ya</td><td>01/01/2026 – 31/12/2027</td><td>Tanggal berakhir tidak boleh sebelum tanggal mulai. Di luar masa ini kontrak tidak dipakai.</td></tr>
+      <tr><td>Cara penagihan</td><td class="opsional">Tidak</td><td>Kolektif / Per kunjungan</td><td><i>Kolektif</i>: ditagihkan berkala lewat <a href="#m-kontrak-penjamin-invoice">Tagihan ke Penjamin</a>.</td></tr>
+      <tr><td>Termin pembayaran</td><td class="opsional">Tidak</td><td>30 hari</td><td>Bilangan bulat 0–365. Menentukan jatuh tempo invoice.</td></tr>
+      <tr><td>Hak kelas rawat inap</td><td class="opsional">Tidak</td><td>Kelas I</td><td>Kosong = tidak dibatasi. Selisih naik kelas ditanggung pasien.</td></tr>
+      <tr><td>Plafon per kunjungan / per tahun</td><td class="opsional">Tidak</td><td>Rp 3.000.000 / Rp 40.000.000</td><td>Kosong = tanpa batas. Plafon tahunan dihitung per pasien.</td></tr>
+      <tr><td>Wajib surat jaminan (GL)</td><td class="opsional">Tidak</td><td>Sakelar</td><td>Bila aktif, Cek Jaminan mengingatkan petugas meminta GL.</td></tr>
+      <tr><td>Hanya peserta terdaftar</td><td class="opsional">Tidak</td><td>Sakelar</td><td>Bila aktif, pasien yang tidak ada di tab Peserta dinyatakan <i>Tidak dijamin</i>.</td></tr>
+      <tr><td>Aktif</td><td class="opsional">Tidak</td><td>Sakelar</td><td>Matikan untuk menghentikan kontrak tanpa menghapusnya.</td></tr>
+      <tr><td>Risk sharing peserta</td><td class="opsional">Tidak</td><td>5 %, maks. RJ Rp 300.000, RI Rp 3.000.000</td><td>Porsi biaya yang ditanggung peserta asuransi (POJK 36/2025). Porsi 0–100 %, tanggal mulai wajib bila aktif.</td></tr>
+      <tr><td>Catatan</td><td class="opsional">Tidak</td><td>—</td><td>Maksimal 500 karakter.</td></tr>
+    </tbody></table>
+    <p><b>Hasil:</b> muncul pesan <i>"Kontrak dibuat — lanjutkan atur diskon &amp; peserta"</i> dan halaman detail kontrak terbuka.</p>
+    <figure><img src="img/penjamin/kontrak-05-detail.jpg" alt=""><figcaption>Detail kontrak setelah disimpan: pesan berhasil (1) dan tiga tab (2–4).</figcaption></figure>
+
+    <h3>Tab Aturan &amp; Tingkat</h3>
+    <p>Tab ini berisi tiga kartu yang disimpan bersamaan dengan tombol <span class="ui">Simpan Aturan</span>.</p>
+    <ol class="langkah">
+      <li><span class="no">1</span><b>Diskon per kategori</b>: klik <span class="ui">Tambah</span>, pilih kategori (Semua kategori, Administrasi, Tindakan &amp; jasa, Laboratorium, Radiologi, Obat &amp; BMHP, Kamar, Lainnya), tipe Persen atau Nominal, lalu nilainya. Aturan kategori khusus mengalahkan aturan <i>Semua kategori</i>.</li>
+      <li><span class="no">2</span><b>Eksklusi (tidak dijamin)</b>: layanan, obat, atau kategori yang tidak ditanggung penjamin. Biayanya dibebankan ke pasien.</li>
+      <li><span class="no">3</span><b>Tingkat peserta</b>: golongan peserta (mis. Direksi, Staf) dengan hak kelas dan plafon sendiri. Kode hanya huruf besar, angka, <code>-</code> atau <code>_</code> (maks. 20).</li>
+      <li><span class="no">4</span>Klik <span class="ui">Simpan Aturan</span>. Selama ada perubahan, tertulis <i>"Ada perubahan yang belum disimpan"</i>.</li>
+    </ol>
+    <figure class="lebar"><img src="img/penjamin/kontrak-07-aturan.jpg" alt=""><figcaption>Tab Aturan &amp; Tingkat: diskon 5 % semua kategori dan 2 % obat (1), eksklusi biaya non-medis (2), tingkat Direksi dan Staf (3), Simpan Aturan (4).</figcaption></figure>
+    <figure class="kecil"><img src="img/penjamin/kontrak-06-diskon-galat.jpg" alt=""><figcaption>Diskon persen di atas 100 ditandai merah (1) dan tidak bisa disimpan.</figcaption></figure>
+
+    <h3>Tab Peserta</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Buka tab <span class="ui">Peserta</span>. Angka di samping judul tab = jumlah peserta aktif.</li>
+      <li><span class="no">2</span>Klik <span class="ui">Tambah Peserta</span>, cari pasien (No. RM, nama, atau NIK, minimal 2 huruf), isi nomor kartu peserta, hubungan (Karyawan/pemegang polis, Suami/istri, Anak, Lainnya), dan tingkat. Klik <span class="ui">Simpan</span>.</li>
+      <li><span class="no">3</span>Peserta tampil di tabel. Tombol tempat sampah menghapus peserta (dengan konfirmasi).</li>
+    </ol>
+    <figure class="kecil"><img src="img/penjamin/kontrak-08-peserta-form.jpg" alt=""><figcaption>Formulir peserta: pasien (1), No. peserta (2), hubungan (3), tingkat (4), Simpan (5).</figcaption></figure>
+    <figure><img src="img/penjamin/kontrak-09-peserta.jpg" alt=""><figcaption>Tab Peserta (1), tombol Tambah Peserta (2), dan peserta yang sudah terdaftar (3).</figcaption></figure>
+    <p>Bila pasien sudah terdaftar sebagai peserta, data lamanya diperbarui (tidak dobel). Bila kontrak tidak membatasi peserta, daftar ini hanya dipakai untuk menentukan tingkat dan nomor peserta.</p>
+
+    <h3>Tab Dokumen &amp; GL</h3>
+    <p>Unggah salinan PKS, surat jaminan (GL), addendum, atau daftar peserta. Pilih jenis dokumen, lalu seret berkas ke kotak unggah, klik <i>pilih file</i>, tempel (<kbd>Ctrl</kbd>+<kbd>V</kbd>), atau ambil foto dengan <span class="ui">Kamera</span>. Berkas yang diterima: gambar atau PDF, maksimal 10 MB.</p>
+    <figure><img src="img/penjamin/kontrak-10-dokumen.jpg" alt=""><figcaption>Tab Dokumen &amp; GL (1) untuk menyimpan PKS dan surat jaminan.</figcaption></figure>
+
+    <h3>Mengubah atau menghapus kontrak</h3>
+    <ul>
+      <li>Ubah header: klik ikon pensil di daftar, atau <span class="ui">Ubah Header</span> di halaman detail. Pesan: <i>"Kontrak diperbarui"</i>.</li>
+      <li>Hapus: klik ikon tempat sampah, lalu konfirmasi <span class="ui">Hapus</span>. Kontrak yang sudah dipakai tagihan tidak dapat dihapus; matikan sakelar <span class="ui">Aktif</span> saja.</li>
+    </ul>
+    <h3>Bila formulir belum benar</h3>
+    <p>Bila kolom wajib kosong, muncul notifikasi <i>"Data yang diisi belum benar"</i> berisi daftar kesalahan, dan setiap kolom yang salah diberi garis merah beserta pesannya.</p>
+    <div class="kolom2">
+      <figure><img src="img/penjamin/kontrak-02-galat.jpg" alt=""><figcaption>Pesan per kolom: Penjamin (1), No. kontrak (2), Nama kontrak (3).</figcaption></figure>
+      <figure><img src="img/penjamin/kontrak-02b-toast.jpg" alt=""><figcaption>Notifikasi ringkasan kesalahan di pojok kanan atas.</figcaption></figure>
+    </div>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Penjamin wajib dipilih</td><td>Kolom Penjamin kosong.</td><td>Pilih penjamin. Bila tidak ada di daftar, tambahkan dulu di Master Penjamin dengan jenis yang benar.</td></tr>
+      <tr><td>No. kontrak wajib diisi / Nama kontrak wajib diisi</td><td>Kolom kosong.</td><td>Isi sesuai dokumen PKS.</td></tr>
+      <tr><td>Bilangan bulat 0–365 hari</td><td>Termin kosong, pecahan, atau lebih dari 365.</td><td>Isi jumlah hari bulat, mis. 30.</td></tr>
+      <tr><td>Tanggal berakhir harus setelah tanggal mulai</td><td>Berlaku sampai lebih awal dari berlaku mulai.</td><td>Perbaiki tanggal.</td></tr>
+      <tr><td>Kontrak hanya untuk penjamin jenis asuransi, perusahaan, atau jaminan lain</td><td>Penjamin berjenis Umum atau BPJS.</td><td>BPJS diatur lewat menu Bridging BPJS dan Klaim JKN, bukan kontrak.</td></tr>
+      <tr><td>Isi 0–100%</td><td>Porsi risk sharing di luar 0–100.</td><td>Perbaiki angka persen.</td></tr>
+      <tr><td>Nilai diskon tidak valid — persen 0–100, nominal ≥ 0</td><td>Diskon persen di atas 100 atau nilai negatif.</td><td>Perbaiki nilai diskon yang bertanda merah.</td></tr>
+      <tr><td>Satu kategori hanya boleh punya satu aturan diskon</td><td>Kategori yang sama dipakai dua kali.</td><td>Hapus salah satu baris.</td></tr>
+      <tr><td>Pilih layanan / obat / kategori yang dikecualikan</td><td>Baris eksklusi belum diisi.</td><td>Lengkapi atau hapus baris itu.</td></tr>
+      <tr><td>Kode tingkat: huruf besar/angka</td><td>Kode tingkat berisi spasi atau tanda baca lain.</td><td>Pakai mis. <code>DIR</code>, <code>STAF</code>.</td></tr>
+      <tr><td>Tingkat tidak ada pada kontrak ini</td><td>Tingkat peserta dihapus sebelum peserta disimpan.</td><td>Muat ulang halaman, pilih tingkat yang ada.</td></tr>
+      <tr><td>Kontrak sudah dipakai N tagihan — nonaktifkan saja</td><td>Menghapus kontrak yang sudah dipakai.</td><td>Ubah header, matikan sakelar Aktif.</td></tr>
+    </tbody></table>
+    <div class="catatan penting"><b>Penting</b>Perubahan diskon, plafon, atau eksklusi berlaku untuk tagihan yang <b>difinalkan setelah</b> perubahan disimpan. Tagihan yang sudah final tidak dihitung ulang otomatis.</div>
+    <div class="catatan tips"><b>Tips</b>Isi Tingkat peserta sebelum mendaftarkan peserta, agar setiap peserta langsung mendapat hak kelas dan plafon yang benar.</div>
+  </section>
+
+  <!-- ===================================================== CEK JAMINAN -->
+  <section class="menu">
+    <h2 id="m-kontrak-penjamin-cek-jaminan">Cek Jaminan</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Memastikan, sebelum pelayanan, bahwa pasien asuransi/perusahaan dijamin kontrak yang berlaku, siapa tingkatnya, dan berapa sisa plafonnya. Mencegah tagihan ditolak penjamin di belakang hari.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Admin RS, Kasir, Petugas Pendaftaran, Staf Keuangan &amp; Akuntansi.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Penjamin &amp; Jaminan › Cek Jaminan</span></dd>
+      <dt>Sebelum mulai</dt><dd>Kontrak penjamin sudah dibuat (lihat <a href="#m-kontrak-penjamin">Kontrak Penjamin</a>) dan pasien sudah terdaftar.</dd>
+    </dl>
+    <figure><img src="img/penjamin/cek-01-menu.jpg" alt=""><figcaption>Menu Cek Jaminan (1).</figcaption></figure>
+    <h3>Memeriksa jaminan pasien</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Pada kolom <span class="ui">Pasien</span>, ketik minimal 2 huruf No. RM, nama, atau NIK, lalu pilih pasien.</li>
+      <li><span class="no">2</span>Pilih <span class="ui">Penjamin</span> (asuransi/perusahaan).</li>
+      <li><span class="no">3</span>Ubah <span class="ui">Tanggal pelayanan</span> bila perlu (bawaan hari ini). Hasil langsung tampil tanpa menekan tombol.</li>
+      <li><span class="no">4</span>Baca hasilnya: <b>Dijamin</b> (centang hijau) atau <b>Tidak dijamin</b> (silang merah) beserta alasannya.</li>
+      <li><span class="no">5</span>Bila kontrak mewajibkan surat jaminan, muncul kotak <i>Wajib surat jaminan (GL)</i>.</li>
+    </ol>
+    <figure class="lebar"><img src="img/penjamin/cek-02-dijamin.jpg" alt=""><figcaption>Hasil "Dijamin": kontrak, No. peserta, tingkat, plafon per kunjungan, dan sisa plafon tahun ini.</figcaption></figure>
+    <figure class="kecil"><img src="img/penjamin/cek-03-tidak.jpg" alt=""><figcaption>Hasil "Tidak dijamin" (1) beserta alasannya (2).</figcaption></figure>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Tidak ada kontrak aktif untuk penjamin ini pada tanggal tersebut</td><td>Kontrak belum dibuat, nonaktif, atau di luar masa berlaku.</td><td>Hubungi Staf Keuangan / Super Admin untuk memperbarui kontrak. Sementara itu pasien dapat dilayani sebagai pasien umum atas persetujuannya.</td></tr>
+      <tr><td>Pasien tidak terdaftar sebagai peserta kontrak</td><td>Kontrak memakai syarat <i>Hanya peserta terdaftar</i> dan pasien belum ada di tab Peserta.</td><td>Minta bukti kepesertaan (kartu/surat), lalu minta Super Admin menambah peserta.</td></tr>
+      <tr><td>Sisa plafon tahun ini berwarna merah</td><td>Plafon tahunan pasien sudah habis.</td><td>Informasikan ke pasien bahwa biaya selanjutnya menjadi tanggungannya.</td></tr>
+    </tbody></table>
+    <div class="catatan tips"><b>Tips</b>Pemeriksaan yang sama juga tampil di wizard pendaftaran ketika penjamin asuransi dipilih, termasuk cek eligibilitas TPA bila penjamin dikelola TPA.</div>
+  </section>
+
+  <!-- ===================================================== TPA -->
+  <section class="menu">
+    <h2 id="m-tpa">Bridging TPA (GL/LOG)</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Mengelola penjaminan pasien asuransi yang klaimnya diurus TPA (<i>Third Party Administrator</i>): pengajuan GL/LOG awal, tambahan GL, LOG final sebelum pasien pulang (<i>fast-track discharge</i>), dan klaim. Dapat terhubung langsung (host-to-host) atau dicatat manual dari portal/email TPA.</dd>
+      <dt>Siapa</dt><dd>Melihat: Super Admin, Perawat/Bidan, Kepala Instalasi/Ruangan, Kasir, Petugas Pendaftaran, Koder &amp; Klaim JKN, Staf Keuangan, Admin RS, Manajemen, MPP. Membuka kasus &amp; mengajukan GL/LOG: Petugas Pendaftaran, Kasir, MPP, Admin RS. Mengirim klaim: Kasir, Koder, Staf Keuangan. Mengelola Master TPA: Staf Keuangan, Admin RS.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Penjamin &amp; Jaminan › Bridging TPA (GL/LOG)</span></dd>
+      <dt>Sebelum mulai</dt><dd>Kontrak penjamin sudah ada; TPA sudah dicatat di tab Master TPA dan penjaminnya dipetakan; pasien sudah didaftarkan dengan penjamin tersebut.</dd>
+    </dl>
+    <figure><img src="img/penjamin/tpa-01-menu.jpg" alt=""><figcaption>Halaman Bridging TPA: menu (1) dan empat tab: Kasus GL/LOG (2), Fast-track pulang (3), Log transaksi (4), Master TPA (5).</figcaption></figure>
+
+    <h3>Tab Master TPA: mencatat TPA dan memetakan penjamin</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Buka tab <span class="ui">Master TPA</span>, klik <span class="ui">TPA baru</span>.</li>
+      <li><span class="no">2</span>Isi kode, nama, slot koneksi (kosongkan untuk pencatatan manual), cara penerimaan keputusan, interval polling, ambang peringatan, kontak. Klik <span class="ui">Simpan</span> (pesan <i>"TPA disimpan"</i>).</li>
+      <li><span class="no">3</span>Klik nama TPA di daftar. Pada jendela yang terbuka, pilih penjamin, isi kode payor di TPA, lalu klik <span class="ui">Simpan pemetaan</span>.</li>
+    </ol>
+    <figure><img src="img/penjamin/tpa-03-form.jpg" alt=""><figcaption>Formulir TPA (kolom 1–8 dijelaskan di tabel isian).</figcaption></figure>
+    <figure class="kecil"><img src="img/penjamin/tpa-04-pemetaan.jpg" alt=""><figcaption>Pemetaan penjamin: penjamin (1), kode payor (2), kode provider RS (3), Simpan pemetaan (4).</figcaption></figure>
+    <figure class="kecil"><img src="img/penjamin/tpa-05-pemetaan-hasil.jpg" alt=""><figcaption>Penjamin sudah terpetakan ke TPA (label <i>payor ACM01</i>).</figcaption></figure>
+    <table class="isian"><thead><tr><th>Kolom</th><th>Wajib</th><th>Format / contoh</th><th>Keterangan</th></tr></thead><tbody>
+      <tr><td>Kode (1)</td><td class="wajib">Ya</td><td>TPA-MP</td><td>2–20 huruf besar, angka, <code>-</code> atau <code>_</code>; unik.</td></tr>
+      <tr><td>Nama TPA (2)</td><td class="wajib">Ya</td><td>TPA Medika Prima</td><td>Maksimal 120 karakter.</td></tr>
+      <tr><td>Slot koneksi host-to-host (3)</td><td class="opsional">Tidak</td><td>— Manual —</td><td>Kosong = pengajuan dicatat manual. Slot diisi Super Admin di Konsol Sistem › Integrasi.</td></tr>
+      <tr><td>Penerimaan keputusan (4)</td><td class="opsional">Tidak</td><td>Webhook + polling</td><td>Cara SIMRS menerima keputusan TPA (hanya untuk host-to-host).</td></tr>
+      <tr><td>Interval polling (5)</td><td class="wajib">Ya</td><td>15 menit</td><td>1–1.440 menit.</td></tr>
+      <tr><td>Ambang peringatan tambahan GL (6)</td><td class="wajib">Ya</td><td>80 %</td><td>50–100 %. Bila tanggungan berjalan mencapai ambang × nilai GL, sistem menyarankan tambahan GL.</td></tr>
+      <tr><td>Kontak TPA (7), Catatan</td><td class="opsional">Tidak</td><td>Case manager, telepon, email</td><td>Maks. 255 / 500 karakter.</td></tr>
+      <tr><td>Rawat inap wajib GL awal (8), Aktif</td><td class="opsional">Tidak</td><td>Centang</td><td>Bila dicentang, LOG final rawat inap baru boleh diajukan setelah GL awal disetujui.</td></tr>
+      <tr><td>Kode payor di TPA</td><td class="wajib">Ya</td><td>ACM01</td><td>Huruf/angka/<code>. - _ /</code>, maks. 40. Satu penjamin hanya boleh dipetakan ke satu TPA.</td></tr>
+    </tbody></table>
+
+    <h3>Tab Kasus GL/LOG: membuka kasus dan mengajukan GL awal</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Klik <span class="ui">Buka kasus</span>. Cari kunjungan (No. registrasi, No. RM, NIK, No. kartu, atau nama; minimal 3 huruf) lalu klik hasilnya.</li>
+      <li><span class="no">2</span>Pilih penjamin yang dilayani TPA.</li>
+      <li><span class="no">3</span>No. peserta/polis boleh kosong bila sudah tercatat di kepesertaan kontrak.</li>
+      <li><span class="no">4</span>Klik <span class="ui">Buka kasus</span>. Muncul pesan <i>"Kasus TPA-… dibuka"</i> dan rincian kasus terbuka.</li>
+    </ol>
+    <figure><img src="img/penjamin/tpa-07-buka-kasus.jpg" alt=""><figcaption>Membuka kasus GL/LOG untuk kunjungan pasien asuransi.</figcaption></figure>
+    <ol class="langkah">
+      <li><span class="no">1</span>Di rincian kasus, klik <span class="ui">Ajukan GL awal</span>.</li>
+      <li><span class="no">2</span>Isi <b>Estimasi biaya pelayanan</b> (rupiah bulat, lebih dari 0). Nilai GL yang diajukan dihitung otomatis dari estimasi, plafon kontrak, dan risk sharing. Klik tombol kirim.</li>
+      <li><span class="no">3</span>Untuk TPA manual muncul pesan <i>"Pengajuan dicatat. Isi keputusan TPA setelah diterima dari portal/email TPA."</i> Pengajuan berstatus <span class="lencana">Menunggu</span>.</li>
+    </ol>
+    <div class="kolom2">
+      <figure><img src="img/penjamin/tpa-08-kasus-baru.jpg" alt=""><figcaption>Kasus baru: tombol Ajukan GL awal (1).</figcaption></figure>
+      <figure><img src="img/penjamin/tpa-09-gl-awal.jpg" alt=""><figcaption>Formulir GL awal: estimasi biaya (1), tombol kirim (2).</figcaption></figure>
+    </div>
+
+    <h3>Mencatat keputusan TPA (mode manual)</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Setelah TPA memberi jawaban (portal/email/telepon), klik <span class="ui">Catat keputusan</span> pada baris pengajuan.</li>
+      <li><span class="no">2</span>Pilih <b>Disetujui</b> atau <b>Ditolak</b>, isi No. GL/LOG dari TPA, nilai disetujui, dan catatan. Klik <span class="ui">Simpan keputusan</span>.</li>
+    </ol>
+    <div class="kolom2">
+      <figure><img src="img/penjamin/tpa-10-menunggu.jpg" alt=""><figcaption>Pengajuan menunggu: tombol Catat keputusan (1).</figcaption></figure>
+      <figure><img src="img/penjamin/tpa-12-keputusan.jpg" alt=""><figcaption>Keputusan (1), No. GL dari TPA (2), nilai disetujui (3), catatan (4).</figcaption></figure>
+    </div>
+    <figure class="kecil"><img src="img/penjamin/tpa-11-keputusan-galat.jpg" alt=""><figcaption>Keputusan "Disetujui" tanpa No. GL/LOG ditolak sistem.</figcaption></figure>
+    <p><b>Hasil:</b> status kasus menjadi <span class="lencana">GL disetujui</span>. Kartu <i>Angka penjaminan</i> menampilkan total tagihan, tanggungan penjamin, bagian pasien, pemakaian GL (persen), dan saran nilai tambahan GL.</p>
+    <figure><img src="img/penjamin/tpa-13-gl-disetujui.jpg" alt=""><figcaption>GL disetujui. Lanjutkan dengan Ajukan tambahan GL bila biaya mendekati batas, atau Ajukan LOG final (1).</figcaption></figure>
+
+    <h3>Tambahan GL, LOG final, dan klaim</h3>
+    <ul>
+      <li><b>Ajukan tambahan GL</b>: dipakai bila pemakaian GL mendekati ambang (label <i>Mendekati batas GL</i>). Isi nilai tambahan (bawaan = saran sistem) dan alasan/perkembangan klinis (wajib).</li>
+      <li><b>Ajukan LOG final</b>: diajukan sebelum pasien pulang dengan nilai tanggungan tagihan berjalan. Pastikan semua tindakan, obat, dan kamar sudah masuk tagihan. Isi rencana tanggal pulang bila ada.</li>
+      <li><b>Kirim klaim</b>: setelah LOG final disetujui dan tagihan difinalkan di <a href="#m-kasir">Kasir</a>. Rincian item tagihan ikut dikirim.</li>
+    </ul>
+    <div class="kolom2">
+      <figure><img src="img/penjamin/tpa-14-log-final.jpg" alt=""><figcaption>LOG final (fast-track discharge): info tanggungan (1), rencana pulang (2), kirim (3).</figcaption></figure>
+      <figure><img src="img/penjamin/tpa-15-final-disetujui.jpg" alt=""><figcaption>LOG final disetujui; tombol Kirim klaim (2).</figcaption></figure>
+    </div>
+    <figure><img src="img/penjamin/tpa-17-klaim-diterima.jpg" alt=""><figcaption>Riwayat pengajuan lengkap (1): GL awal, LOG final, dan klaim, masing-masing dengan nomor referensi TPA.</figcaption></figure>
+    <p>Di daftar kasus, centang <span class="ui">Termasuk selesai &amp; batal</span> untuk melihat kasus yang sudah selesai. Saring menurut status, jenis layanan (RJ/IGD/RI), atau TPA.</p>
+    <figure><img src="img/penjamin/tpa-18-daftar.jpg" alt=""><figcaption>Daftar kasus GL/LOG: tombol Buka kasus (1) dan kasus berstatus Klaim diterima (2).</figcaption></figure>
+
+    <h3>Tab Fast-track pulang</h3>
+    <p>Daftar pasien rawat inap lewat TPA yang sudah ada order pulang atau estimasi pulang paling lambat besok. Tujuannya: LOG final diajukan sebelum pasien pulang agar kasir bisa langsung memfinalkan tagihan. Klik baris untuk membuka kasus atau membuka kasus baru.</p>
+    <figure><img src="img/penjamin/tpa-19-fasttrack.jpg" alt=""><figcaption>Tab Fast-track pulang.</figcaption></figure>
+    <h3>Tab Log transaksi</h3>
+    <p>Semua pengajuan ke TPA (GL awal, tambahan, LOG final, klaim, batal) dengan nomor referensi SIMRS, nilai diajukan/disetujui, dan status. Untuk TPA host-to-host, tersedia tombol <span class="ui">Cek status</span>.</p>
+    <figure><img src="img/penjamin/tpa-20-log.jpg" alt=""><figcaption>Tab Log transaksi.</figcaption></figure>
+
+    <h3>Membatalkan kasus</h3>
+    <p>Klik <span class="ui">Batalkan kasus</span> di bagian bawah rincian kasus, isi alasan (minimal 5 karakter), lalu konfirmasi. GL yang sudah disetujui ikut dibatalkan ke TPA bila koneksi mendukung. Kasus yang klaimnya sudah dikirim tidak dapat dibatalkan.</p>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Kode 2–20 huruf besar/angka/-/_ ; Nama TPA wajib diisi</td><td>Formulir TPA belum lengkap.</td><td>Lengkapi kode dan nama.</td></tr>
+      <tr><td>Kode TPA … sudah dipakai</td><td>Kode sama dengan TPA lain.</td><td>Pakai kode lain.</td></tr>
+      <tr><td>… sudah dipetakan ke TPA "…" — hapus pemetaan itu dahulu</td><td>Satu penjamin hanya boleh ke satu TPA.</td><td>Hapus pemetaan lama di TPA tersebut.</td></tr>
+      <tr><td>Tidak ada penjamin kunjungan ini yang dilayani TPA tanpa kasus</td><td>Penjamin kunjungan belum dipetakan ke TPA, atau kasus sudah ada.</td><td>Periksa pemetaan di Master TPA atau buka kasus yang sudah ada.</td></tr>
+      <tr><td>No. peserta/polis wajib diisi (belum tercatat di kepesertaan kontrak)</td><td>Pasien belum terdaftar sebagai peserta kontrak.</td><td>Isi No. peserta di formulir, atau tambahkan peserta di kontrak.</td></tr>
+      <tr><td>Kasus TPA untuk kunjungan &amp; penjamin ini sudah ada</td><td>Kasus ganda.</td><td>Buka kasus yang sudah ada dari daftar.</td></tr>
+      <tr><td>No. GL/LOG dari TPA wajib diisi ; Nilai disetujui wajib diisi ; Alasan penolakan wajib diisi</td><td>Keputusan belum lengkap.</td><td>Lengkapi sesuai jawaban TPA.</td></tr>
+      <tr><td>Masih ada pengajuan yang menunggu keputusan TPA — cek status terlebih dahulu</td><td>Pengajuan sebelumnya belum diputus.</td><td>Catat keputusan atau klik Cek status.</td></tr>
+      <tr><td>Rawat inap: GL awal wajib disetujui sebelum LOG final</td><td>TPA mewajibkan GL awal untuk rawat inap.</td><td>Ajukan GL awal dahulu.</td></tr>
+      <tr><td>Nilai yang dapat diajukan Rp 0 (plafon kontrak habis) — biaya menjadi tanggungan pasien</td><td>Plafon kontrak pasien sudah habis.</td><td>Informasikan ke pasien.</td></tr>
+      <tr><td>Belum ada tanggungan penjamin pada tagihan kunjungan — LOG final belum dapat diajukan</td><td>Tagihan masih kosong.</td><td>Pastikan layanan sudah masuk tagihan.</td></tr>
+      <tr><td>Klaim hanya bisa dikirim setelah tagihan difinalkan di kasir</td><td>Tagihan belum final.</td><td>Minta kasir memfinalkan tagihan.</td></tr>
+      <tr><td>Tanggungan pada tagihan (…) melebihi LOG final (…)</td><td>Biaya bertambah setelah LOG final disetujui.</td><td>Sesuaikan tanggungan penjamin di kasir (selisih jadi bagian pasien) atau ajukan revisi LOG final.</td></tr>
+      <tr><td>… belum diaktifkan. Super Admin dapat mengisinya di Konsol Sistem → Integrasi …</td><td>TPA memakai slot host-to-host yang belum dikonfigurasi.</td><td>Super Admin mengisi koneksi, atau kosongkan slot pada Master TPA untuk pencatatan manual.</td></tr>
+      <tr><td>Klaim sudah dikirim — kasus tidak dapat dibatalkan</td><td>Membatalkan kasus setelah klaim.</td><td>Selesaikan lewat TPA.</td></tr>
+    </tbody></table>
+    <div class="catatan penting"><b>Penting</b>Nilai GL, LOG final, dan klaim mengikuti kontrak penjamin (plafon, diskon, eksklusi, risk sharing). Bila angkanya tampak salah, periksa kontrak terlebih dahulu, bukan mengubah angka di TPA.</div>
+  </section>
+
+  <!-- ===================================================== JKN TERTUNDA -->
+  <section class="menu">
+    <h2 id="m-kontrak-penjamin-jkn-tertunda">JKN Tertunda (Reaktivasi)</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Mencatat peserta JKN yang kepesertaannya <b>nonaktif sementara</b> namun tetap dilayani paling lama 3 bulan (SE Dirjen Pelayanan Kesehatan HK.02.02/D/539/2026). Tagihan ditahan, RS menerbitkan surat keterangan untuk Dinas Sosial, lalu penjamin kunjungan dikonversi ke JKN setelah peserta aktif kembali.</dd>
+      <dt>Siapa</dt><dd>Melihat: Super Admin, Admin RS, Kasir, Petugas Pendaftaran, Koder &amp; Klaim JKN, Staf Keuangan, Manajemen. Mencatat dan memproses: Petugas Pendaftaran, Koder, Staf Keuangan, Admin RS. Konversi ke JKN memerlukan izin ubah pendaftaran.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Penjamin &amp; Jaminan › JKN Tertunda (Reaktivasi)</span></dd>
+      <dt>Sebelum mulai</dt><dd>Pasien sudah didaftarkan (kunjungan ada). Siapkan No. kartu JKN 13 digit dan bukti status nonaktif dari BPJS.</dd>
+    </dl>
+    <figure><img src="img/penjamin/jkn-01-menu.jpg" alt=""><figcaption>Menu JKN Tertunda (1) dan tombol Catat (2).</figcaption></figure>
+    <p>Kartu ringkasan di atas tabel: <i>Menunggu reaktivasi</i>, <i>Aktif kembali (belum konversi)</i>, <i>Batas ≤ 14 hari</i>, dan <i>Lewat batas 3 bulan</i>.</p>
+
+    <h3>Mencatat peserta JKN nonaktif sementara</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Klik <span class="ui">Catat</span>, cari dan pilih kunjungan pasien.</li>
+      <li><span class="no">2</span>Isi No. kartu JKN (13 digit). Kosong = memakai No. kartu kunjungan / No. BPJS pasien.</li>
+      <li><span class="no">3</span>Tombol <span class="ui">Cek</span> memeriksa status ke VClaim BPJS. Bila bridging BPJS belum aktif, isi status secara manual.</li>
+      <li><span class="no">4</span>Isi tanggal BPJS menyatakan nonaktif. Sistem menampilkan batas layanan (3 bulan).</li>
+      <li><span class="no">5</span>Isi jenis/segmen peserta, keterangan status, dan Dinas Sosial tujuan surat.</li>
+      <li><span class="no">6</span>Klik <span class="ui">Simpan</span>. Pesan: <i>"Tercatat JKN tertunda — batas layanan 2027-02-10"</i>.</li>
+    </ol>
+    <figure class="lebar"><img src="img/penjamin/jkn-03-form.jpg" alt=""><figcaption>Formulir pencatatan JKN tertunda. (Pada gambar, penjamin kunjungan sudah tampil BPJS Kesehatan karena contoh ini diambil setelah konversi; saat pencatatan pertama biasanya tertulis Umum/Pribadi.)</figcaption></figure>
+    <figure><img src="img/penjamin/jkn-02-galat.jpg" alt=""><figcaption>Kunjungan belum dipilih (1) dan No. kartu kurang dari 13 digit (2).</figcaption></figure>
+    <figure><img src="img/penjamin/jkn-03b-cek.jpg" alt=""><figcaption>Hasil tombol Cek saat bridging VClaim BPJS belum diaktifkan: isi status secara manual.</figcaption></figure>
+    <table class="isian"><thead><tr><th>Kolom</th><th>Wajib</th><th>Format / contoh</th><th>Keterangan</th></tr></thead><tbody>
+      <tr><td>Kunjungan</td><td class="wajib">Ya</td><td>RJ-20261118-0025</td><td>Satu kunjungan hanya boleh dicatat sekali.</td></tr>
+      <tr><td>No. kartu JKN</td><td class="wajib">Ya*</td><td>0001234567890</td><td>Tepat 13 digit. *Boleh kosong bila sudah tersimpan di kunjungan/pasien.</td></tr>
+      <tr><td>Tanggal BPJS menyatakan nonaktif</td><td class="wajib">Ya</td><td>10/11/2026</td><td>Tidak boleh melebihi hari ini. Kunjungan harus masih di dalam batas 3 bulan.</td></tr>
+      <tr><td>Jenis / segmen peserta</td><td class="opsional">Tidak</td><td>PBI APBN</td><td>Maks. 80 karakter.</td></tr>
+      <tr><td>Keterangan status dari BPJS</td><td class="opsional">Tidak</td><td>NONAKTIF SEMENTARA</td><td>Maks. 150 karakter; ikut dicetak di surat.</td></tr>
+      <tr><td>Dinas Sosial tujuan surat</td><td class="opsional">Tidak</td><td>Dinas Sosial Kota Bandung</td><td>Wajib saat menerbitkan surat.</td></tr>
+      <tr><td>Catatan</td><td class="opsional">Tidak</td><td>—</td><td>Maks. 500 karakter.</td></tr>
+    </tbody></table>
+
+    <h3>Menerbitkan dan mencetak surat untuk Dinas Sosial</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Pada baris pasien, klik <span class="ui">Surat Dinsos</span>, periksa Dinas Sosial tujuan, lalu simpan. Pesan: <i>"Surat diterbitkan"</i>. Nomor surat diberikan sekali; cetak ulang memakai nomor yang sama.</li>
+      <li><span class="no">2</span>Tombol berubah menjadi <span class="ui">Cetak surat</span>. Klik untuk membuka surat, lalu <span class="ui">Cetak / PDF</span>.</li>
+    </ol>
+    <figure><img src="img/penjamin/jkn-04-daftar.jpg" alt=""><figcaption>Aksi pada baris: Surat Dinsos (1), Aktif kembali (2), Lampiran (3), Tutup (4).</figcaption></figure>
+    <div class="kolom2">
+      <figure><img src="img/penjamin/jkn-05-surat.jpg" alt=""><figcaption>Dialog penerbitan surat.</figcaption></figure>
+      <figure><img src="img/penjamin/jkn-07-aktif.jpg" alt=""><figcaption>Dialog tanggal kepesertaan aktif kembali.</figcaption></figure>
+    </div>
+    <figure class="lebar"><img src="img/penjamin/jkn-06-cetak-surat.jpg" alt=""><figcaption>Surat Keterangan Membutuhkan Pelayanan Kesehatan untuk Dinas Sosial.</figcaption></figure>
+
+    <h3>Menandai aktif kembali dan konversi ke JKN</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Setelah BPJS mengaktifkan kembali kepesertaan, klik <span class="ui">Aktif kembali</span>, isi tanggalnya (tidak sebelum tanggal nonaktif, tidak melebihi hari ini), lalu simpan.</li>
+      <li><span class="no">2</span>Klik <span class="ui">Konversi ke JKN</span>, isi alasan bila perlu, lalu konfirmasi. Penjamin kunjungan berubah menjadi BPJS Kesehatan dan tercatat di riwayat penjamin.</li>
+      <li><span class="no">3</span>Dialog menampilkan data pengajuan SEP <i>backdate</i>. Klik <span class="ui">Ajukan SEP backdate</span> (memerlukan bridging BPJS aktif) atau <span class="ui">Buka menu SEP</span>.</li>
+    </ol>
+    <figure><img src="img/penjamin/jkn-09-sep.jpg" alt=""><figcaption>Setelah konversi: data pengajuan SEP backdate.</figcaption></figure>
+    <figure><img src="img/penjamin/jkn-10-hasil.jpg" alt=""><figcaption>Status akhir "Dikonversi ke JKN" (pilih status ini di saringan untuk melihatnya).</figcaption></figure>
+    <p><b>Menutup tanpa konversi:</b> klik ikon silang merah (Tutup), pilih status <i>Tidak aktif</i> atau <i>Batal</i>, dan isi alasan (minimal 5 karakter).</p>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Pilih kunjungan</td><td>Kunjungan belum dipilih.</td><td>Cari dan klik kunjungan pasien.</td></tr>
+      <tr><td>No. kartu JKN harus 13 digit</td><td>Nomor kartu kurang/lebih dari 13 angka.</td><td>Salin ulang dari kartu JKN.</td></tr>
+      <tr><td>Tanggal nonaktif wajib diisi / Tidak boleh melebihi hari ini</td><td>Tanggal kosong atau di masa depan.</td><td>Isi sesuai keterangan BPJS.</td></tr>
+      <tr><td>Kunjungan (…) sudah melewati batas 3 bulan sejak nonaktif (…) — ketentuan SE 539/2026 tidak berlaku</td><td>Kunjungan terjadi lebih dari 3 bulan setelah nonaktif.</td><td>Layani sesuai ketentuan pasien umum.</td></tr>
+      <tr><td>Kunjungan ini sudah tercatat sebagai JKN tertunda (status …)</td><td>Pencatatan ganda.</td><td>Cari data yang sudah ada di daftar.</td></tr>
+      <tr><td>Cek VClaim gagal: BPJS Kesehatan — VClaim 2.0 belum diaktifkan …</td><td>Bridging BPJS belum dikonfigurasi.</td><td>Isi status manual. Super Admin mengaktifkan di Konsol Sistem › Integrasi.</td></tr>
+      <tr><td>Tandai kepesertaan aktif kembali (tanggal aktif) sebelum konversi ke JKN</td><td>Konversi sebelum status Aktif kembali.</td><td>Klik Aktif kembali dahulu.</td></tr>
+      <tr><td>Konversi ke JKN mengubah penjamin kunjungan — memerlukan izin ubah pendaftaran</td><td>Akun tidak berhak mengubah pendaftaran.</td><td>Minta Petugas Pendaftaran melakukan konversi.</td></tr>
+    </tbody></table>
+    <div class="catatan bahaya"><b>Keselamatan pasien</b>RS tidak boleh menolak pelayanan sesuai indikasi medis selama masa 3 bulan ini. Selama status <i>Menunggu reaktivasi</i>, tagihan kunjungan <b>tidak difinalkan atau ditagih ke pasien</b>.</div>
+  </section>
+
+  <!-- ===================================================== KASUS KLL & KK -->
+  <section class="menu">
+    <h2 id="m-kontrak-penjamin-kasus">Kasus KLL &amp; Kecelakaan Kerja</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Mencatat data kejadian kecelakaan lalu lintas (KLL, dijamin Jasa Raharja) dan kecelakaan kerja (BPJS Ketenagakerjaan, Taspen, Asabri): laporan polisi, GL Jasa Raharja, laporan tahap I pemberi kerja, surat jaminan, serta tenggat klaim. Kasus ini dipakai pada multi-penjamin kunjungan.</dd>
+      <dt>Siapa</dt><dd>Melihat: Super Admin, Admin RS, Kasir, Petugas Pendaftaran, Koder, Staf Keuangan, Manajemen. Mencatat dan mengubah: Petugas Pendaftaran, Koder, Staf Keuangan, Admin RS.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Penjamin &amp; Jaminan › Kasus KLL &amp; Kecelakaan Kerja</span></dd>
+      <dt>Sebelum mulai</dt><dd>Pasien sudah terdaftar. Siapkan laporan polisi (KLL) atau laporan kecelakaan kerja tahap I dari perusahaan.</dd>
+    </dl>
+    <figure><img src="img/penjamin/kasus-01-menu.jpg" alt=""><figcaption>Menu (1), tombol Kasus baru (2), tab Kasus (3) dan Plafon bawaan multi-penjamin (4).</figcaption></figure>
+
+    <h3>Mencatat kasus kecelakaan baru</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Klik <span class="ui">Kasus baru</span>, cari dan pilih pasien.</li>
+      <li><span class="no">2</span>Pilih jenis kasus: <i>Kecelakaan lalu lintas</i>, <i>Kecelakaan kerja</i>, atau <i>KLL sekaligus kecelakaan kerja</i>. Bagian formulir menyesuaikan.</li>
+      <li><span class="no">3</span>Isi tanggal kejadian, lokasi, dan kronologi singkat.</li>
+      <li><span class="no">4</span>Untuk KLL: isi No. laporan polisi, tanggal LP, instansi kepolisian.</li>
+      <li><span class="no">5</span>Bila sudah ada, isi No. GL Jasa Raharja (JR Care) dan tanggalnya.</li>
+    </ol>
+    <figure class="lebar"><img src="img/penjamin/kasus-03-form.jpg" alt=""><figcaption>Bagian atas formulir: pasien (1), jenis (2), tanggal kejadian (3), laporan polisi (4), GL Jasa Raharja (5).</figcaption></figure>
+    <ol class="langkah">
+      <li><span class="no">6</span>Untuk kecelakaan kerja: pilih program jaminan (BPJS Ketenagakerjaan JKK/PLKK, Taspen, Asabri) dan isi KPJ/NIP/NRP.</li>
+      <li><span class="no">7</span>Isi nama perusahaan/instansi dan alamatnya.</li>
+      <li><span class="no">8</span>Isi No. dan tanggal laporan tahap I (laporan pemberi kerja paling lambat 2×24 jam sejak kejadian), serta surat jaminan bila ada.</li>
+      <li><span class="no">9</span>Tenggat klaim: kosong = bawaan 12 bulan sejak kejadian (kecelakaan kerja).</li>
+      <li><span class="no">10</span>Status: Berjalan, Klaim diajukan, Selesai, Ditolak, Batal. Klik <span class="ui">Simpan</span>. Pesan: <i>"Kasus dicatat"</i>.</li>
+    </ol>
+    <figure class="lebar"><img src="img/penjamin/kasus-04-form2.jpg" alt=""><figcaption>Bagian kecelakaan kerja (6–8), tenggat klaim (9), status (10).</figcaption></figure>
+    <figure class="kecil"><img src="img/penjamin/kasus-02-galat.jpg" alt=""><figcaption>Formulir kosong untuk jenis KLL sekaligus kecelakaan kerja: pasien (1), program (2), dan perusahaan (3) wajib.</figcaption></figure>
+    <p><b>Hasil:</b> kasus mendapat nomor <code>KSJ-…</code> dan tampil di daftar dengan sisa hari menuju tenggat klaim.</p>
+    <figure><img src="img/penjamin/kasus-05-daftar.jpg" alt=""><figcaption>Daftar kasus (1), tombol Lampiran (2) untuk mengunggah laporan polisi/GL, dan Ubah (3).</figcaption></figure>
+    <h3>Tab Plafon bawaan multi-penjamin</h3>
+    <p>Mengisi otomatis plafon penjamin pada urutan multi-penjamin kunjungan sesuai jenis kasus, mis. Jasa Raharja untuk KLL Rp 20.000.000 (PMK 16/2017). Klik <span class="ui">Tambah</span>, pilih penjamin, jenis kasus (KLL / Kecelakaan kerja / Lainnya), plafon, dan keterangan, lalu <span class="ui">Simpan</span>. Nilainya tetap dapat diubah per kunjungan.</p>
+    <figure><img src="img/penjamin/kasus-07-plafon.jpg" alt=""><figcaption>Tab Plafon bawaan multi-penjamin.</figcaption></figure>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Pasien wajib dipilih</td><td>Pasien kosong.</td><td>Cari pasien dengan No. RM atau nama.</td></tr>
+      <tr><td>Tanggal kejadian wajib diisi / Tidak boleh melebihi hari ini</td><td>Tanggal kosong atau di masa depan.</td><td>Isi tanggal kejadian sebenarnya.</td></tr>
+      <tr><td>Program wajib dipilih ; Perusahaan / instansi wajib diisi</td><td>Jenis kecelakaan kerja tanpa data program/perusahaan.</td><td>Lengkapi bagian Kecelakaan kerja.</td></tr>
+      <tr><td>Tanggal tidak boleh sebelum tanggal kejadian</td><td>Tanggal LP, GL, laporan tahap I, atau surat jaminan lebih awal dari kejadian.</td><td>Periksa tanggal dokumen.</td></tr>
+      <tr><td>Tidak boleh sebelum kejadian (tenggat klaim)</td><td>Tenggat lebih awal dari tanggal kejadian.</td><td>Perbaiki tenggat atau kosongkan.</td></tr>
+      <tr><td>Kunjungan bukan milik pasien ini</td><td>Kunjungan yang ditautkan milik pasien lain.</td><td>Pilih kunjungan pasien yang benar.</td></tr>
+      <tr><td>Pasien kasus tidak bisa diganti — kasus sudah dipakai pada urutan penjamin kunjungan</td><td>Kasus sudah dipakai multi-penjamin.</td><td>Batalkan kasus dan buat kasus baru untuk pasien yang benar.</td></tr>
+      <tr><td>Satu penjamin &amp; jenis kasus hanya boleh satu baris</td><td>Baris plafon bawaan ganda.</td><td>Hapus salah satu baris.</td></tr>
+    </tbody></table>
+    <div class="catatan penting"><b>Penting</b>Perhatikan kartu <i>Tenggat klaim ≤ 30 hari</i> dan <i>Lewat tenggat</i>. Klaim yang melewati tenggat berisiko tidak dibayar penjamin.</div>
+  </section>
+
+  <!-- ===================================================== ALAT BANTU -->
+  <section class="menu">
+    <h2 id="m-kontrak-penjamin-alat-bantu">Klaim Alat Bantu JKN</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Mencatat pemberian alat bantu kesehatan bagi peserta JKN (kacamata, alat bantu dengar, protesa alat gerak dan gigi, korset, collar neck, kruk) yang dibayar di luar paket INA-CBG sampai plafon kelas (Permenkes 3/2023 Ps. 47). Sistem membuat tagihan terpisah: nilai klaim ke BPJS dan selisih yang dibayar pasien.</dd>
+      <dt>Siapa</dt><dd>Melihat: Super Admin, Admin RS, Kasir, Petugas Pendaftaran, Koder, Staf Keuangan, Manajemen. Mencatat dan mengelola: Koder &amp; Klaim JKN, Staf Keuangan, Admin RS.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Penjamin &amp; Jaminan › Klaim Alat Bantu JKN</span></dd>
+      <dt>Sebelum mulai</dt><dd>Kunjungan pasien berpenjamin BPJS Kesehatan. <b>Penjamin tujuan klaim alat bantu sudah diatur</b> di tab Master &amp; pengaturan (sekali saja, oleh Koder/Staf Keuangan).</dd>
+    </dl>
+    <figure><img src="img/penjamin/alat-01-menu.jpg" alt=""><figcaption>Menu (1), tab Klaim (2) dan Master &amp; pengaturan (3), tombol Catat pemberian (4).</figcaption></figure>
+
+    <h3>Tab Master &amp; pengaturan</h3>
+    <p>Kartu <b>Penjamin tujuan klaim alat bantu</b> menentukan ke penjamin mana tagihan alat bantu dibebankan (jenis Jaminan Lain), agar piutang dan pengajuan klaimnya terpisah dari klaim INA-CBG. Pilih penjamin lalu <span class="ui">Simpan</span>, atau klik <span class="ui">Buat penjamin khusus</span> agar sistem membuatnya (kode <code>BPJS-ABK</code>). Tabel <b>Jenis alat, plafon &amp; frekuensi</b> berisi plafon per kelas, frekuensi pemberian, dan syarat spesialis peresep; nilai bawaan mengikuti Permenkes 3/2023.</p>
+    <figure><img src="img/penjamin/alat-04-master.jpg" alt=""><figcaption>Tab Master &amp; pengaturan.</figcaption></figure>
+
+    <h3>Mencatat pemberian alat bantu</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Klik <span class="ui">Catat pemberian</span>, cari dan pilih kunjungan JKN.</li>
+      <li><span class="no">2</span>Pilih jenis alat. Petunjuk di bawahnya menampilkan frekuensi (mis. 60 bulan sekali) dan syarat.</li>
+      <li><span class="no">3</span>Pilih hak kelas JKN (Kelas 1/2/3).</li>
+      <li><span class="no">4</span>Pilih dokter peresep (wajib dokter spesialis sesuai syarat; protesa gigi boleh dokter gigi), isi tanggal resep.</li>
+      <li><span class="no">5</span>Isi harga alat (RS) dan spesifikasi. Sistem menghitung <b>plafon kelas</b>, <b>nilai klaim BPJS</b>, dan <b>selisih pasien</b>.</li>
+      <li><span class="no">6</span>Klik <span class="ui">Simpan</span>. Pesan: <i>"Klaim ABK-… dicatat — tagihan … dibuat (selisih pasien Rp …)"</i>. Setelah alat diserahkan, klik <span class="ui">Serahkan</span> dan isi tanggal serah.</li>
+    </ol>
+    <figure class="lebar"><img src="img/penjamin/alat-03-form.jpg" alt=""><figcaption>Formulir pemberian alat bantu dengan perhitungan plafon, klaim, dan selisih pasien. Peringatan oranye muncul karena penjamin klaim belum diatur.</figcaption></figure>
+    <figure><img src="img/penjamin/alat-02-galat.jpg" alt=""><figcaption>Pesan kolom wajib saat formulir dikirim kosong.</figcaption></figure>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Penjamin klaim alat bantu belum diatur — buka tab Master &amp; pengaturan</td><td>Pengaturan awal belum dilakukan.</td><td>Atur penjamin tujuan klaim di tab Master &amp; pengaturan.</td></tr>
+      <tr><td>Pilih kunjungan JKN / Kunjungan bukan peserta JKN (penjamin BPJS)</td><td>Kunjungan kosong atau penjaminnya bukan BPJS.</td><td>Pilih kunjungan berpenjamin BPJS Kesehatan.</td></tr>
+      <tr><td>Pilih jenis alat ; Pilih hak kelas</td><td>Kolom belum dipilih.</td><td>Lengkapi pilihan.</td></tr>
+      <tr><td>Resep dokter spesialis wajib (…) ; Peresep harus dokter spesialis</td><td>Dokter peresep kosong atau bukan spesialis.</td><td>Pilih dokter spesialis sesuai syarat.</td></tr>
+      <tr><td>Tanggal resep tidak boleh sebelum tanggal kunjungan / melebihi hari ini</td><td>Tanggal resep salah.</td><td>Periksa tanggal resep.</td></tr>
+      <tr><td>Harga harus lebih dari 0</td><td>Harga kosong atau nol.</td><td>Isi harga alat sesuai tarif RS.</td></tr>
+      <tr><td>Belum memenuhi frekuensi</td><td>Pasien sudah menerima alat yang sama dalam rentang frekuensi.</td><td>Tidak dapat diklaim ke BPJS; tombol Simpan dinonaktifkan.</td></tr>
+      <tr><td>Plafon … untuk kelas … belum diatur di Master Alat Bantu</td><td>Plafon kelas kosong.</td><td>Lengkapi plafon pada jenis alat di tab Master.</td></tr>
+      <tr><td>Tagihan alat bantu sudah difinalkan — minta kasir membuka kembali tagihan …</td><td>Membatalkan klaim yang tagihannya sudah final.</td><td>Minta kasir membuka tagihan dan membatalkan pembayaran dahulu.</td></tr>
+    </tbody></table>
+    <div class="catatan info-biasa"><b>Catatan dokumentasi</b>Di lingkungan contoh, penjamin tujuan klaim alat bantu sengaja belum diatur, sehingga formulir hanya diperlihatkan sampai perhitungan (tidak disimpan).</div>
+  </section>
+
+  <!-- ===================================================== INVOICE -->
+  <section class="menu">
+    <h2 id="m-kontrak-penjamin-invoice">Tagihan ke Penjamin</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Membuat invoice kolektif ke asuransi atau perusahaan untuk bagian biaya yang ditanggung penjamin, mengirimnya, dan mencatat pembayarannya. Setiap pembayaran otomatis membuat jurnal Kas/Bank terhadap Piutang penjamin.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Admin RS, Kasir, Staf Keuangan &amp; Akuntansi.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Penjamin &amp; Jaminan › Tagihan ke Penjamin</span> (judul halaman: <i>Invoice Penjamin</i>)</dd>
+      <dt>Sebelum mulai</dt><dd>Tagihan pasien sudah <b>final atau lunas</b> di <a href="#m-kasir">Kasir</a> dengan bagian ditanggung penjamin lebih dari Rp 0. BPJS tidak ditagih di sini (lewat modul Klaim JKN).</dd>
+    </dl>
+    <figure><img src="img/penjamin/invoice-01-menu.jpg" alt=""><figcaption>Menu Tagihan ke Penjamin (1) dan tombol Buat Invoice (2).</figcaption></figure>
+
+    <h3>Membuat invoice kolektif</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Klik <span class="ui">Buat Invoice</span>, pilih penjamin.</li>
+      <li><span class="no">2</span>Atur periode <span class="ui">Dari</span> (bawaan awal bulan)</li>
+      <li><span class="no">3</span>… dan <span class="ui">Sampai</span> (bawaan hari ini).</li>
+      <li><span class="no">4</span>Isi catatan bila perlu (maks. 255 karakter).</li>
+      <li><span class="no">5</span>Periksa daftar tagihan yang akan dimasukkan: pasien, No. tagihan, tanggal final, dan nominal ditanggung.</li>
+      <li><span class="no">6</span>Klik <span class="ui">Buat Invoice (N tagihan)</span>. Pesan: <i>"Invoice dibuat"</i>; rincian invoice berstatus <span class="lencana">Draft</span> terbuka.</li>
+    </ol>
+    <figure><img src="img/penjamin/invoice-02-buat.jpg" alt=""><figcaption>Jendela Buat invoice penjamin.</figcaption></figure>
+
+    <h3>Mengirim, mencetak, dan membatalkan invoice</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span><span class="ui">Cetak</span>: membuka invoice siap cetak/PDF lengkap dengan terbilang.</li>
+      <li><span class="no">2</span><span class="ui">Tandai Terkirim</span>: setelah invoice dikirim ke penjamin. Jatuh tempo dihitung dari tanggal kirim + termin kontrak. Pesan: <i>"Invoice ditandai terkirim"</i>.</li>
+      <li><span class="no">3</span><span class="ui">Batalkan</span>: hanya untuk invoice Draft/Dikirim yang belum dibayar. Tagihan di dalamnya bisa dimasukkan ke invoice baru.</li>
+      <li><span class="no">4</span>Tabel <b>Rincian tagihan</b>: pasien, No. peserta, registrasi, dan nominal yang ditagihkan.</li>
+    </ol>
+    <div class="kolom2">
+      <figure><img src="img/penjamin/invoice-03-draft.jpg" alt=""><figcaption>Invoice Draft dengan tombol aksinya.</figcaption></figure>
+      <figure><img src="img/penjamin/invoice-08-cetak.jpg" alt=""><figcaption>Cetakan invoice untuk penjamin.</figcaption></figure>
+    </div>
+
+    <h3>Mencatat pembayaran dari penjamin</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Buka invoice berstatus Dikirim/Dibayar sebagian, klik <span class="ui">Catat Pembayaran</span>. Isi tanggal terima (tidak melebihi hari ini dan tidak sebelum invoice dikirim).</li>
+      <li><span class="no">2</span>Isi jumlah (bawaan = sisa tagihan; antara Rp 1 dan sisa).</li>
+      <li><span class="no">3</span>Pilih rekening kas/bank penerima (wajib, dipakai untuk jurnal otomatis).</li>
+      <li><span class="no">4</span>Isi referensi transfer (maks. 80 karakter).</li>
+      <li><span class="no">5</span>Klik <span class="ui">Simpan</span>. Pesan: <i>"Pembayaran dicatat — jurnal Dr Kas/Bank / Cr Piutang penjamin dibuat otomatis"</i>.</li>
+    </ol>
+    <div class="kolom2">
+      <figure><img src="img/penjamin/invoice-05-bayar.jpg" alt=""><figcaption>Formulir pembayaran penjamin.</figcaption></figure>
+      <figure><img src="img/penjamin/invoice-04-bayar-galat.jpg" alt=""><figcaption>Jumlah melebihi sisa (1) dan rekening belum dipilih (2).</figcaption></figure>
+    </div>
+    <figure><img src="img/penjamin/invoice-06-sebagian.jpg" alt=""><figcaption>Hasil: status Dibayar sebagian (1) dan riwayat pembayaran dengan nomor jurnal (2).</figcaption></figure>
+    <figure><img src="img/penjamin/invoice-07-daftar.jpg" alt=""><figcaption>Daftar invoice: total, sisa, jatuh tempo (merah bila lewat), dan status.</figcaption></figure>
+    <p>Status invoice: <span class="lencana">Draft</span> → <span class="lencana">Dikirim</span> → <span class="lencana">Dibayar sebagian</span> → <span class="lencana">Lunas</span>, atau <span class="lencana">Batal</span>. Pembayaran yang salah dapat dibatalkan dengan ikon larangan pada riwayat pembayaran (jurnalnya dibalik), dengan alasan minimal 3 karakter.</p>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Tidak ada tagihan pada periode ini (tombol Buat Invoice tidak aktif)</td><td>Belum ada tagihan final dengan tanggungan penjamin, atau semuanya sudah masuk invoice lain.</td><td>Perlebar periode, atau pastikan kasir sudah memfinalkan tagihan.</td></tr>
+      <tr><td>Invoice kolektif hanya untuk asuransi / perusahaan / jaminan lain (BPJS lewat modul Klaim JKN)</td><td>Memilih penjamin Umum/BPJS.</td><td>Pilih penjamin asuransi/perusahaan.</td></tr>
+      <tr><td>Jumlah harus antara 1 dan Rp …</td><td>Jumlah nol atau melebihi sisa invoice.</td><td>Isi sesuai uang yang diterima, maksimal sisa.</td></tr>
+      <tr><td>Rekening penerima wajib dipilih</td><td>Rekening kosong.</td><td>Pilih rekening bank tujuan transfer.</td></tr>
+      <tr><td>Tanggal terima tidak boleh melebihi hari ini / sebelum invoice dikirim (…)</td><td>Tanggal terima salah.</td><td>Isi tanggal sesuai rekening koran.</td></tr>
+      <tr><td>Kemungkinan penerimaan ganda</td><td>Penerimaan yang sama sudah dicatat di Akuntansi › Piutang.</td><td>Tautkan penerimaan yang ada; centang konfirmasi hanya bila pembayarannya benar-benar berbeda.</td></tr>
+      <tr><td>Invoice harus berstatus DIKIRIM sebelum dicatat pembayarannya</td><td>Invoice masih Draft.</td><td>Klik Tandai Terkirim dahulu.</td></tr>
+      <tr><td>Hanya invoice yang belum dibayar yang dapat dibatalkan</td><td>Membatalkan invoice yang sudah ada pembayaran.</td><td>Batalkan pembayarannya dahulu.</td></tr>
+    </tbody></table>
+    <div class="catatan tips"><b>Tips</b>Buat invoice per bulan per penjamin agar mudah dicocokkan dengan pembayaran dan laporan piutang di <span class="jalur">Akuntansi &amp; Keuangan › Piutang</span>.</div>
+  </section>
+
+  <!-- ===================================================== HARGA OBAT -->
+  <section class="menu">
+    <h2 id="m-kontrak-penjamin-harga-obat">Harga Obat per Penjamin</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Mengatur margin harga jual obat yang berbeda per jenis penjamin (Umum, BPJS/JKN, Asuransi, Perusahaan, Jaminan lain), untuk semua obat, satu golongan, atau satu obat tertentu. Harga terkunci di resep saat diresepkan.</dd>
+      <dt>Siapa</dt><dd>Super Admin.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Penjamin &amp; Jaminan › Harga Obat per Penjamin</span></dd>
+      <dt>Sebelum mulai</dt><dd>Harga beli (HNA) obat sudah benar di master barang. Tanpa aturan, semua penjamin memakai harga jual di master barang.</dd>
+    </dl>
+    <figure><img src="img/penjamin/harga-01-menu.jpg" alt=""><figcaption>Menu (1), tombol Tambah Aturan (2), dan kartu Simulasi harga (3).</figcaption></figure>
+    <h3>Menambah aturan harga</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Klik <span class="ui">Tambah Aturan</span>, pilih jenis penjamin.</li>
+      <li><span class="no">2</span>Pilih cakupan <b>Berlaku untuk</b>: Semua obat, Golongan obat, atau Obat tertentu.</li>
+      <li><span class="no">3</span>Bila Golongan, pilih golongan (Bebas, Bebas terbatas, Keras, Psikotropika, Narkotika, Lainnya); bila Obat tertentu, cari obatnya.</li>
+      <li><span class="no">4</span>Isi margin dari HNA (%), mis. 25 berarti harga jual = HNA × 1,25.</li>
+      <li><span class="no">5</span>Khusus obat tertentu, dapat mengisi <b>harga tetap</b> yang mengalahkan margin. Klik <span class="ui">Simpan</span>. Pesan: <i>"Aturan harga disimpan"</i>.</li>
+    </ol>
+    <div class="kolom2">
+      <figure><img src="img/penjamin/harga-03-form.jpg" alt=""><figcaption>Aturan untuk satu obat: jenis penjamin (1), cakupan (2), obat (3), margin (4), harga tetap (5).</figcaption></figure>
+      <figure><img src="img/penjamin/harga-02-galat.jpg" alt=""><figcaption>Margin dan harga tetap sama-sama kosong (1).</figcaption></figure>
+    </div>
+    <p>Gunakan <b>Simulasi harga</b>: pilih satu obat untuk melihat harga jual efektifnya pada tiap jenis penjamin sebelum dan sesudah aturan dibuat. Aturan dihapus dengan ikon tempat sampah (dengan konfirmasi).</p>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Isi margin % atau harga tetap</td><td>Keduanya kosong.</td><td>Isi salah satu.</td></tr>
+      <tr><td>Pilih golongan / Pilih obat</td><td>Cakupan Golongan/Obat tanpa pilihan.</td><td>Lengkapi pilihan (tanpa ini aturan akan berlaku ke semua obat).</td></tr>
+      <tr><td>Isi 0–500 (contoh 25 atau 12,5)</td><td>Margin di luar 0–500 %.</td><td>Perbaiki angka margin.</td></tr>
+      <tr><td>Harga tetap hanya untuk aturan per barang</td><td>Harga tetap pada cakupan Semua/Golongan.</td><td>Pakai cakupan Obat tertentu.</td></tr>
+    </tbody></table>
+    <div class="catatan penting"><b>Penting</b>Aturan ini memengaruhi harga obat <b>seluruh</b> resep baru untuk jenis penjamin tersebut. Untuk JKN, harga obat mengikuti e-Katalog/Formularium Nasional; atur sesuai kebijakan RS. Bila aturan dengan cakupan yang sama sudah ada, nilainya diperbarui.</div>
+  </section>
+
+  <!-- ===================================================== MONITORING JKN -->
+  <section class="menu">
+    <h2 id="m-kontrak-penjamin-monitoring-jkn">Monitoring Biaya JKN</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Memantau biaya berjalan pasien BPJS yang masih dilayani dibandingkan estimasi tarif klaim (hasil grouper INA-CBG atau plafon estimasi RS), agar DPJP dan manajemen bisa mengendalikan biaya sebelum melewati tarif.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Admin RS, Kasir, Petugas Pendaftaran, Koder &amp; Klaim JKN, Staf Keuangan, Rekam Medis, Manajemen, Tim Pencegahan Kecurangan JKN. Tombol <span class="ui">Atur Plafon</span>: Koder (izin kelola klaim) dan Super Admin.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Penjamin &amp; Jaminan › Monitoring Biaya JKN</span></dd>
+    </dl>
+    <figure><img src="img/penjamin/monjkn-01-menu.jpg" alt=""><figcaption>Monitoring Biaya JKN: menu (1), baris pasien (2), tombol Atur Plafon (3).</figcaption></figure>
+    <h3>Membaca daftar pasien</h3>
+    <ul>
+      <li>Kartu ringkasan: <i>Pasien JKN aktif</i>, <i>Waspada (≥80%)</i>, <i>Melewati estimasi</i>.</li>
+      <li>Kolom: pasien (klik nama untuk membuka kunjungan), unit dan kelas, <b>biaya berjalan</b>, <b>estimasi</b> (sumber: grouper atau <i>plafon RS</i>), dan <b>pemakaian</b> dalam persen. Batang hijau = aman, kuning = waspada (≥ 80 %), merah = melewati estimasi.</li>
+      <li>Saring menurut layanan (Rawat jalan/IGD/Rawat inap), level (Aman, Waspada, Melewati, Tanpa estimasi), dan unit.</li>
+    </ul>
+    <h3>Mengatur plafon estimasi</h3>
+    <p>Klik <span class="ui">Atur Plafon</span>. Plafon dipakai bila kunjungan belum punya hasil grouper. Isikan rata-rata tarif INA-CBG RS per jenis layanan (dan kelas bila perlu); aturan per kelas mengalahkan aturan umum. Klik <span class="ui">Tambah baris</span> untuk baris baru, lalu <span class="ui">Simpan</span>.</p>
+    <figure><img src="img/penjamin/monjkn-02-plafon.jpg" alt=""><figcaption>Jendela Plafon estimasi JKN.</figcaption></figure>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Isi plafon (&gt; 0) di setiap baris, atau hapus barisnya</td><td>Ada baris dengan plafon kosong/nol.</td><td>Isi plafon atau hapus baris.</td></tr>
+      <tr><td>Plafon ganda untuk … — satu layanan &amp; kelas hanya boleh satu baris</td><td>Dua baris untuk layanan dan kelas yang sama.</td><td>Hapus salah satu.</td></tr>
+    </tbody></table>
+    <div class="catatan tips"><b>Tips</b>Pasien berlabel merah perlu ditinjau bersama DPJP dan MPP: periksa kelengkapan diagnosis/koding sebelum menilai biaya terlalu tinggi.</div>
+  </section>
+
+  <!-- ===================================================== OBAT KRONIS -->
+  <section class="menu">
+    <h2 id="m-kontrak-penjamin-obat-kronis">Obat Kronis JKN</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Merekap resep obat kronis pasien BPJS: jatah 7 hari masuk paket INA-CBG, sedangkan 23 hari sisanya diklaim terpisah. Menu ini menghitung nilai klaim 23 hari dan melacak status pengajuannya.</dd>
+      <dt>Siapa</dt><dd>Melihat: Super Admin, Dokter, Perawat/Bidan, Apoteker/TTK, Koder, Staf Keuangan, Staf Logistik, Admin RS, Rekam Medis, Manajemen, Kepala Instalasi Farmasi, Tim Pencegahan Kecurangan JKN. Mengubah status: petugas dengan izin serah obat farmasi atau kelola klaim (Apoteker, Koder).</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Penjamin &amp; Jaminan › Obat Kronis JKN</span></dd>
+      <dt>Sebelum mulai</dt><dd>Dokter mencentang <b>Kronis (7/23)</b> saat meresepkan obat untuk pasien JKN, dan farmasi sudah menyerahkan obatnya.</dd>
+    </dl>
+    <figure><img src="img/penjamin/kronis-01-menu.jpg" alt=""><figcaption>Menu Obat Kronis JKN (1). Pada data contoh belum ada resep kronis.</figcaption></figure>
+    <h3>Mengajukan dan menandai klaim obat kronis</h3>
+    <ol class="urut">
+      <li>Atur periode (tanggal dari–sampai) dan status (Belum diajukan, Diajukan, Diklaim).</li>
+      <li>Periksa tabel: pasien dan No. SEP, obat dan No. resep, jumlah <i>7 + 23 hari</i>, nilai klaim, status. Kartu ringkasan menampilkan jumlah item, item belum diajukan, dan nilai klaim 23 hari.</li>
+      <li>Klik <span class="ui">Export Excel</span> untuk berkas pengajuan (berisi tanggal serah, No. SEP, No. kartu, No. RM, pasien, No. resep, kode KFA, obat, jumlah, harga, nilai klaim, status).</li>
+      <li>Centang item yang sudah diajukan ke BPJS, lalu klik <span class="ui">Tandai Diajukan</span>. Setelah dibayar, centang lagi dan klik <span class="ui">Tandai Diklaim</span>. Pesan: <i>"N item ditandai …"</i>.</li>
+    </ol>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Tidak ada resep kronis</td><td>Belum ada resep JKN yang dicentang Kronis (7/23) pada periode.</td><td>Periksa periode; minta dokter mencentang Kronis saat meresepkan.</td></tr>
+      <tr><td>Tombol Tandai tidak muncul</td><td>Akun hanya punya hak lihat.</td><td>Minta Apoteker atau Koder melakukannya.</td></tr>
+    </tbody></table>
+    <div class="catatan penting"><b>Penting</b>Hanya jatah 23 hari yang diklaim terpisah. Pastikan jumlah obat di resep sudah dibagi benar (7 + 23 hari) sebelum diserahkan.</div>
+  </section>
+</section>

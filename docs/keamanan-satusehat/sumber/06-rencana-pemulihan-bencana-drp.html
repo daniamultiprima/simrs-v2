@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Rencana Pemulihan Bencana dan Kelangsungan Layanan — PT Dania Multi Prima</title>
+<link rel="stylesheet" href="gaya.css">
+<meta name="dok:nomor" content="DMP/SMKI/DRP-06">
+<meta name="dok:jenis" content="Rencana dan Prosedur">
+<meta name="dok:judul" content="Rencana Pemulihan Bencana (DRP/BCP) dan Prosedur Uji DR">
+<meta name="dok:sub" content="Target RTO/RPO, skenario gangguan, prosedur pemulihan SIMRS DMP, kelangsungan pelayanan saat downtime, serta jadwal dan pelaporan uji pemulihan bencana">
+<meta name="dok:pendek" content="DRP/BCP &amp; Prosedur Uji DR">
+<meta name="dok:klasifikasi" content="Internal">
+<meta name="dok:pemilik" content="PIC Keamanan Informasi">
+<meta name="dok:berkas" content="06-Rencana-Pemulihan-Bencana-DRP-BCP-dan-Uji-DR.pdf">
+</head>
+<body>
+
+<section class="bab">
+<h1 id="tujuan">1. Tujuan</h1>
+<ol>
+<li>Menetapkan target waktu pemulihan (RTO) dan batas kehilangan data (RPO) SIMRS DMP.</li>
+<li>Menetapkan langkah pemulihan untuk setiap skenario gangguan atau bencana dengan memakai fitur dan skrip yang tersedia pada SIMRS DMP.</li>
+<li>Menjaga pelayanan rumah sakit tetap berjalan selama SIMRS tidak tersedia (mode downtime) dan memastikan data saat downtime dimasukkan kembali.</li>
+<li>Memastikan rencana ini diuji secara berkala dan hasilnya dilaporkan.</li>
+</ol>
+</section>
+
+<section class="bab">
+<h1 id="lingkup">2. Ruang Lingkup dan Pembagian Tanggung Jawab</h1>
+<ol>
+<li>Dokumen ini mencakup aplikasi SIMRS DMP (frontend, API, pekerja latar), basis data MySQL, berkas unggahan, kunci dan konfigurasi, serta integrasi.</li>
+<li><strong>Layanan yang di-host Perusahaan:</strong> Perusahaan bertanggung jawab atas pelaksanaan seluruh rencana ini.</li>
+<li><strong>Instalasi <em>on-premises</em> di rumah sakit:</strong> infrastruktur (server, jaringan, listrik, ruang server, media backup) menjadi tanggung jawab rumah sakit. Perusahaan menyediakan fitur, panduan, dan dukungan teknis pemulihan sesuai kontrak dan SLA pada DMP/SMKI/KB-01. Pembagian tugas dicatat dalam kontrak atau berita acara serah terima.</li>
+</ol>
+</section>
+
+<section class="bab">
+<h1 id="definisi">3. Definisi</h1>
+<table class="dasar">
+<tr><td class="label">RTO</td><td class="titik">:</td><td><em>Recovery Time Objective</em>, lama maksimum layanan boleh tidak tersedia sampai pulih.</td></tr>
+<tr><td class="label">RPO</td><td class="titik">:</td><td><em>Recovery Point Objective</em>, rentang waktu maksimum data yang boleh hilang, diukur mundur dari saat gangguan.</td></tr>
+<tr><td class="label">PITR</td><td class="titik">:</td><td><em>Point-in-Time Recovery</em>, pemulihan basis data ke titik waktu tertentu dari backup penuh ditambah salinan binary log.</td></tr>
+<tr><td class="label">Mode downtime</td><td class="titik">:</td><td>Tata cara pelayanan ketika SIMRS tidak tersedia, memakai snapshot baca-saja dan formulir kertas.</td></tr>
+<tr><td class="label">Input susulan</td><td class="titik">:</td><td>Data pelayanan saat downtime yang dimasukkan setelah SIMRS pulih dan ditandai berbeda dari input waktu-nyata.</td></tr>
+<tr><td class="label">Uji DR</td><td class="titik">:</td><td>Latihan terencana untuk membuktikan bahwa layanan dan data dapat dipulihkan sesuai target.</td></tr>
+</table>
+</section>
+
+<section class="bab">
+<h1 id="peran">4. Peran dan Tanggung Jawab</h1>
+<table>
+<thead><tr><th style="width:28%">Peran</th><th>Tanggung jawab</th></tr></thead>
+<tbody>
+<tr><td><strong>Direktur</strong></td><td>Menyetujui target RTO/RPO dan rencana ini; memutuskan pernyataan bencana bila pemulihan melampaui RTO; menyetujui biaya pemulihan.</td></tr>
+<tr><td><strong>Koordinator DR</strong> (PIC Keamanan Informasi)</td><td>Memimpin pemulihan, menyatakan aktivasi rencana, mengoordinasikan komunikasi, mencatat waktu, menyusun laporan.</td></tr>
+<tr><td><strong>Tim teknis</strong></td><td>Menjalankan prosedur pemulihan: server, basis data, aplikasi, verifikasi.</td></tr>
+<tr><td><strong>Penghubung rumah sakit</strong> (ditunjuk rumah sakit)</td><td>Mengaktifkan mode downtime di unit pelayanan, membagikan formulir kertas, mengoordinasikan input susulan, menyatakan penerimaan hasil pemulihan.</td></tr>
+<tr><td><strong>PIC PDP</strong></td><td>Menilai apakah gangguan termasuk kegagalan pelindungan data pribadi dan menjalankan kewajiban pemberitahuan sesuai DMP/SMKI/KB-02.</td></tr>
+<tr><td><strong>Pemegang kunci</strong> (paling sedikit dua orang yang ditunjuk Direktur)</td><td>Menyimpan dan menyerahkan salinan <code>APP_KEY</code> dan <code>BACKUP_KEY</code> dari tempat penyimpanan aman ketika diperlukan.</td></tr>
+</tbody>
+</table>
+<p>Nama dan kontak pemegang peran dicantumkan dalam daftar kontak pada DMP/SMKI/SK-04.</p>
+</section>
+
+<section class="bab">
+<h1 id="prioritas">5. Prioritas Layanan</h1>
+<p>Urutan pemulihan fungsi SIMRS (dapat disesuaikan dengan rumah sakit):</p>
+<table>
+<thead><tr><th style="width:10%">Urutan</th><th style="width:40%">Fungsi</th><th>Alasan</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Login, pendaftaran, IGD, rekam medis elektronik, rawat inap</td><td>Langsung memengaruhi keselamatan pasien.</td></tr>
+<tr><td>2</td><td>Farmasi dan eMAR, laboratorium, radiologi</td><td>Pemberian obat dan hasil penunjang.</td></tr>
+<tr><td>3</td><td>Kasir, billing, klaim</td><td>Dapat ditunda dan diinput susulan.</td></tr>
+<tr><td>4</td><td>Integrasi (SATUSEHAT, BPJS, dan lainnya), laporan, modul pendukung</td><td>Pengiriman SATUSEHAT memakai antrean dengan percobaan ulang, sehingga dapat dikirim setelah pulih.</td></tr>
+</tbody>
+</table>
+</section>
+
+<section class="bab">
+<h1 id="target">6. Target RTO dan RPO</h1>
+<p>SIMRS DMP mendukung tiga tingkat kesiapan. Rumah sakit memilih tingkat sesuai kebutuhan dan kemampuan infrastrukturnya.</p>
+<table>
+<thead><tr><th style="width:8%">Tingkat</th><th style="width:38%">Susunan</th><th style="width:15%">RPO</th><th style="width:17%">RTO</th><th>Cocok untuk</th></tr></thead>
+<tbody>
+<tr><td>T1</td><td>Satu server dan backup penuh harian (<code>npm run backup</code>).</td><td>≤ 24 jam</td><td>4–8 jam</td><td>Klinik/RS kecil, masa transisi.</td></tr>
+<tr><td>T2</td><td>T1 ditambah backup binlog setiap 15 menit yang disalin ke lokasi lain.</td><td>≤ 15 menit</td><td>2–4 jam</td><td>Minimum yang disarankan untuk rumah sakit.</td></tr>
+<tr><td>T3</td><td>T2 ditambah replika MySQL di server/ruang lain dan paling sedikit dua instans API.</td><td>detik (selisih replika)</td><td>15–30 menit</td><td>RS dengan RME penuh 24 jam, IGD/rawat inap.</td></tr>
+</tbody>
+</table>
+<div class="kotak">
+<p><strong>Target yang ditetapkan:</strong></p>
+<ol>
+<li>Layanan yang di-host Perusahaan: paling sedikit tingkat <strong>T2</strong>, dengan <strong>RPO ≤ 15 menit</strong> dan <strong>RTO ≤ 4 jam</strong>.</li>
+<li>Instalasi <em>on-premises</em>: tingkat dan target ditetapkan bersama rumah sakit dan dicatat dalam kontrak atau berita acara; disarankan paling sedikit T2.</li>
+<li>Bila RTO terlampaui, Koordinator DR melapor kepada Direktur untuk keputusan pernyataan bencana dan langkah lanjutan.</li>
+</ol>
+</div>
+</section>
+
+<section class="bab">
+<h1 id="strategi">7. Strategi Pencegahan dan Kesiapan</h1>
+<h2 id="backup">7.1 Backup</h2>
+<ol>
+<li><strong>Backup penuh harian</strong> basis data dan folder unggahan: <code>npm run backup</code>, dijadwalkan (misalnya pukul 02:00). Hasilnya dienkripsi AES-256-GCM dengan <code>BACKUP_KEY</code> yang berbeda dari <code>APP_KEY</code>. Rotasi otomatis: 14 harian, 8 mingguan, 12 bulanan.</li>
+<li><strong>Backup binlog</strong> setiap 15 menit untuk PITR: <code>BACKUP_BINLOG=true</code> dan jadwal <code>npm run backup -- --binlog</code>; masa simpan salinan binlog diatur dengan <code>BACKUP_BINLOG_HARI</code> (bawaan 35 hari). Celah rantai binlog dideteksi dan dilaporkan.</li>
+<li><strong>Backup pengaman</strong> sebelum migrasi/upgrade: <code>npm run backup -- --simpan</code> (dikecualikan dari rotasi).</li>
+<li><strong>Aturan 3-2-1:</strong> tiga salinan, dua media berbeda, satu di luar lokasi atau offline. <code>BACKUP_DIR</code> ditempatkan di disk lain/NAS, bukan di disk yang sama dengan basis data.</li>
+<li>Status backup terakhir dipantau di menu <em>Keamanan → Backup</em>. Kegagalan backup ditindaklanjuti pada hari kerja yang sama.</li>
+</ol>
+<h2 id="kunci">7.2 Penyimpanan Kunci</h2>
+<div class="kotak perhatian">
+<p>Tanpa <code>BACKUP_KEY</code>, backup <strong>tidak dapat dipulihkan</strong>. Tanpa <code>APP_KEY</code> yang sama, data yang dienkripsi aplikasi (antara lain kredensial integrasi dan rahasia 2FA pengguna) <strong>tidak dapat dibuka</strong> setelah pemulihan.</p>
+</div>
+<ol>
+<li>Salinan <code>BACKUP_KEY</code> dan <code>APP_KEY</code> setiap instalasi disimpan di tempat aman yang terpisah dari server dan dari media backup (misalnya pengelola sandi organisasi dan brankas fisik), serta dapat diakses paling sedikit oleh dua pemegang kunci.</li>
+<li>Keberadaan dan kecocokan salinan kunci diperiksa pada setiap uji pemulihan.</li>
+</ol>
+<h2 id="redundansi">7.3 Redundansi (Tingkat T3)</h2>
+<ol>
+<li>Replika MySQL di server/ruang berbeda dengan <code>super_read_only=ON</code>; kesehatan replika dipantau terjadwal dengan <code>scripts/ha/cek-replikasi.js</code>.</li>
+<li>Paling sedikit dua instans API. Pekerja latar dijaga agar hanya satu instans yang menjalankan setiap putaran; <code>UPLOAD_DIR</code> memakai penyimpanan bersama.</li>
+</ol>
+<h2 id="pemantauan">7.4 Pemantauan</h2>
+<p>Ketersediaan dipantau melalui <code>GET /health/ready</code> dan metrik <code>/metrics</code> (akses dibatasi), serta menu <em>Konsol → Kesehatan Sistem</em>. Peringatan diteruskan kepada tim teknis sesuai DMP/SMKI/KB-01.</p>
+</section>
+
+<section class="bab">
+<h1 id="aktivasi">8. Aktivasi dan Komunikasi</h1>
+<ol>
+<li><strong>Pemicu:</strong> <code>/health/ready</code> gagal di semua instans lebih dari 5 menit, basis data tidak dapat diakses, data rusak/terhapus dalam jumlah besar, indikasi ransomware atau kompromi server, atau lokasi server tidak dapat dipakai.</li>
+<li><strong>Penilaian awal</strong> (paling lama 30 menit): tim teknis menilai penyebab dan perkiraan waktu perbaikan, lalu melapor kepada Koordinator DR.</li>
+<li><strong>Aktivasi:</strong> Koordinator DR menyatakan rencana ini aktif bila perkiraan perbaikan melebihi 30 menit atau penyebabnya termasuk skenario pada <a href="#skenario">Bab 9</a>. Waktu aktivasi dicatat.</li>
+<li><strong>Komunikasi:</strong>
+  <ol class="alfa">
+  <li>kepada penghubung rumah sakit: segera, disertai permintaan mengaktifkan mode downtime;</li>
+  <li>kepada Direktur: segera untuk insiden Kritis, atau bila RTO berpotensi terlampaui;</li>
+  <li>kabar perkembangan kepada rumah sakit paling sedikit setiap 1 jam sampai pulih;</li>
+  <li>bila gangguan terkait insiden keamanan atau data pribadi: ikuti prosedur insiden pada DMP/SMKI/KB-01 dan pemberitahuan pada DMP/SMKI/KB-02.</li>
+  </ol></li>
+</ol>
+</section>
+
+<section class="bab">
+<h1 id="skenario">9. Skenario dan Prosedur Pemulihan</h1>
+<h2 id="s-aplikasi">9.1 Gangguan Aplikasi atau Instans API</h2>
+<ol>
+<li>Periksa log aplikasi dan <code>/health/ready</code>; mulai ulang layanan yang bermasalah.</li>
+<li>Bila gangguan muncul setelah rilis: kembalikan aplikasi ke versi sebelumnya; bila migrasi basis data ikut bermasalah, pulihkan dari backup pengaman (<a href="#s-data">9.3</a>).</li>
+<li>Pada T3, alihkan lalu lintas ke instans yang sehat sambil memperbaiki instans bermasalah.</li>
+</ol>
+
+<h2 id="s-server">9.2 Server Basis Data Mati atau Rusak</h2>
+<p><strong>Tingkat T3 (ada replika) — failover:</strong></p>
+<ol>
+<li>Koordinator DR memutuskan failover atau menunggu perbaikan; catat jam. Umumkan mode downtime.</li>
+<li>Isolasi primary lama (matikan layanan MySQL atau putuskan jaringannya) agar tidak hidup kembali dan menerima tulisan.</li>
+<li>Promosikan replika: <code>node scripts/ha/promosikan-replika.js --konfirmasi=PROMOSIKAN --tunggu=120</code>. Skrip menunggu semua relay log diterapkan, menghentikan replikasi, dan mematikan mode baca-saja. Sesuaikan juga <code>read_only</code>/<code>super_read_only</code> pada konfigurasi server tersebut.</li>
+<li>Ubah <code>DB_HOST</code> di semua instans API ke server baru, mulai ulang, lalu verifikasi sesuai <a href="#verifikasi">Bab 11</a>.</li>
+<li>Rekonsiliasi transaksi yang belum sempat tereplikasi dengan formulir downtime dan input susulan.</li>
+<li>Bangun ulang redundansi: server lama yang telah diperbaiki dijadikan replika baru (diisi ulang, bukan menyambung data lamanya); buat backup penuh baru.</li>
+</ol>
+<p><strong>Tingkat T1/T2 (tanpa replika) — pemulihan ke server baru:</strong></p>
+<ol>
+<li>Siapkan server pengganti dengan sistem operasi, MySQL 8, dan aplikasi SIMRS DMP versi yang sama; pasang <code>.env</code> dengan <code>APP_KEY</code>, <code>JWT_*</code>, dan <code>BACKUP_KEY</code> dari tempat penyimpanan aman.</li>
+<li>Bila server sumber masih dapat diakses, amankan binlog terakhir: <code>npm run backup -- --binlog</code>.</li>
+<li>Pulihkan basis data ke basis data baru:
+  <ul>
+  <li>T1: <code>npm run restore -- --file=&lt;db-….sql.gz.enc&gt; --target=&lt;db_baru&gt;</code></li>
+  <li>T2: <code>npm run restore -- --pitr --file=&lt;db-….sql.gz.enc&gt; --target=&lt;db_baru&gt;</code> (tanpa <code>--sampai</code> semua binlog yang tersedia diputar).</li>
+  </ul></li>
+<li>Pulihkan berkas unggahan: <code>npm run restore -- --file=&lt;uploads-….bin.gz.enc&gt; --uploads-to=&lt;folder&gt;</code>.</li>
+<li>Arahkan <code>DB_NAME</code>/<code>UPLOAD_DIR</code> ke hasil pemulihan, mulai aplikasi, verifikasi (<a href="#verifikasi">Bab 11</a>), lalu aktifkan kembali jadwal backup.</li>
+</ol>
+<p>Skrip pemulihan memverifikasi integritas berkas backup (tag AES-GCM) sebelum menyentuh basis data dan menolak menimpa basis data production (<code>DB_NAME</code>) tanpa <code>--force</code>.</p>
+
+<h2 id="s-data">9.3 Data Rusak atau Terhapus Keliru</h2>
+<ol>
+<li>Tentukan waktu kejadian dari jejak audit (jam rumah sakit, sama dengan jam di aplikasi).</li>
+<li>Amankan binlog terakhir: <code>npm run backup -- --binlog</code>.</li>
+<li>Pulihkan ke basis data terpisah sampai tepat sebelum kejadian: <code>npm run restore -- --pitr --file=&lt;backup penuh sebelum kejadian&gt; --target=simrs_pitr --sampai="YYYY-MM-DD HH:MM:SS"</code>. Rantai binlog diperiksa sebelum target disentuh.</li>
+<li>Periksa hasil di <code>simrs_pitr</code>, lalu pilih: salin kembali tabel/baris yang dibutuhkan ke basis data production, atau alihkan aplikasi ke basis data hasil pemulihan (data setelah titik waktu tersebut harus diinput ulang).</li>
+<li>Keputusan dan perubahan dicatat; basis data pemulihan yang tidak dipakai dihapus setelah selesai.</li>
+</ol>
+
+<h2 id="s-ransomware">9.4 Ransomware atau Server Terkompromi</h2>
+<ol>
+<li><strong>Isolasi:</strong> putuskan server dari jaringan. Jangan matikan sebelum bukti diamankan, kecuali enkripsi masih berlangsung dan tidak dapat dihentikan dengan cara lain.</li>
+<li><strong>Bukti:</strong> amankan log dan jejak audit ke media terpisah dan catat hash SHA-256-nya; jalankan prosedur insiden pada DMP/SMKI/KB-01.</li>
+<li><strong>Pastikan backup bersih:</strong> gunakan salinan backup di luar lokasi/offline dari sebelum waktu kompromi; berkas yang dimanipulasi akan ditolak oleh skrip pemulihan.</li>
+<li><strong>Bangun server bersih</strong> (bukan membersihkan server terinfeksi), lalu pulihkan dengan PITR <code>--sampai</code> sebelum waktu kompromi seperti pada <a href="#s-server">9.2</a> dan <a href="#s-data">9.3</a>.</li>
+<li><strong>Ganti rahasia</strong> yang mungkin bocor: kata sandi basis data dan server, <code>JWT_*</code> (semua sesi menjadi tidak berlaku), kredensial integrasi di portal pihak ketiga dan di <em>Konsol → Integrasi</em>, rahasia klien API FHIR, dan <code>BACKUP_KEY</code> untuk backup berikutnya.</li>
+<li>Bila <code>APP_KEY</code> ikut diganti, perhitungkan dampaknya: kredensial integrasi harus diisi ulang, 2FA seluruh pengguna harus direset dan didaftarkan ulang, rahasia klien API FHIR harus dirotasi, dan ID FHIR yang diturunkan dari <code>APP_KEY</code> ikut berubah. Keputusan dicatat oleh Koordinator DR.</li>
+<li>Pantau intensif setelah pulih dan susun laporan pasca-insiden.</li>
+</ol>
+
+<h2 id="s-lokasi">9.5 Lokasi Server atau Pusat Data Tidak Dapat Dipakai</h2>
+<ol>
+<li>Aktifkan mode downtime di rumah sakit.</li>
+<li>Siapkan server di lokasi alternatif yang telah ditentukan sebelumnya: <strong>Kantor PT Dania Multi Prima, Jl. Medan-Binjai Km 14.5, Diski, Kec. Sunggal, Kab. Deli Serdang</strong> (untuk instalasi on-premises: lokasi alternatif yang disepakati dengan rumah sakit).</li>
+<li>Pulihkan dari salinan backup dan binlog di luar lokasi sesuai <a href="#s-server">9.2</a>; perbarui DNS/alamat akses.</li>
+<li>RPO pada skenario ini ditentukan oleh salinan terakhir yang sudah berada di luar lokasi.</li>
+</ol>
+
+<h2 id="s-kunci">9.6 Kunci Backup Hilang</h2>
+<ol>
+<li>Pencegahan sesuai <a href="#kunci">7.2</a> adalah satu-satunya pengaman: backup tanpa <code>BACKUP_KEY</code> tidak dapat dibuka.</li>
+<li>Bila kunci hilang sementara sistem masih berjalan: segera buat <code>BACKUP_KEY</code> baru, simpan salinannya, jalankan backup penuh baru, dan catat bahwa backup lama tidak dapat dipulihkan.</li>
+</ol>
+
+<h2 id="s-pihak3">9.7 Gangguan Internet atau Layanan Pihak Ketiga</h2>
+<ol>
+<li>Pelayanan internal tetap memakai SIMRS di jaringan lokal (instalasi <em>on-premises</em>).</li>
+<li>Pengiriman ke SATUSEHAT tertahan di antrean dan dicoba ulang otomatis; pantau antrean setelah koneksi pulih.</li>
+<li>Untuk layanan pihak ketiga lain yang memerlukan respons langsung, ikuti prosedur manual atau prosedur gangguan dari penyedia layanan tersebut dan input susulan setelah pulih.</li>
+</ol>
+</section>
+
+<section class="bab">
+<h1 id="downtime">10. Kelangsungan Pelayanan: Mode Downtime</h1>
+<h2 id="dt-sebelum">10.1 Persiapan</h2>
+<ol>
+<li>Aktifkan job snapshot downtime (nonaktif bawaan, interval minimal 15 menit) di menu <em>Mode Downtime</em>. Snapshot berisi sensus rawat inap, pasien rawat jalan/IGD aktif, obat aktif dan jadwal eMAR 24 jam, jadwal operasi, dan jadwal praktik dokter, dan disimpan terenkripsi di server.</li>
+<li>Petugas yang ditunjuk rumah sakit (pemegang izin <code>downtime.snapshot</code>) mengunduh snapshot secara berkala ke komputer cadangan di unit kritis. Pengunduhan wajib menyertakan alasan dan frasa sandi paling sedikit 12 karakter dan tercatat. Berkas yang diunduh berupa HTML terenkripsi yang dapat dibuka tanpa server dengan frasa sandi tersebut.</li>
+<li>Formulir kertas downtime disiapkan di setiap unit pelayanan.</li>
+</ol>
+<h2 id="dt-selama">10.2 Selama Downtime</h2>
+<ol>
+<li>Unit pelayanan membuka snapshot terakhir untuk informasi pasien dan obat, serta mencatat pelayanan di formulir kertas beserta waktu aslinya.</li>
+<li>Kejadian downtime dicatat di menu <em>Mode Downtime</em> segera setelah sistem dapat diakses (status berlangsung, pulih, ditutup), lengkap dengan daftar periksa dan lampiran bukti.</li>
+</ol>
+<h2 id="dt-sesudah">10.3 Setelah Pulih</h2>
+<ol>
+<li>Data dari formulir kertas dimasukkan melalui mode input susulan dengan mengisi waktu asli dan alasan. Setiap entri susulan ditandai otomatis sehingga dapat dibedakan dari input waktu-nyata. Kejadian yang sudah ditutup masih menerima input susulan selama 7 hari.</li>
+<li>Formulir kertas disimpan sesuai ketentuan rekam medis rumah sakit.</li>
+<li>Kejadian ditutup setelah input susulan selesai dan diverifikasi penghubung rumah sakit.</li>
+</ol>
+</section>
+
+<section class="bab">
+<h1 id="verifikasi">11. Verifikasi Setelah Pemulihan</h1>
+<ol>
+<li><code>GET /health/ready</code> mengembalikan status siap pada semua instans.</li>
+<li>Login (termasuk 2FA) berhasil; satu rekam medis elektronik dapat dibuka; transaksi uji pada fungsi prioritas 1 berhasil.</li>
+<li><em>Konsol → Kesehatan Sistem</em> menunjukkan pekerja latar berjalan dan antrean bergerak.</li>
+<li>Data terakhir yang tersedia dibandingkan dengan waktu gangguan untuk menghitung <strong>RPO aktual</strong>; waktu dari gangguan sampai layanan tersedia dicatat sebagai <strong>RTO aktual</strong>.</li>
+<li>Jadwal backup penuh dan binlog aktif kembali; backup penuh pertama setelah pemulihan berhasil.</li>
+<li>Penghubung rumah sakit menyatakan layanan dapat dipakai; Koordinator DR menyatakan rencana dinonaktifkan dan mencatat waktunya.</li>
+<li>Laporan pasca-kejadian diselesaikan paling lambat 14 hari setelah pulih.</li>
+</ol>
+</section>
+
+<section class="bab">
+<h1 id="uji">12. Pengujian</h1>
+<h2 id="uji-jadwal">12.1 Jadwal</h2>
+<table>
+<thead><tr><th style="width:30%">Jenis uji</th><th style="width:18%">Frekuensi</th><th>Isi</th></tr></thead>
+<tbody>
+<tr><td>Uji restore dan PITR</td><td>Setiap bulan</td><td>Pulihkan backup penuh terbaru dan PITR ke basis data uji terpisah di lingkungan production; periksa jumlah baris tabel inti dan beberapa data sampel; hapus basis data uji setelah selesai (DMP/SMKI/SOP-05).</td></tr>
+<tr><td>Simulasi failover (T3)</td><td>Setiap 6 bulan</td><td>Promosi replika di lingkungan uji atau jendela pemeliharaan yang disepakati; catat RTO terukur.</td></tr>
+<tr><td><strong>Uji DR menyeluruh</strong></td><td><strong>Paling sedikit 1 kali dalam 12 bulan</strong></td><td>Skenario lengkap (misalnya server hilang atau ransomware): aktivasi, komunikasi, pemulihan ke server bersih dari backup di luar lokasi, verifikasi Bab 11, dan latihan mode downtime bersama rumah sakit.</td></tr>
+<tr><td>Uji setelah perubahan besar</td><td>Saat terjadi</td><td>Setelah perubahan infrastruktur, versi MySQL, atau metode backup.</td></tr>
+</tbody>
+</table>
+<h2 id="uji-kriteria">12.2 Kriteria Berhasil</h2>
+<ol>
+<li>RTO aktual dan RPO aktual tidak melebihi target pada <a href="#target">Bab 6</a>.</li>
+<li>Seluruh langkah verifikasi pada <a href="#verifikasi">Bab 11</a> terpenuhi.</li>
+<li>Salinan <code>BACKUP_KEY</code> dan <code>APP_KEY</code> dari tempat penyimpanan aman terbukti dapat dipakai.</li>
+</ol>
+<h2 id="uji-tindak">12.3 Tindak Lanjut</h2>
+<p>Setiap uji dilaporkan dengan formulir pada <a href="#laporan">Lampiran B</a>. Temuan diberi penanggung jawab dan tenggat, dan dipantau sampai selesai. Laporan disimpan oleh PIC Keamanan Informasi paling sedikit 3 tahun.</p>
+</section>
+
+<section class="bab">
+<h1 id="pemeliharaan">13. Pemeliharaan Rencana</h1>
+<ol>
+<li>Rencana ini ditinjau paling sedikit sekali setahun, serta setelah uji DR, setelah insiden yang mengaktifkan rencana, atau setelah perubahan arsitektur yang berarti.</li>
+<li>Daftar kontak dan pemegang kunci diperbarui setiap terjadi perubahan personel.</li>
+</ol>
+</section>
+
+<section class="bab baru">
+<h1 id="periksa">Lampiran A. Daftar Periksa Kesiapan DR</h1>
+<table>
+<thead><tr><th style="width:6%">No.</th><th>Butir</th><th style="width:12%">Ya/Tidak</th><th style="width:24%">Keterangan</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Target RTO/RPO dan tingkat (T1–T3) disetujui dan tercatat</td><td></td><td></td></tr>
+<tr><td>2</td><td>Backup penuh harian terjadwal dan berhasil (menu <em>Keamanan → Backup</em>)</td><td></td><td></td></tr>
+<tr><td>3</td><td><code>log_bin</code> aktif, <code>BACKUP_BINLOG=true</code>, backup binlog tiap 15 menit berjalan</td><td></td><td></td></tr>
+<tr><td>4</td><td>Salinan backup di luar lokasi/offline (aturan 3-2-1)</td><td></td><td></td></tr>
+<tr><td>5</td><td>Salinan <code>APP_KEY</code> dan <code>BACKUP_KEY</code> tersimpan aman, terpisah, dua pemegang kunci</td><td></td><td></td></tr>
+<tr><td>6</td><td>Replika dan pemantauan <code>cek-replikasi.js</code> terjadwal (T3)</td><td></td><td></td></tr>
+<tr><td>7</td><td>Job snapshot downtime aktif dan unduhan berkala ke komputer cadangan</td><td></td><td></td></tr>
+<tr><td>8</td><td>Formulir kertas downtime tersedia di unit pelayanan</td><td></td><td></td></tr>
+<tr><td>9</td><td>Lokasi/penyedia server alternatif ditetapkan</td><td></td><td></td></tr>
+<tr><td>10</td><td>Uji restore bulanan dan uji DR tahunan tercatat</td><td></td><td></td></tr>
+</tbody>
+</table>
+</section>
+
+<section class="bab baru">
+<h1 id="laporan">Lampiran B. Template Laporan Hasil Uji DR</h1>
+<h2 id="lap-umum">B.1 Informasi Umum</h2>
+<table>
+<tbody>
+<tr><td style="width:36%">Nomor laporan</td><td>[...]</td></tr>
+<tr><td>Instalasi / rumah sakit</td><td>[...]</td></tr>
+<tr><td>Jenis uji</td><td>☐ Restore/PITR bulanan &nbsp; ☐ Simulasi failover &nbsp; ☐ Uji DR menyeluruh &nbsp; ☐ Lainnya</td></tr>
+<tr><td>Skenario</td><td>&nbsp;<br>&nbsp;</td></tr>
+<tr><td>Tanggal dan lokasi</td><td>[...]</td></tr>
+<tr><td>Peserta (nama, peran)</td><td>&nbsp;<br>&nbsp;</td></tr>
+<tr><td>Tingkat dan target</td><td>Tingkat: ..... &nbsp; RTO: ..... &nbsp; RPO: .....</td></tr>
+<tr><td>Backup yang dipakai (nama berkas, waktu backup)</td><td>&nbsp;<br>&nbsp;</td></tr>
+</tbody>
+</table>
+<h2 id="lap-waktu">B.2 Catatan Waktu</h2>
+<table>
+<thead><tr><th style="width:6%">No.</th><th style="width:44%">Tahap</th><th style="width:16%">Mulai</th><th style="width:16%">Selesai</th><th>Catatan</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Gangguan disimulasikan / terdeteksi</td><td></td><td></td><td></td></tr>
+<tr><td>2</td><td>Aktivasi rencana dan komunikasi ke rumah sakit</td><td></td><td></td><td></td></tr>
+<tr><td>3</td><td>Server pengganti siap / promosi replika</td><td></td><td></td><td></td></tr>
+<tr><td>4</td><td>Pemulihan basis data (restore/PITR)</td><td></td><td></td><td></td></tr>
+<tr><td>5</td><td>Pemulihan berkas unggahan</td><td></td><td></td><td></td></tr>
+<tr><td>6</td><td>Aplikasi berjalan, verifikasi Bab 11</td><td></td><td></td><td></td></tr>
+<tr><td>7</td><td>Layanan dinyatakan pulih</td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+<h2 id="lap-hasil">B.3 Hasil</h2>
+<table>
+<thead><tr><th style="width:34%">Ukuran</th><th style="width:22%">Target</th><th style="width:22%">Aktual</th><th>Tercapai?</th></tr></thead>
+<tbody>
+<tr><td>RTO</td><td></td><td></td><td></td></tr>
+<tr><td>RPO</td><td></td><td></td><td></td></tr>
+<tr><td>Verifikasi Bab 11 lengkap</td><td>Ya</td><td></td><td></td></tr>
+<tr><td>Kunci dari penyimpanan aman dapat dipakai</td><td>Ya</td><td></td><td></td></tr>
+<tr><td>Latihan mode downtime (bila termasuk)</td><td>Ya</td><td></td><td></td></tr>
+</tbody>
+</table>
+<h2 id="lap-temuan">B.4 Temuan dan Tindak Lanjut</h2>
+<table>
+<thead><tr><th style="width:6%">No.</th><th style="width:40%">Temuan</th><th style="width:26%">Tindak lanjut</th><th style="width:14%">PJ</th><th>Tenggat</th></tr></thead>
+<tbody>
+<tr><td>1</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>2</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>3</td><td></td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+<p><strong>Kesimpulan:</strong> ☐ Berhasil &nbsp; ☐ Berhasil dengan catatan &nbsp; ☐ Tidak berhasil (uji ulang paling lambat: ..........)</p>
+<div class="ttd-blok">
+<div class="kol">Koordinator DR<div class="ruang"></div><strong>[Nama]</strong></div>
+<div class="kol">Penghubung Rumah Sakit<div class="ruang"></div><strong>[Nama]</strong></div>
+<div class="kol">Mengetahui, Direktur<div class="ruang"></div><strong>[Nama]</strong></div>
+</div>
+</section>
+
+</body>
+</html>

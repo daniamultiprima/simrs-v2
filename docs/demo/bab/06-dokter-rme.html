@@ -1,0 +1,81 @@
+<section class="bab" id="t4">
+  <h1 id="t4-judul">Tahap 4 — Dokter: Rekam Medis Elektronik</h1>
+  <p class="pengantar">dr. Siti, spesialis penyakit dalam, memanggil Pak Tigor. Tanda vital dan alergi dari perawat sudah ada di layarnya.
+    Ia menulis asesmen dan CPPT dengan templat, memberi diagnosis ICD-10, merekam EKG, lalu mengorder pemeriksaan laboratorium
+    CITO karena gula darahnya sangat tinggi.</p>
+  <dl class="info">
+    <dt>Login sebagai</dt><dd>Dokter Sp.PD <span class="akun">dr.siti</span></dd>
+    <dt>Menu</dt><dd><span class="jalur">Pelayanan › Rawat Jalan</span> › <span class="ui">Layani</span> → Ruang Kerja RME (tab <span class="ui">Asesmen</span>, <span class="ui">CPPT</span>, <span class="ui">Diagnosis</span>, <span class="ui">Tindakan</span>, <span class="ui">Penunjang</span>)</dd>
+    <dt>Waktu demo</dt><dd>± 6 menit</dd>
+    <dt>Paling menarik untuk</dt><dd>Klinis (dokter), Keuangan (tindakan langsung tertagih), Direksi (waktu tunggu)</dd>
+  </dl>
+
+  <h2 id="t4-langkah">Langkah demo</h2>
+  <h3>A. Mulai melayani</h3>
+  <ol class="langkah">
+    <li><span class="no">1</span>Di daftar <span class="jalur">Pelayanan › Rawat Jalan</span>, tunjuk tanda <b>⚠ Alergi</b> merah di samping nama Pak Tigor.</li>
+    <li><span class="no">2</span>Klik <span class="ui">Layani</span>. Status menjadi <b>Dilayani</b>, muncul "<i>… mulai dilayani</i>", dan waktu mulai pelayanan tercatat (dasar indikator waktu tunggu rawat jalan).</li>
+    <li><span class="no">3</span>Tab <span class="ui">Ringkasan</span> menampilkan tanda vital terakhir dengan skor NEWS2, diagnosis, dan kronologi seluruh catatan kunjungan.</li>
+  </ol>
+  <figure><img src="img/pelayanan/rme-03-ringkasan.jpg" alt=""><figcaption>Setelah Layani: pesan "mulai dilayani" (1), tombol Pulangkan (2), tab Ringkasan aktif (4).</figcaption></figure>
+
+  <h3>B. Asesmen medis &amp; CPPT dengan templat</h3>
+  <ol class="langkah">
+    <li><span class="no">1</span>Tab <span class="ui">Asesmen</span> › <b>Asesmen Awal Medis</b>: isi keluhan utama (wajib), riwayat penyakit, riwayat alergi, pemeriksaan fisik (TTV diambil dari tab TTV), dan diagnosis kerja (wajib). Klik <span class="ui">Simpan Asesmen</span>.</li>
+    <li><span class="no">2</span>Tab <span class="ui">CPPT</span>: klik <span class="ui">Templat</span> dan pilih templat, mis. <i>"Kontrol Diabetes Melitus"</i>. Kolom S/O/A/P terisi, dan <i>placeholder</i> seperti <code>{{ttv_terakhir}}</code> atau <code>{{alergi}}</code> otomatis diganti data Pak Tigor.</li>
+    <li><span class="no">3</span>Tunjukkan <span class="ui">Teks cepat</span>: ketik <code>/</code> + kata kunci (mis. <code>/diet-garam</code>) lalu <kbd>Tab</kbd>, kalimat langsung tersisip. <span class="ui">Salin CPPT sebelumnya</span> juga tersedia untuk pasien kontrol.</li>
+    <li><span class="no">4</span>Lengkapi <b>P — Plan</b>, lalu klik <span class="ui">Simpan CPPT</span>.</li>
+  </ol>
+  <figure><img src="img/pelayanan-khusus/dokcepat-09-cppt-toolbar.jpg" alt=""><figcaption>Form Tulis CPPT (SOAP) dengan tombol dokumentasi cepat: Templat (1), Teks cepat (2), Salin CPPT sebelumnya (3), Kelola templat (4).</figcaption></figure>
+
+  <h3>C. Diagnosis ICD-10</h3>
+  <ol class="langkah">
+    <li><span class="no">1</span>Tab <span class="ui">Diagnosis</span>: ketik kode atau nama penyakit (minimal 2 huruf), mis. <code>E11</code> atau "diabetes", lalu pilih kode diabetes melitus tipe 2 yang sesuai.</li>
+    <li><span class="no">2</span>Biarkan tipe <i>Otomatis</i> (diagnosis pertama menjadi primer), klik <span class="ui">Tambah</span>. Diagnosis sekunder dan prosedur ICD-9-CM ditambahkan dengan cara yang sama.</li>
+    <li><span class="no">3</span>Tunjukkan bagian <b>Data klinis berkode (SATUSEHAT)</b> di bawahnya, dan peringatan koding kuning bila kode kurang spesifik.</li>
+  </ol>
+  <figure><img src="img/pelayanan/rme-26-diagnosis-hasil.jpg" alt=""><figcaption>Diagnosis primer, sekunder, dan prosedur ICD-9-CM (1).</figcaption></figure>
+
+  <h3>D. Tindakan langsung masuk tagihan</h3>
+  <ol class="langkah">
+    <li><span class="no">1</span>Tab <span class="ui">Tindakan</span>: cari "EKG", jumlah 1, pelaksana kosong (= dokter sendiri), catatan "EKG 12 sadapan, irama sinus".</li>
+    <li><span class="no">2</span>Klik <span class="ui">Tambah</span>. Muncul <i>"Rekam EKG dicatat &amp; masuk tagihan"</i>. Tarif mengikuti master tarif dan kelas pasien.</li>
+  </ol>
+  <figure><img src="img/pelayanan/rme-29-tindakan-hasil.jpg" alt=""><figcaption>Tindakan tercatat beserta tarif dan subtotal.</figcaption></figure>
+
+  <h3>E. Order laboratorium (dan radiologi)</h3>
+  <ol class="langkah">
+    <li><span class="no">1</span>Tab <span class="ui">Penunjang</span>: pilih <span class="ui">Laboratorium</span>, klik <span class="ui">CITO</span> (tombol menjadi merah).</li>
+    <li><span class="no">2</span>Unit tujuan terisi otomatis. <b>Diagnosis klinis / indikasi</b> terisi dari diagnosis yang baru dimasukkan.</li>
+    <li><span class="no">3</span>Centang <b>Glukosa Sewaktu</b>, <b>Elektrolit (Na, K, Cl)</b>, dan <b>Darah Rutin</b>; harga tampil di samping. Tambahkan catatan untuk petugas bila perlu.</li>
+    <li><span class="no">4</span>Klik <span class="ui">Kirim Order (n)</span>. Muncul <i>"Order LAB-… terkirim"</i>; order masuk daftar kerja laboratorium.</li>
+    <li>Ulangi untuk <span class="ui">Radiologi</span> (mis. foto thorax sebagai persiapan rawat inap). Untuk pasien perempuan usia 10–55 tahun, status kehamilan wajib dipilih.</li>
+    <li>Di bawahnya, <b>Riwayat Order &amp; Hasil</b> menampilkan garis waktu Diminta → Diterima → Diproses → Selesai. Hasil akan muncul di sini (Tahap 5).</li>
+  </ol>
+  <figure><img src="img/pelayanan/rme-30-penunjang-form.jpg" alt=""><figcaption>Order laboratorium dari tab Penunjang.</figcaption></figure>
+
+  <h2 id="t4-katakan">Yang ditunjukkan &amp; dikatakan</h2>
+  <div class="catatan tips"><b>Kalimat kunci — dokter tidak mengetik ulang</b>"Dokter tidak perlu menanyakan ulang tanda vital dan alergi. Semua yang dicatat perawat sudah ada di sini, dan templat mengisi data pasien secara otomatis. Dokumentasi lengkap, waktu konsultasi tetap untuk pasien."</div>
+  <div class="catatan tips"><b>Kalimat kunci — tidak ada tindakan yang lupa ditagih</b>"Begitu dokter menekan Tambah, tindakan ini sudah masuk tagihan dengan tarif yang benar. Kasir tidak perlu menunggu kertas dari poli."</div>
+  <div class="catatan tips"><b>Kalimat kunci — satu layar untuk semua</b>"Asesmen, CPPT, diagnosis, tindakan, order lab, sampai resep, semuanya di satu ruang kerja. Diagnosis yang sama dipakai lagi untuk koding klaim, SATUSEHAT, dan laporan RL — tidak diketik ulang."</div>
+
+  <h2 id="t4-keluaran">Keluaran &amp; dokumen</h2>
+  <table>
+    <thead><tr><th>Keluaran / dokumen</th><th>Isi</th><th>Cetak / digital / terkirim ke</th></tr></thead>
+    <tbody>
+      <tr><td>Asesmen awal medis</td><td>Anamnesis, pemeriksaan fisik, diagnosis kerja, rencana</td><td>Digital di RME; dapat dicetak</td></tr>
+      <tr><td>CPPT (SOAP)</td><td>S, O, A, P, instruksi PPA</td><td>Digital; cetak CPPT dari menu Cetak; diverifikasi DPJP</td></tr>
+      <tr><td>Diagnosis ICD-10 &amp; prosedur ICD-9-CM</td><td>Primer, sekunder, prosedur; data klinis berkode SNOMED CT</td><td>Dipakai koding klaim JKN; dikirim ke SATUSEHAT saat pasien pulang</td></tr>
+      <tr><td>Tindakan</td><td>Nama tindakan, jumlah, pelaksana, tarif</td><td>Otomatis masuk tagihan kasir</td></tr>
+      <tr><td>Order laboratorium / radiologi</td><td>Pemeriksaan, CITO, indikasi klinis, catatan</td><td>Terkirim ke daftar kerja unit penunjang</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="t4-andalan">Fitur andalan</h2>
+  <div class="kartu-grid">
+    <div class="kartu"><h4>Templat &amp; teks cepat</h4><p>Templat SOAP pribadi atau unit dengan <i>placeholder</i> data pasien, teks cepat <code>/kata-kunci</code>, dan salin CPPT sebelumnya.</p></div>
+    <div class="kartu biru"><h4>Satu ruang kerja RME</h4><p>Semua catatan satu kunjungan di satu layar bertab, dengan pita alergi dan tombol aksi selalu di atas.</p></div>
+    <div class="kartu kuning"><h4>Tindakan = tagihan</h4><p>Setiap tindakan yang dicatat langsung menjadi baris tagihan sesuai tarif dan kelas. Pendapatan tidak bocor.</p></div>
+    <div class="kartu"><h4>Order tanpa kertas, status terlacak</h4><p>Order lab dan radiologi masuk daftar kerja unit penunjang dengan garis waktu yang bisa dipantau dokter.</p></div>
+  </div>
+</section>

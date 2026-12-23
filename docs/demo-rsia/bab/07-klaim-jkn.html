@@ -1,0 +1,27 @@
+<section class="bab" id="t5">
+  <h1 id="t5-judul">Klaim JKN Persalinan SC (E-Klaim)</h1>
+  <p class="pengantar">Koder membuka klaim Ny. Ghina. Diagnosis dan prosedur sudah terambil dari RME, audit pra-kirim memeriksa kelengkapan,
+    lalu grouping INA-CBG berjalan lewat web service E-Klaim.</p>
+  <dl class="info">
+    <dt>Login</dt><dd><span class="akun">koder.maya</span> (finalisasi tagihan: <span class="akun">kasir.lina</span>)</dd>
+    <dt>Menu</dt><dd><span class="jalur">Rekam Medis &amp; Klaim › Klaim JKN</span> › GHINA ASSYIFA; <span class="jalur">Kasir</span></dd>
+    <dt>Waktu</dt><dd>± 3 menit</dd>
+  </dl>
+
+  <h2 id="t5-langkah">Langkah demo</h2>
+  <ol class="langkah">
+    <li><span class="no">1</span>Tunjukkan <b>Audit pra-kirim</b>: diagnosis utama O32.1, resume tersedia, SEP, tanggal pulang SEP, lama rawat, readmisi, SEP ganda, FORNAS, aturan koding ICD-10. Peringatan (CPPT belum diverifikasi, TTE resume) tidak menghalangi.</li>
+    <li><span class="no">2</span>Kartu <b>Koding</b> (O32.1, Z37.0, 74.1 dari RME) → <span class="ui">Tandai siap</span> → <span class="ui">Grouping via E-Klaim</span>. Hasil: <b>O-6-10-I — PROSEDUR BEDAH SESAR RINGAN (Rp 6.855.600)</b>, dibandingkan tarif RS.</li>
+    <li><span class="no">3</span>(Bila waktu cukup) <span class="ui">Bangkitkan berkas</span> → <span class="ui">Bangkitkan (8)</span> (resume, ruang rawat, resep, tagihan, SEP … sebagai PDF) → <span class="ui">Kirim ke E-Klaim</span>.</li>
+    <li><span class="no">4</span>Finalisasi: <span class="akun">kasir.lina</span> → <span class="jalur">Kasir</span> tab <span class="ui">Masih terbuka</span> → tagihan Ghina → <span class="ui">Tanggung penuh</span> → <span class="ui">Simpan</span> → <span class="ui">Finalkan</span> → <span class="ui">Ya, lanjutkan</span>. Lalu koder: <span class="ui">Finalkan klaim</span> → <span class="ui">Kirim via E-Klaim</span> → status <b>Terkirim</b>.</li>
+  </ol>
+  <div class="kolom2">
+  <figure><img src="img/klaim-terkirim.png" alt=""><figcaption>Hasil grouping O-6-10-I (Rp 6.855.600) dan status Terkirim.</figcaption></figure>
+  <figure><img src="img/klaim-audit.png" alt=""><figcaption>Audit pra-kirim menahan klaim bila tanggal pulang SEP belum diperbarui.</figcaption></figure>
+  </div>
+  <div class="catatan penting"><b>Urutan yang sering membuat macet</b><span class="ui">Finalkan klaim</span> ditolak bila tagihan kasir belum final (<i>"Tagihan kunjungan ini belum difinalkan di kasir"</i>) → langkah 4. Audit <b>error</b> "Tanggal pulang di SEP belum diperbarui" muncul bila centang SEP dihapus saat Pulangkan → tombol <span class="ui">Tgl. pulang SEP</span> → <span class="ui">Simpan ke VClaim</span> (akun berhak SEP, mis. <span class="akun">admin</span>; tidak tampil untuk koder).</div>
+  <div class="bukti"><b>Bukti terkirim</b><span class="jalur">Konsol Super Admin › Log Integrasi</span>, filter <i>E-Klaim</i>: baris <code>grouper</code>, <code>file_upload</code> (5×), <code>claim_final</code>, <code>send_claim_individual</code>. Klik baris <code>grouper</code>: request <code>{"method":"grouper","nomor_sep":"…"}</code> dan respons berisi kode CBG, tarif, versi INA-CBG (lihat Bab 10).</div>
+  <div class="kalimat"><b>Kalimat kunci</b>
+    <p>"Koder tidak mengetik ulang diagnosis ke aplikasi E-Klaim. Kodingnya dari RME, audit memeriksa sebelum dikirim, dan hasil grouping langsung terlihat dibanding tarif RS. Di demo E-Klaim memakai simulator."</p>
+</div>
+</section>

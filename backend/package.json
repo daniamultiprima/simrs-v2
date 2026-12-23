@@ -1,0 +1,44 @@
+{
+  "name": "simrs-v2-backend",
+  "version": "2.0.0",
+  "description": "SIMRS v2 — REST API (Node.js + Express + MySQL)",
+  "type": "module",
+  "main": "src/server.js",
+  "private": true,
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "db:migrate": "node scripts/migrate.js",
+    "db:seed": "node database/seeds/seed.js",
+    "db:reset": "node scripts/migrate.js --fresh && node database/seeds/seed.js",
+    "db:demo": "node database/seeds/demo.js",
+    "etl:v1": "node scripts/etl-v1.js",
+    "test": "node --test --test-concurrency=1 tests/*.test.js",
+    "backup": "node scripts/backup.js",
+    "restore": "node scripts/restore.js",
+    "wilayah": "node scripts/sync-wilayah.js"
+  },
+  "dependencies": {
+    "@whiskeysockets/baileys": "6.7.24",
+    "bcryptjs": "^3.0.2",
+    "compression": "^1.8.0",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.0.1",
+    "helmet": "^8.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "lz-string": "^1.5.0",
+    "multer": "^2.0.2",
+    "mysql2": "^3.14.0",
+    "socket.io": "^4.8.1",
+    "zod": "^4.0.0"
+  },
+  "optionalDependencies": {
+    "@socket.io/redis-adapter": "^8.3.0",
+    "redis": "^4.7.1"
+  }
+}

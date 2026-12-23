@@ -1,0 +1,953 @@
+<section class="bab" id="bab-penunjang">
+  <h1 id="bab-penunjang-judul">Penunjang</h1>
+  <p class="pengantar">Bab ini menjelaskan kelompok menu <b>Penunjang</b>: unit yang menerima permintaan dari dokter dan perawat lalu
+    mengembalikan hasil atau layanan. Isinya meliputi <b>Laboratorium</b>, <b>Radiologi</b> (termasuk rekam dosis radiasi),
+    <b>Patologi Anatomi</b>, <b>Mikrobiologi</b>, <b>Endoskopi</b>, <b>Bank Darah</b>, seluruh pelayanan <b>Farmasi</b> (resep, stok,
+    formularium, PPRA, MESO, PTO, UDD, waktu tunggu, kekosongan obat, resep ulang), <b>CSSD</b>, <b>Pelayanan Gizi</b>,
+    <b>Ambulans</b>, dan <b>Gateway HL7 / ASTM</b>.</p>
+  <p>Semua menu penunjang memakai pola yang sama: permintaan masuk ke <i>daftar kerja</i> (worklist) unit secara otomatis
+    (tanpa memuat ulang halaman, disertai bunyi notifikasi), petugas mengerjakannya langkah demi langkah, dan hasilnya kembali
+    ke rekam medis pasien. Permintaan <b>CITO</b> selalu tampil paling atas dengan latar merah.</p>
+
+  <h2 id="penunjang-alur">Alur kerja ringkas</h2>
+  <table class="isian">
+    <thead><tr><th>Layanan</th><th>Yang meminta</th><th>Langkah di unit penunjang</th></tr></thead>
+    <tbody>
+      <tr><td>Laboratorium</td><td>Dokter/perawat (RME › tab Penunjang)</td><td>Terima → <b>Sampel Diambil</b> → input hasil → lapor nilai kritis (bila ada) → validasi → cetak</td></tr>
+      <tr><td>Radiologi</td><td>Dokter (RME)</td><td>Terima → ekspertise draf (radiografer) → validasi oleh dokter radiolog → cetak; rekam dosis radiasi</td></tr>
+      <tr><td>Patologi Anatomi / Mikrobiologi</td><td>Dokter (RME)</td><td>Terima → <b>Spesimen Diterima</b> → isi hasil → validasi</td></tr>
+      <tr><td>Endoskopi</td><td>Dokter (RME)</td><td>Terima → laporan temuan → (biopsi ke PA) → validasi dokter</td></tr>
+      <tr><td>Farmasi</td><td>Dokter (RME › tab Resep)</td><td>Resep baru → telaah (apoteker) → siapkan → serahkan (identitas + PIO) → etiket</td></tr>
+      <tr><td>Bank Darah</td><td>Dokter (menu Bank Darah)</td><td>Periksa golongan darah → crossmatch kantong → serahkan ke ruangan</td></tr>
+      <tr><td>CSSD</td><td>Unit pengirim alat kotor</td><td>Terima → dekontaminasi → kemas → load sterilisasi → rilis → distribusi</td></tr>
+      <tr><td>Ambulans</td><td>Perawat/pendaftaran/dokter</td><td>Permintaan → tugaskan armada & kru → berangkat → tiba → selesai (biaya otomatis)</td></tr>
+    </tbody>
+  </table>
+  <div class="catatan info-biasa"><b>Data contoh di bab ini</b>Gambar memakai pasien contoh <b>RUDI HARTONO</b> (RM 00000006, Poli Penyakit Dalam),
+    <b>DEWI LESTARI</b> (RM 00000007, Poli Penyakit Dalam), dan <b>YULIANA SARI</b> (RM 00000041, IGD). Akun yang dipakai:
+    <span class="akun">dr.siti</span> dan <span class="akun">dr.andi</span> (dokter), <span class="akun">lab.rizky</span> (laboratorium),
+    <span class="akun">rad.agus</span> dan <span class="akun">dr.nurul</span> (radiologi), <span class="akun">apt.fajar</span> dan
+    <span class="akun">kafar.hasan</span> (farmasi), <span class="akun">ppra.ahmad</span>, <span class="akun">gizi.nuraini</span>,
+    <span class="akun">cssd.sri</span>, <span class="akun">amb.dedi</span>.</div>
+
+  <!-- ===================================================== LABORATORIUM -->
+  <section class="menu">
+    <h2 id="m-laboratorium">Laboratorium</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Daftar kerja laboratorium patologi klinik: menerima order dari dokter, mencatat pengambilan sampel, mengisi hasil per parameter (flag tinggi/rendah/kritis dihitung otomatis), melaporkan nilai kritis, memvalidasi, dan mencetak hasil. Waktu tiap tahap tercatat sehingga waktu tunggu hasil (TAT) dapat diukur.</dd>
+      <dt>Siapa</dt><dd>Petugas Laboratorium, Dokter, Perawat / Bidan, Admin RS, Super Admin. Tombol proses (terima, sampel, input, validasi) hanya untuk pengguna yang berizin proses/validasi laboratorium; dokter dan perawat hanya melihat.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Penunjang › Laboratorium</span></dd>
+      <dt>Sebelum mulai</dt><dd>Unit berjenis Laboratorium, layanan pemeriksaan (kategori LAB) beserta parameter, satuan, nilai rujukan, dan batas kritisnya sudah diisi di data master. Order dibuat dokter dari RME.</dd>
+    </dl>
+
+    <h3>1. Dokter membuat order laboratorium (dari RME)</h3>
+    <p>Order tidak dibuat di menu Laboratorium, melainkan oleh dokter/perawat di ruang kerja RME pasien, tab <span class="ui">Penunjang</span>.</p>
+    <ol class="langkah">
+      <li>Buka kunjungan pasien di RME, lalu klik tab <span class="ui">Penunjang</span>.</li>
+      <li><span class="no">1</span>Pilih jenis order: <span class="ui">Laboratorium</span> (atau Radiologi, Patologi Anatomi, Mikrobiologi, Endoskopi).</li>
+      <li><span class="no">2</span>Klik <span class="ui">CITO</span> bila pemeriksaan harus segera (tombol berubah merah).</li>
+      <li><span class="no">3</span>Periksa <span class="ui">Unit tujuan</span> (umumnya terisi otomatis).</li>
+      <li><span class="no">4</span>Periksa <span class="ui">Diagnosis klinis / indikasi</span>. Kolom ini terisi otomatis dari diagnosis primer atau keluhan utama; ubah bila perlu.</li>
+      <li><span class="no">5</span>Cari dan centang pemeriksaan. Pemeriksaan terpilih tampil sebagai label hijau di bawah daftar; klik labelnya untuk membatalkan pilihan.</li>
+      <li><span class="no">6</span>Isi <span class="ui">Catatan untuk petugas</span> bila perlu (mis. <i>Pasien belum puasa</i>).</li>
+      <li><span class="no">7</span>Klik <span class="ui">Kirim Order (n)</span>. Muncul pesan <i>"Order LAB-20261118-0001 terkirim"</i>.</li>
+    </ol>
+    <figure class="lebar"><img src="img/penunjang/lab-01-order-dokter.jpg" alt=""><figcaption>Form order pemeriksaan penunjang di RME (tab Penunjang).</figcaption></figure>
+    <table class="isian"><thead><tr><th>Kolom</th><th>Wajib</th><th>Format / contoh</th><th>Keterangan</th></tr></thead><tbody>
+      <tr><td>Jenis order</td><td class="wajib">Ya</td><td>Laboratorium</td><td>Hanya jenis yang diizinkan untuk peran Anda yang tampil.</td></tr>
+      <tr><td>Unit tujuan</td><td class="wajib">Ya</td><td>Laboratorium Patologi Klinik</td><td>Unit harus aktif dan berjenis sesuai order.</td></tr>
+      <tr><td>Diagnosis klinis / indikasi</td><td class="wajib">Ya</td><td>maks. 255 karakter</td><td>Wajib menurut PMK 43/2013 & PMK 24/2020; dikirim juga ke SATUSEHAT.</td></tr>
+      <tr><td>Pemeriksaan</td><td class="wajib">Ya</td><td>1–60 pemeriksaan</td><td>Harga tiap pemeriksaan tampil di kanan.</td></tr>
+      <tr><td>Status kehamilan</td><td class="wajib">Ya*</td><td>Tidak hamil / Mungkin hamil / Hamil</td><td>*Hanya muncul untuk order radiologi pada pasien perempuan usia 10–55 tahun.</td></tr>
+      <tr><td>Catatan untuk petugas</td><td class="opsional">Tidak</td><td>maks. 500 karakter</td><td>mis. puasa sejak jam 22.00.</td></tr>
+    </tbody></table>
+    <figure class="kecil"><img src="img/penunjang/lab-03-order-terkirim.jpg" alt=""><figcaption>Order tampil di "Riwayat Order &amp; Hasil" dengan garis waktu Diminta → Diterima → Diproses → Selesai.</figcaption></figure>
+
+    <h3>2. Menerima order di laboratorium</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Klik menu <span class="ui">Laboratorium</span>.</li>
+      <li><span class="no">2</span>Tab <span class="ui">Diminta</span> berisi order baru. Tab <span class="ui">Dikerjakan</span> berisi order yang sedang diproses (tanpa batas tanggal); tab <span class="ui">Selesai</span> dan <span class="ui">Batal</span> disaring per tanggal.</li>
+      <li><span class="no">3</span>Bila RS memiliki lebih dari satu laboratorium, pilih unit di kanan atas. Pilihan diingat di komputer Anda.</li>
+      <li><span class="no">4</span>Klik baris order. Panel detail terbuka dari kanan.</li>
+    </ol>
+    <figure><img src="img/penunjang/lab-04-worklist.jpg" alt=""><figcaption>Daftar kerja Laboratorium: menu (1), tab status (2), pilihan unit (3), baris order (4).</figcaption></figure>
+    <figure class="kecil"><img src="img/penunjang/lab-04b-cito.jpg" alt=""><figcaption>Order CITO ditandai ikon sirene dan latar merah, selalu di urutan teratas.</figcaption></figure>
+    <p>Pada panel detail, periksa identitas, diagnosis klinis, dan catatan dokter, lalu klik <span class="no">1</span> <span class="ui">Terima Order</span>.
+      Muncul pesan <i>"Order diterima"</i>. <b>Tagihan pemeriksaan terbentuk saat order diterima.</b></p>
+    <figure class="kecil"><img src="img/penunjang/lab-05-drawer-diminta.jpg" alt=""><figcaption>Panel order berstatus Diminta dengan tombol Terima Order (1).</figcaption></figure>
+
+    <h3>3. Mencatat sampel diambil (wajib sebelum input hasil)</h3>
+    <p>Setelah order diterima, form input hasil <b>belum</b> tampil. Panel menampilkan peringatan <span class="no">1</span>
+      <i>"Catat pengambilan sampel terlebih dahulu"</i>. Waktu pengambilan sampel dipakai untuk menghitung waktu tunggu (TAT) hasil.</p>
+    <ol class="langkah">
+      <li><span class="no">2</span>Bila perlu, klik <span class="ui">Label Spesimen</span> untuk mencetak label barcode tabung.</li>
+      <li><span class="no">3</span>Setelah darah/spesimen benar-benar diambil, klik <span class="ui">Sampel Diambil</span> (atau <span class="ui">Catat sampel diambil</span> di dalam kotak peringatan). Muncul pesan <i>"Sampel dicatat — silakan input hasil"</i> dan waktu sampel tampil pada kolom <i>Sampel diambil</i>.</li>
+    </ol>
+    <figure class="kecil"><img src="img/penunjang/lab-06-catat-sampel.jpg" alt=""><figcaption>Order Diterima: input hasil menunggu sampel dicatat.</figcaption></figure>
+    <div class="catatan penting"><b>Jangan menekan "Sampel Diambil" sebelum sampel benar-benar diambil</b>Waktu ini tercatat permanen dan menjadi dasar indikator mutu waktu tunggu hasil. Hasil yang dikirim otomatis oleh alat (LIS/HL7) tetap diterima walau sampel belum dicatat.</div>
+
+    <h3>4. Mengisi hasil pemeriksaan</h3>
+    <ol class="langkah">
+      <li>Ketik nilai pada kolom <span class="ui">Hasil</span> setiap parameter. Tekan <kbd>Enter</kbd> untuk pindah ke parameter berikutnya; pada parameter terakhir <kbd>Enter</kbd> langsung menyimpan.</li>
+      <li>Kolom <span class="ui">Flag</span> terisi otomatis saat Anda mengetik: <b>L</b> (rendah, biru), <b>H</b> (tinggi, merah), <b>KRITIS ↑/↓</b> (melewati batas kritis, baris merah), atau <i>Normal</i>.</li>
+      <li>Angka desimal ditulis dengan koma (mis. <i>4,2</i>). Format <i>&lt;0,5</i> juga diterima.</li>
+      <li><span class="no">4</span>Klik <span class="ui">Simpan Hasil</span>. Status order menjadi <b>Diproses</b>.</li>
+    </ol>
+    <figure class="lebar"><img src="img/penunjang/lab-07-input-hasil.jpg" alt=""><figcaption>Input hasil: nilai kritis (1), flag L = rendah (2), flag H = tinggi (3), tombol simpan (4).</figcaption></figure>
+    <figure class="kecil"><img src="img/penunjang/lab-07b-galat-angka.jpg" alt=""><figcaption>Isian bukan angka langsung ditandai "Tidak valid" dan ditolak saat disimpan.</figcaption></figure>
+    <p>Bila ada nilai kritis, setelah simpan muncul pesan merah yang bertahan lama, mis. <i>"Nilai KRITIS: Glukosa Sewaktu 545 — segera laporkan ke DPJP"</i>.
+      Dokter yang membuka RME pasien juga langsung mendapat pemberitahuan.</p>
+    <figure class="kecil"><img src="img/penunjang/lab-08-toast-kritis.jpg" alt=""><figcaption>Pemberitahuan nilai kritis setelah hasil disimpan.</figcaption></figure>
+
+    <h3>5. Melaporkan nilai kritis (SKP 2 — komunikasi efektif)</h3>
+    <p>Order yang berisi nilai kritis <b>tidak dapat divalidasi</b> sebelum pelaporan dicatat. Laporkan ke DPJP/perawat
+      (indikator mutu: ≤ 30 menit), minta penerima <b>membaca ulang</b> hasil, lalu catat:</p>
+    <ol class="langkah">
+      <li><span class="no">1</span>Isi <span class="ui">Dilaporkan kepada</span>: nama dan profesi penerima.</li>
+      <li><span class="no">2</span>Pilih <span class="ui">Media</span>: Telepon, Langsung (lisan), atau Pesan tertulis / SIMRS.</li>
+      <li><span class="no">3</span>Periksa <span class="ui">Waktu lapor</span> (terisi waktu sekarang; tidak boleh di masa depan).</li>
+      <li><span class="no">4</span>Isi <span class="ui">Catatan</span> bila ada instruksi DPJP.</li>
+      <li><span class="no">5</span>Centang <span class="ui">Penerima sudah membaca ulang (read back) hasil kritis dan mengonfirmasi</span>.</li>
+      <li><span class="no">6</span>Klik <span class="ui">Catat Pelaporan</span>. Muncul pesan <i>"Pelaporan nilai kritis tercatat"</i> dan kotak berubah hijau.</li>
+    </ol>
+    <figure class="lebar"><img src="img/penunjang/lab-09-lapor-kritis.jpg" alt=""><figcaption>Form pelaporan nilai kritis.</figcaption></figure>
+    <figure class="kecil"><img src="img/penunjang/lab-09c-galat-lapor.jpg" alt=""><figcaption>Pesan per kolom bila form pelaporan dikirim kosong.</figcaption></figure>
+    <div class="catatan bahaya"><b>Nilai kritis yang berubah wajib dilaporkan ulang</b>Bila setelah pelaporan hasil kritis diubah atau muncul nilai kritis baru, catatan pelaporan dikosongkan otomatis dan harus dicatat ulang sebelum validasi. Jejak pelaporan lama tetap tersimpan di jejak audit.</div>
+
+    <h3>6. Memvalidasi hasil</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Pastikan kotak <i>"Nilai kritis sudah dilaporkan"</i> berwarna hijau (bila ada nilai kritis).</li>
+      <li><span class="no">2</span>Klik <span class="ui">Validasi Hasil</span>.</li>
+      <li>Pada dialog konfirmasi, klik <span class="ui">Validasi &amp; kirim</span>. Hasil dikunci (tidak bisa diubah lagi) dan langsung tampil di RME dokter pengirim. Muncul pesan <i>"Hasil divalidasi &amp; dikirim ke dokter"</i>.</li>
+    </ol>
+    <div class="kolom2">
+      <figure><img src="img/penunjang/lab-10-sudah-lapor.jpg" alt=""><figcaption>Pelaporan tercatat (1); tombol Validasi Hasil (2).</figcaption></figure>
+      <figure><img src="img/penunjang/lab-11-konfirmasi-validasi.jpg" alt=""><figcaption>Konfirmasi validasi.</figcaption></figure>
+    </div>
+
+    <h3>7. Mencetak hasil</h3>
+    <p>Order berstatus <b>Selesai</b> menampilkan badge <i>Divalidasi &lt;nama validator&gt;</i> dan tombol <span class="no">2</span>
+      <span class="ui">Cetak Hasil</span>. Lembar hasil memuat kop RS, flag (L, H, HH*), nama validator, dan kode QR untuk memeriksa keaslian dokumen.</p>
+    <div class="kolom2">
+      <figure><img src="img/penunjang/lab-12-selesai.jpg" alt=""><figcaption>Order selesai dengan tombol Cetak Hasil (2).</figcaption></figure>
+      <figure><img src="img/penunjang/lab-13-cetak-hasil.jpg" alt=""><figcaption>Lembar hasil pemeriksaan laboratorium.</figcaption></figure>
+    </div>
+
+    <h3>Membatalkan order</h3>
+    <p>Klik <span class="ui">Batalkan</span> (kiri bawah panel) pada order yang belum selesai, isi alasan (minimal 3 karakter), lalu konfirmasi.
+      Tindakan dan tagihan yang sudah terbentuk ikut dibatalkan. Order <b>Selesai</b> tidak dapat dibatalkan.</p>
+
+    <h3>Mengekspor daftar kerja</h3>
+    <p>Klik <span class="ui">Ekspor</span> di kanan atas untuk mengunduh daftar order sesuai tab dan pencarian yang sedang tampil.</p>
+
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Pilih minimal satu pemeriksaan</td><td>Order dikirim tanpa pemeriksaan.</td><td>Centang minimal satu pemeriksaan.</td></tr>
+      <tr><td>Diagnosis klinis / indikasi wajib diisi</td><td>Kolom diagnosis kosong.</td><td>Isi indikasi pemeriksaan.</td></tr>
+      <tr><td>Pilih status kehamilan pasien</td><td>Order radiologi untuk perempuan usia subur.</td><td>Tanyakan dan pilih status kehamilan.</td></tr>
+      <tr><td>Catat pengambilan sampel terlebih dahulu (tombol "Sampel Diambil") sebelum input hasil …</td><td>Hasil diisi saat order masih Diterima.</td><td>Klik <span class="ui">Sampel Diambil</span> lebih dulu.</td></tr>
+      <tr><td>Terima order terlebih dahulu sebelum input hasil</td><td>Order masih Diminta.</td><td>Klik <span class="ui">Terima Order</span>.</td></tr>
+      <tr><td>Hasil Hemoglobin harus berupa angka (mis. 12,5 atau &lt;0,5)</td><td>Parameter angka diisi huruf.</td><td>Perbaiki nilai pada kolom yang ditandai.</td></tr>
+      <tr><td>Hasil … tidak boleh negatif</td><td>Nilai negatif pada parameter yang tidak mengizinkannya.</td><td>Periksa kembali nilai.</td></tr>
+      <tr><td>Ada hasil KRITIS yang belum dilaporkan. Catat pelaporan nilai kritis ke DPJP/perawat (baca ulang) sebelum validasi.</td><td>Validasi dicoba sebelum pelaporan kritis.</td><td>Isi form pelaporan nilai kritis, lalu validasi.</td></tr>
+      <tr><td>Hasil belum diisi untuk: …</td><td>Ada pemeriksaan tanpa hasil.</td><td>Lengkapi hasil atau batalkan item tersebut.</td></tr>
+      <tr><td>Isi nama &amp; profesi penerima laporan / Konfirmasi bahwa penerima sudah membaca ulang hasil</td><td>Form pelaporan kritis belum lengkap.</td><td>Lengkapi kolom yang ditandai merah.</td></tr>
+      <tr><td>Waktu lapor tidak boleh sebelum waktu order / melebihi waktu sekarang</td><td>Waktu lapor tidak masuk akal.</td><td>Perbaiki waktu lapor.</td></tr>
+      <tr><td>Order sudah SELESAI, hasil terkunci</td><td>Mengubah hasil yang sudah divalidasi.</td><td>Hasil final tidak dapat diubah; hubungi penanggung jawab lab untuk koreksi sesuai prosedur.</td></tr>
+    </tbody></table>
+    <figure class="kecil"><img src="img/penunjang/lab-09b-galat-validasi-kritis.jpg" alt=""><figcaption>Pesan bila validasi dicoba sebelum nilai kritis dilaporkan.</figcaption></figure>
+  </section>
+
+  <!-- ===================================================== RADIOLOGI -->
+  <section class="menu">
+    <h2 id="m-radiologi">Radiologi</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Daftar kerja radiologi: menerima order, menulis ekspertise (hasil bacaan), mengunggah/menampilkan citra (PACS/DICOM), memvalidasi, dan mencetak hasil. Nomor akses (ACSN) dan status SATUSEHAT ImagingStudy tampil per pemeriksaan.</dd>
+      <dt>Siapa</dt><dd>Petugas Radiologi, Dokter, Perawat / Bidan, Admin RS, Super Admin.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Penunjang › Radiologi</span></dd>
+      <dt>Sebelum mulai</dt><dd>Order dibuat dokter di RME (tab Penunjang, jenis Radiologi). Untuk perempuan usia 10–55 tahun dokter wajib memilih <i>Status kehamilan</i>; jawabannya tercatat di kolom Catatan order.</dd>
+    </dl>
+    <figure class="lebar"><img src="img/penunjang/rad-01-order-dokter.jpg" alt=""><figcaption>Order radiologi di RME: jenis Radiologi (1), status kehamilan wajib untuk perempuan usia subur (2), pemeriksaan (3), kirim (4).</figcaption></figure>
+    <figure><img src="img/penunjang/rad-02-worklist.jpg" alt=""><figcaption>Daftar kerja Radiologi (akun radiografer rad.agus): menu (1), order baru (2).</figcaption></figure>
+
+    <h3>Menerima order dan menulis ekspertise draf (radiografer)</h3>
+    <ol class="langkah">
+      <li>Klik baris order, lalu klik <span class="ui">Terima Order</span>. Radiologi tidak memiliki tahap sampel; form hasil langsung tampil.</li>
+      <li><span class="no">1</span>Tulis <span class="ui">Hasil / ekspertise</span> (deskripsi temuan).</li>
+      <li><span class="no">2</span>Tulis <span class="ui">Kesan</span> (kesimpulan singkat).</li>
+      <li><span class="no">3</span>Klik <span class="ui">Simpan Hasil</span>. Muncul <i>"Hasil tersimpan"</i>; status menjadi <b>Diproses</b>.</li>
+      <li><span class="no">4</span><span class="ui">Buka di PACS</span> / <span class="ui">Lihat citra</span> membuka citra DICOM bila integrasi PACS aktif. Berkas PDF/JPG/DICOM juga dapat diseret ke kotak <i>Lampiran</i> (maks. 10 MB per berkas).</li>
+    </ol>
+    <figure class="lebar"><img src="img/penunjang/rad-03-ekspertise-draf.jpg" alt=""><figcaption>Isian ekspertise oleh radiografer.</figcaption></figure>
+    <p>Untuk akun radiografer (bukan dokter), tombol <span class="ui">Validasi Hasil</span> <b>tidak tampil</b>. Panel menampilkan
+      keterangan <span class="no">1</span> <i>"Hasil tersimpan sebagai draf. Validasi radiologi dilakukan oleh dokter."</i></p>
+    <figure><img src="img/penunjang/rad-04-draf-tersimpan.jpg" alt=""><figcaption>Ekspertise tersimpan sebagai draf, menunggu dokter radiolog.</figcaption></figure>
+
+    <h3>Memvalidasi ekspertise (dokter radiolog)</h3>
+    <ol class="langkah">
+      <li>Dokter radiolog (<span class="akun">dr.nurul</span>) membuka tab <span class="ui">Dikerjakan</span> dan mengklik order.</li>
+      <li><span class="no">1</span>Baca dan sempurnakan ekspertise bila perlu, lalu <span class="ui">Simpan Hasil</span>.</li>
+      <li><span class="no">2</span>Klik <span class="ui">Validasi Hasil</span> → <span class="ui">Validasi &amp; kirim</span>. Hasil terkunci dan dikirim ke RME dokter pengirim.</li>
+      <li>Klik <span class="ui">Cetak Hasil</span>. Lembar hasil ditandatangani sebagai <i>Dokter Spesialis Radiologi</i>.</li>
+    </ol>
+    <div class="kolom2">
+      <figure><img src="img/penunjang/rad-05-validasi-radiolog.jpg" alt=""><figcaption>Validasi oleh dokter radiolog.</figcaption></figure>
+      <figure><img src="img/penunjang/rad-07-cetak.jpg" alt=""><figcaption>Lembar hasil pemeriksaan radiologi.</figcaption></figure>
+    </div>
+    <div class="catatan penting"><b>Ekspertise adalah kewenangan dokter</b>Sesuai PMK 24/2020, hasil radiologi, diagnosis patologi anatomi, dan laporan endoskopi hanya dapat divalidasi oleh akun yang terhubung ke tenaga kesehatan berprofesi dokter. Radiografer/analis boleh mengisi draf.</div>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Isi hasil / ekspertise terlebih dahulu</td><td>Simpan dengan kolom hasil dan kesan kosong.</td><td>Tulis ekspertise atau kesan.</td></tr>
+      <tr><td>Hasil Radiologi hanya dapat divalidasi oleh dokter (ekspertise). Simpan hasil sebagai draf lalu minta dokter memvalidasi.</td><td>Akun non-dokter mencoba validasi (mis. lewat API/perangkat lain).</td><td>Minta dokter radiolog memvalidasi.</td></tr>
+      <tr><td>Integrasi PACS belum diaktifkan (Pengaturan → Integrasi → PACS)</td><td>Tombol Buka di PACS diklik tanpa integrasi.</td><td>Hubungi admin untuk mengaktifkan integrasi PACS.</td></tr>
+      <tr><td>Order sudah divalidasi</td><td>Validasi ganda.</td><td>Tidak perlu tindakan.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ===================================================== DOSIS -->
+  <section class="menu">
+    <h2 id="m-radiologi-dosis">Dosis Radiasi &amp; DRL</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Merekam dosis radiasi pasien per pemeriksaan (CTDIvol, DLP, DAP, kVp, mAs, waktu fluoroskopi), membandingkannya dengan DRL (Diagnostic Reference Level), menghitung dosis kumulatif pasien, dan menyiapkan rekap Si-INTAN (Perba BAPETEN 4/2020).</dd>
+      <dt>Siapa</dt><dd>Petugas Radiologi, Dokter, Komite Mutu &amp; PPI, Komite Medik, Manajemen, Admin RS, Super Admin.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Penunjang › Dosis Radiasi &amp; DRL</span></dd>
+      <dt>Sebelum mulai</dt><dd>Pemeriksaan radiologi sudah diterima. Data dari DICOM RDSR/HL7 masuk otomatis bila gateway aktif; selain itu direkam manual.</dd>
+    </dl>
+    <figure><img src="img/penunjang/dosis-01-menu.jpg" alt=""><figcaption>Menu Dosis Radiasi &amp; DRL (1) dan tab-tabnya (2). Tab Rekam dosis menampilkan pemeriksaan yang belum direkam.</figcaption></figure>
+    <h3>Merekam dosis</h3>
+    <ol class="langkah">
+      <li>Pada tab <span class="ui">Rekam dosis</span>, saring status <i>Belum direkam</i>, lalu klik baris pemeriksaan.</li>
+      <li><span class="no">1</span>Isi <span class="ui">Modalitas (DICOM)</span>, mis. <i>DX</i> (radiografi), <i>CT</i>, <i>XA</i>.</li>
+      <li><span class="no">2</span>Isi minimal satu besaran dosis (mis. <i>DAP / KAP</i>), serta kVp, mAs, jumlah eksposur, berat badan bila ada.</li>
+      <li><span class="no">3</span>Bila dosis melebihi DRL, kotak merah <i>"Melebihi DRL"</i> tampil dan <span class="ui">Catatan / justifikasi</span> wajib diisi (minimal 5 karakter).</li>
+      <li><span class="no">4</span>Klik <span class="ui">Simpan</span>. Muncul <i>"Dosis tersimpan"</i>.</li>
+    </ol>
+    <figure><img src="img/penunjang/dosis-02-rekam.jpg" alt=""><figcaption>Form rekam dosis radiasi.</figcaption></figure>
+    <h3>Tab Rekap &amp; DRL, Kumulatif pasien, Konfigurasi DRL</h3>
+    <p><b>Rekap &amp; DRL</b> menampilkan median dosis per jenis pemeriksaan dibandingkan DRL, daftar pemeriksaan yang melebihi DRL, dan tombol
+      <span class="ui">Ekspor Si-INTAN (CSV)</span>. <b>Kumulatif pasien</b> menjumlahkan dosis seorang pasien (seluruhnya dan 12 bulan terakhir).
+      <b>Konfigurasi DRL</b> dipakai fisikawan medis/PPR untuk mengisi nilai DRL (nama, modalitas, kelompok usia, besaran, nilai, sumber).</p>
+    <figure><img src="img/penunjang/dosis-02-tab.jpg" alt=""><figcaption>Tab Rekap &amp; DRL.</figcaption></figure>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Isi kode modalitas DICOM (mis. CT, DX, XA)</td><td>Modalitas kosong.</td><td>Isi kode modalitas.</td></tr>
+      <tr><td>Isi minimal satu besaran dosis</td><td>Semua kolom dosis kosong.</td><td>Isi minimal satu besaran.</td></tr>
+      <tr><td>Melebihi DRL — isi justifikasi klinis/teknis (min. 5 karakter)</td><td>Dosis di atas DRL tanpa alasan.</td><td>Tulis justifikasi.</td></tr>
+      <tr><td>Lengkapi nama, nilai (&gt; 0) &amp; sumber DRL</td><td>Konfigurasi DRL tidak lengkap.</td><td>Lengkapi isian DRL.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ===================================================== PATOLOGI ANATOMI -->
+  <section class="menu">
+    <h2 id="m-patologi-anatomi">Patologi Anatomi</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Daftar kerja histopatologi, sitologi, dan FNAB: menerima spesimen, menulis makroskopis &amp; mikroskopis, kesimpulan/diagnosis, kode ICD-O, lalu divalidasi dokter spesialis patologi anatomi.</dd>
+      <dt>Siapa</dt><dd>Petugas Laboratorium, Dokter, Admin RS, Super Admin.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Penunjang › Patologi Anatomi</span></dd>
+      <dt>Sebelum mulai</dt><dd>Order dari RME (jenis Patologi Anatomi) atau dari laporan Endoskopi (tombol <i>Kirim biopsi ke Patologi Anatomi</i>).</dd>
+    </dl>
+    <figure><img src="img/penunjang/pa-01-worklist.jpg" alt=""><figcaption>Daftar kerja Patologi Anatomi: menu (1), order (2).</figcaption></figure>
+    <h3>Menerima spesimen dan menulis hasil</h3>
+    <ol class="langkah">
+      <li>Klik order → <span class="ui">Terima Order</span>.</li>
+      <li>Klik <span class="ui">Spesimen Diterima</span> saat jaringan/spesimen tiba di laboratorium. Seperti laboratorium klinik, form hasil baru tersedia setelah langkah ini.</li>
+      <li><span class="no">1</span>Isi <span class="ui">No. sediaan</span>, <span class="ui">Jenis spesimen</span> (Biopsi, Eksisi, Reseksi, Kuretase, Sitologi, FNAB, Pap smear, Cairan tubuh), <span class="ui">Lokasi jaringan</span>, <span class="ui">Fiksasi</span>.</li>
+      <li><span class="no">2</span><span class="no">3</span>Tulis <span class="ui">Makroskopis</span> dan <span class="ui">Mikroskopis</span> (editor teks berformat).</li>
+      <li><span class="no">4</span>Tulis <span class="ui">Kesimpulan / diagnosis histopatologi</span> (wajib untuk validasi). ICD-O morfologi/topografi opsional.</li>
+      <li><span class="no">5</span>Klik <span class="ui">Simpan Hasil</span>. Untuk akun analis, hasil menjadi draf yang divalidasi dokter.</li>
+    </ol>
+    <figure class="kecil"><img src="img/penunjang/pa-02-spesimen.jpg" alt=""><figcaption>Peringatan: catat penerimaan spesimen terlebih dahulu.</figcaption></figure>
+    <figure class="lebar"><img src="img/penunjang/pa-03-hasil.jpg" alt=""><figcaption>Form hasil Patologi Anatomi.</figcaption></figure>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Catat penerimaan spesimen terlebih dahulu (tombol "Spesimen Diterima") sebelum input hasil …</td><td>Hasil diisi sebelum spesimen dicatat.</td><td>Klik <span class="ui">Spesimen Diterima</span>.</td></tr>
+      <tr><td>Kesimpulan / diagnosis histopatologi belum diisi: …</td><td>Validasi tanpa kesimpulan.</td><td>Isi kesimpulan lalu validasi ulang.</td></tr>
+      <tr><td>Hasil Patologi Anatomi hanya dapat divalidasi oleh dokter …</td><td>Akun non-dokter memvalidasi.</td><td>Minta dokter Sp.PA memvalidasi.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ===================================================== MIKROBIOLOGI -->
+  <section class="menu">
+    <h2 id="m-mikrobiologi">Mikrobiologi</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Mencatat pewarnaan Gram, hasil kultur, isolat (organisme, jumlah koloni, ESBL/MDRO), dan uji kepekaan antibiotik S/I/R; data ini membentuk <b>antibiogram</b> RS yang dipakai Tim PPRA dan dokter memilih antibiotik empiris.</dd>
+      <dt>Siapa</dt><dd>Petugas Laboratorium, Dokter, Admin RS, Super Admin.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Penunjang › Mikrobiologi</span></dd>
+    </dl>
+    <figure><img src="img/penunjang/mik-01-worklist.jpg" alt=""><figcaption>Daftar kerja Mikrobiologi: menu (1), order (2), tombol Antibiogram (3).</figcaption></figure>
+    <h3>Mengisi hasil kultur dan kepekaan</h3>
+    <ol class="langkah">
+      <li>Terima order, lalu klik <span class="ui">Spesimen Diterima</span>.</li>
+      <li><span class="no">1</span>Pilih <span class="ui">Spesimen</span> (Darah, Urin, Sputum, Pus, …) dan isi <span class="ui">Waktu tanam</span>.</li>
+      <li><span class="no">2</span>Pilih <span class="ui">Hasil kultur</span>: Tumbuh kuman / Tidak tumbuh kuman / Kontaminasi (wajib dipilih sebelum validasi).</li>
+      <li><span class="no">3</span>Isi <span class="ui">Pewarnaan Gram</span>.</li>
+      <li>Bila tumbuh, isi <span class="ui">Isolat 1 — organisme</span>, jumlah koloni, centang ESBL/MDRO bila sesuai. Pada daftar antibiotik klik <b>S</b>, <b>I</b>, atau <b>R</b> (klik lagi untuk menghapus) dan isi MIC bila ada. Gunakan <span class="ui">Cari antibiotik...</span> untuk menyaring, dan <span class="ui">Tambah isolat</span> untuk organisme kedua.</li>
+      <li>Isi <span class="ui">Kesimpulan</span>, lalu <span class="ui">Simpan Hasil</span> dan validasi.</li>
+    </ol>
+    <figure class="lebar"><img src="img/penunjang/mik-02-hasil.jpg" alt=""><figcaption>Form kultur &amp; uji sensitivitas: spesimen (1), hasil kultur (2), pewarnaan Gram (3), isolat dan tombol S/I/R.</figcaption></figure>
+    <h3>Antibiogram</h3>
+    <p>Klik <span class="ui">Antibiogram</span> untuk melihat persentase kepekaan kumulatif per organisme dan antibiotik, dapat disaring menurut periode, spesimen, dan unit asal.</p>
+    <figure><img src="img/penunjang/antibiogram-01-menu.jpg" alt=""><figcaption>Halaman antibiogram kumulatif.</figcaption></figure>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Hasil kultur belum dipilih: …</td><td>Validasi tanpa hasil kultur.</td><td>Pilih hasil kultur.</td></tr>
+      <tr><td>Isolat hanya boleh diisi bila hasil kultur "Tumbuh"</td><td>Isolat diisi pada kultur tidak tumbuh/kontaminasi.</td><td>Ubah hasil kultur atau hapus isolat.</td></tr>
+      <tr><td>Antibiotik ganda pada isolat …</td><td>Antibiotik sama dimasukkan dua kali.</td><td>Hapus salah satu.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ===================================================== ENDOSKOPI -->
+  <section class="menu">
+    <h2 id="m-endoskopi">Endoskopi</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Laporan EGD, kolonoskopi, dan prosedur endoskopi lain: temuan per lokasi, galeri gambar/video, kesimpulan dan saran, serta pengiriman biopsi ke Patologi Anatomi tanpa mengetik ulang order.</dd>
+      <dt>Siapa</dt><dd>Dokter, Petugas Radiologi, Admin RS, Super Admin. Validasi hanya oleh dokter.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Penunjang › Endoskopi</span></dd>
+    </dl>
+    <figure><img src="img/penunjang/end-01-worklist.jpg" alt=""><figcaption>Daftar kerja Endoskopi; order CITO berlatar merah.</figcaption></figure>
+    <h3>Menulis laporan endoskopi</h3>
+    <ol class="langkah">
+      <li>Klik order → <span class="ui">Terima Order</span> (tanpa tahap sampel).</li>
+      <li><span class="no">1</span>Periksa <span class="ui">Prosedur</span>, isi <span class="ui">Indikasi</span> dan <span class="ui">Sedasi</span>.</li>
+      <li><span class="no">2</span>Pada <i>Temuan per lokasi</i>, isi <span class="ui">Lokasi</span> (ada daftar pilihan) dan deskripsi temuan. Klik <span class="ui">Tambah temuan</span> untuk lokasi lain.</li>
+      <li><span class="no">3</span>Isi <span class="ui">Kesimpulan</span> (wajib) dan <span class="ui">Saran</span>.</li>
+      <li><span class="no">4</span>Klik <span class="ui">Simpan Hasil</span>, unggah foto/video di <i>Lampiran</i>, lalu validasi.</li>
+      <li>Bila diambil jaringan, klik <span class="ui">Kirim biopsi ke Patologi Anatomi</span>, pilih jenis pemeriksaan PA. Order PA terbentuk otomatis.</li>
+    </ol>
+    <figure class="lebar"><img src="img/penunjang/end-02-laporan.jpg" alt=""><figcaption>Form laporan endoskopi.</figcaption></figure>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Kesimpulan endoskopi belum diisi: …</td><td>Validasi tanpa kesimpulan.</td><td>Isi kesimpulan.</td></tr>
+      <tr><td>Pilih jenis pemeriksaan PA</td><td>Kirim biopsi tanpa memilih pemeriksaan.</td><td>Pilih jenis pemeriksaan PA.</td></tr>
+      <tr><td>Biopsi untuk pemeriksaan ini sudah dikirim ke Patologi Anatomi</td><td>Biopsi dikirim dua kali.</td><td>Lihat order PA yang sudah ada.</td></tr>
+      <tr><td>Belum ada unit Patologi Anatomi yang aktif</td><td>Master unit PA belum ada.</td><td>Minta admin menambah unit PA.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ===================================================== BANK DARAH -->
+  <section class="menu">
+    <h2 id="m-bank-darah">Bank Darah</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Bank Darah Rumah Sakit (BDRS): menerima permintaan darah dari dokter, memeriksa golongan darah pasien, uji silang serasi (crossmatch) per kantong, menyerahkan kantong ke ruangan, memantau transfusi &amp; reaksi, serta mengelola stok kantong dari UTD (Permenkes 91/2015).</dd>
+      <dt>Siapa</dt><dd>Petugas Laboratorium (BDRS), Dokter, Perawat / Bidan, Kepala Instalasi / Ruangan, Komite Mutu &amp; PPI, Manajemen, Admin RS, Super Admin. Dokter membuat permintaan; petugas BDRS memproses.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Penunjang › Bank Darah</span></dd>
+      <dt>Sebelum mulai</dt><dd>Master komponen darah (PRC, TC, FFP, dst.) dan layanan tarif BPPD/crossmatch tersedia (tab Komponen). Pasien memiliki kunjungan aktif.</dd>
+    </dl>
+    <figure><img src="img/penunjang/bd-04-worklist.jpg" alt=""><figcaption>Bank Darah: menu (1), tab Permintaan (2), permintaan masuk (3).</figcaption></figure>
+
+    <h3>Tab Stok Kantong — menerima kantong dari UTD</h3>
+    <ol class="langkah">
+      <li>Buka tab <span class="ui">Stok Kantong</span>, klik <span class="ui">Terima dari UTD</span>.</li>
+      <li><span class="no">1</span>Isi <span class="ui">UTD asal</span> (wajib) dan No. surat jalan.</li>
+      <li><span class="no">2</span>Per kantong isi No. kantong (bisa dipindai barcode), komponen, golongan, rhesus, volume, tanggal aftap, dan tanggal kedaluwarsa. Klik <span class="ui">Tambah Baris</span> untuk kantong berikutnya.</li>
+      <li><span class="no">3</span>Pastikan <span class="ui">IMLTD (−)</span> tercentang: hanya kantong lolos uji saring yang boleh diterima.</li>
+      <li><span class="no">4</span>Klik <span class="ui">Simpan n Kantong</span>. Muncul <i>"2 kantong diterima"</i>; stok per golongan bertambah.</li>
+    </ol>
+    <figure class="lebar"><img src="img/penunjang/bd-01-terima-utd.jpg" alt=""><figcaption>Penerimaan kantong dari UTD.</figcaption></figure>
+    <figure><img src="img/penunjang/bd-02-stok.jpg" alt=""><figcaption>Stok tersedia per golongan dan daftar kantong; kantong dapat dikembalikan ke UTD atau dimusnahkan dari ikon di ujung baris.</figcaption></figure>
+
+    <h3>Dokter membuat permintaan darah</h3>
+    <ol class="langkah">
+      <li>Klik <span class="ui">Permintaan baru</span> (tab Permintaan). Pilih <span class="ui">Pasien</span> lalu <span class="ui">Kunjungan aktif</span>.</li>
+      <li><span class="no">1</span>Pilih <span class="ui">Komponen darah</span> dan jumlah kantong.</li>
+      <li><span class="no">2</span>Pilih <span class="ui">Urgensi</span>: CITO, Biasa, atau Cadangan operasi.</li>
+      <li><span class="no">3</span>Isi <span class="ui">Indikasi transfusi</span> (wajib), diagnosis, waktu diperlukan (kosong = segera).</li>
+      <li><span class="no">4</span>Isi Hb/trombosit terakhir dan riwayat (pernah transfusi, reaksi, hamil).</li>
+      <li><span class="no">5</span>Klik <span class="ui">Kirim Permintaan</span>. Muncul <i>"Permintaan darah dikirim ke BDRS"</i>. Kirim sampel darah EDTA berlabel bersama formulir.</li>
+    </ol>
+    <figure><img src="img/penunjang/bd-03-permintaan-baru.jpg" alt=""><figcaption>Form permintaan darah baru.</figcaption></figure>
+
+    <h3>Memproses permintaan: golongan darah → crossmatch → serah</h3>
+    <ol class="langkah">
+      <li>Klik baris permintaan. Pada <i>1. Periksa golongan darah pasien</i>, pilih <span class="no">1</span> golongan ABO dan <span class="no">2</span> rhesus hasil periksa, lalu <span class="no">3</span> <span class="ui">Simpan Hasil</span>. Bila pasien belum punya golongan darah, hasil ini melengkapi data pasien.</li>
+    </ol>
+    <figure><img src="img/penunjang/bd-05-golongan.jpg" alt=""><figcaption>Langkah 1: periksa golongan darah pasien.</figcaption></figure>
+    <ol class="langkah">
+      <li><span class="no">1</span>Bagian <i>2. Pilih kantong &amp; uji silang serasi</i> menampilkan saran kantong yang cocok, diurutkan FEFO (kedaluwarsa terdekat). <span class="no">2</span>Klik <span class="ui">Crossmatch</span> pada kantong pilihan.</li>
+    </ol>
+    <figure><img src="img/penunjang/bd-06-saran-kantong.jpg" alt=""><figcaption>Saran kantong (label Identik/Kompatibel, FEFO).</figcaption></figure>
+    <ol class="langkah">
+      <li>Pada dialog <i>Uji Silang Serasi</i>, isi <span class="no">1</span> metode (Gel/Tabung), <span class="no">2</span> mayor, <span class="no">3</span> minor, <span class="no">4</span> autokontrol, lalu <span class="no">5</span> <span class="ui">Simpan Hasil</span>. Sistem menyimpulkan hasil: <b>Kompatibel</b> (kantong dicadangkan), <b>Bersyarat</b> (autokontrol positif), atau <b>Inkompatibel</b>. Tarif crossmatch otomatis ditagihkan.</li>
+    </ol>
+    <figure class="kecil"><img src="img/penunjang/bd-07-crossmatch.jpg" alt=""><figcaption>Dialog uji silang serasi.</figcaption></figure>
+    <ol class="langkah">
+      <li><span class="no">1</span>Isi <span class="ui">Petugas ruangan penerima</span> (perawat yang menjemput kantong). Centang <span class="ui">DPJP menyetujui pemberian</span> bila hasil crossmatch bersyarat.</li>
+      <li><span class="no">2</span>Kantong lolos crossmatch tampil di <i>Kantong dicadangkan</i>. <span class="no">3</span> Klik <span class="ui">Serahkan</span>, cocokkan identitas pasien dan label kantong oleh dua petugas, lalu konfirmasi <span class="ui">Serahkan</span>.</li>
+      <li>Muncul <i>"Kantong diserahkan ke ruangan"</i>; status permintaan menjadi <b>Selesai</b> bila semua kantong sudah diserahkan. BPPD ditagihkan ke kunjungan pasien.</li>
+    </ol>
+    <figure><img src="img/penunjang/bd-08-serah.jpg" alt=""><figcaption>Serah kantong: penerima (1), kantong dicadangkan (2), tombol Serahkan (3). Pesan merah di kanan atas muncul bila nama penerima belum diisi.</figcaption></figure>
+    <div class="kolom2">
+      <figure><img src="img/penunjang/bd-09-konfirmasi-serah.jpg" alt=""><figcaption>Konfirmasi serah kantong.</figcaption></figure>
+      <figure><img src="img/penunjang/bd-10-diserahkan.jpg" alt=""><figcaption>Kantong diserahkan; pemantauan transfusi dicatat ruangan.</figcaption></figure>
+    </div>
+    <p>Pemantauan transfusi (TTV pra, 15 menit pertama, selama, pasca), mulai/selesai transfusi, reaksi transfusi, dan pengembalian kantong
+      dicatat oleh perawat ruangan. Transfusi wajib dimulai lewat verifikasi di samping pasien (menu <i>Transfusi di Samping Pasien</i>: pindai gelang + kantong, verifikasi petugas kedua).
+      Tombol <span class="ui">Cetak</span> di panel mencetak formulir permintaan darah.</p>
+    <figure class="kecil"><img src="img/penunjang/bd-11-cetak.jpg" alt=""><figcaption>Cetakan formulir permintaan darah.</figcaption></figure>
+    <h3>Tab Komponen dan Laporan</h3>
+    <p><b>Komponen</b> berisi master komponen darah (kode, suhu simpan, masa simpan, perlu crossmatch atau tidak, layanan tarif). <b>Laporan</b> merekap permintaan, pemakaian kantong, dan reaksi transfusi per periode.</p>
+    <div class="kolom2">
+      <figure><img src="img/penunjang/bdtab-02-tab.jpg" alt=""><figcaption>Tab Komponen.</figcaption></figure>
+      <figure><img src="img/penunjang/bdtab-03-tab.jpg" alt=""><figcaption>Tab Laporan.</figcaption></figure>
+    </div>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Pilih pasien &amp; kunjungan aktif / Pilih komponen darah / Indikasi transfusi wajib diisi</td><td>Form permintaan belum lengkap.</td><td>Lengkapi isian.</td></tr>
+      <tr><td>Hasil periksa … berbeda dengan golongan tercatat di data pasien (…). Ambil &amp; periksa ulang sampel (risiko salah identifikasi).</td><td>Hasil golongan berbeda dari data pasien.</td><td>Ambil sampel ulang; jangan lanjutkan sebelum jelas.</td></tr>
+      <tr><td>Periksa golongan darah pasien terlebih dahulu</td><td>Crossmatch sebelum golongan diperiksa.</td><td>Isi langkah 1.</td></tr>
+      <tr><td>Kantong … sudah kedaluwarsa / tidak lolos uji saring IMLTD / bukan komponen …</td><td>Kantong tidak layak untuk permintaan ini.</td><td>Pilih kantong lain.</td></tr>
+      <tr><td>Isi nama petugas ruangan penerima kantong</td><td>Serah tanpa nama penerima.</td><td>Isi nama penerima.</td></tr>
+      <tr><td>Hasil crossmatch BERSYARAT (autokontrol positif) — wajib persetujuan DPJP sebelum diserahkan</td><td>Hasil bersyarat.</td><td>Konfirmasi DPJP lalu centang persetujuan.</td></tr>
+      <tr><td>Semua … kantong permintaan ini sudah diserahkan</td><td>Menyerahkan melebihi jumlah diminta.</td><td>Buat permintaan baru bila perlu tambahan.</td></tr>
+      <tr><td>Isi UTD asal / Baris n: lengkapi no. kantong, komponen, golongan, rhesus &amp; kedaluwarsa</td><td>Form penerimaan UTD belum lengkap.</td><td>Lengkapi isian.</td></tr>
+      <tr><td>No. kantong … sudah terdaftar / tercantum dua kali</td><td>Nomor kantong ganda.</td><td>Periksa nomor kantong.</td></tr>
+    </tbody></table>
+    <div class="catatan bahaya"><b>Keselamatan transfusi</b>Hasil golongan darah yang berbeda dari data pasien ditolak sistem karena berisiko salah identifikasi sampel (<i>wrong blood in tube</i>). Golongan darah tidak dapat diubah setelah ada uji silang serasi.</div>
+  </section>
+
+  <!-- ===================================================== FARMASI -->
+  <section class="menu">
+    <h2 id="m-farmasi">Farmasi</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Daftar kerja depo farmasi sesuai standar pelayanan kefarmasian (Permenkes 72/2016): resep elektronik dari dokter ditelaah apoteker, disiapkan (stok dipotong FEFO), diserahkan dengan pencocokan identitas dan Pemberian Informasi Obat (PIO), lalu etiket dicetak. Retur obat dan penjualan bebas juga dilakukan di sini.</dd>
+      <dt>Siapa</dt><dd>Apoteker / TTK, Kepala Instalasi Farmasi, Dokter, Perawat / Bidan, Staf Logistik &amp; Pengadaan, Admin RS, Super Admin. <b>Telaah resep hanya oleh apoteker</b>; TTK dapat menyiapkan dan menyerahkan.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Penunjang › Farmasi</span></dd>
+      <dt>Sebelum mulai</dt><dd>Akun ditugaskan ke depo farmasi (unit kerja). Depo bawaan untuk rawat jalan/IGD/rawat inap diatur di Pengaturan Sistem. Obat memiliki stok di depo.</dd>
+    </dl>
+
+    <h3>1. Dokter menulis resep (RME › tab Resep)</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Pada <i>Tulis Resep</i>, cari obat (tampil stok, penanda HIGH-ALERT, LASA, AWaRe).</li>
+      <li><span class="no">2</span>Isi jumlah; <span class="no">3</span> aturan pakai (signa) atau klik tombol cepat (3×1, 2×1, …); pilih rute. Klik <span class="ui">Tambah obat</span> / <span class="ui">Tambah racikan</span> untuk baris lain.</li>
+      <li><span class="no">4</span><span class="ui">Periksa keamanan</span> menjalankan CDSS (alergi, interaksi, duplikasi, dosis maksimum, formularium, PPRA).</li>
+      <li><span class="no">5</span>Klik <span class="ui">Kirim Resep</span>. Muncul <i>"Resep RSP-… terkirim ke farmasi"</i>.</li>
+    </ol>
+    <figure class="lebar"><img src="img/penunjang/far-01-resep-dokter-10.jpg" alt=""><figcaption>Menulis resep di RME.</figcaption></figure>
+
+    <h3>2. Resep masuk ke depo</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Klik menu <span class="ui">Farmasi</span>. <span class="no">2</span> Pilih depo (diingat di komputer Anda).</li>
+      <li><span class="no">3</span>Tab status: <i>Resep Baru</i>, <i>Disiapkan</i> (sudah ditelaah), <i>Siap Diserahkan</i>, <i>Diserahkan</i>, <i>Batal</i>. Saring juga menurut jenis (Rawat Jalan, Rawat Inap, IGD, Obat Pulang, Bebas/Resep Luar).</li>
+      <li><span class="no">4</span>Klik baris resep. <span class="no">5</span> <span class="ui">Penjualan Bebas</span> untuk pembeli tanpa registrasi/resep luar.</li>
+    </ol>
+    <figure><img src="img/penunjang/far-02-worklist.jpg" alt=""><figcaption>Daftar kerja Farmasi. Kotak oranye memperingatkan obat FORNAS/formularium yang kosong atau kritis di depo.</figcaption></figure>
+
+    <h3>3. Telaah resep (apoteker)</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Periksa isi resep dan catatan dokter.</li>
+      <li><span class="no">3</span>Centang poin <i>Persyaratan Administratif</i>, <i>Farmasetik</i>, dan <i>Klinis</i>. <span class="no">2</span> <span class="ui">Semua sesuai</span> mencentang semuanya sekaligus.</li>
+      <li>Bila ada poin tidak sesuai (tidak dicentang), <span class="ui">Catatan telaah / rekomendasi ke dokter</span> wajib diisi hasil konfirmasi dengan dokter.</li>
+      <li>Ubah penanda <i>Resep racikan</i> bila perlu (standar waktu tunggu ≤ 60 menit untuk racikan, ≤ 30 menit non-racikan); perubahan wajib beralasan.</li>
+      <li><span class="no">4</span>Klik <span class="ui">Simpan Telaah</span>. Resep pindah ke tab <i>Disiapkan</i>.</li>
+    </ol>
+    <figure class="lebar"><img src="img/penunjang/far-03-telaah.jpg" alt=""><figcaption>Telaah resep.</figcaption></figure>
+    <figure class="kecil"><img src="img/penunjang/far-03b-galat-telaah.jpg" alt=""><figcaption>Poin tidak dicentang tanpa catatan → pesan wajib menulis tindak lanjut.</figcaption></figure>
+
+    <h3>4. Menyiapkan obat</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Periksa <span class="ui">Diberikan</span> (terisi sama dengan jumlah diresepkan). Kolom <i>Stok depo</i> merah bila tidak cukup.</li>
+      <li>Bila memberi kurang dari resep, kotak <i>"Obat diberikan kurang dari resep"</i> muncul: pilih <span class="ui">Alasan</span> dan <span class="ui">Tindak lanjut</span> (Tidak ada / Diganti obat lain / Pasien beli di luar). Data ini masuk menu <a href="#m-farmasi-kekosongan">Kekosongan Obat</a>.</li>
+      <li><span class="no">2</span>Klik <span class="ui">Obat Siap</span>. Muncul <i>"Obat disiapkan — siap diserahkan"</i>.</li>
+    </ol>
+    <figure class="kecil"><img src="img/penunjang/far-04-siapkan.jpg" alt=""><figcaption>Penyiapan obat.</figcaption></figure>
+    <figure><img src="img/penunjang/far-07-kekosongan.jpg" alt=""><figcaption>Obat diberikan sebagian: jumlah (1), alasan (2), tindak lanjut (3), catatan (4).</figcaption></figure>
+
+    <h3>5. Menyerahkan obat (identitas + PIO) dan mencetak etiket</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Isi <span class="ui">Diterima oleh</span> (terisi nama pasien; ubah bila keluarga yang mengambil).</li>
+      <li><span class="no">2</span>Centang <span class="ui">Identitas pasien sudah dicocokkan</span> (nama &amp; tanggal lahir / No. RM).</li>
+      <li><span class="no">3</span>Centang <span class="ui">Informasi obat (PIO) sudah diberikan</span>.</li>
+      <li><span class="no">4</span>Isi <span class="ui">Catatan PIO</span> bila ada edukasi khusus.</li>
+      <li><span class="no">5</span>Klik <span class="ui">Etiket</span> untuk mencetak etiket per obat (nama pasien, aturan pakai besar, OBAT DALAM/LUAR). <span class="ui">Resep</span> mencetak salinan resep.</li>
+      <li><span class="no">6</span>Klik <span class="ui">Serahkan Obat</span> (aktif setelah kedua kotak dicentang). Muncul <i>"Obat diserahkan"</i>; stok dipotong dan obat ditagihkan.</li>
+    </ol>
+    <figure class="lebar"><img src="img/penunjang/far-05-serahkan.jpg" alt=""><figcaption>Penyerahan obat.</figcaption></figure>
+    <div class="kolom2">
+      <figure><img src="img/penunjang/far-08-etiket.jpg" alt=""><figcaption>Etiket obat.</figcaption></figure>
+      <figure><img src="img/penunjang/far-09-cetak-resep.jpg" alt=""><figcaption>Cetak resep (status telaah &amp; serah tercantum).</figcaption></figure>
+    </div>
+    <div class="catatan penting"><b>Serah obat setelah lunas</b>Untuk penjamin yang diatur "Setelah lunas" (tab Serah obat per penjamin di Formularium), obat ditagihkan saat disiapkan dan baru boleh diserahkan setelah pasien membayar di kasir. Panel resep menampilkan kotak kuning berisi sisa tagihan.</div>
+
+    <h3>6. Retur obat</h3>
+    <p>Pada resep berstatus <i>Diserahkan</i>, bagian <span class="no">1</span> <i>Retur Obat</i> menampilkan obat yang telah diberikan. Isi jumlah yang dikembalikan, klik
+      <span class="ui">Proses Retur</span>, lalu konfirmasi. Stok kembali ke batch asal dan tagihan disesuaikan otomatis.</p>
+    <figure><img src="img/penunjang/far-06-diserahkan.jpg" alt=""><figcaption>Resep diserahkan dengan bagian Retur Obat.</figcaption></figure>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Resep masih kosong</td><td>Dokter mengirim resep tanpa obat.</td><td>Tambahkan obat.</td></tr>
+      <tr><td>Pasien memiliki riwayat alergi "…". Obat berisiko: …</td><td>CDSS menemukan alergi.</td><td>Ganti obat atau konfirmasi alergi (dokter).</td></tr>
+      <tr><td>Antibiotik berikut memerlukan persetujuan Tim PPRA: …</td><td>Antibiotik Reserve (atau Watch bila kebijakan aktif) tanpa persetujuan.</td><td>Ajukan persetujuan PPRA dari panel resep.</td></tr>
+      <tr><td>Dosis melebihi batas maksimum: … tuliskan alasan klinis (minimal 10 karakter)</td><td>Kebijakan tahan dosis maksimum aktif.</td><td>Sesuaikan dosis atau tulis alasan klinis.</td></tr>
+      <tr><td>Ada poin yang tidak sesuai — tuliskan tindak lanjut / hasil konfirmasi ke dokter penulis resep</td><td>Telaah tidak lengkap tanpa catatan.</td><td>Isi catatan telaah.</td></tr>
+      <tr><td>Telaah resep hanya dapat dilakukan oleh apoteker (Permenkes 72/2016) …</td><td>Akun TTK mencoba menelaah.</td><td>Minta apoteker jaga menelaah.</td></tr>
+      <tr><td>Resep harus ditelaah terlebih dahulu</td><td>Menyiapkan sebelum telaah.</td><td>Telaah resep.</td></tr>
+      <tr><td>Pilih alasan / Catat alasan obat yang diberikan kurang dari resep: …</td><td>Jumlah diberikan kurang tanpa alasan.</td><td>Isi alasan &amp; tindak lanjut.</td></tr>
+      <tr><td>Stok tidak cukup: …</td><td>Stok batch di depo kurang.</td><td>Kurangi jumlah atau transfer stok dari gudang.</td></tr>
+      <tr><td>Obat diserahkan setelah tagihan lunas (aturan penjamin …). Sisa tagihan Rp … — arahkan pasien ke kasir.</td><td>Syarat serah per penjamin belum terpenuhi.</td><td>Arahkan pasien membayar di kasir.</td></tr>
+      <tr><td>Jumlah retur … harus antara 0 dan …</td><td>Retur melebihi jumlah diberikan.</td><td>Perbaiki jumlah retur.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ===================================================== WAKTU TUNGGU -->
+  <section class="menu">
+    <h2 id="m-farmasi-waktu-tunggu">Waktu Tunggu Obat</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Mengukur capaian Standar Pelayanan Minimal farmasi: obat jadi ≤ 30 menit dan racikan ≤ 60 menit (Kepmenkes 129/2008), dihitung dari waktu resep masuk sampai diserahkan.</dd>
+      <dt>Siapa</dt><dd>Apoteker / TTK, Kepala Instalasi Farmasi, Kepala Instalasi / Ruangan, Komite Mutu &amp; PPI, Manajemen, Dokter, Perawat / Bidan, Koder &amp; Klaim JKN, Staf Keuangan &amp; Akuntansi, Staf Logistik &amp; Pengadaan, Rekam Medis, Admin RS, Super Admin.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Penunjang › Waktu Tunggu Obat</span></dd>
+    </dl>
+    <figure><img src="img/penunjang/wtunggu-01-menu.jpg" alt=""><figcaption>Waktu Tunggu Obat: ringkasan, capaian per jenis, rincian per depo, dan daftar resep yang melebihi standar.</figcaption></figure>
+    <h3>Membaca laporan</h3>
+    <ol class="langkah">
+      <li>Atur <span class="ui">Dari</span>–<span class="ui">Sampai</span>, <span class="ui">Jenis resep</span>, <span class="ui">Depo</span>, dan <span class="ui">Kelompokkan</span> (per depo, per tanggal, per bulan).</li>
+      <li>Kartu atas menampilkan jumlah resep diserahkan, persentase memenuhi standar, dan rata-rata waktu non-racikan/racikan.</li>
+      <li><i>Capaian per jenis resep</i> merinci tahapan rata-rata (tunggu telaah, penyiapan, tunggu diambil) untuk menemukan titik lambat.</li>
+      <li><i>Resep melebihi standar</i> menampilkan 20 resep terlama untuk ditelusuri.</li>
+    </ol>
+    <div class="catatan tips"><b>Tips</b>Penanda racikan menentukan standar 30 atau 60 menit. Pastikan apoteker mengoreksi penanda racikan saat telaah bila obat jadi digerus menjadi puyer.</div>
+  </section>
+
+  <!-- ===================================================== KEKOSONGAN -->
+  <section class="menu">
+    <h2 id="m-farmasi-kekosongan">Kekosongan Obat</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Mencatat item resep yang tidak/sebagian terlayani beserta alasan dan tindak lanjutnya, mengelola penggantian biaya bagi pasien JKN yang terpaksa membeli obat di luar, memantau stok kritis, dan merekap angka kekosongan.</dd>
+      <dt>Siapa</dt><dd>Apoteker / TTK, Kepala Instalasi Farmasi, Kasir, Staf Keuangan &amp; Akuntansi, Komite Mutu &amp; PPI, Manajemen, Admin RS, Super Admin.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Penunjang › Kekosongan Obat</span></dd>
+      <dt>Sebelum mulai</dt><dd>Data terisi otomatis dari langkah penyiapan obat di menu <a href="#m-farmasi">Farmasi</a> saat jumlah diberikan kurang dari resep.</dd>
+    </dl>
+    <figure><img src="img/penunjang/kosong-01-menu.jpg" alt=""><figcaption>Tab Item tidak terlayani (2). Hilangkan centang "Hanya karena ketersediaan obat" (3) untuk melihat juga alasan klinis/permintaan pasien (4).</figcaption></figure>
+    <h3>Tab Item tidak terlayani</h3>
+    <p>Daftar obat yang kurang diberikan: obat, pasien, jumlah kurang, alasan, tindak lanjut, dan status penggantian. Saring menurut tanggal, alasan, atau kata kunci.</p>
+    <h3>Tab Penggantian JKN</h3>
+    <p>Untuk tindak lanjut <i>Pasien beli di luar</i> pada pasien JKN dan obat FORNAS/formularium, pasien berhak penggantian biaya. Alurnya: petugas mencatat
+      <b>bukti pembelian</b> (tanggal, jumlah, nominal, foto nota) → petugas lain <b>memverifikasi</b> (setujui nominal atau tolak dengan alasan) → <b>kasir lain membayar</b> (tunai/transfer).
+      Pemisahan petugas dijaga sistem.</p>
+    <h3>Tab Stok kritis dan Rekap</h3>
+    <p><b>Stok kritis</b> menampilkan obat FORNAS/formularium yang kosong, di bawah stok minimum, atau cukup &lt; 3 hari pemakaian per depo. <b>Rekap</b> merangkum jumlah item kosong per alasan dan obat.</p>
+    <figure><img src="img/penunjang/kosong-03-tab.jpg" alt=""><figcaption>Tab Stok kritis.</figcaption></figure>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Tanggal beli tidak boleh sebelum obat dinyatakan kosong (…)</td><td>Tanggal nota terlalu awal.</td><td>Periksa tanggal nota.</td></tr>
+      <tr><td>Jumlah yang diganti maksimal sebanyak kekurangan (…)</td><td>Jumlah beli melebihi kekurangan.</td><td>Sesuaikan jumlah.</td></tr>
+      <tr><td>Verifikasi harus dilakukan petugas lain (bukan pencatat bukti)</td><td>Pencatat bukti memverifikasi sendiri.</td><td>Minta petugas lain memverifikasi.</td></tr>
+      <tr><td>Nominal disetujui tidak boleh melebihi nominal nota</td><td>Nominal terlalu besar.</td><td>Perbaiki nominal.</td></tr>
+      <tr><td>Pembayaran harus oleh kasir lain (bukan verifikator)</td><td>Verifikator membayar sendiri.</td><td>Minta kasir lain.</td></tr>
+      <tr><td>No. referensi transfer wajib diisi</td><td>Pembayaran transfer tanpa referensi.</td><td>Isi nomor referensi.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ===================================================== RESEP ULANG -->
+  <section class="menu">
+    <h2 id="m-farmasi-resep-ulang">Resep Ulang Portal</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Menangani permintaan resep ulang obat kronis yang diajukan pasien/keluarga melalui portal pasien, agar pasien tidak perlu antre hanya untuk meminta obat rutin. Resep baru tetap ditulis dokter di RME.</dd>
+      <dt>Siapa</dt><dd>Apoteker / TTK, Kepala Instalasi Farmasi, Dokter, Admin RS, Super Admin.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Penunjang › Resep Ulang Portal</span></dd>
+    </dl>
+    <figure><img src="img/penunjang/resepulang-01-menu.jpg" alt=""><figcaption>Daftar permintaan resep ulang (saring status; dokter dapat mencentang "Hanya pasien saya").</figcaption></figure>
+    <h3>Memproses permintaan</h3>
+    <ol class="langkah">
+      <li>Pilih status <i>Diajukan</i>, klik permintaan untuk melihat resep asal dan obat yang diminta.</li>
+      <li>Klik <span class="ui">Setujui</span> (isi <span class="ui">Tanggal pasien datang / ambil</span> dan <span class="ui">Catatan untuk pasien</span>) atau <span class="ui">Tolak</span> dengan catatan. Pasien melihat keputusan di portal.</li>
+      <li>Setelah dokter menulis resep baru di RME, klik <span class="ui">Selesaikan</span> dan isi <span class="ui">ID resep baru</span>.</li>
+    </ol>
+  </section>
+
+  <!-- ===================================================== STOK -->
+  <section class="menu">
+    <h2 id="m-farmasi-stok">Stok Obat &amp; Alkes</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Mengelola persediaan obat, alkes, dan BMHP per depo dengan prinsip FEFO (kedaluwarsa terdekat keluar lebih dulu): penerimaan barang dari PBF, transfer antar depo, stock opname, pemusnahan barang rusak/kedaluwarsa, dan kartu stok.</dd>
+      <dt>Siapa</dt><dd>Apoteker / TTK, Kepala Instalasi Farmasi, Admin RS, Super Admin.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Penunjang › Stok Obat &amp; Alkes</span></dd>
+    </dl>
+    <figure><img src="img/penunjang/stok-01-menu.jpg" alt=""><figcaption>Stok Obat &amp; Alkes: menu (1), depo (2), Penerimaan Barang (3), Transfer (4), Opname / Pemusnahan (5), Kartu stok (6). Klik panah di kiri baris untuk melihat rincian batch.</figcaption></figure>
+    <p>Saring daftar dengan <i>Semua barang / Hampir habis / Hampir / sudah kedaluwarsa</i>. Status <i>Habis</i>, <i>Hampir habis</i>, <i>ED &lt;tanggal&gt;</i>, atau <i>Aman</i> tampil per barang.</p>
+
+    <h3>Penerimaan barang (ED wajib)</h3>
+    <ol class="langkah">
+      <li>Klik <span class="ui">Penerimaan Barang</span>. <span class="no">1</span> Isi tanggal, <span class="no">2</span> No. faktur, dan Supplier / PBF.</li>
+      <li><span class="no">3</span>Pilih barang. <span class="no">4</span> Isi <span class="ui">No. batch</span> (wajib).</li>
+      <li><span class="no">5</span>Isi <span class="ui">Kedaluwarsa</span> — <b>wajib untuk obat dan BMHP</b>; tanggal lampau ditolak.</li>
+      <li><span class="no">6</span>Isi jumlah dan harga beli. Centang <i>Perbarui harga beli &amp; harga jual</i> bila harga berubah (harga jual dihitung dari margin).</li>
+      <li><span class="no">7</span>Klik <span class="ui">Simpan Penerimaan</span>. Muncul <i>"Penerimaan TRM-… tersimpan"</i>.</li>
+    </ol>
+    <figure class="lebar"><img src="img/penunjang/stok-02-penerimaan.jpg" alt=""><figcaption>Form penerimaan barang.</figcaption></figure>
+    <figure class="kecil"><img src="img/penunjang/stok-02b-galat-ed.jpg" alt=""><figcaption>Pesan bila tanggal kedaluwarsa tidak diisi.</figcaption></figure>
+
+    <h3>Transfer antar depo</h3>
+    <ol class="langkah">
+      <li>Klik <span class="ui">Transfer</span>. <span class="no">1</span> Pilih <span class="ui">Depo tujuan</span>, isi catatan.</li>
+      <li><span class="no">2</span>Pilih barang, <span class="no">3</span> isi jumlah. Batch diambil otomatis secara FEFO dan masuk depo tujuan dengan batch yang sama.</li>
+      <li><span class="no">4</span>Klik <span class="ui">Kirim Transfer</span>. Muncul <i>"Transfer TRF-… berhasil"</i>.</li>
+    </ol>
+    <figure><img src="img/penunjang/stok-03-transfer.jpg" alt=""><figcaption>Transfer antar depo.</figcaption></figure>
+
+    <h3>Stock opname dan pemusnahan</h3>
+    <ol class="langkah">
+      <li>Klik <span class="ui">Opname / Pemusnahan</span>. <span class="no">1</span> Tab <span class="ui">Stock opname</span>.</li>
+      <li><span class="no">2</span>Pilih barang; <span class="no">3</span> pilih batch dari daftar (atau ketik batch baru yang ditemukan; tanggal kedaluwarsa batch baru wajib untuk obat/BMHP).</li>
+      <li><span class="no">4</span>Isi <span class="ui">Jumlah fisik (hasil hitung)</span>; stok sistem batch tampil sebagai petunjuk. <span class="no">5</span> Isi alasan.</li>
+      <li>Klik <span class="ui">Simpan</span>: sistem menyesuaikan selisih (mis. <i>"Stok disesuaikan (−1)"</i>).</li>
+      <li>Untuk barang rusak/kedaluwarsa, pilih tab <span class="ui">Rusak / kedaluwarsa</span>, isi jumlah dikeluarkan dan alasan (sebutkan nomor berita acara), lalu <span class="ui">Simpan</span>.</li>
+    </ol>
+    <div class="kolom2">
+      <figure><img src="img/penunjang/stok-04-opname.jpg" alt=""><figcaption>Stock opname.</figcaption></figure>
+      <figure><img src="img/penunjang/stok-05-pemusnahan.jpg" alt=""><figcaption>Pemusnahan (contoh ini dibatalkan).</figcaption></figure>
+    </div>
+    <div class="catatan bahaya"><b>Pemusnahan tidak dapat dibatalkan</b>Stok yang dikeluarkan sebagai rusak/kedaluwarsa tidak bisa dikembalikan dari menu ini. Pastikan jumlah dan batch benar serta berita acara pemusnahan sudah ditandatangani.</div>
+
+    <h3>Kartu stok</h3>
+    <p>Klik <span class="ui">Kartu stok</span> pada baris barang. Tampil seluruh mutasi (masuk, keluar resep, transfer, opname, pemusnahan) per batch dengan saldo berjalan pada periode yang dipilih.</p>
+    <figure><img src="img/penunjang/stok-06-kartu.jpg" alt=""><figcaption>Kartu stok.</figcaption></figure>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Tambahkan minimal satu barang</td><td>Penerimaan tanpa barang.</td><td>Pilih barang.</td></tr>
+      <tr><td>No. batch … wajib diisi</td><td>Batch kosong.</td><td>Isi nomor batch dari kemasan.</td></tr>
+      <tr><td>Tanggal kedaluwarsa … wajib diisi</td><td>ED kosong untuk obat/BMHP.</td><td>Isi tanggal kedaluwarsa.</td></tr>
+      <tr><td>Tanggal kedaluwarsa … sudah lewat — barang kedaluwarsa tidak boleh diterima</td><td>ED lampau.</td><td>Tolak barang ke PBF.</td></tr>
+      <tr><td>… batch … sudah tercatat dengan kedaluwarsa …, bukan … Periksa kembali no. batch / tanggal kedaluwarsa pada kemasan</td><td>Batch sama dengan ED berbeda.</td><td>Periksa kemasan.</td></tr>
+      <tr><td>Pilih depo tujuan / Jumlah tidak valid untuk: …</td><td>Transfer belum lengkap.</td><td>Lengkapi isian.</td></tr>
+      <tr><td>Lengkapi barang, batch, jumlah &amp; alasan</td><td>Opname/pemusnahan belum lengkap.</td><td>Lengkapi isian (alasan minimal 3 karakter).</td></tr>
+      <tr><td>Stok batch … hanya …, tidak cukup untuk dikurangi …</td><td>Mengeluarkan melebihi stok batch.</td><td>Periksa jumlah.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ===================================================== FORMULARIUM -->
+  <section class="menu">
+    <h2 id="m-farmasi-formularium">Formularium &amp; Keselamatan Obat</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Menetapkan Formularium RS (status formularium/restriksi/non-formularium per obat), atribut keselamatan obat (high-alert, LASA, nama tall-man, ATC, kelas alergi, AWaRe, DDD), pasangan LASA, kebijakan PPRA/formularium/dosis maksimum, syarat serah obat per penjamin, dan referensi alergen. Aturan ini dipakai CDSS saat dokter menulis resep.</dd>
+      <dt>Siapa</dt><dd>Kepala Instalasi Farmasi, Apoteker / TTK, Dokter, Tim PPRA, Admin RS, Super Admin. Perubahan hanya oleh pengguna berizin kelola formularium/PPRA.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Penunjang › Formularium &amp; Keselamatan Obat</span></dd>
+    </dl>
+    <figure><img src="img/penunjang/form-01-menu.jpg" alt=""><figcaption>Formularium: menu (1) dan tab-tabnya (2). Tombol Cetak Formularium RS dan Daftar obat master di kanan atas.</figcaption></figure>
+    <h3>Tab Obat &amp; formularium — menetapkan status obat</h3>
+    <ol class="langkah">
+      <li>Cari obat (nama/generik/kode/ATC) atau saring status, AWaRe, LASA, antibiotik. Klik baris obat.</li>
+      <li>Pada <i>Status Formularium RS</i> pilih status (Formularium / Restriksi / Non-formularium), isi nomor SK dan tanggal berlaku. Untuk restriksi, isi spesialis yang boleh, awalan ICD-10, dan indikasi yang disetujui KFT. Klik <span class="ui">Simpan status</span>.</li>
+      <li>Pada <i>Atribut keselamatan obat</i> atur High-alert, LASA/NORUM, nama tall-man (mis. hidrOKSIzin), kode ATC, kelas alergi, kategori AWaRe, DDD WHO. Klik <span class="ui">Simpan atribut</span>.</li>
+    </ol>
+    <figure><img src="img/penunjang/form-06-obat.jpg" alt=""><figcaption>Panel detail obat: status formularium dan atribut keselamatan.</figcaption></figure>
+    <h3>Tab Kebijakan (termasuk kebijakan dosis maksimum)</h3>
+    <p>Berisi empat sakelar yang ditetapkan Komite Farmasi dan Terapi; setiap perubahan tercatat di jejak audit:</p>
+    <table class="isian"><thead><tr><th>Kebijakan</th><th>Bawaan</th><th>Arti</th></tr></thead><tbody>
+      <tr><td>Antibiotik Watch wajib persetujuan Tim PPRA</td><td>Nonaktif</td><td>Bila aktif, kelompok Watch juga perlu persetujuan PPRA (bawaan hanya Reserve).</td></tr>
+      <tr><td>Izinkan dosis awal darurat sebelum keputusan PPRA</td><td>Aktif</td><td>Permintaan PPRA bertanda darurat (≤ 24 jam) boleh dipakai untuk meresepkan dosis awal.</td></tr>
+      <tr><td>Formularium ketat</td><td>Nonaktif</td><td>Obat yang belum ditetapkan statusnya dianggap non-formularium; resep ditahan sampai dokter menulis alasan.</td></tr>
+      <tr><td>Tahan resep dengan dosis melebihi batas maksimum</td><td>Aktif</td><td>Dosis per kali/per hari di atas batas CDSS ditolak server sampai dokter menulis alasan klinis (min. 10 karakter); override tercatat di Log override CDSS. Bila nonaktif hanya peringatan.</td></tr>
+    </tbody></table>
+    <figure><img src="img/penunjang/form-03-tab.jpg" alt=""><figcaption>Tab Kebijakan (tampilan saja; pengaturan tidak diubah dalam contoh ini).</figcaption></figure>
+    <div class="catatan penting"><b>Kebijakan berlaku untuk seluruh RS</b>Mengubah sakelar langsung memengaruhi semua dokter yang menulis resep. Ubah hanya berdasarkan keputusan KFT tertulis.</div>
+    <h3>Tab Pasangan LASA, Serah obat per penjamin, Referensi alergen</h3>
+    <p><b>Pasangan LASA</b>: daftar pasangan obat mirip nama/rupa; klik <span class="ui">Tambah pasangan LASA</span> untuk menambah. Peringatan muncul saat obat pasangannya diresepkan bersama.
+      <b>Serah obat per penjamin</b>: pilih <i>Langsung</i>, <i>Setelah lunas</i>, atau <i>Lunas / tertutup deposit</i> untuk tiap penjamin (lihat <a href="#m-farmasi">Farmasi</a>).
+      <b>Referensi alergen</b>: kamus alergen dan kelas reaksi silang yang dipakai pengkajian alergi dan CDSS.</p>
+    <div class="kolom2">
+      <figure><img src="img/penunjang/form-02-tab.jpg" alt=""><figcaption>Tab Pasangan LASA.</figcaption></figure>
+      <figure><img src="img/penunjang/form-04-tab.jpg" alt=""><figcaption>Tab Serah obat per penjamin.</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ===================================================== PPRA -->
+  <section class="menu">
+    <h2 id="m-farmasi-ppra">PPRA (Antibiotik)</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Program Pengendalian Resistensi Antimikroba (Permenkes 28/2021): memutuskan permintaan persetujuan antibiotik Reserve (dan Watch bila kebijakan aktif), evaluasi kualitatif Gyssens, dan laporan konsumsi DDD/100 hari rawat serta proporsi AWaRe.</dd>
+      <dt>Siapa</dt><dd>Tim PPRA, Dokter, Apoteker / TTK, Kepala Instalasi Farmasi, Komite Mutu &amp; PPI, Manajemen, Admin RS, Super Admin.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Penunjang › PPRA (Antibiotik)</span></dd>
+      <dt>Sebelum mulai</dt><dd>Kategori AWaRe dan DDD obat diisi di <a href="#m-farmasi-formularium">Formularium</a>. Permintaan diajukan dokter dari panel resep RME saat sistem menolak resep dengan pesan "memerlukan persetujuan Tim PPRA".</dd>
+    </dl>
+    <figure><img src="img/penunjang/ppra-01-menu.jpg" alt=""><figcaption>PPRA: menu (1) dan tab (2). Tab Permintaan persetujuan disaring Menunggu/Disetujui/Ditolak/Dibatalkan.</figcaption></figure>
+    <h3>Tab Permintaan persetujuan</h3>
+    <ol class="langkah">
+      <li>Dokter mengisi <i>Permintaan Persetujuan Antibiotik</i>: antibiotik, dosis &amp; frekuensi, rute, lama terapi, jenis terapi (empiris/definitif), diagnosis infeksi &amp; ICD-10, kultur dan hasil kepekaan, alasan klinis. Centang <i>Darurat</i> bila dosis awal harus diberikan sebelum keputusan (berlaku ≤ 24 jam).</li>
+      <li>Anggota Tim PPRA membuka permintaan berstatus <i>Menunggu</i>, meninjau data pasien, lalu memilih <span class="ui">Setujui</span> (isi lama persetujuan) atau <span class="ui">Tolak</span> (isi catatan dan antibiotik alternatif).</li>
+      <li>Setelah disetujui, dokter dapat mengirim resep antibiotik tersebut.</li>
+    </ol>
+    <h3>Tab Evaluasi Gyssens dan Laporan DDD &amp; AWaRe</h3>
+    <p><b>Evaluasi Gyssens</b> mencatat kategori ketepatan penggunaan antibiotik per pasien (0 = tepat s.d. VI). <b>Laporan DDD &amp; AWaRe</b> menghitung DDD/100 hari rawat,
+      proporsi Access/Watch/Reserve (target WHO Access ≥ 60%), dan konsumsi per antibiotik untuk periode dan ruangan terpilih.</p>
+    <figure><img src="img/penunjang/ppra-03-tab.jpg" alt=""><figcaption>Laporan DDD &amp; AWaRe.</figcaption></figure>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Permintaan tidak boleh diputuskan oleh pengaju sendiri</td><td>Pengaju memutuskan permintaannya.</td><td>Minta anggota Tim PPRA lain.</td></tr>
+      <tr><td>Hanya permintaan yang menunggu yang dapat dibatalkan / Hanya pengaju yang dapat membatalkan</td><td>Pembatalan tidak sah.</td><td>Hubungi pengaju.</td></tr>
+      <tr><td>Pasien ini tidak tercatat menerima antibiotik (resep diserahkan)</td><td>Evaluasi Gyssens tanpa riwayat antibiotik.</td><td>Pilih pasien/kunjungan yang benar.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ===================================================== MESO -->
+  <section class="menu">
+    <h2 id="m-farmasi-meso">Pelaporan ESO (MESO)</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Formulir kuning BPOM untuk melaporkan dugaan efek samping obat (ESO), lengkap dengan penilaian kausalitas Naranjo. Laporan final dicetak/disalin ke portal e-MESO, lalu nomor referensinya dicatat.</dd>
+      <dt>Siapa</dt><dd>Apoteker / TTK, Kepala Instalasi Farmasi, Dokter, Perawat / Bidan, Komite Mutu &amp; PPI, Admin RS, Super Admin.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Penunjang › Pelaporan ESO (MESO)</span></dd>
+    </dl>
+    <figure><img src="img/penunjang/meso-01-menu.jpg" alt=""><figcaption>Daftar laporan ESO dengan tombol Laporan baru.</figcaption></figure>
+    <h3>Membuat laporan ESO</h3>
+    <ol class="langkah">
+      <li>Klik <span class="ui">Laporan baru</span>.</li>
+      <li><i>Informasi pasien</i>: pilih <span class="ui">Pasien</span> (wajib), kunjungan terkait, berat badan, kehamilan, penyakit utama, kondisi penyerta, kesudahan penyakit utama.</li>
+      <li><i>Efek samping obat</i>: tulis <span class="ui">Bentuk / manifestasi ESO</span> (wajib), <span class="ui">Tanggal mula terjadi</span> (wajib), tanggal berakhir, kesudahan ESO, riwayat ESO, centang <i>Termasuk ESO serius</i> bila sesuai.</li>
+      <li><i>Obat</i>: cantumkan semua obat yang digunakan (pilih dari master atau ketik), centang <i>Dicurigai</i> pada obat penyebab, isi rute, dosis, frekuensi, tanggal, indikasi, batch.</li>
+      <li><i>Kausalitas — algoritma Naranjo</i>: jawab pertanyaan; skor dan kategori (pasti/mungkin/…) dihitung otomatis.</li>
+      <li>Klik <span class="ui">Simpan Draf</span>. Setelah lengkap, finalkan, cetak, unggah ke e-MESO, lalu <span class="ui">Tandai terkirim ke e-MESO</span> dengan nomor/ID laporan.</li>
+    </ol>
+    <figure class="lebar"><img src="img/penunjang/meso-03-galat.jpg" alt=""><figcaption>Form laporan ESO; kolom wajib yang kosong ditandai merah dan muncul pesan "Periksa kembali isian laporan".</figcaption></figure>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Periksa kembali isian laporan (Pasien wajib dipilih, Manifestasi ESO wajib diisi, Tanggal mula ESO wajib diisi)</td><td>Kolom wajib kosong.</td><td>Lengkapi kolom bertanda merah.</td></tr>
+      <tr><td>Laporan yang sudah final tidak dapat diubah</td><td>Mengubah laporan final.</td><td>Buat laporan susulan bila perlu.</td></tr>
+      <tr><td>Finalkan laporan sebelum ditandai terkirim ke e-MESO</td><td>Menandai terkirim saat masih draf.</td><td>Finalkan dahulu.</td></tr>
+      <tr><td>Hanya pelapor atau pengelola MESO yang dapat mengubah draf</td><td>Pengguna lain mengubah draf.</td><td>Hubungi pelapor.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ===================================================== PTO -->
+  <section class="menu">
+    <h2 id="m-farmasi-pto">PTO &amp; Visite Apoteker</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Pemantauan Terapi Obat (PTO) pasien rawat inap: daftar pasien aktif dengan jumlah obat aktif, obat high-alert, antibiotik, dan tanggal PTO terakhir, agar apoteker memprioritaskan pasien berisiko. Catatan visite ditulis dalam format SOAP dan masalah terkait obat (DRP).</dd>
+      <dt>Siapa</dt><dd>Apoteker / TTK, Kepala Instalasi Farmasi, Dokter, Admin RS, Super Admin.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Penunjang › PTO &amp; Visite Apoteker</span></dd>
+    </dl>
+    <figure><img src="img/penunjang/pto-01-menu.jpg" alt=""><figcaption>Daftar pasien rawat inap untuk PTO (saring per ruangan). Badge merah pada kolom high-alert menandai pasien prioritas.</figcaption></figure>
+    <h3>Menulis catatan PTO</h3>
+    <ol class="langkah">
+      <li>Klik baris pasien. Panel menampilkan alergi, obat aktif, dan riwayat catatan PTO.</li>
+      <li>Klik <span class="ui">Tulis catatan</span>. Isi waktu, <span class="ui">S — Subjektif</span>, <span class="ui">O — Objektif</span>, <span class="ui">A — Asesmen</span>, <span class="ui">P — Rekomendasi</span>.</li>
+      <li>Tambahkan DRP: kode masalah, penyebab, obat terkait, uraian; isi dokter yang dihubungi dan tindak lanjut dokter.</li>
+      <li>Simpan. Muncul <i>"Catatan PTO tersimpan"</i>. Catatan dapat diubah penulisnya dalam 24 jam.</li>
+    </ol>
+    <figure><img src="img/penunjang/pto-02-pasien.jpg" alt=""><figcaption>Panel PTO pasien.</figcaption></figure>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Catatan lebih dari 24 jam tidak dapat diubah — tulis catatan baru</td><td>Mengubah catatan lama.</td><td>Tulis catatan baru.</td></tr>
+      <tr><td>Hanya penulis catatan yang dapat mengubah/menghapus</td><td>Pengguna lain mengubah.</td><td>Minta penulis.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ===================================================== UDD -->
+  <section class="menu">
+    <h2 id="m-farmasi-udd">Unit Dose (UDD)</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Unit Dose Dispensing: farmasi menyiapkan dosis siap pakai sesuai jadwal pemberian obat (eMAR) per ruangan dan tanggal, mencetak label, mengirim ke ruangan; perawat menerima; dosis yang tidak diberikan dikembalikan dan diretur (stok &amp; tagihan dikoreksi).</dd>
+      <dt>Siapa</dt><dd>Apoteker / TTK, Kepala Instalasi Farmasi, Perawat / Bidan, Admin RS, Super Admin.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Penunjang › Unit Dose (UDD)</span></dd>
+      <dt>Sebelum mulai</dt><dd>Jadwal pemberian obat pasien rawat inap sudah dibuat di eMAR dari resep yang diserahkan.</dd>
+    </dl>
+    <figure><img src="img/penunjang/udd-02-ruang.jpg" alt=""><figcaption>Pilih ruangan (1) untuk menampilkan jadwal dosis; ringkasan status di atas daftar.</figcaption></figure>
+    <h3>Alur UDD</h3>
+    <ol class="langkah">
+      <li>Pilih <span class="ui">Ruangan</span> dan <span class="ui">Tanggal jadwal</span> pada tab <i>Jadwal &amp; distribusi</i>.</li>
+      <li>Farmasi: centang dosis lalu <span class="ui">Siapkan (n)</span>, atau <span class="ui">Siapkan semua jadwal</span>. Klik <span class="ui">Cetak label</span> untuk label per dosis.</li>
+      <li>Farmasi: centang dosis berstatus disiapkan, klik <span class="ui">Kirim ke ruangan (n)</span>.</li>
+      <li>Perawat ruangan: centang dosis berstatus dikirim, klik <span class="ui">Terima (n)</span>.</li>
+      <li>Dosis yang di eMAR tercatat tidak diberikan/ditolak/dihentikan: perawat klik <span class="ui">Kembalikan ke farmasi</span>; farmasi memproses di tab <i>Retur</i>.</li>
+    </ol>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Dosis #… berstatus …, tidak bisa diubah ke …</td><td>Urutan status dilompati (mis. kirim sebelum disiapkan).</td><td>Ikuti urutan Siapkan → Kirim → Terima.</td></tr>
+      <tr><td>Dosis #…: status pemberian eMAR … — tidak bisa …</td><td>Mengembalikan dosis yang sudah diberikan.</td><td>Hanya dosis tidak diberikan yang dapat dikembalikan.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ===================================================== CSSD -->
+  <section class="menu">
+    <h2 id="m-cssd">CSSD (Sterilisasi)</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Menelusuri setiap paket alat dari penerimaan alat kotor, dekontaminasi, pengemasan, sterilisasi ber-indikator, penyimpanan steril, distribusi ke unit, sampai recall bila indikator biologis gagal. Setiap paket bernomor (CS-…) dan berlabel kedaluwarsa.</dd>
+      <dt>Siapa</dt><dd>Petugas CSSD, Kepala Instalasi / Ruangan, Staf Logistik &amp; Pengadaan, Komite Mutu &amp; PPI, Manajemen, Admin RS, Super Admin. Tab <i>Master</i> hanya untuk pengguna berizin kelola CSSD.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Penunjang › CSSD (Sterilisasi)</span></dd>
+      <dt>Sebelum mulai</dt><dd>Master set instrumen, mesin sterilisator, dan jenis kemasan (masa simpan) sudah diisi di tab Master.</dd>
+    </dl>
+    <figure><img src="img/penunjang/cssd-01-menu.jpg" alt=""><figcaption>CSSD: menu (1) dan tab Proses, Sterilisasi, Distribusi, Recall, Master, Laporan (2). Kartu ringkasan menampilkan antrean, stok steril, load menunggu indikator biologis, dan recall.</figcaption></figure>
+
+    <h3>Tab Master — set instrumen dan mesin</h3>
+    <ol class="langkah">
+      <li>Klik <span class="ui">Set baru</span>. <span class="no">1</span> Isi <span class="ui">Kode</span> dan <span class="ui">Nama</span>, kategori, <span class="no">2</span> <span class="ui">Metode sterilisasi</span> (Uap/autoclave, Plasma, EO, Panas kering), <span class="no">3</span> <span class="ui">Kemasan bawaan</span>, unit pemilik.</li>
+      <li><span class="no">4</span>Isi daftar instrumen dalam set (nama, jumlah, keterangan) dengan <span class="ui">Tambah item</span>, lalu <span class="ui">Simpan</span>.</li>
+      <li>Klik <span class="ui">Mesin baru</span>: <span class="no">1</span> kode (dipakai sebagai awalan No. load), nama, <span class="no">2</span> metode, <span class="no">3</span> pra-vakum (mesin uap pra-vakum wajib uji Bowie-Dick harian), merk, no. seri, status.</li>
+      <li>Atur masa simpan per jenis kemasan pada bagian <i>Jenis kemasan &amp; masa simpan</i> (mis. linen 7 hari, pouch 180 hari).</li>
+    </ol>
+    <div class="kolom2">
+      <figure><img src="img/penunjang/cssd-02-set-baru.jpg" alt=""><figcaption>Set instrumen baru.</figcaption></figure>
+      <figure><img src="img/penunjang/cssd-03-mesin-baru.jpg" alt=""><figcaption>Mesin sterilisator baru.</figcaption></figure>
+    </div>
+
+    <h3>Tab Proses — menerima alat kotor, dekontaminasi, kemas</h3>
+    <ol class="langkah">
+      <li>Klik <span class="ui">Penerimaan alat kotor</span>. <span class="no">1</span> Pilih <span class="ui">Unit asal</span>, isi penyerah. <span class="no">2</span> Pilih set, <span class="no">3</span> jumlah (1–50), <span class="no">4</span> kondisi (Lengkap/Tidak lengkap/…), <span class="no">5</span> centang <i>Infeksius</i> bila perlu. Simpan: muncul <i>"Penerimaan CST-…: 3 paket masuk antrean dekontaminasi"</i>.</li>
+      <li>Pada tahap <span class="no">1</span> <span class="ui">Menunggu dekontaminasi</span>, <span class="no">2</span> centang paket lalu <span class="no">3</span> <span class="ui">Selesai dekontaminasi</span>; pilih metode pencucian (washer disinfector, ultrasonik, manual), Simpan.</li>
+      <li>Pada <span class="ui">Menunggu pengemasan</span>, centang paket → <span class="ui">Kemas</span>; pilih jenis kemasan atau biarkan kemasan bawaan set. Klik <span class="ui">Cetak label</span> untuk label paket.</li>
+    </ol>
+    <figure><img src="img/penunjang/cssd-05-terima-kotor.jpg" alt=""><figcaption>Penerimaan alat kotor.</figcaption></figure>
+    <figure><img src="img/penunjang/cssd-06-antrean.jpg" alt=""><figcaption>Antrean tahap proses dan tombol aksi per tahap.</figcaption></figure>
+
+    <h3>Uji Bowie-Dick dan memulai load</h3>
+    <ol class="langkah">
+      <li>Kartu <i>Mesin &amp; uji Bowie-Dick hari ini</i> menampilkan status tiap mesin. <span class="no">1</span> Mesin bertanda <i>BD belum</i>; <span class="no">2</span> klik <span class="ui">Catat</span>, pilih hasil <i>Lulus</i>/<i>Gagal</i>, isi catatan, Simpan.</li>
+      <li>Pada tahap <span class="ui">Siap disterilkan</span>, centang paket → <span class="ui">Masukkan ke load</span> → <span class="no">1</span> pilih mesin → <span class="no">2</span> Simpan. Muncul <i>"Load AC1-20261118-01 dimulai"</i>; mesin berstatus Dipakai.</li>
+    </ol>
+    <div class="kolom2">
+      <figure><img src="img/penunjang/cssd-10a-bd-belum.jpg" alt=""><figcaption>Bowie-Dick belum dicatat.</figcaption></figure>
+      <figure><img src="img/penunjang/cssd-10-bowie-dick.jpg" alt=""><figcaption>Mencatat uji Bowie-Dick.</figcaption></figure>
+    </div>
+    <figure class="kecil"><img src="img/penunjang/cssd-09b-galat-bowie.jpg" alt=""><figcaption>Load ditolak bila uji Bowie-Dick hari itu belum dicatat.</figcaption></figure>
+    <figure class="kecil"><img src="img/penunjang/cssd-09-load.jpg" alt=""><figcaption>Memulai load sterilisasi.</figcaption></figure>
+
+    <h3>Tab Sterilisasi — menyelesaikan siklus (tidak bisa rilis sebelum durasi tercapai)</h3>
+    <ol class="langkah">
+      <li>Klik baris load berstatus <i>Berjalan</i>. Pada <i>Selesaikan siklus</i> isi suhu, tekanan, dan <span class="no">1</span> <span class="ui">Waktu paparan (menit)</span>.</li>
+      <li><span class="no">2</span><span class="no">3</span> Pilih hasil indikator kimia eksternal dan internal (wajib). <span class="no">4</span> Indikator biologis boleh diisi nanti setelah inkubasi.</li>
+      <li>Bila siklus belum berjalan selama waktu paparan, muncul kotak <span class="no">5</span> <i>"Belum bisa dirilis — sisa ±n menit"</i> dan tombol <span class="no">6</span> berubah menjadi <span class="ui">Tunggu ±n menit</span> (tidak dapat diklik). Penghitung memakai jam server sejak load dimulai, diperbarui tiap 15 detik.</li>
+      <li>Setelah waktu tercapai, tombol menjadi <span class="ui">Selesaikan load</span>. Klik: muncul <i>"Load dirilis — paket steril masuk gudang"</i>. Paket berstatus <b>Steril (gudang)</b> dengan tanggal kedaluwarsa = tanggal steril + masa simpan kemasan.</li>
+      <li>Bila salah satu indikator <i>Gagal</i>, load tercatat GAGAL dan paket kembali ke tahap kemas untuk disterilkan ulang (boleh dicatat kapan saja, tanpa menunggu durasi).</li>
+    </ol>
+    <figure><img src="img/penunjang/cssd-13-tahan-rilis.jpg" alt=""><figcaption>Load belum bisa dirilis karena waktu paparan 5 menit belum tercapai.</figcaption></figure>
+    <div class="kolom2">
+      <figure><img src="img/penunjang/cssd-14-siap-rilis.jpg" alt=""><figcaption>Setelah durasi tercapai, tombol Selesaikan load aktif (1).</figcaption></figure>
+      <figure><img src="img/penunjang/cssd-15-dirilis.jpg" alt=""><figcaption>Load dirilis; menunggu hasil indikator biologis.</figcaption></figure>
+    </div>
+    <div class="catatan penting"><b>Mengapa load tidak bisa dirilis lebih awal?</b>Sterilitas bergantung pada waktu paparan suhu/tekanan. Bila petugas menekan "selesai" sebelum siklus mesin benar-benar tuntas, alat tampak steril di sistem padahal belum. Karena itu server menolak rilis sebelum waktu paparan yang dicatat tercapai (dihitung dari jam server, bukan jam komputer), sedangkan pencatatan GAGAL tetap boleh kapan saja.</div>
+    <p>Setelah inkubasi, buka load dan klik hasil <i>Indikator biologis</i>: <span class="ui">Lulus</span>, <span class="ui">Gagal</span>, atau <span class="ui">Tidak diuji</span>. <b>Gagal setelah rilis memicu recall otomatis</b> seluruh paket load tersebut, baik di gudang maupun yang sudah didistribusikan.</p>
+
+    <h3>Tab Distribusi</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Pilih <span class="ui">Unit tujuan</span> dan isi <span class="ui">Diterima oleh</span>.</li>
+      <li><span class="no">2</span>Pindai barcode/QR label atau ketik No. paket lalu tekan <kbd>Enter</kbd>. Paket kedaluwarsa, dari load yang belum dirilis, atau sedang recall ditolak.</li>
+      <li><span class="no">3</span>Klik <span class="ui">Simpan &amp; cetak bukti (n)</span>. Muncul <i>"Distribusi CSD-… tersimpan"</i> dan bukti serah terima terbuka untuk dicetak.</li>
+    </ol>
+    <figure><img src="img/penunjang/cssd-17-distribusi.jpg" alt=""><figcaption>Distribusi paket steril ke unit.</figcaption></figure>
+    <h3>Tab Recall dan Laporan</h3>
+    <p><b>Recall</b> menampilkan penarikan paket (otomatis dari indikator biologis gagal atau dibuat manual oleh pengelola dari load yang sudah dirilis). Setiap paket ditandai
+      <i>Dikembalikan</i> atau <i>Sudah dipakai</i>; recall ditutup dengan tindak lanjut tertulis setelah semua paket ditangani. <b>Laporan</b> merekap load (dirilis/gagal),
+      indikator biologis gagal, Bowie-Dick gagal, dan paket kedaluwarsa per periode, dapat diunduh.</p>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Uji Bowie-Dick AC1 hari ini belum dicatat</td><td>Load pertama mesin uap pra-vakum tanpa uji BD.</td><td>Lakukan dan catat uji Bowie-Dick.</td></tr>
+      <tr><td>Uji Bowie-Dick … hari ini GAGAL — mesin tidak boleh dipakai</td><td>Hasil BD gagal.</td><td>Perbaiki mesin, ulangi uji (hasil baru menimpa).</td></tr>
+      <tr><td>Metode sterilisasi tidak sesuai mesin (…)</td><td>Set plasma/EO dimasukkan ke autoclave (atau sebaliknya).</td><td>Pilih mesin dengan metode yang sama.</td></tr>
+      <tr><td>Mesin sedang dipakai</td><td>Mesin masih menjalankan load lain.</td><td>Selesaikan load sebelumnya atau pilih mesin lain.</td></tr>
+      <tr><td>Siklus baru berjalan n dari m menit — load belum bisa dirilis, tunggu ±x menit lagi. Bila siklus dihentikan/gagal, catat indikator GAGAL.</td><td>Rilis sebelum waktu paparan tercapai.</td><td>Tunggu, atau catat GAGAL bila siklus dihentikan.</td></tr>
+      <tr><td>Hasil indikator kimia eksternal &amp; internal wajib diisi</td><td>Indikator kimia kosong.</td><td>Pilih hasil indikator.</td></tr>
+      <tr><td>Paket … (…) tidak berstatus …</td><td>Paket salah tahap dipilih.</td><td>Pilih paket pada tahap yang benar.</td></tr>
+      <tr><td>Tidak bisa didistribusikan: … (kedaluwarsa / recall / load belum dirilis)</td><td>Paket tidak layak.</td><td>Proses ulang paket.</td></tr>
+      <tr><td>Jumlah tiap set harus bilangan bulat 1–50 / Pilih unit asal</td><td>Penerimaan tidak lengkap.</td><td>Perbaiki isian.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ===================================================== GIZI -->
+  <section class="menu">
+    <h2 id="m-gizi">Pelayanan Gizi</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Mengelola skrining &amp; asesmen gizi pasien rawat inap, order diet, daftar distribusi makanan per waktu makan, cetak etiket makanan, rekap produksi dapur, dan monitoring sisa makanan.</dd>
+      <dt>Siapa</dt><dd>Nutrisionis / Gizi, Dokter, Perawat / Bidan, Admin RS, Super Admin.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Penunjang › Pelayanan Gizi</span></dd>
+      <dt>Sebelum mulai</dt><dd>Pasien sedang dirawat (rawat inap/IGD). Master jenis diet sudah tersedia.</dd>
+    </dl>
+    <figure><img src="img/penunjang/gizi-01-menu.jpg" alt=""><figcaption>Pelayanan Gizi: menu (1) dan tab (2). Tab Pasien Rawat &amp; Diet menampilkan bed, pasien, hasil skrining, diet aktif.</figcaption></figure>
+    <h3>Tab Pasien Rawat &amp; Diet — order diet</h3>
+    <ol class="langkah">
+      <li>Saring ruangan. Klik <span class="ui">Order diet</span> (belum ada diet) atau <span class="ui">Ganti diet</span>.</li>
+      <li>Pilih <span class="ui">Jenis diet</span> (wajib), bentuk makanan, kebutuhan energi (kkal), alergi makanan (tercetak di etiket), centang <span class="ui">Waktu makan</span> (wajib minimal satu), pantangan, catatan untuk dapur. Klik <span class="ui">Simpan</span>.</li>
+    </ol>
+    <figure class="kecil"><img src="img/penunjang/gizi-05-diet.jpg" alt=""><figcaption>Form order diet.</figcaption></figure>
+    <h3>Tab Distribusi &amp; Etiket, Rekap Produksi, Sisa Makanan</h3>
+    <p><b>Distribusi &amp; Etiket</b>: pilih ruangan, tanggal, waktu makan; klik <span class="ui">Buat daftar dari order aktif</span>, ubah status per pasien (Disiapkan → Diantar), lalu <span class="ui">Cetak etiket</span>.
+      Sisa makanan dicatat dengan skala Comstock (0–100%) setelah status <i>Diantar</i>. <b>Rekap Produksi</b> menjumlah porsi per jenis diet untuk dapur. <b>Sisa Makanan</b> merekap persentase sisa per ruangan/diet (indikator mutu).</p>
+    <figure><img src="img/penunjang/gizi-02-tab.jpg" alt=""><figcaption>Tab Distribusi &amp; Etiket.</figcaption></figure>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Order diet hanya untuk pasien rawat inap / IGD. Untuk rawat jalan gunakan edukasi/konseling gizi.</td><td>Pasien rawat jalan.</td><td>Gunakan asesmen/edukasi gizi.</td></tr>
+      <tr><td>Pasien sudah memiliki order diet aktif. Ubah order tersebut atau pilih "ganti order".</td><td>Order ganda.</td><td>Gunakan <span class="ui">Ganti diet</span>.</td></tr>
+      <tr><td>Tanggal selesai diet sebelum tanggal mulai</td><td>Rentang salah.</td><td>Perbaiki tanggal.</td></tr>
+      <tr><td>Sisa makanan dicatat setelah makanan berstatus "Diantar"</td><td>Status belum Diantar.</td><td>Ubah status menjadi Diantar.</td></tr>
+      <tr><td>Isi minimal asesmen, diagnosis gizi, atau intervensi</td><td>Asesmen gizi kosong.</td><td>Lengkapi asesmen.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ===================================================== GIZI ANAK -->
+  <section class="menu">
+    <h2 id="m-gizi-kasus-anak">Register Gizi Buruk &amp; Stunting</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Mencatat pengukuran antropometri anak 0–72 bulan, status gizi berdasarkan z-skor WHO (Permenkes 2/2020), tatalaksana, dan keluaran; menjadi sumber laporan SIGIZI.</dd>
+      <dt>Siapa</dt><dd>Nutrisionis / Gizi, Dokter, Perawat / Bidan, Admin RS, Super Admin.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Penunjang › Register Gizi Buruk &amp; Stunting</span></dd>
+    </dl>
+    <figure><img src="img/penunjang/gizianak-01-menu.jpg" alt=""><figcaption>Register gizi buruk &amp; stunting dengan tombol Rekap SIGIZI dan Catat pengukuran.</figcaption></figure>
+    <h3>Mencatat pengukuran</h3>
+    <ol class="langkah">
+      <li>Klik <span class="ui">Catat pengukuran</span>. Pilih <span class="ui">Pasien anak</span> dan kunjungan terkait.</li>
+      <li>Isi tanggal ukur, berat badan, panjang/tinggi badan dan cara ukur (terlentang untuk &lt; 24 bulan, berdiri), LiLA, edema bilateral. Z-skor BB/U, PB-TB/U, BB/PB-TB dihitung otomatis.</li>
+      <li>Isi tatalaksana (rawat inap fase stabilisasi atau rawat jalan), komplikasi, rujukan tindak lanjut, dan keluaran (Dalam perawatan, Perbaikan, Sembuh, Dirujuk, Pulang APS, Meninggal). Simpan.</li>
+      <li><span class="ui">Rekap SIGIZI</span> mengunduh rekap untuk pelaporan.</li>
+    </ol>
+    <figure><img src="img/penunjang/gizianak-02-form.jpg" alt=""><figcaption>Form pengukuran anak.</figcaption></figure>
+  </section>
+
+  <!-- ===================================================== AMBULANS -->
+  <section class="menu">
+    <h2 id="m-ambulans">Ambulans</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Mengelola permintaan ambulans (rujukan, jemput, antar pulang, jenazah), penugasan armada &amp; kru, catatan perjalanan (odometer, waktu berangkat/tiba/kembali, BBM), penagihan otomatis ke kunjungan pasien, dan laporan pemakaian armada.</dd>
+      <dt>Siapa</dt><dd>Petugas Ambulans, Perawat / Bidan, Dokter, Petugas Pendaftaran, Kasir, Kepala Instalasi / Ruangan, Staf Logistik &amp; Pengadaan, Manajemen, Admin RS, Super Admin.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Penunjang › Ambulans</span></dd>
+      <dt>Sebelum mulai</dt><dd>Master armada, kru (sopir dengan SIM berlaku), dan tarif diisi di tab Master.</dd>
+    </dl>
+    <figure><img src="img/penunjang/amb-01-menu.jpg" alt=""><figcaption>Ambulans: menu (1), Permintaan baru (2), order (3). Kartu armada di atas menampilkan status tiap kendaraan.</figcaption></figure>
+
+    <h3>Tab Master — armada, kru, tarif</h3>
+    <p>Klik <span class="ui">Tambah</span> pada kartu yang sesuai:</p>
+    <ul>
+      <li><b>Armada</b>: kode, no. polisi, nama, jenis (Ambulans transport / gawat darurat / Mobil jenazah), merk, tahun, odometer, status (mis. Siap).</li>
+      <li><b>Kru</b>: nama, peran (Sopir, Perawat, Bidan, Dokter, Lainnya), tautan nakes, no. HP, no. SIM dan masa berlaku (sopir wajib SIM berlaku).</li>
+      <li><b>Tarif</b>: kode, nama, metode (Per kilometer / Flat), tarif dasar, km termasuk tarif dasar, tarif per km, atau tautkan ke tarif layanan.</li>
+    </ul>
+    <div class="kolom2">
+      <figure><img src="img/penunjang/amb-02-armada.jpg" alt=""><figcaption>Armada baru.</figcaption></figure>
+      <figure><img src="img/penunjang/amb-04-tarif.jpg" alt=""><figcaption>Tarif ambulans.</figcaption></figure>
+    </div>
+
+    <h3>Membuat permintaan ambulans</h3>
+    <ol class="langkah">
+      <li>Klik <span class="ui">Permintaan baru</span>. <span class="no">1</span> Pilih <span class="ui">Jenis</span> dan <span class="no">2</span> <span class="ui">Prioritas</span> (Biasa / Gawat darurat).</li>
+      <li><span class="no">3</span>Pilih <span class="ui">Pasien terdaftar</span> (atau kosongkan dan isi nama penumpang). <span class="no">4</span> Pilih kunjungan di <span class="ui">Tagihkan ke kunjungan</span> agar biaya masuk tagihan pasien.</li>
+      <li><span class="no">5</span><span class="no">6</span> Isi alamat jemput dan alamat tujuan (wajib), faskes tujuan, perkiraan jarak, no. HP kontak, catatan kondisi pasien/alat yang dibutuhkan. Klik <span class="ui">Simpan</span>.</li>
+    </ol>
+    <figure><img src="img/penunjang/amb-06-permintaan.jpg" alt=""><figcaption>Permintaan ambulans (dibuat perawat IGD).</figcaption></figure>
+    <div class="catatan penting"><b>Petugas ambulans tidak dapat mencari pasien</b>Akun Petugas Ambulans tidak berizin melihat data pasien, sehingga kolom <i>Pasien terdaftar</i> gagal memuat pilihan. Permintaan untuk pasien terdaftar sebaiknya dibuat perawat, pendaftaran, atau dokter; petugas ambulans melanjutkan penugasan.</div>
+
+    <h3>Menugaskan, berangkat, tiba, selesai</h3>
+    <ol class="langkah">
+      <li>Klik order. <span class="no">1</span> Pada <i>Tugaskan armada &amp; kru</i> pilih armada siap, aturan tarif, dan tambah kru (minimal satu sopir). <span class="no">2</span> Klik <span class="ui">Tugaskan</span>.</li>
+      <li><span class="no">1</span>Isi <span class="ui">Km awal (odometer)</span>, <span class="no">2</span> klik <span class="ui">Berangkat</span>. <span class="no">3</span> <span class="ui">Cetak surat tugas / SPJ</span> tersedia sejak penugasan.</li>
+      <li>Di tujuan, klik <span class="ui">Tandai tiba di tujuan</span>.</li>
+      <li>Setelah kembali, isi <span class="no">1</span> <span class="ui">Km akhir</span>, <span class="no">2</span> BBM (liter) dan biaya BBM, lalu <span class="no">3</span> <span class="ui">Selesai</span>. Biaya dihitung otomatis (mis. <i>Rp 307.500 (26 km) · masuk tagihan</i>).</li>
+    </ol>
+    <div class="kolom2">
+      <figure><img src="img/penunjang/amb-07-tugaskan.jpg" alt=""><figcaption>Penugasan armada &amp; kru.</figcaption></figure>
+      <figure><img src="img/penunjang/amb-08-berangkat.jpg" alt=""><figcaption>Berangkat (km awal).</figcaption></figure>
+    </div>
+    <div class="kolom2">
+      <figure><img src="img/penunjang/amb-09-selesai-form.jpg" alt=""><figcaption>Kembali &amp; selesai.</figcaption></figure>
+      <figure><img src="img/penunjang/amb-10-selesai.jpg" alt=""><figcaption>Order selesai dengan biaya yang ditagihkan.</figcaption></figure>
+    </div>
+    <h3>Tab Laporan</h3>
+    <p>Merekap jumlah order per jenis, waktu respon rata-rata (gawat darurat), km tempuh, BBM, dan pendapatan per armada untuk periode terpilih; dapat diunduh.</p>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Pilih pasien atau isi nama penumpang</td><td>Penumpang kosong.</td><td>Pilih pasien atau isi nama.</td></tr>
+      <tr><td>Alamat jemput &amp; tujuan wajib diisi</td><td>Alamat kosong.</td><td>Isi kedua alamat.</td></tr>
+      <tr><td>Pilih armada / Pilih kru (minimal satu sopir)</td><td>Penugasan belum lengkap.</td><td>Lengkapi armada dan kru.</td></tr>
+      <tr><td>Km awal tidak boleh lebih kecil dari odometer terakhir armada (…)</td><td>Odometer salah.</td><td>Baca ulang odometer.</td></tr>
+      <tr><td>Km akhir tidak boleh lebih kecil dari km awal</td><td>Km akhir salah.</td><td>Perbaiki km akhir.</td></tr>
+      <tr><td>Kode, no. polisi &amp; nama wajib diisi</td><td>Master armada tidak lengkap.</td><td>Lengkapi isian.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ===================================================== GATEWAY HL7 -->
+  <section class="menu">
+    <h2 id="m-gateway-hl7">Gateway HL7 / ASTM</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Memantau pertukaran pesan dengan sistem informasi laboratorium (LIS) dan RIS/Modality Worklist: order keluar (ORM^O01, ACSN di OBR-18) dan hasil alat masuk (ORU^R01, ASTM). Hasil yang masuk otomatis tetap wajib divalidasi petugas.</dd>
+      <dt>Siapa</dt><dd>Super Admin.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Penunjang › Gateway HL7 / ASTM</span></dd>
+      <dt>Sebelum mulai</dt><dd>Gateway diaktifkan dan alamat LIS/RIS diatur di Konsol Sistem → Integrasi (lihat bab pengaturan sistem).</dd>
+    </dl>
+    <figure><img src="img/penunjang/hl7-01-menu.jpg" alt=""><figcaption>Gateway HL7 / ASTM. Kotak kuning muncul bila gateway belum aktif, dengan tautan ke Konsol Sistem → Integrasi.</figcaption></figure>
+    <h3>Membaca halaman</h3>
+    <ul>
+      <li>Kartu atas: order terkirim, ditolak/gagal, dan hasil diterima dalam 24 jam; versi HL7; status pendengar hasil.</li>
+      <li>Saring pesan menurut tanggal, arah (keluar/masuk), tujuan (LIS/RIS), status (menunggu, diproses, terkirim ACK, ditolak tujuan, gagal kirim, dibatalkan, diterima, galat), jenis pesan, protokol, atau nomor order/control ID.</li>
+      <li>Klik pesan untuk melihat isi mentah dan keterangan galat. Klik <span class="ui">Muat ulang</span> untuk memperbarui.</li>
+    </ul>
+    <div class="catatan tips"><b>Tips</b>Bila hasil alat tidak muncul di daftar kerja laboratorium, periksa di sini apakah pesan ORU berstatus <i>Galat</i> (mis. nomor order/ACSN tidak dikenali) sebelum menghubungi vendor alat.</div>
+  </section>
+</section>

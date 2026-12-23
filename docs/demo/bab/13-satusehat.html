@@ -1,0 +1,74 @@
+<section class="bab" id="t11">
+  <h1 id="t11-judul">Tahap 11 — SATUSEHAT: terkirim otomatis</h1>
+  <p class="pengantar">Saat kunjungan Pak Tigor selesai, tidak ada petugas yang mengetik ulang ke aplikasi lain. Kunjungan, diagnosis, tanda vital, hasil lab,
+    obat, dan resume otomatis masuk antrean kirim ke platform SATUSEHAT Kemenkes. Petugas rekam medis cukup memantau: mana yang terkirim, mana yang gagal,
+    dan data apa yang perlu dilengkapi.</p>
+  <dl class="info">
+    <dt>Login sebagai</dt><dd>Admin RS <span class="akun">admin.rs</span> (tab Mapping, Sinkron IHS, dan Terminologi hanya tampil bagi Super Admin/Admin RS)</dd>
+    <dt>Menu</dt><dd><span class="jalur">Integrasi Nasional › SATUSEHAT</span>; <span class="jalur">Integrasi Nasional › Kepatuhan SATUSEHAT</span></dd>
+    <dt>Waktu demo</dt><dd>± 4 menit</dd>
+    <dt>Paling menarik untuk</dt><dd>IT, Rekam Medis, Direksi (kepatuhan regulasi)</dd>
+  </dl>
+  <div class="catatan penting"><b>Sampaikan dengan jujur</b>Pengiriman ke SATUSEHAT memerlukan <b>kredensial SATUSEHAT milik RS</b> (Organization ID, Client ID,
+    Client Secret) yang diisi Super Admin di Konsol. Di lingkungan demo kredensial belum diisi, sehingga halaman menampilkan banner kuning
+    <i>"Integrasi SATUSEHAT belum aktif"</i>. Data tetap diantrekan dan pemetaan tetap bisa disiapkan. Jangan menyebut jumlah resource yang sudah terkirim.</div>
+
+  <h2 id="t11-langkah">Langkah demo</h2>
+  <ol class="langkah">
+    <li><span class="no">1</span>Buka <span class="jalur">Integrasi Nasional › SATUSEHAT</span>. Tab <b>Ringkasan</b> menampilkan kunjungan selesai, yang terkirim, dan tingkat kepatuhan
+      per periode, plus tren harian dan per unit.</li>
+    <li><span class="no">2</span>Buka tab <b>Antrean Kirim</b>. Tunjukkan baris per kunjungan dan jenis data, dengan status <i>Menunggu / Diproses / Terkirim / Gagal</i>.
+      Kolom <b>Keterangan</b> berisi alasan penolakan dari SATUSEHAT atau data yang kurang.</li>
+    <li><span class="no">3</span>Jelaskan alur perbaikan: lengkapi data di menu asal (mis. alamat pasien, NIK dokter), lalu kirim ulang baris tersebut.</li>
+  </ol>
+  <figure><img src="img/integrasi/ss-02-antrean.jpg" alt=""><figcaption>Antrean kirim per kunjungan dan jenis data, dengan status Menunggu / Diproses / Terkirim / Gagal.</figcaption></figure>
+  <ol class="langkah">
+    <li><span class="no">4</span>Buka tab <b>Prasyarat</b>: daftar kesiapan data minimum beserta persentase dan tempat melengkapinya (Location unit &amp; kamar, IHS dokter,
+      IHS pasien, kode KFA obat, LOINC lab/radiologi).</li>
+  </ol>
+  <figure class="lebar"><img src="img/integrasi/ss-03-prasyarat.jpg" alt=""><figcaption>Kesiapan data minimum agar pengiriman tidak ditolak, beserta persentase dan tempat melengkapinya.</figcaption></figure>
+  <ol class="langkah">
+    <li><span class="no">5</span>Tab <b>Mapping</b>: unit dan kamar dipetakan ke Location, obat ke kode KFA, parameter dan layanan lab/radiologi ke LOINC.</li>
+    <li><span class="no">6</span>Tab <b>Sinkron IHS</b>: <span class="ui">Sinkronkan dari NIK</span> untuk IHS Number pasien dan IHS Practitioner dokter.
+      IHS pasien juga dicari otomatis saat pendaftaran bila NIK valid.</li>
+  </ol>
+  <div class="kolom2">
+    <figure><img src="img/integrasi/ss-04-mapping.jpg" alt=""><figcaption>Pemetaan data lokal ke kode SATUSEHAT.</figcaption></figure>
+    <figure><img src="img/integrasi/ss-05-ihs.jpg" alt=""><figcaption>Sinkron IHS Number dokter (Practitioner) dan pasien.</figcaption></figure>
+  </div>
+  <ol class="langkah">
+    <li><span class="no">7</span>Buka <span class="jalur">Integrasi Nasional › Kepatuhan SATUSEHAT</span>. Tunjukkan kartu <b>Alarm</b>: modul dengan kepatuhan rendah,
+      kunjungan pulang &gt; 48 jam tanpa Encounter, dan radiologi tervalidasi &gt; 24 jam tanpa ImagingStudy. Di bawahnya ada daftar kekurangan per kunjungan.</li>
+  </ol>
+  <figure><img src="img/integrasi/kepatuhan-01.jpg" alt=""><figcaption>Menu Kepatuhan SATUSEHAT (1) dan kartu Alarm (2).</figcaption></figure>
+  <div class="catatan info-biasa"><b>Bonus: riwayat lintas fasyankes</b>Di RME ada tab <span class="ui">Riwayat SATUSEHAT</span> untuk membaca ringkasan riwayat pasien
+    dari fasyankes lain: baca-saja, tidak disimpan, hanya atas persetujuan pasien, dan setiap pembacaan tercatat. Fitur ini juga memerlukan integrasi aktif.</div>
+  <figure class="kecil"><img src="img/pelayanan/rme-47-satusehat.jpg" alt=""><figcaption>Tab Riwayat SATUSEHAT di RME: meminta persetujuan pasien; banner menunjukkan integrasi belum aktif di lingkungan demo.</figcaption></figure>
+
+  <h2 id="t11-katakan">Yang ditunjukkan &amp; dikatakan</h2>
+  <div class="catatan tips"><b>Kalimat kunci</b>"Petugas tidak mengirim data ke SATUSEHAT secara manual. Setiap kunjungan selesai otomatis masuk antrean kirim,
+    dan yang gagal bisa diperbaiki lalu dikirim ulang."</div>
+  <div class="catatan tips"><b>Kalimat kunci</b>"Halaman Prasyarat memberi tahu apa yang harus dilengkapi sebelum go-live, jadi kiriman tidak ditolak karena data dasar kurang."</div>
+  <div class="catatan tips"><b>Kalimat kunci</b>"PT Dania Multi Prima terdaftar sebagai penyedia sistem RME di platform SATUSEHAT Kemenkes. Setelah RS mengisi kredensialnya sendiri,
+    pengiriman berjalan dari layar ini."</div>
+  <p>Rujukan daftar penyedia sistem RME: <code>https://satusehat.kemkes.go.id/platform/system-rme-list/1224</code></p>
+
+  <h2 id="t11-keluaran">Keluaran &amp; dokumen</h2>
+  <table>
+    <thead><tr><th>Keluaran / dokumen</th><th>Isi</th><th>Cetak / digital / terkirim ke</th></tr></thead>
+    <tbody>
+      <tr><td>Data RME kunjungan</td><td>Kunjungan (Encounter), diagnosis, tanda vital, prosedur, lab, radiologi, obat, alergi, resume, data program</td><td>Terkirim ke SATUSEHAT (FHIR R4), bila kredensial aktif</td></tr>
+      <tr><td>Status antrean kirim</td><td>Menunggu / Diproses / Terkirim / Gagal + alasan</td><td>Digital</td></tr>
+      <tr><td>Laporan kepatuhan</td><td>Lima modul wajib per unit dan per kunjungan, alarm</td><td>Digital → Dashboard Direksi (tab Kepatuhan regulasi)</td></tr>
+      <tr><td>IHS Number &amp; pemetaan</td><td>ID SATUSEHAT pasien/dokter, Location, KFA, LOINC</td><td>Digital (data induk)</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="t11-andalan">Fitur andalan</h2>
+  <div class="kartu-grid">
+    <div class="kartu"><h4>Kirim otomatis + kirim ulang</h4><p>Kunjungan selesai langsung diantrekan. Pelayanan tidak menunggu SATUSEHAT; kiriman gagal tampil beserta alasannya.</p></div>
+    <div class="kartu kuning"><h4>Daftar prasyarat yang jelas</h4><p>Persentase kesiapan data dan tempat melengkapinya, sehingga tim IT tahu persis pekerjaan sebelum go-live.</p></div>
+    <div class="kartu merah"><h4>Alarm kepatuhan</h4><p>Lima modul wajib (Encounter, Condition, Medication, Specimen, ImagingStudy) dipantau per unit, dengan alarm data yang tertinggal.</p></div>
+    <div class="kartu biru"><h4>Kode baku sejak formulir</h4><p>ICD-10, LOINC, KFA, dan SNOMED CT dipakai sejak input, sehingga data bisa dipertukarkan tanpa pemetaan ulang.</p></div>
+  </div>
+</section>

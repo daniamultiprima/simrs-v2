@@ -1,0 +1,35 @@
+<section class="bab" id="t6">
+  <h1 id="t6-judul">Telemedisin Nifas + RME: Ny. Sonia</h1>
+  <p class="pengantar">Ny. Sonia (nifas hari ke-10) mengeluh payudara nyeri dan demam. Ia sudah memesan telekonsultasi dan menyetujui
+    persetujuan telemedis di portal. Dokter membuka ruang video, pasien bergabung dari HP, dan dokter menulis RME sambil video tetap tampil.</p>
+  <dl class="info">
+    <dt>Login</dt><dd><span class="akun">dr.rina</span> (laptop) · HP: portal Sonia (tab <span class="ui">Password</span>, NIK <code>9201394901000008</code>, tgl lahir 09-01-2000, <code>Sonia2026demo</code>)</dd>
+    <dt>Menu</dt><dd><span class="jalur">Pelayanan › Telekonsultasi</span>; Portal › <span class="ui">Telekonsultasi</span></dd>
+    <dt>Waktu</dt><dd>± 5 menit — ruang bisa dibuka mulai 60 menit sebelum jadwal sesi</dd>
+  </dl>
+
+  <h2 id="t6-langkah">Langkah demo</h2>
+  <ol class="langkah">
+    <li><span class="no">1</span><span class="akun">dr.rina</span> → <span class="jalur">Telekonsultasi</span>: baris SONIA HERDIANTI, status <i>Terjadwal</i>, lencana <i>Setuju</i> → <span class="ui">Buka ruang</span>. Muncul <i>"Ruang dibuka — kunjungan rawat jalan terbentuk"</i>; jendela video melayang tampil.</li>
+    <li><span class="no">2</span>HP: portal → <span class="ui">Telekonsultasi</span> → <span class="ui">Masuk ruang video</span>. Sesi otomatis <i>Berlangsung</i> dan durasi mulai dihitung. Di HP pasien ada tombol Hasil, Resep, Riwayat, Tagihan.</li>
+    <li><span class="no">3</span>Di jendela video dokter klik <span class="ui">Buka RME</span> → <span class="ui">Mulai Layani</span>. Video tetap melayang di pojok.</li>
+    <li><span class="no">4</span>Tab <span class="ui">CPPT</span>: S (nifas hari ke-10, payudara kanan nyeri, merah, demam), O (inspeksi lewat kamera; keterbatasan tanpa palpasi), A, P → <span class="ui">Simpan CPPT</span>.</li>
+    <li><span class="no">5</span>Tab <span class="ui">Diagnosis</span>: cari <code>O91.2</code> (<i>Mastitis nonpurulen terkait persalinan</i>) → <span class="ui">Tambah</span>.</li>
+    <li><span class="no">6</span>Tab <span class="ui">Resep</span>: <code>cefadroxil</code> → <i>Cefadroxil 500 mg</i> (lencana AWaRe Access) 14, <span class="ui">2x1</span>; <span class="ui">Tambah obat</span> → <code>paracetamol</code> → <i>Paracetamol 500 mg</i> 10, <span class="ui">k/p (bila perlu)</span> → <span class="ui">Periksa keamanan</span> → <span class="ui">Kirim Resep</span>.</li>
+    <li><span class="no">7</span><span class="ui">Selesaikan sesi</span> → <span class="ui">Ya, lanjutkan</span> (video berakhir untuk keduanya). Lalu <span class="ui">Pulangkan</span> → <i>Pulang Atas Persetujuan Dokter</i> → <span class="ui">Selesaikan Pelayanan</span>.</li>
+  </ol>
+  <figure><img src="img/tele-cppt.png" alt=""><figcaption>Dokter menulis CPPT sambil video melayang tetap aktif (gambar hijau = kamera uji peramban; saat demo tampil wajah).</figcaption></figure>
+
+  <h2 id="t6-bukti">Bukti terkirim &amp; kepatuhan</h2>
+  <div class="kolom2">
+    <div>
+      <div class="bukti"><b>SATUSEHAT — Encounter kelas virtual</b>Kunjungan telekonsultasi dikirim dengan <code>"class": {"code": "VR", "display": "virtual"}</code>, lengkap dengan Condition O91.2, MedicationRequest/Dispense, dan telaah resep. Kelas ini diatur di <span class="jalur">Telekonsultasi</span> tab <span class="ui">Pengaturan</span> (akun pengelola) (<i>Kelas kunjungan di SATUSEHAT</i>).</div>
+      <div class="catatan tips"><b>Regulasi yang tampil di layar</b>Persetujuan telemedis pasien wajib sebelum ruang dibuka (tercatat waktu &amp; versi teks). Form jadwal menegaskan: <i>"JKN tidak menjamin telekonsultasi RS"</i>, sehingga sesi memakai cara bayar Umum; tagihan terbit saat ruang dibuka.</div>
+    </div>
+    <div class="kolom2"><figure class="hp"><img src="img/tele-portal.png" alt=""><figcaption>HP pasien saat video.</figcaption></figure>
+    <figure class="hp"><img src="img/tele-encounter-vr.png" alt=""><figcaption>Encounter terkirim: kelas VR.</figcaption></figure></div>
+  </div>
+  <div class="kalimat"><b>Kalimat kunci</b>
+    <p>"Telemedisin di sini bukan aplikasi video terpisah. Video, CPPT, diagnosis, dan e-resep ada di satu layar, dan rekam medisnya sama dengan pasien yang datang langsung."</p>
+    <p>"SATUSEHAT menerima kunjungan ini sebagai kunjungan virtual, sesuai kodenya."</p></div>
+</section>

@@ -1,0 +1,11 @@
+Data wilayah (wilayah.sql.gz) berasal dari https://github.com/cahyadsn/wilayah
+— Kode dan Data Wilayah Administrasi Pemerintahan sesuai Kepmendagri No. 300.2.2-2138
+Tahun 2025 beserta perubahannya. Dirilis dengan lisensi MIT:
+
+copyright (c) 2025 by cahya dsn
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT.
+
+Perbarui snapshot: npm run wilayah -- --buat-snapshot

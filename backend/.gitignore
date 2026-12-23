@@ -1,0 +1,10 @@
+node_modules/
+.env
+uploads/
+*.log
+# Laporan ETL berisi data pasien — jangan di-commit
+scripts/etl-report-*.json
+backups/
+
+# Sesi WhatsApp scan QR (Baileys) — kunci perangkat tertaut, setara password WhatsApp RS
+wa-baileys/

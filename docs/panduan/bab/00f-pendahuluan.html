@@ -1,0 +1,143 @@
+<section class="bab" id="bab-pendahuluan">
+  <h1 id="bab-pendahuluan-judul">Tentang Buku Ini</h1>
+  <p class="pengantar">Selamat datang di buku <b>Sistem Informasi Manajemen Rumah Sakit</b>. Buku ini menuntun Anda langkah demi langkah memakai SIMRS sesuai
+    tugas Anda — mulai dari petugas pendaftaran, perawat, dokter, petugas penunjang, kasir, keuangan, hingga manajemen dan administrator sistem.</p>
+  <p>Bila Anda belum mengenal SIMRS, bacalah lebih dulu bab-bab pengenalan: <a href="#bab-mengenal-simrs-judul">Mengenal SIMRS</a>,
+    <a href="#bab-keunggulan-judul">Keunggulan &amp; Fitur Unggulan</a>, <a href="#bab-peta-fitur-judul">Peta Fitur Lengkap</a>,
+    <a href="#bab-integrasi-judul">Integrasi &amp; Interoperabilitas</a>, dan <a href="#bab-standar-keamanan-judul">Standar, Regulasi &amp; Keamanan</a>.
+    Bab ini menjelaskan cara memakai buku ini, konvensi penulisan, syarat perangkat, dan kewajiban keamanan setiap pengguna.</p>
+
+  <!-- ================================================================== -->
+  <h2 id="pendahuluan-pembaca">Untuk siapa buku ini</h2>
+  <p>Buku ini ditulis untuk <b>semua pengguna SIMRS</b>, termasuk yang tidak berlatar belakang teknologi informasi:</p>
+  <ul>
+    <li><b>Petugas pelayanan</b> — pendaftaran, perawat/bidan, dokter, apoteker, analis laboratorium, radiografer, nutrisionis, terapis, petugas CSSD, ambulans, dan pemulasaraan jenazah.</li>
+    <li><b>Petugas administrasi &amp; keuangan</b> — rekam medis, koder &amp; klaim, kasir, akuntansi, logistik, SDM.</li>
+    <li><b>Komite &amp; manajemen</b> — komite medik, komite mutu &amp; PPI, tim PPRA, kepala instalasi/ruangan, direksi.</li>
+    <li><b>Administrator</b> — Admin RS dan Super Admin yang mengelola akun, master data, dan pengaturan sistem.</li>
+  </ul>
+  <p>Direksi dan manajemen cukup membaca bab-bab pengenalan untuk memperoleh gambaran utuh. Petugas <b>tidak perlu membaca seluruh buku</b>. Mulailah dengan bab <a href="#bab-memulai-judul">Memulai</a>, lalu cari peran Anda di bab
+    <a href="#bab-peran-judul">Peran Pengguna &amp; Akun</a> — di sana tercantum daftar menu yang Anda lihat beserta tautan ke penjelasannya.</p>
+
+  <!-- ================================================================== -->
+  <h2 id="pendahuluan-cara-membaca">Cara membaca buku ini</h2>
+  <h3>Susunan setiap menu</h3>
+  <p>Setiap menu dijelaskan dengan urutan yang sama sehingga mudah diikuti:</p>
+  <ol class="urut">
+    <li><b>Judul</b> — sama persis dengan nama menu di sidebar.</li>
+    <li><b>Kotak info</b> — untuk apa menu itu, siapa yang memakainya, letak menunya, dan apa yang harus disiapkan.</li>
+    <li><b>Gambar orientasi</b> — letak menu di sidebar dan tampilan halamannya.</li>
+    <li><b>Tugas</b> — langkah bernomor untuk setiap pekerjaan (menambah, mengubah, mencari, mencetak, membatalkan …), dilengkapi gambar, tabel isian, dan hasilnya.</li>
+    <li><b>Tab</b> — bila halaman memiliki beberapa tab, setiap tab dijelaskan tersendiri.</li>
+    <li><b>Pesan galat</b> — pesan yang mungkin muncul, penyebabnya, dan cara mengatasinya.</li>
+    <li><b>Catatan</b> — tips, hal penting, dan peringatan.</li>
+  </ol>
+  <p>Contoh kotak info:</p>
+  <dl class="info">
+    <dt>Untuk apa</dt><dd>Tujuan dan manfaat menu bagi rumah sakit atau pasien.</dd>
+    <dt>Siapa</dt><dd>Nama peran yang melihat menu ini, mis. Petugas Pendaftaran, Rekam Medis.</dd>
+    <dt>Letak menu</dt><dd><span class="jalur">Pendaftaran › Data Pasien</span> — artinya buka kelompok <b>Pendaftaran</b> di sidebar, lalu klik <b>Data Pasien</b>.</dd>
+    <dt>Sebelum mulai</dt><dd>Prasyarat, mis. data master yang harus ada atau urutan alur yang harus dilalui lebih dulu.</dd>
+  </dl>
+
+  <h3>Arti tanda pada gambar</h3>
+  <figure class="lebar"><img src="img/pendahuluan/contoh-sorotan.jpg" alt="Contoh gambar bersorotan"><figcaption>Contoh gambar bersorotan: menu Data Pasien (1) dan tombol Pasien Baru (2).</figcaption></figure>
+  <table><thead><tr><th>Tanda</th><th>Arti</th></tr></thead><tbody>
+    <tr><td><b>Kotak merah</b></td><td>Bagian layar yang sedang dibahas: menu, kolom isian, tabel, tab, atau area tertentu.</td></tr>
+    <tr><td><b>Lingkaran merah</b></td><td>Tombol atau ikon yang harus diklik.</td></tr>
+    <tr><td><span class="no">1</span> <span class="no">2</span> <b>Lencana bernomor</b></td><td>Nomor langkah. Nomor di gambar <b>sama</b> dengan nomor langkah di teks, mis. langkah <span class="no">2</span> di teks = tombol bernomor 2 di gambar.</td></tr>
+    <tr><td><b>Label hitam</b> di samping lencana</td><td>Keterangan singkat, mis. “Klik di sini”.</td></tr>
+    <tr><td><b>Layar redup</b></td><td>Bagian lain digelapkan agar perhatian tertuju pada <b>satu</b> sasaran utama yang terang (pada contoh: menu Data Pasien).</td></tr>
+  </tbody></table>
+  <p>Gambar layar penuh dipakai untuk menunjukkan letak menu. Untuk form, tabel, dan dialog, gambar dipotong ke bagian tersebut agar tulisan terbaca jelas.
+    Data pada gambar adalah <b>data contoh</b> untuk pelatihan, bukan data pasien sebenarnya.</p>
+
+  <h3>Langkah bernomor</h3>
+  <p>Langkah kerja ditulis berurutan dengan kata kerja perintah. Contoh:</p>
+  <ol class="langkah">
+    <li><span class="no">1</span>Klik menu <span class="ui">Data Pasien</span> di kelompok <span class="jalur">Pendaftaran</span>.</li>
+    <li><span class="no">2</span>Klik tombol <span class="ui">Pasien Baru</span>.</li>
+    <li>Isi formulir sesuai tabel isian, lalu klik <span class="ui">Simpan</span>.</li>
+  </ol>
+  <p>Langkah tanpa lencana adalah langkah yang tidak ditandai pada gambar.</p>
+
+  <h3>Tabel isian</h3>
+  <p>Tabel isian menjelaskan setiap kolom pada formulir. Kolom <b>Wajib</b> bertanda <b>Ya</b> (huruf merah) harus diisi; bila dikosongkan, formulir tidak dapat disimpan.</p>
+  <table class="isian"><thead><tr><th>Kolom</th><th>Wajib</th><th>Format / contoh</th><th>Keterangan</th></tr></thead><tbody>
+    <tr><td>NIK</td><td class="wajib">Ya</td><td>16 digit, mis. 3171016204650002</td><td>Sesuai KTP/KK. Dipakai untuk pencarian data &amp; SATUSEHAT.</td></tr>
+    <tr><td>Email</td><td class="opsional">Tidak</td><td>nama@contoh.id</td><td>Untuk pengiriman dokumen elektronik.</td></tr>
+  </tbody></table>
+  <p>Pada layar SIMRS, kolom wajib umumnya bertanda bintang merah (<b>*</b>) di samping labelnya.</p>
+
+  <h3>Tabel pesan galat</h3>
+  <p>Tabel pesan galat berisi pesan persis seperti yang tampil di layar, penyebabnya, dan cara mengatasinya:</p>
+  <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+    <tr><td>NIK harus 16 digit angka</td><td>NIK yang diketik kurang atau lebih dari 16 angka.</td><td>Periksa kembali KTP/KK, ketik ulang.</td></tr>
+  </tbody></table>
+  <p>Pesan galat yang berlaku di semua menu (sesi berakhir, tidak memiliki akses, server tidak dapat dihubungi, data sudah ada, isian tidak valid)
+    dihimpun di <a href="#lampiran-galat-umum">Lampiran — Pesan galat umum</a>.</p>
+
+  <h3>Kotak catatan</h3>
+  <div class="catatan tips"><b>Tips</b>Jalan pintas atau kebiasaan baik yang menghemat waktu.</div>
+  <div class="catatan penting"><b>Penting</b>Aturan rumah sakit, regulasi, atau hal yang sering keliru. Baca dengan teliti.</div>
+  <div class="catatan bahaya"><b>Bahaya / tidak dapat dibatalkan</b>Tindakan yang tidak dapat dibatalkan (mis. menghapus, menutup buku, menggabungkan pasien) atau yang menyangkut keselamatan pasien. Pastikan sebelum mengklik.</div>
+  <div class="catatan info-biasa"><b>Info</b>Keterangan tambahan yang berguna tetapi tidak mendesak.</div>
+
+  <!-- ================================================================== -->
+  <h2 id="pendahuluan-konvensi">Konvensi penulisan</h2>
+  <table><thead><tr><th>Penulisan</th><th>Arti</th></tr></thead><tbody>
+    <tr><td><span class="ui">Simpan</span></td><td>Nama tombol, menu, tab, atau label yang tertulis di layar — cari tulisan yang sama persis.</td></tr>
+    <tr><td><span class="jalur">Pendaftaran › Data Pasien</span></td><td>Jalur menu: kelompok di sidebar › nama menu (› nama tab bila ada).</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>K</kbd></td><td>Tombol keyboard. Tanda <b>+</b> berarti ditekan bersamaan: tahan <kbd>Ctrl</kbd>, lalu tekan <kbd>K</kbd>.</td></tr>
+    <tr><td><span class="akun">dr.siti</span></td><td>Nama akun (username) contoh untuk latihan.</td></tr>
+    <tr><td><code>00000123</code></td><td>Contoh isian yang diketik apa adanya (nomor, kode, alamat).</td></tr>
+    <tr><td><span class="lencana">Aktif</span></td><td>Label status yang tampil di layar.</td></tr>
+    <tr><td>Klik / klik ganda / ketuk</td><td>Tekan tombol kiri tetikus satu kali / dua kali cepat; ketuk = sentuh layar HP/tablet.</td></tr>
+  </tbody></table>
+  <p>Istilah mengikuti bahasa baku perumahsakitan: <i>antrean</i> (bukan antrian), <i>diagnosis</i>, <i>utang</i>, <i>kuitansi</i>, <i>Hemodialisis</i>,
+    <i>Pengaduan</i>, <i>Jejak Audit</i>. Daftar singkatan dan istilah ada di <a href="#lampiran-glosarium">Glosarium</a>.</p>
+
+  <!-- ================================================================== -->
+  <h2 id="pendahuluan-perangkat">Syarat perangkat &amp; peramban</h2>
+  <table><thead><tr><th>Komponen</th><th>Syarat / anjuran</th></tr></thead><tbody>
+    <tr><td>Peramban (browser)</td><td><b>Google Chrome</b> atau <b>Microsoft Edge</b> versi terbaru (dianjurkan); Mozilla Firefox atau Safari versi terbaru juga dapat dipakai. Internet Explorer <b>tidak</b> didukung.</td></tr>
+    <tr><td>Komputer</td><td>Prosesor setara Core i3 / Ryzen 3, RAM minimal 4 GB (dianjurkan 8 GB), layar minimal 1366×768 (dianjurkan 1920×1080).</td></tr>
+    <tr><td>HP / tablet</td><td>Android 10+ atau iOS 15+ dengan Chrome/Safari terbaru, layar terkunci PIN/biometrik.</td></tr>
+    <tr><td>Jaringan</td><td>Terhubung ke jaringan RS (LAN/Wi-Fi) atau VPN yang disediakan IT.</td></tr>
+    <tr><td>Pencetak</td><td>Printer A4/F4 untuk dokumen; printer termal 80 mm untuk tiket antrean, struk, dan etiket obat; printer label untuk gelang pasien, label sampel, dan label CSSD.</td></tr>
+    <tr><td>Perangkat tambahan</td><td>Kamera/webcam atau pemindai barcode untuk memindai gelang &amp; kartu pasien; pembaca sidik jari/kamera untuk validasi biometrik BPJS di anjungan; aplikasi authenticator di HP untuk verifikasi 2 langkah.</td></tr>
+    <tr><td>Pengaturan peramban</td><td>Izinkan <b>pop-up</b> dan <b>unduhan</b> dari alamat SIMRS (untuk mencetak &amp; mengunduh laporan), izinkan akses <b>kamera</b> bila memakai pemindai, dan jangan memblokir cookie untuk alamat SIMRS.</td></tr>
+  </tbody></table>
+
+  <h3>Alamat aplikasi</h3>
+  <p>SIMRS dibuka melalui peramban dengan alamat yang diberikan unit IT rumah sakit, misalnya:</p>
+  <table><thead><tr><th>Untuk</th><th>Alamat (contoh)</th></tr></thead><tbody>
+    <tr><td>Petugas (login)</td><td><code>https://simrs.rs-anda.id/login</code></td></tr>
+    <tr><td>Portal Pasien</td><td><code>https://simrs.rs-anda.id/portal</code></td></tr>
+    <tr><td>Anjungan antrean (kiosk)</td><td><code>https://simrs.rs-anda.id/kiosk</code></td></tr>
+    <tr><td>Layar TV</td><td><code>https://simrs.rs-anda.id/display</code></td></tr>
+  </tbody></table>
+  <div class="catatan tips"><b>Tips</b>Simpan alamat SIMRS sebagai <b>bookmark</b> (tekan <kbd>Ctrl</kbd>+<kbd>D</kbd>) agar tidak salah ketik. Pastikan alamat diawali
+    <code>https://</code> dan ikon gembok tampil di bilah alamat; jangan memasukkan password di alamat lain yang mirip.</div>
+
+  <!-- ================================================================== -->
+  <h2 id="pendahuluan-keamanan">Keamanan &amp; kerahasiaan data pasien</h2>
+  <p>Rekam medis adalah <b>data pribadi yang bersifat spesifik</b> menurut Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP),
+    dan wajib dijaga kerahasiaannya menurut UU 17/2023 tentang Kesehatan serta Permenkes 24/2022 tentang Rekam Medis. Setiap kali Anda membuka,
+    mengubah, mencetak, atau mengekspor data pasien, SIMRS mencatatnya di <b>jejak audit</b> atas nama akun Anda — jejak ini tidak dapat dihapus.</p>
+  <h3>Kewajiban setiap pengguna</h3>
+  <ol class="urut">
+    <li><b>Jangan pernah berbagi password</b> atau kode verifikasi, termasuk kepada atasan, rekan satu unit, atau orang yang mengaku dari IT. Petugas IT tidak akan pernah meminta password Anda.</li>
+    <li><b>Satu orang, satu akun.</b> Jangan bekerja memakai akun orang lain dan jangan biarkan orang lain memakai akun Anda — semua tindakan di akun Anda adalah tanggung jawab Anda.</li>
+    <li><b>Kunci layar</b> setiap meninggalkan komputer, walau sebentar: tekan <kbd>⊞ Win</kbd>+<kbd>L</kbd> (Windows) atau <kbd>Ctrl</kbd>+<kbd>⌘</kbd>+<kbd>Q</kbd> (Mac).</li>
+    <li><b>Keluar (logout)</b> setelah selesai tugas atau berganti dinas — menutup peramban saja tidak cukup.</li>
+    <li><b>Buka data seperlunya.</b> Buka rekam medis hanya untuk pasien yang Anda tangani dan sesuai kewenangan Anda. Akses ke pasien yang ditandai rahasia (VIP, kasus tertentu) dipantau khusus.</li>
+    <li><b>Jangan memotret layar</b> atau meneruskan data pasien lewat aplikasi pesan/media sosial. Gunakan fitur cetak/ekspor resmi SIMRS yang tercatat.</li>
+    <li><b>Simpan dokumen cetak dengan aman.</b> Ambil segera hasil cetak dari printer bersama; musnahkan kertas berisi data pasien sesuai prosedur.</li>
+    <li><b>Laporkan segera</b> ke Admin RS/IT bila Anda curiga akun Anda dipakai orang lain, ada perangkat tak dikenal di daftar sesi Anda, HP berisi authenticator hilang, atau terjadi kebocoran data.</li>
+  </ol>
+  <div class="catatan bahaya"><b>Sanksi</b>Membocorkan rahasia kedokteran atau data pribadi pasien dapat dikenai sanksi disiplin rumah sakit, sanksi etik profesi,
+    serta sanksi administratif dan pidana menurut UU PDP dan UU Kesehatan.</div>
+  <div class="catatan penting"><b>Akun latihan</b>Akun contoh dalam buku ini (password <code>demo12345</code>) hanya ada di lingkungan <b>pelatihan</b>.
+    Di SIMRS rumah sakit yang sebenarnya, setiap petugas memiliki akun pribadi dari Admin RS dan wajib mengganti password pada login pertama.</div>
+</section>

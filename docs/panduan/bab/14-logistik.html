@@ -1,0 +1,677 @@
+<section class="bab" id="bab-logistik">
+  <h1 id="bab-logistik-judul">Logistik &amp; Aset</h1>
+  <p class="pengantar">Bab ini menjelaskan 18 menu kelompok <span class="jalur">Logistik &amp; Aset</span>: pengadaan barang (permintaan pembelian,
+    persetujuan, pesanan pembelian, impor e-Katalog, penerimaan, retur), gudang &amp; stok, permintaan barang dari unit, perencanaan kebutuhan,
+    data pemasok, inventaris &amp; kalibrasi alat, perbaikan alat, BMN, serta pengelolaan lingkungan &amp; fasilitas (limbah B3, bahan B3, utilitas)
+    dan vigilans alat kesehatan. Pemakai utama: <b>Staf Logistik &amp; Pengadaan</b>; <b>Kepala Instalasi / Ruangan</b> mengajukan dan menyetujui
+    permintaan; unit lain (farmasi, perawat, K3RS) memakai sebagian menu sesuai tugasnya.</p>
+
+  <div class="catatan info-biasa"><b>Alur besar pengadaan barang</b>
+    Perencanaan Kebutuhan → <b>Permintaan Pembelian (PR)</b> dibuat &amp; diajukan → <b>Persetujuan</b> oleh atasan (bukan pembuat) →
+    <b>Pesanan Pembelian (PO)</b> dibuat dari PR lalu diterbitkan &amp; dicetak → <b>Penerimaan Barang</b> (boleh sebagian, bertahap sampai penuh)
+    → stok gudang bertambah &amp; utang pemasok terbentuk otomatis → bila ada barang rusak: <b>Retur Pemasok</b> → pembayaran di
+    <a href="#m-akuntansi-hutang">Utang Usaha</a>. Distribusi ke ruangan: <b>Permintaan Barang Unit</b> → disetujui → dikirim gudang (FEFO) → dikonfirmasi diterima unit.</div>
+
+  <div class="catatan penting"><b>Pemisahan tugas</b>
+    PR dan permintaan barang unit <b>tidak boleh disetujui oleh pembuatnya sendiri</b>; penyetuju harus atasan pemohon atau berperan lebih tinggi
+    dengan izin persetujuan logistik. Pada contoh buku ini PR dibuat <span class="akun">log.bambang</span> (Staf Logistik) dan disetujui
+    <span class="akun">karu.lusiana</span> (Kepala Ruangan); permintaan unit dibuat <span class="akun">karu.lusiana</span> dan disetujui
+    <span class="akun">admin</span> (Super Admin). Peran Staf Logistik bawaan tidak memiliki izin menyetujui.</div>
+
+  <!-- ================================================================== -->
+  <section class="menu">
+    <h2 id="m-logistik">Ringkasan Logistik</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Melihat pekerjaan logistik yang perlu ditindaklanjuti dalam satu layar: PR menunggu persetujuan, PO terbuka, sisa utang pemasok, permintaan unit, stok di bawah minimum, kalibrasi &amp; pemeliharaan alat jatuh tempo, dan faktur jatuh tempo ≤ 14 hari.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Kepala Instalasi / Ruangan, Apoteker / TTK, Staf Logistik &amp; Pengadaan, Admin RS, Manajemen, Kepala Instalasi Farmasi.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Logistik &amp; Aset › Ringkasan Logistik</span></dd>
+    </dl>
+    <figure class="lebar"><img src="img/logistik/ringkasan-01-menu.jpg" alt=""><figcaption>Menu Ringkasan Logistik (1) dan kartu-kartu tindak lanjut (2).</figcaption></figure>
+    <ol class="langkah">
+      <li><span class="no">1</span>Klik <span class="ui">Ringkasan Logistik</span> setiap awal shift.</li>
+      <li><span class="no">2</span>Baca kartu: angka bukan nol berarti ada pekerjaan, mis. "PR menunggu persetujuan", "Stok gudang di bawah minimum", atau "Kalibrasi alat jatuh tempo". Tindak lanjuti di menu terkait.</li>
+      <li>Gulir ke tabel <b>Faktur jatuh tempo ≤ 14 hari</b> untuk mengingatkan bagian keuangan.</li>
+    </ol>
+  </section>
+
+  <!-- ================================================================== -->
+  <section class="menu">
+    <h2 id="m-logistik-persetujuan">Persetujuan</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Kotak masuk keputusan: Permintaan Pembelian (PR) dan Permintaan Barang Unit yang menunggu persetujuan <b>Anda</b>. Hanya pengajuan yang memang boleh Anda putuskan (Anda atasan/berwenang dan bukan pembuatnya) yang ditampilkan.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Kepala Instalasi / Ruangan, Apoteker / TTK, Staf Logistik &amp; Pengadaan, Admin RS, Kepala Instalasi Farmasi. Tombol Setujui/Tolak hanya muncul bagi pemegang izin persetujuan logistik (bawaan: Kepala Instalasi / Ruangan dan Super Admin).</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Logistik &amp; Aset › Persetujuan</span></dd>
+    </dl>
+    <figure class="lebar"><img src="img/logistik/persetujuan-01-menu.jpg" alt=""><figcaption>Menu Persetujuan (1) dilihat Kepala Ruangan: satu PR menunggu (2).</figcaption></figure>
+    <h3>Menyetujui atau menolak pengajuan</h3>
+    <ol class="langkah">
+      <li>Klik baris pengajuan. Kolom <b>Jenis</b> menunjukkan PR atau Permintaan Unit, beserta pemohon, keterangan, estimasi nilai, dan waktu diajukan. Daftar diperbarui otomatis setiap menit.</li>
+      <li>Periksa justifikasi, daftar barang, jumlah, dan estimasi biaya.</li>
+      <li><span class="no">2</span>Klik <span class="ui">Setujui</span> bila wajar. Muncul pesan <i>"PR disetujui"</i>; tahapan berpindah ke <b>Disetujui</b> dan PR siap dibuatkan PO.</li>
+      <li><span class="no">1</span>Bila tidak wajar, klik <span class="ui">Tolak</span>, isi <b>Alasan penolakan</b>, lalu klik <span class="ui">Tolak</span>. Pemohon melihat catatan Anda di detail PR.</li>
+    </ol>
+    <div class="kolom2">
+      <figure><img src="img/logistik/persetujuan-02-detail.jpg" alt=""><figcaption>Detail PR bagi penyetuju: Tolak (1) dan Setujui (2).</figcaption></figure>
+      <figure><img src="img/logistik/persetujuan-03-disetujui.jpg" alt=""><figcaption>Setelah disetujui, tahapan menunjukkan Disetujui (1).</figcaption></figure>
+    </div>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Pengajuan tidak boleh disetujui oleh pembuatnya sendiri</td><td>Anda adalah pembuat PR/permintaan.</td><td>Minta atasan Anda yang memutuskan.</td></tr>
+      <tr><td>Anda bukan atasan pemohon atau tidak memiliki wewenang persetujuan</td><td>Level peran Anda tidak di atas pemohon atau tidak punya izin setujui.</td><td>Teruskan ke atasan pemohon.</td></tr>
+      <tr><td>PR berstatus … , tidak menunggu persetujuan</td><td>Sudah diputuskan orang lain.</td><td>Muat ulang halaman.</td></tr>
+      <tr><td>Alasan penolakan wajib diisi</td><td>Menolak tanpa alasan.</td><td>Isi alasan.</td></tr>
+    </tbody></table>
+    <div class="catatan info-biasa"><b>Catatan</b>Staf Logistik membuka menu ini tanpa melihat apa pun ("Tidak ada yang menunggu") karena perannya tidak berwenang menyetujui.</div>
+  </section>
+
+  <!-- ================================================================== -->
+  <section class="menu">
+    <h2 id="m-logistik-permintaan-unit">Permintaan Barang Unit</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Ruangan meminta BMHP, ATK, bahan kebersihan, dan linen ke gudang (dahulu disebut "amprahan"). Gudang mengirim dengan prinsip FEFO; stok ruangan bertambah setelah unit mengonfirmasi penerimaan. Nomor dokumen <code>PBU-…</code>.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Kepala Instalasi / Ruangan, Apoteker / TTK, Staf Logistik &amp; Pengadaan, Admin RS, Manajemen, Kepala Instalasi Farmasi.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Logistik &amp; Aset › Permintaan Barang Unit</span></dd>
+      <dt>Sebelum mulai</dt><dd>Akun pemohon harus terhubung dengan unit peminta. Barang harus ada di master barang.</dd>
+    </dl>
+    <figure class="lebar"><img src="img/logistik/pbu-01-menu.jpg" alt=""><figcaption>Menu Permintaan Barang Unit (1), tab status (2), dan tombol Permintaan Baru (3).</figcaption></figure>
+    <h3>Membuat permintaan (petugas ruangan)</h3>
+    <ol class="langkah">
+      <li>Klik <span class="ui">Permintaan Baru</span>.</li>
+      <li><span class="no">1</span>Pilih <b>Unit peminta</b> (ruangan Anda).</li>
+      <li><span class="no">2</span>Pilih <b>Diminta dari gudang</b>.</li>
+      <li><span class="no">3</span>Isi <b>Keperluan</b>.</li>
+      <li><span class="no">4</span>Pilih barang dan isi jumlah; klik <span class="ui">Tambah barang</span> untuk baris berikutnya. Barang yang sama tidak boleh dua kali.</li>
+      <li><span class="no">5</span>Klik <span class="ui">Simpan &amp; ajukan</span> (atau simpan sebagai draf). Status menjadi <b>Menunggu persetujuan</b>.</li>
+    </ol>
+    <figure><img src="img/logistik/pbu-02-form.jpg" alt=""><figcaption>Formulir Permintaan Barang Unit, kolom 1–5.</figcaption></figure>
+    <h3>Persetujuan, pengiriman, dan konfirmasi terima</h3>
+    <ol class="langkah">
+      <li>Penyetuju membuka permintaan (lewat menu ini atau <a href="#m-logistik-persetujuan">Persetujuan</a>), dapat mengubah kolom <b>Disetujui</b> (0 s.d. jumlah diminta), lalu klik <span class="ui">Setujui</span> (gambar kiri: daftar barang 1, tombol 2) atau <span class="ui">Tolak</span>.</li>
+      <li>Petugas gudang membuka permintaan berstatus Disetujui, memeriksa kolom <b>Stok gudang</b>, mengisi kolom <b>Dikirim</b>, lalu klik <span class="ui">Kirim (FEFO)</span>. Batch dengan kedaluwarsa terdekat dikirim lebih dulu. Status menjadi <b>Dikirim</b>.</li>
+      <li>Petugas ruangan menghitung barang yang datang, mengisi kolom <b>Diterima</b>, lalu klik <span class="ui">Konfirmasi terima</span>. Status menjadi <b>Diterima</b> dan stok ruangan bertambah.</li>
+    </ol>
+    <div class="kolom2">
+      <figure><img src="img/logistik/pbu-03-setujui.jpg" alt=""><figcaption>Penyetuju: daftar barang (1) dan Setujui (2).</figcaption></figure>
+      <figure><img src="img/logistik/pbu-04-kirim.jpg" alt=""><figcaption>Gudang: tahapan (1) dan Kirim (FEFO) (2).</figcaption></figure>
+    </div>
+    <div class="kolom2">
+      <figure><img src="img/logistik/pbu-05-terima.jpg" alt=""><figcaption>Ruangan: isi Diterima (1) lalu Konfirmasi terima (2).</figcaption></figure>
+      <figure><img src="img/logistik/pbu-06-selesai.jpg" alt=""><figcaption>Permintaan berstatus Diterima (1).</figcaption></figure>
+    </div>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Unit peminta &amp; gudang wajib dipilih</td><td>Kolom kepala kosong.</td><td>Pilih unit dan gudang.</td></tr>
+      <tr><td>Tambahkan minimal satu barang / Isi jumlah (&gt; 0) untuk: …</td><td>Baris barang kosong atau jumlah 0.</td><td>Isi jumlah atau hapus baris.</td></tr>
+      <tr><td>Unit peminta tidak boleh sama dengan gudang</td><td>Unit = gudang.</td><td>Pilih gudang lain.</td></tr>
+      <tr><td>Anda tidak memiliki akses ke unit peminta ini</td><td>Akun tidak terhubung ke unit tersebut.</td><td>Minta Admin RS menambahkan unit pada akun Anda.</td></tr>
+      <tr><td>Stok gudang tidak cukup: …</td><td>Jumlah kirim melebihi stok layak.</td><td>Kirim sesuai stok; sisanya ajukan PR.</td></tr>
+      <tr><td>…: jumlah kirim harus 0 s.d. jumlah disetujui</td><td>Kirim lebih dari yang disetujui.</td><td>Perbaiki jumlah.</td></tr>
+      <tr><td>…: jumlah diterima harus 0 s.d. jumlah dikirim</td><td>Terima lebih dari yang dikirim.</td><td>Hitung ulang barang.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ================================================================== -->
+  <section class="menu">
+    <h2 id="m-logistik-pr">Permintaan Pembelian</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Mengajukan kebutuhan pembelian barang (PR, nomor <code>PR-…</code>) beserta justifikasi dan perkiraan harga, untuk disetujui berjenjang sebelum dibuatkan PO.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Kepala Instalasi / Ruangan, Apoteker / TTK, Staf Logistik &amp; Pengadaan, Admin RS, Manajemen, Kepala Instalasi Farmasi.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Logistik &amp; Aset › Permintaan Pembelian</span></dd>
+      <dt>Sebelum mulai</dt><dd>Lihat saran jumlah di <a href="#m-logistik-perencanaan">Perencanaan Kebutuhan</a>.</dd>
+    </dl>
+    <figure class="lebar"><img src="img/logistik/pr-01-menu.jpg" alt=""><figcaption>Menu Permintaan Pembelian (1), tab status (2), dan tombol PR Baru (3).</figcaption></figure>
+    <h3>Membuat dan mengajukan PR</h3>
+    <ol class="langkah">
+      <li>Klik <span class="ui">PR Baru</span>.</li>
+      <li><span class="no">1</span>Pilih <b>Unit pemohon</b>.</li>
+      <li><span class="no">2</span>Pilih <b>Gudang tujuan</b> barang.</li>
+      <li><span class="no">3</span>Isi <b>Dibutuhkan tanggal</b> (tidak boleh sebelum hari ini).</li>
+      <li><span class="no">4</span>Isi <b>Justifikasi kebutuhan</b> (maks. 500 karakter): stok habis, pemakaian meningkat, layanan baru, dsb.</li>
+      <li><span class="no">5</span>Pilih barang, isi <b>Jumlah</b> dan <b>Perkiraan harga</b> (terisi otomatis dari harga beli terakhir). Subtotal dan estimasi total dihitung otomatis.</li>
+      <li><span class="no">6</span>Klik <span class="ui">Tambah barang</span> untuk baris berikutnya.</li>
+      <li><span class="no">7</span>Klik <span class="ui">Simpan draf</span> bila belum siap, <b>atau</b> <span class="ui">Simpan &amp; ajukan</span> (8) untuk langsung mengirim ke penyetuju.</li>
+    </ol>
+    <figure class="lebar"><img src="img/logistik/pr-03-form.jpg" alt=""><figcaption>Formulir Permintaan Pembelian Baru, kolom 1–8.</figcaption></figure>
+    <table class="isian"><thead><tr><th>Kolom</th><th>Wajib</th><th>Format / contoh</th><th>Keterangan</th></tr></thead><tbody>
+      <tr><td>Unit pemohon</td><td class="wajib">Ya</td><td>Gudang Umum (Non-Medis)</td><td>Unit yang membutuhkan.</td></tr>
+      <tr><td>Gudang tujuan</td><td class="wajib">Ya</td><td>Gudang Umum (Non-Medis)</td><td>Gudang penerima barang; PO harus ke gudang yang sama.</td></tr>
+      <tr><td>Dibutuhkan tanggal</td><td class="opsional">Tidak</td><td>30/11/2026</td><td>Tidak boleh sebelum hari ini.</td></tr>
+      <tr><td>Justifikasi kebutuhan</td><td class="wajib">Ya</td><td>Teks ≤ 500 karakter</td><td>Dibaca penyetuju.</td></tr>
+      <tr><td>Barang, Jumlah</td><td class="wajib">Ya</td><td>Kertas HVS A4 70 gsm · 40 Rim</td><td>Minimal 1 barang, jumlah &gt; 0, barang tidak boleh ganda.</td></tr>
+      <tr><td>Perkiraan harga</td><td class="opsional">Tidak</td><td>Rp 57.720</td><td>Dasar estimasi anggaran.</td></tr>
+    </tbody></table>
+    <p><b>Hasil:</b> pesan <i>"PR PR-20261118-0001 diajukan untuk persetujuan"</i>. Pembuat melihat tahapan Draf → <b>Diajukan</b> → Disetujui → Di-PO →
+      Selesai, tetapi <b>tidak</b> melihat tombol Setujui. Selama belum dibuatkan PO, pembuat dapat <span class="ui">Batalkan</span> PR.</p>
+    <div class="kolom2">
+      <figure><img src="img/logistik/pr-04-diajukan.jpg" alt=""><figcaption>Pesan PR diajukan (1).</figcaption></figure>
+      <figure><img src="img/logistik/pr-05-detail-pembuat.jpg" alt=""><figcaption>Detail PR bagi pembuat: tahapan Diajukan (1), tanpa tombol Setujui.</figcaption></figure>
+    </div>
+    <figure class="kecil"><img src="img/logistik/pr-02-galat.jpg" alt=""><figcaption>Formulir dikirim kosong: pesan "Unit pemohon dan gudang tujuan wajib dipilih" (1).</figcaption></figure>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Unit pemohon dan gudang tujuan wajib dipilih</td><td>Kolom kepala kosong.</td><td>Pilih unit dan gudang.</td></tr>
+      <tr><td>Justifikasi kebutuhan wajib diisi</td><td>Justifikasi kosong.</td><td>Tulis alasan pengadaan.</td></tr>
+      <tr><td>Tanggal dibutuhkan tidak boleh sebelum hari ini</td><td>Tanggal lampau.</td><td>Pilih tanggal hari ini atau sesudahnya.</td></tr>
+      <tr><td>Isi jumlah (&gt; 0) untuk: … — atau hapus barisnya</td><td>Barang dipilih tanpa jumlah.</td><td>Isi jumlah.</td></tr>
+      <tr><td>Tambahkan minimal satu barang dengan jumlah &gt; 0</td><td>Tidak ada barang.</td><td>Tambahkan barang.</td></tr>
+      <tr><td>Barang yang sama tidak boleh muncul dua kali dalam satu PR</td><td>Barang ganda.</td><td>Gabungkan jumlahnya.</td></tr>
+      <tr><td>PR … tersimpan sebagai draf, tetapi gagal diajukan: …</td><td>PR tersimpan, pengajuan gagal.</td><td>Buka PR di tab Draf lalu klik Ajukan.</td></tr>
+      <tr><td>Hanya PR berstatus DRAFT yang bisa diubah</td><td>PR sudah diajukan.</td><td>Minta penyetuju menolak bila perlu perbaikan.</td></tr>
+      <tr><td>PR sudah dibuatkan PO</td><td>Membatalkan PR yang sudah di-PO.</td><td>Batalkan PO-nya lebih dulu.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ================================================================== -->
+  <section class="menu">
+    <h2 id="m-logistik-po">Pesanan Pembelian (PO)</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Membuat pesanan pembelian ke pemasok (nomor <code>PO-…</code>) dari PR yang disetujui atau langsung, menerbitkannya, mencetak dokumen PO, dan memantau sampai barang diterima lengkap.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Kepala Instalasi / Ruangan, Apoteker / TTK, Staf Logistik &amp; Pengadaan, Admin RS, Manajemen, Kepala Instalasi Farmasi. Membuat/menerbitkan PO hanya bagi pemegang izin pembelian (Staf Logistik).</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Logistik &amp; Aset › Pesanan Pembelian (PO)</span></dd>
+      <dt>Sebelum mulai</dt><dd>PR berstatus Disetujui; pemasok aktif terdaftar di <a href="#m-logistik-pemasok">Pemasok &amp; Barang Umum</a>.</dd>
+    </dl>
+    <figure class="lebar"><img src="img/logistik/po-01-menu.jpg" alt=""><figcaption>Menu PO (1), tab status (2), PO Baru (3), dan PO hasil PR (4).</figcaption></figure>
+    <h3>Membuat PO dari PR yang disetujui</h3>
+    <ol class="langkah">
+      <li>Buka PR berstatus Disetujui di menu <a href="#m-logistik-pr">Permintaan Pembelian</a>, lalu klik <span class="ui">Buat PO</span>. (Untuk PO tanpa PR, klik <span class="ui">PO Baru</span>.)</li>
+      <li><span class="no">1</span>Pilih <b>Pemasok</b>; termin bayar terisi otomatis dari data pemasok.</li>
+      <li><span class="no">2</span><b>Gudang tujuan</b> terkunci sama dengan PR.</li>
+      <li><span class="no">3</span>Pilih <b>Tarif PPN</b> (11% umum, 12% barang tertentu, 0% bebas PPN).</li>
+      <li><span class="no">4</span>Periksa <b>Termin pembayaran (hari)</b> (0–365).</li>
+      <li><span class="no">5</span><span class="no">6</span>Isi <b>Jadwal kirim</b> dan <b>Catatan</b> untuk pemasok.</li>
+      <li><span class="no">7</span>Periksa barang, jumlah (tidak boleh melebihi sisa PR), harga satuan, dan diskon %. DPP, PPN, dan total dihitung otomatis.</li>
+      <li><span class="no">8</span>Klik <span class="ui">Simpan PO</span>. Muncul <i>"PO … dibuat (draf). Terbitkan untuk dikirim ke pemasok."</i></li>
+    </ol>
+    <figure class="lebar"><img src="img/logistik/po-02-form.jpg" alt=""><figcaption>Formulir PO dari PR, kolom 1–8.</figcaption></figure>
+    <div class="kolom2">
+      <figure><img src="img/logistik/pr-06-buat-po.jpg" alt=""><figcaption>PR disetujui (1) dengan tombol Buat PO (2).</figcaption></figure>
+      <figure><img src="img/logistik/po-03-draf.jpg" alt=""><figcaption>Pesan PO dibuat sebagai draf (1).</figcaption></figure>
+    </div>
+    <h3>Menerbitkan dan mencetak PO</h3>
+    <ol class="langkah">
+      <li>Klik baris PO berstatus Draf. <span class="no">1</span>Tahapan: Draf → Terbit → Diterima sebagian → Selesai.</li>
+      <li><span class="no">4</span>Klik <span class="ui">Terbitkan</span>. Muncul <i>"PO diterbitkan"</i>; PO tidak dapat diubah lagi.</li>
+      <li><span class="no">3</span>Klik <span class="ui">Cetak PO</span> untuk dokumen resmi berkop RS yang dikirim ke pemasok.</li>
+      <li><span class="no">2</span><span class="ui">Batalkan</span> hanya bila belum ada barang diterima; jumlah di PR dikembalikan.</li>
+    </ol>
+    <div class="kolom2">
+      <figure><img src="img/logistik/po-04-terbitkan.jpg" alt=""><figcaption>PO draf: tahapan (1), Batalkan (2), Cetak PO (3), Terbitkan (4).</figcaption></figure>
+      <figure><img src="img/logistik/po-05-terbit.jpg" alt=""><figcaption>PO terbit (1) dengan tombol Terima barang (2).</figcaption></figure>
+    </div>
+    <figure class="kecil"><img src="img/logistik/po-06-cetak.jpg" alt=""><figcaption>Cetakan Pesanan Pembelian.</figcaption></figure>
+    <h3>Memantau penerimaan</h3>
+    <p>Kolom <b>Diterima</b> menunjukkan persentase barang yang sudah datang. Status berubah otomatis menjadi <b>Diterima sebagian</b> lalu <b>Selesai</b> setelah semua barang diterima.</p>
+    <div class="kolom2">
+      <figure><img src="img/logistik/po-07-sebagian.jpg" alt=""><figcaption>PO diterima sebagian (80%) (1).</figcaption></figure>
+      <figure><img src="img/logistik/po-08-selesai.jpg" alt=""><figcaption>PO selesai setelah penerimaan kedua (1).</figcaption></figure>
+    </div>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Pemasok dan gudang wajib dipilih</td><td>Kolom kosong.</td><td>Pilih pemasok/gudang.</td></tr>
+      <tr><td>Termin pembayaran harus bilangan bulat 0–365 hari</td><td>Termin tidak wajar.</td><td>Perbaiki termin.</td></tr>
+      <tr><td>Tambahkan minimal satu barang</td><td>Tidak ada barang.</td><td>Tambahkan barang.</td></tr>
+      <tr><td>Jumlah PO melebihi sisa PR (sisa …)</td><td>Memesan lebih dari yang disetujui.</td><td>Kurangi jumlah atau ajukan PR baru.</td></tr>
+      <tr><td>PR berstatus … — hanya PR yang disetujui bisa dibuatkan PO</td><td>PR belum disetujui/sudah selesai.</td><td>Tunggu persetujuan.</td></tr>
+      <tr><td>Gudang tujuan PO harus sama dengan gudang tujuan PR</td><td>Gudang berbeda.</td><td>Gunakan gudang PR.</td></tr>
+      <tr><td>Pemasok … tidak aktif</td><td>Pemasok dinonaktifkan.</td><td>Aktifkan atau pilih pemasok lain.</td></tr>
+      <tr><td>Sudah ada barang diterima — PO tidak bisa dibatalkan</td><td>Membatalkan PO yang sudah diterima sebagian.</td><td>Selesaikan lewat retur.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ================================================================== -->
+  <section class="menu">
+    <h2 id="m-logistik-inaproc">Impor e-Katalog / INAPROC</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Mengubah rincian paket e-purchasing Katalog Elektronik v6 (INAPROC) menjadi PO berstatus Draf tanpa mengetik ulang. INAPROC tidak menyediakan API untuk SIMRS, sehingga berkas ekspor pesanan (CSV/XLSX) diunggah.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Staf Keuangan &amp; Akuntansi, Staf Logistik &amp; Pengadaan, Admin RS. Tab Impor berkas hanya bagi pemegang izin impor INAPROC.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Logistik &amp; Aset › Impor e-Katalog / INAPROC</span></dd>
+      <dt>Sebelum mulai</dt><dd>Penyedia katalog dan produk katalog perlu dipetakan ke pemasok &amp; barang SIMRS (dapat dilakukan saat impor).</dd>
+    </dl>
+    <figure class="lebar"><img src="img/logistik/inaproc-01-menu.jpg" alt=""><figcaption>Menu INAPROC (1), tab (2), Contoh berkas (3), pilihan berkas (4), dan Periksa (5).</figcaption></figure>
+    <h3>Mengimpor berkas pesanan</h3>
+    <ol class="langkah">
+      <li>Unduh rincian paket dari aplikasi Katalog Elektronik (Excel/CSV). Klik <span class="ui">Contoh berkas</span> (3) untuk melihat format yang dikenali.</li>
+      <li><span class="no">4</span>Pilih berkas, lalu <span class="no">5</span>klik <span class="ui">Periksa</span>. Berkas tidak disimpan.</li>
+      <li>Baca <b>Kolom dikenali</b> (profil kolom yang dipakai) dan kartu <b>2. Paket</b>: satu paket = satu PO; hanya paket berstatus <b>SIAP</b> yang dapat dipilih. Paket "Belum siap" menampilkan penyebabnya, mis. penyedia atau produk belum dipetakan — klik <span class="ui">Petakan penyedia</span> / <span class="ui">Petakan</span> lalu periksa ulang.</li>
+      <li>Pada kartu <b>3. Buat PO</b> pilih paket dan gudang tujuan, lalu buat PO. Muncul <i>"N PO dibuat"</i>; PO berstatus Draf di menu <a href="#m-logistik-po">PO</a> untuk diperiksa dan diterbitkan.</li>
+    </ol>
+    <figure class="lebar"><img src="img/logistik/inaproc-02-periksa.jpg" alt=""><figcaption>Hasil Periksa contoh berkas: paket belum siap karena penyedia &amp; produk belum dipetakan (1).</figcaption></figure>
+    <figure><img src="img/logistik/inaproc-03-buat-po.jpg" alt=""><figcaption>Kartu 3. Buat PO (1).</figcaption></figure>
+    <h3>Tab Pemetaan produk, Pemetaan penyedia, Profil kolom, Riwayat</h3>
+    <p><b>Pemetaan produk</b>: produk katalog → barang SIMRS. <b>Pemetaan penyedia</b>: penyedia katalog → pemasok SIMRS. <b>Profil kolom</b>: nama
+      kolom berkas bila format INAPROC berubah (bawaan: e-Katalog v6). <b>Riwayat</b>: paket yang sudah menjadi PO — paket ber-PO aktif tidak dapat
+      diimpor lagi; bila PO dibatalkan, paket boleh diimpor ulang.</p>
+    <div class="kolom2">
+      <figure><img src="img/logistik/inaproc-04-produk.jpg" alt=""><figcaption>Tab Pemetaan produk (1).</figcaption></figure>
+      <figure><img src="img/logistik/inaproc-04-penyedia.jpg" alt=""><figcaption>Tab Pemetaan penyedia (1).</figcaption></figure>
+    </div>
+    <div class="kolom2">
+      <figure><img src="img/logistik/inaproc-04-profil.jpg" alt=""><figcaption>Tab Profil kolom (1).</figcaption></figure>
+      <figure><img src="img/logistik/inaproc-04-riwayat.jpg" alt=""><figcaption>Tab Riwayat (1).</figcaption></figure>
+    </div>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Berkas tidak dapat dibaca: …</td><td>Berkas rusak/bukan CSV/XLSX.</td><td>Unduh ulang dari Katalog Elektronik.</td></tr>
+      <tr><td>Berkas tidak berisi baris produk di bawah baris judul</td><td>Berkas kosong atau baris judul salah.</td><td>Periksa berkas; sesuaikan Profil kolom.</td></tr>
+      <tr><td>Maksimal … baris produk per berkas</td><td>Berkas terlalu besar.</td><td>Pecah berkas.</td></tr>
+      <tr><td>Pilih gudang tujuan PO</td><td>Gudang belum dipilih.</td><td>Pilih gudang.</td></tr>
+      <tr><td>Penyedia "…" belum dipetakan ke pemasok SIMRS</td><td>Pemetaan penyedia belum ada.</td><td>Klik Petakan penyedia.</td></tr>
+      <tr><td>N paket gagal — lihat rincian</td><td>Sebagian paket gagal dibuat PO.</td><td>Baca kartu Hasil proses.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ================================================================== -->
+  <section class="menu">
+    <h2 id="m-logistik-penerimaan">Penerimaan Barang</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Mencatat barang yang datang dari pemasok berdasarkan PO dan faktur (nomor <code>GRN-…</code>). Stok gudang bertambah dan utang pemasok (faktur) terbentuk otomatis. Penerimaan boleh <b>sebagian</b>; sisa PO diterima pada penerimaan berikutnya.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Kepala Instalasi / Ruangan, Apoteker / TTK, Staf Logistik &amp; Pengadaan, Admin RS, Manajemen, Kepala Instalasi Farmasi. Mencatat penerimaan hanya bagi pemegang izin terima barang.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Logistik &amp; Aset › Penerimaan Barang</span></dd>
+      <dt>Sebelum mulai</dt><dd>PO sudah <b>diterbitkan</b>. Siapkan faktur dan surat jalan pemasok.</dd>
+    </dl>
+    <figure class="lebar"><img src="img/logistik/penerimaan-01-menu.jpg" alt=""><figcaption>Menu Penerimaan Barang (1), tab (2), dan tombol Terima barang (3).</figcaption></figure>
+    <h3>Menerima barang (sebagian atau penuh)</h3>
+    <ol class="langkah">
+      <li>Klik <span class="ui">Terima barang</span> (atau tombol <span class="ui">Terima barang</span> di detail PO).</li>
+      <li><span class="no">1</span>Pilih <b>Purchase order</b> terbuka. Tabel barang beserta <b>Sisa PO</b> muncul.</li>
+      <li><span class="no">2</span><span class="no">3</span>Isi <b>No. faktur</b> dan <b>Tanggal faktur</b> (dasar jatuh tempo utang).</li>
+      <li><span class="no">4</span><span class="no">5</span>Isi <b>No. surat jalan</b> dan <b>Catatan</b>.</li>
+      <li><span class="no">6</span>Untuk barang medis, pindai barcode GS1 kemasan dengan pemindai — no. batch dan tanggal kedaluwarsa terisi otomatis. Atau isi manual.</li>
+      <li><span class="no">7</span>Isi kolom <b>Diterima</b> sesuai fisik barang. Pada contoh, kantong sampah baru datang 30 dari 60 pak — isi 30. Barang yang tidak datang isi 0.</li>
+      <li><span class="no">8</span>Klik <span class="ui">Simpan penerimaan</span>. Muncul <i>"GRN-… tersimpan — stok gudang bertambah, faktur jatuh tempo …"</i>.</li>
+    </ol>
+    <figure class="lebar"><img src="img/logistik/penerimaan-04-form.jpg" alt=""><figcaption>Formulir Penerimaan Barang, kolom 1–8.</figcaption></figure>
+    <figure class="kecil"><img src="img/logistik/penerimaan-05-tersimpan.jpg" alt=""><figcaption>Pesan penerimaan tersimpan (1).</figcaption></figure>
+    <p><b>Menerima sisa.</b> Saat barang susulan datang, ulangi langkah di atas dengan PO yang sama dan faktur/surat jalan baru; kolom Sisa PO hanya
+      menampilkan sisa (1). Setelah semua diterima, status PO menjadi <b>Selesai</b>.</p>
+    <figure><img src="img/logistik/penerimaan-06-sisa.jpg" alt=""><figcaption>Penerimaan kedua: hanya sisa barang (1).</figcaption></figure>
+    <table class="isian"><thead><tr><th>Kolom</th><th>Wajib</th><th>Format / contoh</th><th>Keterangan</th></tr></thead><tbody>
+      <tr><td>Purchase order</td><td class="wajib">Ya</td><td>PO-20261118-0001 · CV Sumber Rejeki Abadi</td><td>Hanya PO terbit/diterima sebagian.</td></tr>
+      <tr><td>No. faktur</td><td class="wajib">Ya</td><td>SRA/INV/2026/1142</td><td>Faktur yang sama dari pemasok yang sama tidak dapat diterima dua kali.</td></tr>
+      <tr><td>Tanggal faktur</td><td class="opsional">Tidak</td><td>18/11/2026</td><td>Jatuh tempo = tanggal faktur + termin.</td></tr>
+      <tr><td>No. surat jalan, Catatan</td><td class="opsional">Tidak</td><td>SJ-SRA-26-0871</td><td></td></tr>
+      <tr><td>Diterima</td><td class="wajib">Ya (min. satu barang &gt; 0)</td><td>30 atau 12,5</td><td>Tidak boleh melebihi Sisa PO.</td></tr>
+      <tr><td>No. batch</td><td class="wajib">Wajib untuk barang medis</td><td>BX2611A</td><td>Barang non-medis: opsional.</td></tr>
+      <tr><td>Kedaluwarsa</td><td class="wajib">Wajib untuk obat/BMHP</td><td>31/12/2028</td><td>Batch kedaluwarsa ditolak.</td></tr>
+    </tbody></table>
+    <h3>Tab Faktur belum lunas</h3>
+    <p>Daftar faktur pemasok yang belum/sebagian dibayar beserta jatuh tempo dan sisa utang. Pembayarannya dicatat bagian keuangan di
+      <a href="#m-akuntansi-hutang">Utang Usaha</a>.</p>
+    <figure><img src="img/logistik/penerimaan-07-faktur.jpg" alt=""><figcaption>Tab Faktur belum lunas (1).</figcaption></figure>
+    <div class="kolom2">
+      <figure><img src="img/logistik/penerimaan-03-melebihi.jpg" alt=""><figcaption>Jumlah diterima (80) melebihi sisa PO (60) (1).</figcaption></figure>
+      <figure><img src="img/logistik/penerimaan-03b-toast.jpg" alt=""><figcaption>Pesan galat jumlah melebihi sisa PO.</figcaption></figure>
+    </div>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Pilih PO terlebih dahulu</td><td>PO belum dipilih.</td><td>Pilih PO.</td></tr>
+      <tr><td>No. faktur wajib diisi</td><td>Faktur kosong.</td><td>Isi nomor faktur.</td></tr>
+      <tr><td>…: melebihi sisa PO (…)</td><td>Jumlah diterima &gt; sisa PO.</td><td>Terima sesuai PO; kelebihan dikembalikan ke pemasok.</td></tr>
+      <tr><td>…: jumlah tidak valid (contoh 1.500 atau 12,5)</td><td>Format angka salah.</td><td>Ketik angka yang benar.</td></tr>
+      <tr><td>…: no. batch wajib diisi / tanggal kedaluwarsa wajib diisi</td><td>Barang medis tanpa batch/ED.</td><td>Isi dari kemasan atau pindai GS1.</td></tr>
+      <tr><td>…: batch … sudah kedaluwarsa, tidak boleh diterima</td><td>ED sudah lewat.</td><td>Tolak barang, minta penggantian.</td></tr>
+      <tr><td>No. faktur … dari pemasok ini sudah pernah diterima</td><td>Faktur dobel.</td><td>Periksa nomor faktur.</td></tr>
+      <tr><td>Isi jumlah diterima minimal satu barang</td><td>Semua jumlah 0.</td><td>Isi jumlah barang yang datang.</td></tr>
+      <tr><td>GTIN … belum terdaftar di master barang</td><td>Barcode dikenali tetapi barang belum punya GTIN.</td><td>Isi GTIN di master barang, atau isi manual.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ================================================================== -->
+  <section class="menu">
+    <h2 id="m-logistik-retur">Retur Pemasok</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Mengembalikan barang yang rusak, tidak sesuai spesifikasi, atau mendekati kedaluwarsa ke pemasok. Stok gudang berkurang dan sisa utang faktur berkurang sebesar nilai retur (nota kredit). Nomor dokumen <code>RTR-…</code>.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Kepala Instalasi / Ruangan, Apoteker / TTK, Staf Logistik &amp; Pengadaan, Admin RS, Manajemen, Kepala Instalasi Farmasi.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Logistik &amp; Aset › Retur Pemasok</span> (membuka tab <b>Retur</b> di Penerimaan Barang)</dd>
+    </dl>
+    <figure class="lebar"><img src="img/logistik/retur-05-menu.jpg" alt=""><figcaption>Menu Retur Pemasok (1) membuka tab Retur (2) dengan daftar retur (3).</figcaption></figure>
+    <h3>Membuat retur</h3>
+    <ol class="langkah">
+      <li>Buka <a href="#m-logistik-penerimaan">Penerimaan Barang</a>, klik penerimaan yang berisi barang bermasalah, lalu klik <span class="ui">Retur ke pemasok</span>.</li>
+      <li><span class="no">1</span>Isi <b>Alasan retur</b>, mis. "6 botol sabun cuci tangan kemasan bocor saat diterima."</li>
+      <li><span class="no">2</span>Isi jumlah retur pada barang terkait (maksimal "bisa diretur").</li>
+      <li><span class="no">3</span>Klik <span class="ui">Simpan retur</span>. Muncul <i>"Retur RTR-… — nota kredit Rp …"</i>.</li>
+    </ol>
+    <div class="kolom2">
+      <figure><img src="img/logistik/retur-01-detail.jpg" alt=""><figcaption>Detail penerimaan dengan tombol Retur ke pemasok (1).</figcaption></figure>
+      <figure><img src="img/logistik/retur-03-form.jpg" alt=""><figcaption>Formulir retur: alasan (1), jumlah (2), Simpan retur (3).</figcaption></figure>
+    </div>
+    <div class="kolom2">
+      <figure><img src="img/logistik/retur-02-galat.jpg" alt=""><figcaption>Disimpan tanpa alasan: "Alasan retur wajib diisi" (1).</figcaption></figure>
+      <figure><img src="img/logistik/retur-04-tersimpan.jpg" alt=""><figcaption>Pesan retur tersimpan dengan nilai nota kredit (1).</figcaption></figure>
+    </div>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Alasan retur wajib diisi</td><td>Alasan kosong.</td><td>Isi alasan.</td></tr>
+      <tr><td>Isi jumlah retur</td><td>Semua jumlah kosong/0.</td><td>Isi jumlah barang yang dikembalikan.</td></tr>
+      <tr><td>Jumlah retur melebihi jumlah yang bisa diretur (…)</td><td>Barang sudah terpakai/diretur sebelumnya.</td><td>Kurangi jumlah.</td></tr>
+      <tr><td>Nilai retur melebihi sisa utang faktur — selesaikan lewat modul akuntansi (pengembalian dana)</td><td>Faktur sudah dibayar.</td><td>Koordinasikan pengembalian dana dengan bagian keuangan.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ================================================================== -->
+  <section class="menu">
+    <h2 id="m-logistik-gudang">Gudang &amp; Stok</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Melihat stok per gudang atau ruangan (urut kedaluwarsa, FEFO), kartu stok setiap barang, melakukan stock opname, dan mencatat pemakaian barang di unit.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Kepala Instalasi / Ruangan, Apoteker / TTK, Staf Logistik &amp; Pengadaan, Admin RS, Manajemen, Kepala Instalasi Farmasi. Menyimpan opname hanya bagi petugas gudang.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Logistik &amp; Aset › Gudang &amp; Stok</span></dd>
+    </dl>
+    <figure class="lebar"><img src="img/logistik/gudang-01-menu.jpg" alt=""><figcaption>Menu Gudang &amp; Stok (1): pilih gudang (2), saring stok minimum (3), Kartu stok (4), Catat pemakaian (5).</figcaption></figure>
+    <h3>Melihat stok dan kartu stok</h3>
+    <ol class="langkah">
+      <li><span class="no">2</span>Pilih gudang atau ruangan. Stok ruangan berasal dari permintaan barang unit.</li>
+      <li><span class="no">3</span>Centang <b>Hanya di bawah minimum</b> untuk melihat barang yang perlu diajukan PR.</li>
+      <li>Klik baris barang untuk melihat rincian per batch (no. batch, kedaluwarsa, jumlah).</li>
+      <li><span class="no">4</span>Klik <span class="ui">Kartu</span> untuk riwayat mutasi barang (saldo awal, masuk, keluar, saldo).</li>
+    </ol>
+    <div class="kolom2">
+      <figure><img src="img/logistik/gudang-02-kartu.jpg" alt=""><figcaption>Kartu stok satu barang.</figcaption></figure>
+      <figure><img src="img/logistik/gudang-03-batch.jpg" alt=""><figcaption>Rincian batch dengan tombol Opname (1).</figcaption></figure>
+    </div>
+    <h3>Melakukan stock opname</h3>
+    <ol class="langkah">
+      <li>Klik baris barang, lalu klik <span class="ui">Opname</span> pada batch yang dihitung.</li>
+      <li><span class="no">1</span>Isi <b>Jumlah fisik</b> hasil hitung.</li>
+      <li><span class="no">2</span>Isi <b>Keterangan</b> (wajib), mis. alasan selisih.</li>
+      <li><span class="no">3</span>Periksa <b>Selisih</b> (merah = kurang, hijau = lebih).</li>
+      <li><span class="no">4</span>Klik <span class="ui">Simpan</span>. Muncul <i>"Hasil opname disimpan"</i>; stok disesuaikan dan selisih dijurnal otomatis.</li>
+    </ol>
+    <figure class="kecil"><img src="img/logistik/gudang-04-opname.jpg" alt=""><figcaption>Dialog Stock opname, kolom 1–4.</figcaption></figure>
+    <div class="catatan bahaya"><b>Periksa angka sebelum menyimpan</b>Opname langsung mengubah stok dan membuat jurnal selisih persediaan. Pastikan Jumlah fisik adalah total fisik batch tersebut (bukan selisihnya). Kesalahan hanya dapat diperbaiki dengan opname ulang yang disertai keterangan koreksi.</div>
+    <h3>Mencatat pemakaian barang</h3>
+    <p>Klik <span class="ui">Catat pemakaian</span> (5), pilih barang dan jumlah, isi keterangan, lalu <span class="ui">Simpan</span>. Stok unit dikurangi FEFO dan
+      tercatat di kartu stok (pesan <i>"Pemakaian … tersimpan"</i>).</p>
+    <figure class="kecil"><img src="img/logistik/gudang-06-pemakaian.jpg" alt=""><figcaption>Dialog Catat pemakaian barang.</figcaption></figure>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Isi hasil hitung fisik (angka ≥ 0) &amp; keterangan</td><td>Kolom opname kosong.</td><td>Lengkapi kedua kolom.</td></tr>
+      <tr><td>Tambahkan barang</td><td>Pemakaian tanpa barang.</td><td>Pilih barang.</td></tr>
+      <tr><td>Stok unit tidak cukup: …</td><td>Pemakaian melebihi stok unit.</td><td>Periksa stok; ajukan permintaan barang unit.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ================================================================== -->
+  <section class="menu">
+    <h2 id="m-logistik-perencanaan">Perencanaan Kebutuhan</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Menghitung saran pemesanan berbasis konsumsi rata-rata, dengan prioritas ABC (nilai pemakaian) dan VEN (Vital/Esensial/Non-esensial), sebagai dasar pembuatan PR.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Kepala Instalasi / Ruangan, Apoteker / TTK, Staf Logistik &amp; Pengadaan, Admin RS, Manajemen, Kepala Instalasi Farmasi.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Logistik &amp; Aset › Perencanaan Kebutuhan</span></dd>
+    </dl>
+    <figure class="lebar"><img src="img/logistik/perencanaan-01-menu.jpg" alt=""><figcaption>Menu Perencanaan (1): gudang (2), periode konsumsi (3), stok pengaman (4), periode tinjau (5).</figcaption></figure>
+    <ol class="langkah">
+      <li><span class="no">2</span>Pilih <b>Gudang / depo</b>.</li>
+      <li><span class="no">3</span>Pilih <b>Periode konsumsi</b> (1, 3, 6, atau 12 bulan terakhir).</li>
+      <li><span class="no">4</span>Isi <b>Stok pengaman (hari)</b> (0–180).</li>
+      <li><span class="no">5</span>Isi <b>Periode tinjau (hari)</b> (1–180) — jarak antarpemesanan.</li>
+      <li>Centang <b>Hanya yang perlu dipesan</b> untuk menyaring. Baca kartu barang dianalisis, perlu dipesan, estimasi biaya, dan kelas A/B/C; tabel menampilkan pakai/bulan, stok, sedang dipesan, ROP/maks, dan saran pesan.</li>
+      <li>Klik <span class="ui">Ekspor Excel</span> (1) sebagai lampiran PR.</li>
+    </ol>
+    <figure class="lebar"><img src="img/logistik/perencanaan-02-hasil.jpg" alt=""><figcaption>Hasil perencanaan dan tombol Ekspor Excel (1).</figcaption></figure>
+    <div class="catatan tips"><b>Tips</b>Prioritaskan barang kelas A dan Vital. Isi kelas VEN dan lead time barang di <a href="#m-logistik-pemasok">Pemasok &amp; Barang Umum</a> agar saran lebih tepat. Galat "Bilangan bulat 0–180" / "1–180" muncul bila parameter hari di luar batas.</div>
+  </section>
+
+  <!-- ================================================================== -->
+  <section class="menu">
+    <h2 id="m-logistik-pemasok">Pemasok &amp; Barang Umum</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Mengelola data pemasok/PBF (kontak, termin bayar, rekening, izin usaha &amp; masa berlakunya) dan master barang non-medis (ATK, kebersihan, linen, bahan makanan) yang dikelola gudang.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Kepala Instalasi / Ruangan, Apoteker / TTK, Staf Logistik &amp; Pengadaan, Admin RS, Manajemen, Kepala Instalasi Farmasi. Menambah/mengubah hanya bagi pemegang izin pemasok (Staf Logistik).</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Logistik &amp; Aset › Pemasok &amp; Barang Umum</span></dd>
+    </dl>
+    <figure class="lebar"><img src="img/logistik/pemasok-01-menu.jpg" alt=""><figcaption>Menu Pemasok (1), tab (2), Pemasok baru (3), dan status izin (4).</figcaption></figure>
+    <h3>Tab Pemasok — menambah pemasok</h3>
+    <ol class="langkah">
+      <li>Klik <span class="ui">Pemasok baru</span>.</li>
+      <li>Bagian <b>Identitas</b>: Kode (wajib, mis. SUP-004), Nama pemasok (wajib), Kategori, NPWP (16 digit; 15 digit lama otomatis diberi awalan 0), Termin bayar (0–365 hari).</li>
+      <li>Bagian <b>Kontak</b>: alamat, kota, telepon, email, nama kontak.</li>
+      <li>Bagian <b>Rekening &amp; izin</b>: bank, no. rekening, atas nama, no. izin PBF/usaha, izin berlaku sampai, status Aktif.</li>
+      <li>Klik <span class="ui">Simpan</span>. Kolom <b>Izin</b> di daftar menandai izin yang "Segera habis" atau kedaluwarsa.</li>
+    </ol>
+    <figure><img src="img/logistik/pemasok-02-form.jpg" alt=""><figcaption>Formulir Pemasok baru yang dikirim kosong: "Data yang diisi belum benar — Kode: Wajib diisi, Nama: Wajib diisi".</figcaption></figure>
+    <h3>Tab Barang umum</h3>
+    <p>Klik barang untuk mengubah, atau tombol tambah barang untuk barang baru: Kode (wajib), Jenis (Non-medis/Linen/Bahan makanan), Nama barang
+      (wajib), Kategori, Satuan (wajib, mis. Rim, Pcs, Box, Kg), Harga beli terakhir, Stok minimum, Lead time (hari), Kelas VEN, dan Status.</p>
+    <div class="kolom2">
+      <figure><img src="img/logistik/pemasok-03-barang.jpg" alt=""><figcaption>Tab Barang umum (1) dan tombol tambah (2).</figcaption></figure>
+      <figure><img src="img/logistik/pemasok-04-barang-form.jpg" alt=""><figcaption>Formulir ubah barang umum.</figcaption></figure>
+    </div>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Data yang diisi belum benar · Kode: Wajib diisi · Nama: Wajib diisi</td><td>Kolom wajib kosong.</td><td>Isi kode dan nama.</td></tr>
+      <tr><td>Satuan: Wajib diisi</td><td>Barang tanpa satuan.</td><td>Isi satuan.</td></tr>
+      <tr><td>Kode … sudah dipakai</td><td>Kode ganda.</td><td>Gunakan kode lain.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ================================================================== -->
+  <section class="menu">
+    <h2 id="m-alat">Inventaris &amp; Kalibrasi Alat</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Register alat kesehatan &amp; non-medis (lokasi, kondisi, nilai), riwayat dan jadwal kalibrasi serta pemeliharaan preventif, dan riwayat perbaikan — memastikan hanya alat laik pakai yang digunakan pada pasien.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Staf Logistik &amp; Pengadaan.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Logistik &amp; Aset › Inventaris &amp; Kalibrasi Alat</span></dd>
+    </dl>
+    <figure class="lebar"><img src="img/logistik/alat-01-menu.jpg" alt=""><figcaption>Menu Inventaris &amp; Kalibrasi Alat (1): ringkasan (2), Alat baru (3), penyaring (4).</figcaption></figure>
+    <h3>Menambah alat</h3>
+    <ol class="langkah">
+      <li>Klik <span class="ui">Alat baru</span>.</li>
+      <li><b>Identitas alat</b>: Kode inventaris (wajib), Nama alat (wajib), Kategori, Merk, Tipe/model, No. seri, No. izin edar (AKL/AKD), Kelas risiko alkes (A–D).</li>
+      <li><b>Lokasi &amp; perolehan</b>: Lokasi/unit, Tanggal perolehan, Nilai perolehan, Sumber (Pembelian, Hibah, KSO, Sewa, Lainnya), Pemasok, Garansi sampai.</li>
+      <li><b>Pemeliharaan &amp; kalibrasi</b>: Interval preventif (hari; kosong = tidak terjadwal), Wajib kalibrasi (Ya/Tidak), Interval kalibrasi (bulan), Catatan.</li>
+      <li>Klik <span class="ui">Simpan</span> (pesan <i>"Data alat tersimpan"</i>).</li>
+    </ol>
+    <figure><img src="img/logistik/alat-02-form.jpg" alt=""><figcaption>Formulir Alat baru dikirim kosong: Kode dan Nama wajib diisi.</figcaption></figure>
+    <h3>Mencatat kalibrasi dan pemeliharaan</h3>
+    <ol class="langkah">
+      <li>Klik baris alat. Detail memiliki tab <b>Info</b>, <b>Kalibrasi</b>, <b>Pemeliharaan</b>, dan <b>Perbaikan</b> (1).</li>
+      <li>Tab <span class="ui">Kalibrasi</span>: isi Tanggal, Lembaga penguji (mis. LPFK/laboratorium terakreditasi), No. sertifikat, Berlaku sampai (otomatis + interval), Hasil (Laik pakai/Tidak laik), Biaya, unggah sertifikat (PDF/foto, maks 10 MB), lalu <span class="ui">Simpan kalibrasi</span>.</li>
+      <li>Tab <span class="ui">Pemeliharaan</span>: pilih Jenis (preventif/korektif), Tanggal, Pelaksana (wajib), Hasil, Catatan, lalu simpan.</li>
+      <li>Tombol <span class="ui">Lapor kerusakan</span> membuat work order di <a href="#m-alat-perbaikan">Perbaikan Alat</a>; <span class="ui">Ubah data</span> mengubah identitas/kondisi.</li>
+    </ol>
+    <figure><img src="img/logistik/alat-03-detail.jpg" alt=""><figcaption>Detail alat dengan tab (1).</figcaption></figure>
+    <div class="kolom2">
+      <figure><img src="img/logistik/alat-04-kalibrasi.jpg" alt=""><figcaption>Tab Kalibrasi (1).</figcaption></figure>
+      <figure><img src="img/logistik/alat-05-pemeliharaan.jpg" alt=""><figcaption>Tab Pemeliharaan (1).</figcaption></figure>
+    </div>
+    <div class="catatan bahaya"><b>Keselamatan pasien</b>Bila kalibrasi berstatus KEDALUWARSA atau TIDAK LAIK, detail alat menampilkan peringatan merah "Alat tidak boleh dipakai". Tarik alat dari ruangan sampai dikalibrasi ulang.</div>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Data yang diisi belum benar · Kode: Wajib diisi · Nama: Wajib diisi</td><td>Kolom wajib kosong.</td><td>Lengkapi.</td></tr>
+      <tr><td>Lembaga &amp; masa berlaku wajib diisi</td><td>Kalibrasi tanpa lembaga/berlaku sampai.</td><td>Isi dari sertifikat.</td></tr>
+      <tr><td>Isi pelaksana</td><td>Pemeliharaan tanpa pelaksana.</td><td>Isi nama teknisi/vendor.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ================================================================== -->
+  <section class="menu">
+    <h2 id="m-logistik-bmn">BMN (SAKTI / SIMAK-BMN)</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Bagi RS pemerintah: melengkapi data Barang Milik Negara (kode barang, NUP, kondisi, lokasi/ruang) untuk aset tetap, mencatat mutasi (ubah kondisi, pindah ruang, koreksi nilai), dan mengekspor berkas untuk diunggah ke SAKTI / SIMAK-BMN.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Staf Keuangan &amp; Akuntansi, Staf Logistik &amp; Pengadaan, Admin RS. Halaman ini membaca register <a href="#m-akuntansi-aset">Aset Tetap</a>, sehingga pengguna juga memerlukan izin "Aset tetap &amp; penyusutan (lihat)".</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Logistik &amp; Aset › BMN (SAKTI / SIMAK-BMN)</span></dd>
+    </dl>
+    <figure class="lebar"><img src="img/logistik/bmn-01-menu.jpg" alt=""><figcaption>Menu BMN (1) dibuka Staf Keuangan: tab (2) dan register aset (3).</figcaption></figure>
+    <div class="catatan penting"><b>Izin aset tetap</b>Peran Staf Logistik bawaan melihat menu ini tetapi hanya mendapat pesan kuning "Butuh izin aset tetap" (2). Minta Admin RS menambahkan izin melihat aset tetap pada peran Logistik bila petugas logistik ditugasi mengelola BMN.</div>
+    <figure class="kecil"><img src="img/logistik/bmn-00-tanpa-izin.jpg" alt=""><figcaption>Tampilan bagi Staf Logistik tanpa izin aset tetap (1–2).</figcaption></figure>
+    <h3>Tab Data BMN aset — mengisi data BMN</h3>
+    <ol class="langkah">
+      <li>Klik baris aset (saring "Belum diisi" untuk aset yang belum lengkap).</li>
+      <li>Isi <b>Kode barang BMN</b> (wajib, 10 digit golongan.bidang.kelompok.subkelompok.sub-sub), <b>NUP</b> (kosong = otomatis), <b>Kondisi</b> (B/RR/RB), <b>Kode lokasi / ruang (DBR)</b>, Nama ruang, Merk/tipe, Keterangan.</li>
+      <li>Klik <span class="ui">Simpan data BMN</span>. Bagian <b>Riwayat mutasi</b> menampilkan perolehan dari register aset dan mutasi berikutnya; perubahan kondisi/ruang dicatat lewat <span class="ui">Catat mutasi</span>.</li>
+    </ol>
+    <figure class="kecil"><img src="img/logistik/bmn-02-data.jpg" alt=""><figcaption>Panel Data BMN aset.</figcaption></figure>
+    <h3>Tab Ekspor, Impor pemetaan, dan Kode transaksi</h3>
+    <p><b>Ekspor</b>: daftar aset per tanggal posisi dan transaksi/mutasi BMN per periode (maks. 1 tahun) untuk diunggah ke SAKTI/SIMAK-BMN.
+      <b>Impor pemetaan</b>: isi data BMN massal dari berkas (kolom kode_aset, kode_barang, nup, kondisi, kode_lokasi, ruang, merk_tipe, keterangan); tersedia uji coba tanpa menyimpan.
+      <b>Kode transaksi</b>: kode transaksi SIMAK-BMN/SAKTI per jenis mutasi (nilai bawaan adalah asumsi — sesuaikan dengan ketentuan terbaru).</p>
+    <div class="kolom2">
+      <figure><img src="img/logistik/bmn-03-ekspor.jpg" alt=""><figcaption>Tab Ekspor (1).</figcaption></figure>
+      <figure><img src="img/logistik/bmn-03-impor.jpg" alt=""><figcaption>Tab Impor pemetaan (1).</figcaption></figure>
+    </div>
+    <figure><img src="img/logistik/bmn-03-kode.jpg" alt=""><figcaption>Tab Kode transaksi (1).</figcaption></figure>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>NUP … untuk kode barang … sudah dipakai aset …</td><td>NUP ganda.</td><td>Kosongkan NUP agar diberi otomatis.</td></tr>
+      <tr><td>Lengkapi data BMN aset (kode barang &amp; NUP) sebelum mencatat mutasi</td><td>Data BMN belum ada.</td><td>Simpan data BMN dulu.</td></tr>
+      <tr><td>Hanya mutasi terakhir aset yang dapat dihapus</td><td>Menghapus mutasi lama.</td><td>Hapus berurutan dari yang terbaru.</td></tr>
+      <tr><td>Periode mutasi tidak valid</td><td>Tanggal ekspor terbalik/lebih dari 1 tahun.</td><td>Perbaiki periode.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ================================================================== -->
+  <section class="menu">
+    <h2 id="m-alat-perbaikan">Perbaikan Alat</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Laporan kerusakan alat dan work order (WO) teknisi/IPSRS sampai selesai, termasuk catatan tindakan, biaya, dan lama alat tidak dapat dipakai (downtime).</dd>
+      <dt>Siapa</dt><dd>Super Admin, Staf Logistik &amp; Pengadaan.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Logistik &amp; Aset › Perbaikan Alat</span></dd>
+    </dl>
+    <figure class="lebar"><img src="img/logistik/perbaikan-01-menu.jpg" alt=""><figcaption>Menu Perbaikan Alat (1), tab (2), Lapor kerusakan (3), dan WO baru (4).</figcaption></figure>
+    <h3>Melaporkan kerusakan</h3>
+    <ol class="langkah">
+      <li>Klik <span class="ui">Lapor kerusakan</span>.</li>
+      <li><span class="no">1</span>Pilih <b>Alat</b> (cari kode/nama).</li>
+      <li><span class="no">2</span>Isi <b>Uraian kerusakan</b>: gejala, sejak kapan, pesan error di layar.</li>
+      <li><span class="no">3</span>Pilih <b>Prioritas</b> (Rendah, Sedang, Tinggi, Darurat), lalu kirim. Muncul <i>"Laporan kerusakan terkirim"</i>; WO bernomor <code>WO-…</code> masuk tab Dalam proses.</li>
+    </ol>
+    <figure class="kecil"><img src="img/logistik/perbaikan-02-lapor.jpg" alt=""><figcaption>Dialog Lapor kerusakan alat, kolom 1–3.</figcaption></figure>
+    <h3>Memproses work order</h3>
+    <ol class="langkah">
+      <li>Klik baris WO.</li>
+      <li><span class="no">1</span>Pilih <b>Status baru</b> (mis. Dikerjakan, Menunggu suku cadang, Selesai, Tidak bisa diperbaiki).</li>
+      <li><span class="no">2</span>Isi <b>Teknisi</b>.</li>
+      <li><span class="no">3</span>Isi <b>Tindakan / hasil</b> — wajib saat status Selesai atau Tidak bisa diperbaiki.</li>
+      <li><span class="no">4</span>Isi <b>Biaya perbaikan</b>, lalu <span class="ui">Simpan</span> (pesan <i>"Status work order diperbarui"</i>).</li>
+    </ol>
+    <figure class="kecil"><img src="img/logistik/perbaikan-03-proses.jpg" alt=""><figcaption>Dialog proses WO, kolom 1–4.</figcaption></figure>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Pilih alat &amp; uraikan kerusakan</td><td>Alat/uraian kosong.</td><td>Lengkapi.</td></tr>
+      <tr><td>Uraikan tindakan / hasil perbaikan</td><td>Menutup WO tanpa uraian.</td><td>Isi tindakan yang dilakukan.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ================================================================== -->
+  <section class="menu">
+    <h2 id="m-limbah-b3">Limbah B3</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Mencatat timbulan limbah B3 per unit (logbook), stok dan lama simpan di TPS, manifes pengangkutan ke pihak ketiga berizin, pengelolaan oleh RS, serta neraca per semester untuk pelaporan SPEED KLH/BPLH.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Perawat / Bidan, Kepala Instalasi / Ruangan, Staf Logistik &amp; Pengadaan, Komite Mutu &amp; PPI, Admin RS, Manajemen, Petugas K3RS &amp; Kesehatan Lingkungan, Petugas CSSD.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Logistik &amp; Aset › Limbah B3</span></dd>
+      <dt>Sebelum mulai</dt><dd>Tab <b>Master</b> berisi TPS, jenis limbah, serta pengangkut/pengolah berizin beserta masa berlaku izinnya.</dd>
+    </dl>
+    <figure class="lebar"><img src="img/logistik/limbah-01-menu.jpg" alt=""><figcaption>Menu Limbah B3 (1) dan enam tab (2). Tab Ringkasan menampilkan timbulan, isi TPS, dan peringatan batas simpan.</figcaption></figure>
+    <h3>Tab Logbook Timbulan — mencatat timbulan</h3>
+    <ol class="langkah">
+      <li>Buka tab <span class="ui">Logbook Timbulan</span>, klik tombol catat.</li>
+      <li>Isi <b>Tanggal</b>, <b>TPS tujuan</b> (wajib), <b>Unit penghasil</b>, <b>Petugas penimbang</b>.</li>
+      <li>Pilih <b>Jenis limbah</b>, isi berat (kg) dan jumlah kemasan; klik <span class="ui">Tambah jenis</span> untuk jenis lain. Klik <span class="ui">Simpan</span>.</li>
+    </ol>
+    <div class="kolom2">
+      <figure><img src="img/logistik/limbah-02-logbook.jpg" alt=""><figcaption>Tab Logbook Timbulan (1).</figcaption></figure>
+      <figure><img src="img/logistik/limbah-03-logbook-form.jpg" alt=""><figcaption>Formulir logbook timbulan.</figcaption></figure>
+    </div>
+    <h3>Tab Manifes, Pengeluaran TPS, Neraca &amp; SPEED, Master</h3>
+    <p><b>Manifes</b>: catat pengangkutan dengan nomor manifes Festronik, pengangkut &amp; pengolah berizin, dan item (TPS, jenis, berat); lalu catat
+      konfirmasi diterima pengolah. <b>Pengeluaran TPS</b>: pengelolaan limbah oleh RS sendiri (mis. insinerator berizin) — wajib TPS, jenis, berat,
+      dan keterangan. <b>Neraca &amp; SPEED</b>: neraca limbah per periode/semester untuk diisikan ke SPEED (minimal 1× per 6 bulan). <b>Master</b>: TPS, jenis limbah, pihak ketiga &amp; izin.</p>
+    <div class="kolom2">
+      <figure><img src="img/logistik/limbah-04-manifes.jpg" alt=""><figcaption>Tab Manifes (1).</figcaption></figure>
+      <figure><img src="img/logistik/limbah-05-keluar.jpg" alt=""><figcaption>Tab Pengeluaran TPS (1).</figcaption></figure>
+    </div>
+    <div class="kolom2">
+      <figure><img src="img/logistik/limbah-06-neraca.jpg" alt=""><figcaption>Tab Neraca &amp; SPEED (1).</figcaption></figure>
+      <figure><img src="img/logistik/limbah-07-master.jpg" alt=""><figcaption>Tab Master (1).</figcaption></figure>
+    </div>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Pilih TPS tujuan</td><td>TPS kosong.</td><td>Pilih TPS.</td></tr>
+      <tr><td>Setiap baris wajib memilih jenis &amp; berat &gt; 0 kg</td><td>Baris tidak lengkap.</td><td>Lengkapi atau hapus baris.</td></tr>
+      <tr><td>Jenis limbah yang sama diisi lebih dari sekali — gabungkan beratnya</td><td>Jenis ganda.</td><td>Gabungkan.</td></tr>
+      <tr><td>Isi nomor manifes Festronik</td><td>Nomor manifes kosong.</td><td>Isi nomor dari Festronik.</td></tr>
+      <tr><td>Izin … sudah kedaluwarsa per … — perbarui data izin atau pilih pihak lain</td><td>Izin pengangkut/pengolah habis.</td><td>Perbarui izin di Master atau ganti pihak ketiga.</td></tr>
+      <tr><td>…: stok di TPS tidak mencukupi pada/sesudah … (tersedia … kg)</td><td>Mengeluarkan lebih dari isi TPS.</td><td>Periksa logbook timbulan.</td></tr>
+    </tbody></table>
+    <div class="catatan penting"><b>Regulasi</b>Batas lama simpan di TPS mengikuti Permen LHK 6/2021 (infeksius 2 hari, atau 90 hari bila didinginkan ≤ 0 °C). Status "Lewat batas simpan" harus segera diangkut.</div>
+  </section>
+
+  <!-- ================================================================== -->
+  <section class="menu">
+    <h2 id="m-mfk-b3">Bahan B3 &amp; MSDS</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Inventaris bahan berbahaya &amp; beracun per unit (lokasi simpan, jumlah, batas simpan, tanggal pengecekan), piktogram GHS, dan Lembar Data Keselamatan (MSDS/SDS) — pengelolaan B3 aspek K3 (Permenkes 66/2016).</dd>
+      <dt>Siapa</dt><dd>Super Admin, Kepala Instalasi / Ruangan, Petugas Laboratorium, Staf Logistik &amp; Pengadaan, Komite Mutu &amp; PPI, Manajemen, Petugas K3RS &amp; Kesehatan Lingkungan.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Logistik &amp; Aset › Bahan B3 &amp; MSDS</span></dd>
+    </dl>
+    <figure class="lebar"><img src="img/logistik/b3-01-menu.jpg" alt=""><figcaption>Menu Bahan B3 &amp; MSDS (1), tab (2), dan Tambah inventaris (3).</figcaption></figure>
+    <h3>Menambah inventaris B3 di unit</h3>
+    <ol class="langkah">
+      <li>Klik <span class="ui">Tambah inventaris</span>.</li>
+      <li>Isi <b>Bahan B3</b> (dari master), <b>Unit</b>, <b>Lokasi simpan</b> (mis. lemari B3/rak), <b>Jumlah</b>, <b>Satuan</b>, <b>Batas simpan maksimal</b>, dan <b>Tanggal pengecekan</b>.</li>
+      <li>Klik <span class="ui">Simpan</span>. Kartu ringkasan menghitung bahan aktif, MSDS bermasalah, melebihi batas simpan, dan belum dicek &gt; 6 bulan.</li>
+    </ol>
+    <figure class="kecil"><img src="img/logistik/b3-02-form.jpg" alt=""><figcaption>Formulir Tambah inventaris B3 dikirim kosong: pesan per kolom wajib.</figcaption></figure>
+    <h3>Tab Master bahan &amp; MSDS</h3>
+    <p>Daftar bahan B3 beserta piktogram GHS dan berkas MSDS/SDS (unggah PDF/gambar). Perbarui MSDS bila revisi pabrikan lebih dari batas waktu.</p>
+    <figure><img src="img/logistik/b3-03-master.jpg" alt=""><figcaption>Tab Master bahan &amp; MSDS (1).</figcaption></figure>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Lengkapi isian yang ditandai · Bahan B3 wajib dipilih · Unit wajib dipilih · Jumlah wajib diisi · Satuan wajib diisi</td><td>Kolom wajib kosong.</td><td>Lengkapi kolom merah.</td></tr>
+      <tr><td>Bahan ini sudah tercatat di unit &amp; lokasi yang sama — perbarui jumlahnya</td><td>Data ganda.</td><td>Ubah baris yang ada.</td></tr>
+      <tr><td>Anda hanya dapat mengubah inventaris B3 unit Anda</td><td>Unit bukan milik Anda.</td><td>Minta petugas unit tersebut.</td></tr>
+      <tr><td>Tanggal revisi MSDS tidak boleh melebihi hari ini</td><td>Tanggal masa depan.</td><td>Perbaiki tanggal.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ================================================================== -->
+  <section class="menu">
+    <h2 id="m-mfk-utilitas">Utilitas &amp; Inspeksi</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Jadwal pemeriksaan berkala dan log pelaksanaan sistem utilitas: listrik/PLN, genset (uji beban), UPS, air bersih, gas medis, dll. — terdokumentasi untuk akreditasi (Permenkes 66/2016).</dd>
+      <dt>Siapa</dt><dd>Super Admin, Staf Logistik &amp; Pengadaan, Komite Mutu &amp; PPI, Manajemen, Petugas K3RS &amp; Kesehatan Lingkungan.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Logistik &amp; Aset › Utilitas &amp; Inspeksi</span></dd>
+    </dl>
+    <figure class="lebar"><img src="img/logistik/utilitas-01-menu.jpg" alt=""><figcaption>Menu Utilitas (1), tab (2), Catat per jadwal (3), dan Catat tanpa jadwal / gangguan (4).</figcaption></figure>
+    <h3>Mencatat inspeksi / uji</h3>
+    <ol class="langkah">
+      <li>Pada tab <b>Jadwal &amp; jatuh tempo</b>, klik <span class="ui">Catat</span> pada kegiatan yang jatuh tempo (jatuh tempo = pelaksanaan terakhir + interval). Untuk gangguan mendadak, klik <span class="ui">Catat tanpa jadwal / gangguan</span>.</li>
+      <li>Periksa <b>Sistem</b>, <b>Kegiatan</b>, <b>Waktu</b>; isi <b>Lokasi</b>.</li>
+      <li>Isi parameter pengukuran yang tampil sesuai sistem (mis. tegangan, frekuensi, beban trafo, kWh). Rentang normal tertera di bawah kolom.</li>
+      <li>Isi <b>Durasi</b>, pilih <b>Hasil</b> (Normal/Abnormal/Gangguan), <b>Uraian / temuan</b>, dan <b>Tindak lanjut</b> (wajib bila abnormal/gangguan), lalu <span class="ui">Simpan</span>.</li>
+    </ol>
+    <figure><img src="img/logistik/utilitas-02-catat.jpg" alt=""><figcaption>Dialog Catat inspeksi / uji utilitas (contoh Listrik/PLN).</figcaption></figure>
+    <h3>Tab Log pelaksanaan dan Tab Atur jadwal</h3>
+    <p><b>Log pelaksanaan</b>: riwayat semua catatan, dapat disaring per sistem dan hasil. <b>Atur jadwal</b>: menambah/mengubah jadwal (sistem,
+      kegiatan, interval). Jadwal yang sudah punya catatan pelaksanaan tidak dapat dihapus — nonaktifkan saja.</p>
+    <div class="kolom2">
+      <figure><img src="img/logistik/utilitas-03-log.jpg" alt=""><figcaption>Tab Log pelaksanaan (1).</figcaption></figure>
+      <figure><img src="img/logistik/utilitas-04-atur.jpg" alt=""><figcaption>Tab Atur jadwal (1).</figcaption></figure>
+    </div>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Hasil abnormal/gangguan wajib diisi tindak lanjut</td><td>Tindak lanjut kosong.</td><td>Tulis tindakan yang dilakukan.</td></tr>
+      <tr><td>Uraikan gangguan yang terjadi</td><td>Catatan gangguan tanpa uraian.</td><td>Isi uraian.</td></tr>
+      <tr><td>Sistem/kegiatan tidak sesuai jadwal yang dipilih</td><td>Data tidak cocok dengan jadwal.</td><td>Buka dari tombol Catat pada jadwal yang benar.</td></tr>
+      <tr><td>Jadwal sudah memiliki catatan pelaksanaan — nonaktifkan saja</td><td>Menghapus jadwal berisi log.</td><td>Nonaktifkan jadwal.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ================================================================== -->
+  <section class="menu">
+    <h2 id="m-alat-vigilans">Vigilans Alkes (KTD)</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Melaporkan kejadian tidak diinginkan (KTD) terkait alat kesehatan/implan, menginvestigasinya, dan menyiapkan pelaporan ke e-Watch Alkes Kemenkes (Permenkes 5/2026 Ps. 104; Juknis KTD Alkes).</dd>
+      <dt>Siapa</dt><dd>Super Admin, Dokter, Petugas Radiologi, Perawat / Bidan, Kepala Instalasi / Ruangan, Apoteker / TTK, Petugas Laboratorium, Staf Logistik &amp; Pengadaan, Komite Mutu &amp; PPI, Admin RS, Manajemen, Petugas K3RS &amp; Kesehatan Lingkungan, Fisioterapis / Terapis Rehab Medik, Petugas CSSD. Pelapor biasa hanya melihat laporannya sendiri; investigasi &amp; status diisi tim IPSRS/komite.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Logistik &amp; Aset › Vigilans Alkes (KTD)</span></dd>
+    </dl>
+    <figure class="lebar"><img src="img/logistik/vigilans-01-menu.jpg" alt=""><figcaption>Menu Vigilans (1), penyaring status (2), Lapor KTD alkes (3), Unduh Excel format e-Watch (4).</figcaption></figure>
+    <h3>Melaporkan KTD alat kesehatan</h3>
+    <ol class="langkah">
+      <li>Klik <span class="ui">Lapor KTD alkes</span>.</li>
+      <li>Pilih <b>Dampak KTD</b> (menentukan tenggat lapor, mis. kematian/cedera serius ≤ 10 hari), isi <b>Waktu kejadian</b> dan <b>Waktu KTD diketahui</b> (awal hitung tenggat), Unit, Lokasi kejadian.</li>
+      <li>Bagian <b>Alat kesehatan</b>: Kategori, Alat inventaris RS (bila ada), <b>Nama produk</b> (wajib), Merek, Tipe/model, Kode produk, No. lot/batch/seri, No. izin edar (AKD/AKL). Untuk implan, hubungkan dengan data registri implan.</li>
+      <li>Lengkapi uraian kejadian dan data pasien yang diminta, lalu klik <span class="ui">Kirim laporan</span>. Bila ragu apakah wajib lapor, tetap laporkan.</li>
+    </ol>
+    <figure><img src="img/logistik/vigilans-02-form.jpg" alt=""><figcaption>Formulir Laporan KTD alat kesehatan dikirim kosong: "Lengkapi isian yang ditandai" dan "Nama produk wajib diisi".</figcaption></figure>
+    <h3>Tindak lanjut laporan</h3>
+    <p>Alur status: <b>Dilaporkan → Investigasi → Siap kirim e-Watch</b> (data Lampiran 3 lengkap) <b>→ Dikirim e-Watch</b> (isi nomor laporan e-Watch)
+      <b>→ Selesai</b>, atau <b>Bukan KTD wajib lapor</b> (dengan alasan ≥ 5 karakter). Lampirkan foto alat, label, dan dokumen pendukung. Kartu
+      <b>Ekspor format e-Watch Alkes</b> menghasilkan Excel satu baris per laporan sesuai Lampiran 3 Juknis (tanpa identitas pasien).</p>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Lengkapi isian yang ditandai</td><td>Kolom wajib kosong.</td><td>Lengkapi kolom merah.</td></tr>
+      <tr><td>Tanggal diketahui tidak boleh sebelum tanggal kejadian</td><td>Waktu terbalik.</td><td>Perbaiki waktu.</td></tr>
+      <tr><td>Isi nomor laporan e-Watch</td><td>Status Dikirim tanpa nomor.</td><td>Isi nomor dari e-Watch.</td></tr>
+      <tr><td>Isi alasan (min. 5 karakter)</td><td>Status Bukan KTD tanpa alasan.</td><td>Tulis alasan.</td></tr>
+      <tr><td>Laporan sudah dikirim ke e-Watch — buat laporan tindak lanjut/akhir sebagai laporan baru</td><td>Mengubah laporan terkirim.</td><td>Buat laporan baru.</td></tr>
+      <tr><td>Hasil investigasi diisi tim IPSRS/komite</td><td>Pelapor mengisi investigasi.</td><td>Serahkan kepada tim.</td></tr>
+    </tbody></table>
+    <div class="catatan bahaya"><b>Keselamatan pasien</b>Amankan alat yang diduga menyebabkan KTD beserta kemasan/label dan nomor lot — jangan dibuang atau dikembalikan ke pemasok sebelum investigasi selesai.</div>
+  </section>
+</section>

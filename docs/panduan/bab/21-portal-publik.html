@@ -1,0 +1,293 @@
+<section class="bab" id="bab-portal-publik">
+  <h1 id="bab-portal-publik-judul">Layanan untuk Pasien &amp; Publik</h1>
+  <p class="pengantar">Bab ini menjelaskan halaman SIMRS yang dipakai <b>pasien, keluarga, pengunjung, dan mitra</b> tanpa akun petugas:
+    Portal Pasien, anjungan antrean &amp; SEP mandiri, layar TV, survei kepuasan, verifikasi keaslian dokumen, dan Portal MCU Korporat.
+    Petugas pendaftaran, humas, dan customer service perlu memahami bab ini untuk membantu pasien.</p>
+  <table><thead><tr><th>Layanan</th><th>Alamat</th><th>Dipakai oleh</th><th>Cara masuk</th></tr></thead><tbody>
+    <tr><td><a href="#portal-pasien">Portal Pasien</a></td><td><code>/portal</code></td><td>Pasien &amp; keluarga (HP)</td><td>No. RM/NIK + tanggal lahir + kode OTP</td></tr>
+    <tr><td><a href="#portal-anjungan">Anjungan antrean &amp; SEP mandiri</a></td><td><code>/kiosk</code></td><td>Pasien di lobi RS</td><td>Tanpa login (layar sentuh)</td></tr>
+    <tr><td><a href="#portal-layar-tv">Layar TV</a></td><td><code>/display/…</code></td><td>Pengunjung ruang tunggu</td><td>Tanpa login</td></tr>
+    <tr><td><a href="#portal-survei">Survei kepuasan</a></td><td><code>/survei</code></td><td>Pasien &amp; keluarga</td><td>Pindai QR di ruang tunggu / tautan WA</td></tr>
+    <tr><td><a href="#portal-verifikasi">Verifikasi dokumen</a></td><td><code>/verifikasi/…</code></td><td>Siapa pun yang menerima dokumen RS</td><td>Pindai QR pada dokumen</td></tr>
+    <tr><td><a href="#portal-korporat">Portal MCU Korporat</a></td><td><code>/portal/korporat</code></td><td>HR perusahaan klien MCU</td><td>Email + kata sandi + kode OTP</td></tr>
+  </tbody></table>
+  <div class="catatan penting"><b>Petugas tidak pernah meminta kode OTP</b>Ingatkan pasien: kode masuk Portal Pasien hanya untuk pasien sendiri. Petugas RS
+    tidak boleh meminta, mencatat, atau memasukkan kode OTP atas nama pasien.</div>
+
+  <!-- ================================================================== -->
+  <h2 id="portal-pasien">Portal Pasien</h2>
+  <dl class="info">
+    <dt>Untuk apa</dt><dd>Pasien dapat memesan jadwal poli (booking), memantau antrean, melihat hasil lab/radiologi yang sudah dirilis, riwayat berobat, tagihan, surat keterangan, dan mengajukan resep ulang dari HP — mengurangi antre di loket.</dd>
+    <dt>Siapa</dt><dd>Pasien yang sudah memiliki No. RM dan nomor HP/email terdaftar di RS; keluarga yang diberi akses.</dd>
+    <dt>Alamat</dt><dd><code>https://simrs.rs-anda.id/portal</code> (dibuka di peramban HP; tidak perlu memasang aplikasi).</dd>
+    <dt>Sebelum mulai</dt><dd>Nomor HP (WhatsApp) atau email pasien harus sudah benar di <a href="#m-pasien">Data Pasien</a>. Pengelolaan booking &amp; rilis hasil oleh petugas ada di menu <a href="#m-portal-pasien">Portal Pasien &amp; Booking</a>.</dd>
+  </dl>
+
+  <h3>Masuk ke Portal Pasien</h3>
+  <ol class="langkah">
+    <li><span class="no">1</span>Isi <span class="ui">No. Rekam Medis atau NIK</span> (tertera di kartu berobat atau KTP). No. RM boleh diketik tanpa nol di depan.</li>
+    <li><span class="no">2</span>Pilih <span class="ui">Tanggal lahir</span>.</li>
+    <li><span class="no">3</span>Ketuk <span class="ui">Kirim Kode Masuk</span>. Kode 6 angka dikirim lewat WhatsApp (atau email bila tidak ada nomor HP) ke kontak yang terdaftar.</li>
+    <li>Ketik kode pada kolom <span class="ui">Kode 6 angka</span>, lalu ketuk <span class="ui">Masuk</span>. Kode berlaku 5 menit.</li>
+  </ol>
+  <div class="kolom2">
+    <figure><img src="img/portal/portal-01-masuk.jpg" alt=""><figcaption>Langkah pertama: identitas (1), tanggal lahir (2), kirim kode (3).</figcaption></figure>
+    <figure><img src="img/portal/portal-02-otp.jpg" alt=""><figcaption>Kode OTP (1) lalu Masuk (2). Tujuan pengiriman ditampilkan tersamar.</figcaption></figure>
+  </div>
+  <p>Tombol <span class="ui">Ganti data</span> kembali ke langkah identitas; <span class="ui">Kirim ulang kode</span> aktif setelah hitung mundur 60 detik.
+    Pilih bahasa <span class="ui">ID</span>/<span class="ui">EN</span> di pojok kanan atas — pilihan tersimpan di HP tersebut.</p>
+  <div class="catatan info-biasa"><b>Mengapa pesannya selalu sama?</b>Demi keamanan, portal selalu menjawab “Jika data cocok, kode masuk telah dikirim ke kontak yang terdaftar di rumah sakit…”,
+    baik data cocok maupun tidak, agar orang lain tidak dapat menebak siapa saja pasien RS. Bila kode tidak datang, pasien diarahkan ke bagian pendaftaran untuk memeriksa nomor HP.</div>
+  <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+    <tr><td>Kode salah atau sudah kedaluwarsa</td><td>Kode salah ketik, lebih dari 5 menit, atau sudah dipakai.</td><td>Ketuk <span class="ui">Kirim ulang kode</span> dan pakai kode terbaru.</td></tr>
+    <tr><td>Tunggu 60 detik sebelum meminta kode baru.</td><td>Meminta kode terlalu cepat.</td><td>Tunggu hitung mundur selesai.</td></tr>
+    <tr><td>Terlalu banyak permintaan kode. Coba lagi 15 menit lagi.</td><td>Permintaan kode berulang kali.</td><td>Tunggu 15 menit.</td></tr>
+    <tr><td>Terlalu banyak percobaan. Coba lagi nanti.</td><td>Kode salah berkali-kali.</td><td>Tunggu, lalu minta kode baru.</td></tr>
+    <tr><td>Kode tidak pernah datang</td><td>Nomor HP/email di data pasien salah atau kosong, atau pasien tercatat meninggal.</td><td>Pasien datang ke pendaftaran dengan KTP untuk memperbarui kontak di <a href="#m-pasien">Data Pasien</a>.</td></tr>
+    <tr><td>Sesi Anda berakhir. Silakan masuk kembali.</td><td>Portal lama tidak dipakai.</td><td>Masuk kembali dengan kode baru.</td></tr>
+  </tbody></table>
+
+  <h3>Beranda portal</h3>
+  <figure class="kecil"><img src="img/portal/portal-03-beranda.jpg" alt=""><figcaption>Beranda Portal Pasien dan navigasi bawah.</figcaption></figure>
+  <p>Beranda menampilkan sapaan dan No. RM, catatan alergi (bila ada), antrean hari ini, booking mendatang, serta ubin layanan:</p>
+  <table><thead><tr><th>Ubin</th><th>Fungsi</th></tr></thead><tbody>
+    <tr><td>Booking poli</td><td>Memesan jadwal dokter (lihat di bawah).</td></tr>
+    <tr><td>Telekonsultasi</td><td>Jadwal &amp; tautan konsultasi daring dengan dokter (bila RS menyediakan).</td></tr>
+    <tr><td>Antrean saya</td><td>Posisi antrean hari ini, diperbarui tiap 15 detik: “{n} orang di depan Anda”, perkiraan dipanggil, “Anda sedang dipanggil — segera menuju loket/ruang”, serta status obat (“Obat sedang disiapkan” / “Obat siap diambil”).</td></tr>
+    <tr><td>Hasil lab/radiologi</td><td>Hasil yang sudah divalidasi dokter <b>dan dirilis</b> RS (kolom Parameter, Hasil, Rujukan, Kesan).</td></tr>
+    <tr><td>Riwayat berobat · Tagihan · Surat keterangan</td><td>Daftar kunjungan; tagihan berstatus Lunas/Belum lunas; surat yang dapat dicetak/disimpan PDF.</td></tr>
+    <tr><td>Resep ulang obat · Pengingat obat</td><td>Mengajukan resep ulang obat kronis (diputuskan dokter/apoteker); mengatur pengingat minum obat.</td></tr>
+    <tr><td>Edukasi kesehatan · Pengaduan</td><td>Materi edukasi dari RS; mengirim pengaduan (kategori pelayanan medis, keperawatan, administrasi, biaya, fasilitas, sikap petugas, lainnya; minimal 20 karakter).</td></tr>
+    <tr><td>Akses keluarga</td><td>Memberi atau menerima izin melihat data anggota keluarga (lihat di bawah).</td></tr>
+  </tbody></table>
+  <p>Navigasi bawah: <span class="ui">Beranda</span>, <span class="ui">Booking</span>, <span class="ui">Antrean</span>, <span class="ui">Hasil</span>,
+    <span class="ui">Hasil MCU</span>, dan <span class="ui">Akun</span>. Di <span class="ui">Hasil MCU</span> pasien dapat memberi atau mencabut izin
+    “Perusahaan boleh melihat hasil rinci” untuk MCU yang dibiayai perusahaan.</p>
+
+  <h3>Booking poli</h3>
+  <ol class="langkah">
+    <li>Ketuk <span class="ui">Booking</span> di navigasi bawah. Halaman <span class="ui">Booking Saya</span> menampilkan booking yang ada (maksimal 3 booking aktif).</li>
+    <li><span class="no">1</span>Ketuk tanggal yang diinginkan (hari ini sampai 14 hari ke depan).</li>
+    <li><span class="no">2</span>Ketuk jadwal dokter/poli. Lencana <span class="lencana">Sisa n</span> menunjukkan kuota online yang tersisa; jadwal <span class="lencana">Penuh</span> tidak dapat dipilih.</li>
+    <li><span class="no">3</span>Pilih <span class="ui">Cara bayar</span> (umum atau asuransi yang bekerja sama).</li>
+    <li><span class="no">4</span>(Opsional) Tulis <span class="ui">Keluhan</span> singkat, maksimal 300 karakter.</li>
+    <li><span class="no">5</span>Ketuk tombol <span class="ui">Pesan … </span> (berisi nama poli dan tanggal).</li>
+  </ol>
+  <div class="kolom2">
+    <figure><img src="img/portal/booking-02-pilih.jpg" alt=""><figcaption>Pilih tanggal (1) dan jadwal dokter (2).</figcaption></figure>
+    <figure><img src="img/portal/booking-04-berhasil.jpg" alt=""><figcaption>Booking berhasil: kode booking dan nomor urut.</figcaption></figure>
+  </div>
+  <figure class="kecil"><img src="img/portal/booking-03-form.jpg" alt=""><figcaption>Cara bayar (3), keluhan (4), dan tombol Pesan (5).</figcaption></figure>
+  <p><b>Hasil:</b> tampil <span class="ui">Booking berhasil</span> dengan <b>kode booking</b> (mis. <code>WB261120CJM6D</code>), tanggal &amp; jam mulai, dan nomor urut.
+    Pasien datang 30 menit sebelum jadwal dan melakukan <b>check-in</b> dengan kode tersebut di anjungan atau loket pendaftaran pada hari kunjungan.</p>
+  <div class="catatan penting"><b>Peserta JKN/BPJS</b>Pasien JKN melakukan booking melalui aplikasi <b>Mobile JKN</b>, bukan Portal Pasien. Kode booking Mobile JKN juga dapat dipakai untuk check-in di anjungan.</div>
+
+  <h3>Membatalkan booking</h3>
+  <ol class="langkah">
+    <li>Di <span class="ui">Booking Saya</span>, ketuk <span class="ui">Batalkan</span> pada booking berstatus <span class="lencana">Terjadwal</span>.</li>
+    <li>Pada dialog <span class="ui">Batalkan booking?</span>, ketuk <span class="ui">Batalkan</span> untuk memastikan (atau <span class="ui">Kembali</span>).</li>
+  </ol>
+  <div class="kolom2">
+    <figure><img src="img/portal/booking-01-daftar.jpg" alt=""><figcaption>Booking Saya: tombol Booking Baru (1), booking terjadwal, dan booking yang dibatalkan.</figcaption></figure>
+    <figure><img src="img/portal/booking-05-batal.jpg" alt=""><figcaption>Konfirmasi pembatalan booking.</figcaption></figure>
+  </div>
+  <p>Status booking: <span class="lencana">Terjadwal</span>, <span class="lencana">Sudah check-in</span>, <span class="lencana">Dibatalkan</span>, <span class="lencana">Tidak hadir</span>.</p>
+  <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+    <tr><td>Booking hanya untuk hari ini sampai 14 hari ke depan</td><td>Tanggal di luar rentang.</td><td>Pilih tanggal lain.</td></tr>
+    <tr><td>Tanggal tersebut hari libur</td><td>Tanggal termasuk hari libur RS.</td><td>Pilih hari kerja.</td></tr>
+    <tr><td>Dokter tidak praktik pada hari/tanggal tersebut…</td><td>Jadwal berubah atau dokter cuti.</td><td>Pilih jadwal lain.</td></tr>
+    <tr><td>Jam praktik hari ini sudah selesai</td><td>Booking hari ini setelah jam praktik berakhir.</td><td>Pilih tanggal berikutnya.</td></tr>
+    <tr><td>Kuota booking online untuk jadwal ini sudah penuh</td><td>Sisa kuota habis.</td><td>Pilih dokter/tanggal lain atau datang langsung.</td></tr>
+    <tr><td>Anda sudah memiliki booking di poli ini pada tanggal tersebut (KODE)</td><td>Booking ganda.</td><td>Pakai booking yang sudah ada.</td></tr>
+    <tr><td>Maksimal 3 booking aktif. Batalkan booking lain terlebih dahulu.</td><td>Sudah 3 booking terjadwal.</td><td>Batalkan salah satu booking.</td></tr>
+    <tr><td>Pasien JKN/BPJS mendaftar melalui aplikasi Mobile JKN</td><td>Cara bayar JKN tidak dilayani portal.</td><td>Gunakan Mobile JKN.</td></tr>
+    <tr><td>Cara bayar tidak valid</td><td>Penjamin tidak lagi bekerja sama.</td><td>Pilih cara bayar lain.</td></tr>
+    <tr><td>Booking tidak dapat dibatalkan</td><td>Booking sudah check-in/lewat/dibatalkan.</td><td>Hubungi pendaftaran.</td></tr>
+  </tbody></table>
+
+  <h3>Akses keluarga</h3>
+  <p>Pasien dapat mengizinkan keluarga (mis. anak yang mengurus orang tua lanjut usia) membuka sebagian datanya dari akun portal keluarga tersebut:</p>
+  <ol class="langkah">
+    <li>Buka <span class="jalur">Akun › Akses Keluarga</span> (atau ubin <span class="ui">Akses keluarga</span>), pilih <span class="ui">Izinkan keluarga</span>.</li>
+    <li>Isi <span class="ui">No. RM keluarga</span>, <span class="ui">Tanggal lahir keluarga</span>, <span class="ui">Hubungan</span> (Orang tua/Anak/Suami/istri/Saudara/Wali sah/Lainnya),
+      centang hak yang diberikan pada <span class="ui">Yang boleh dilakukan keluarga</span> (lihat antrean, booking &amp; batal, lihat hasil, lihat &amp; bayar tagihan, lihat surat,
+      riwayat kunjungan, resep ulang, pengingat obat, pengaduan), dan <span class="ui">Berlaku sampai</span> (opsional, maksimal 5 tahun).</li>
+    <li>Centang persetujuan, lalu ketuk <span class="ui">Kirim undangan</span>. Keluarga menerima undangan di bagian <span class="ui">Keluarga yang Anda dampingi</span> dan mengetuk <span class="ui">Terima</span>.</li>
+  </ol>
+  <p>Saat keluarga membuka data pasien, tampil pita “Anda membuka data … sebagai keluarga … Setiap akses tercatat.” Pasien dapat mencabut akses kapan saja
+    (<span class="ui">Cabut akses</span>). Maksimal 5 akses keluarga aktif. Hak atas data pribadi (permintaan salinan, koreksi, penghapusan) hanya dapat diajukan pasien sendiri.</p>
+
+  <h3>Akun, privasi &amp; data saya</h3>
+  <figure class="kecil"><img src="img/portal/portal-06-akun.jpg" alt=""><figcaption>Halaman Akun Portal Pasien.</figcaption></figure>
+  <p>Halaman <span class="ui">Akun</span> menampilkan data diri (tersamar), pilihan <span class="ui">Bahasa</span>, <span class="ui">Pemberitahuan</span>
+    (terima via WhatsApp / email), <span class="ui">Akses Keluarga</span>, <span class="ui">Privasi &amp; Data Saya</span>, dan <span class="ui">Keluar</span>.
+    Di <span class="ui">Privasi &amp; Data Saya</span> pasien dapat mengajukan permintaan hak subjek data sesuai UU PDP — Akses, Salinan rekam medis, Koreksi,
+    Penghapusan, Keberatan, Penarikan persetujuan, atau Pembatasan — dengan menjelaskan permintaannya lalu <span class="ui">Kirim permintaan</span>.
+    Status: Menunggu verifikasi → Diverifikasi → Diproses → Selesai (atau Perlu kelengkapan dari Anda / Ditolak). Pasien diminta membawa KTP asli ke loket
+    Rekam Medis untuk verifikasi; petugas memprosesnya di menu <a href="#m-pelindungan-data">Pelindungan Data Pribadi</a> dan
+    <a href="#m-pelepasan-informasi">Permintaan Data &amp; Salinan RM</a>.</p>
+
+  <!-- ================================================================== -->
+  <h2 id="portal-anjungan">Anjungan antrean &amp; SEP mandiri (kiosk)</h2>
+  <dl class="info">
+    <dt>Untuk apa</dt><dd>Pasien mengambil nomor antrean pendaftaran/poli, check-in booking, dan (peserta BPJS) menerbitkan SEP sendiri tanpa antre di loket.</dd>
+    <dt>Siapa</dt><dd>Pasien &amp; pengantar di lobi. Petugas pendaftaran membantu bila ada kendala.</dd>
+    <dt>Alamat</dt><dd><code>/kiosk</code>, dijalankan di komputer layar sentuh dengan Chrome mode kiosk (<code>chrome --kiosk --kiosk-printing</code>) dan printer termal 80 mm.</dd>
+    <dt>Sebelum mulai</dt><dd>Jadwal dokter hari ini sudah ada di Master Data. Untuk SEP mandiri, perangkat harus didaftarkan di menu <a href="#m-apm">Anjungan SEP Mandiri</a>.</dd>
+  </dl>
+  <figure class="lebar"><img src="img/portal/kiosk-01-beranda.jpg" alt=""><figcaption>Layar awal anjungan: Pendaftaran (1), Antrean Poliklinik (2), Saya sudah booking (3).</figcaption></figure>
+  <h3>Mengambil nomor antrean</h3>
+  <ol class="langkah">
+    <li>Bila pasien lansia, penyandang disabilitas, atau ibu hamil, sentuh <span class="ui">Lansia / disabilitas / ibu hamil? Sentuh di sini</span> agar mendapat antrean prioritas.</li>
+    <li><span class="no">1</span>Sentuh <span class="ui">Pendaftaran</span> untuk antrean loket pendaftaran (pasien baru, pasien lama, BPJS, umum, asuransi), <b>atau</b></li>
+    <li><span class="no">2</span>sentuh <span class="ui">Antrean Poliklinik</span>, lalu pilih poli &amp; dokter yang praktik hari ini (lencana <span class="lencana">Sisa n</span>, <span class="lencana">Penuh</span>, atau <span class="lencana">Sudah tutup</span>).</li>
+    <li>Tiket tercetak otomatis. Layar menampilkan <span class="ui">Nomor antrean Anda</span>, tujuan, dan jumlah antrean di depan. Sentuh <span class="ui">Selesai</span>; layar kembali sendiri setelah 10 detik.</li>
+  </ol>
+  <div class="kolom2">
+    <figure><img src="img/portal/kiosk-02-poli.jpg" alt=""><figcaption>Pilih poli &amp; dokter yang praktik hari ini.</figcaption></figure>
+    <figure><img src="img/portal/kiosk-05-tiket.jpg" alt=""><figcaption>Nomor antrean yang diperoleh; tiket sedang dicetak.</figcaption></figure>
+  </div>
+  <h3>Check-in booking</h3>
+  <ol class="langkah">
+    <li><span class="no">3</span>Sentuh <span class="ui">Saya sudah booking</span> (lihat gambar layar awal).</li>
+    <li><span class="no">1</span>Sentuh <span class="ui">Pindai QR</span> dan arahkan QR kode booking dari HP ke kamera, <b>atau</b></li>
+    <li><span class="no">2</span>ketik <span class="ui">Kode booking</span> (dari Portal Pasien <code>WB…</code> atau Mobile JKN), lalu</li>
+    <li><span class="no">3</span>sentuh <span class="ui">Check-in</span>. Nomor antrean poli tercetak.</li>
+  </ol>
+  <div class="kolom2">
+    <figure><img src="img/portal/kiosk-03-checkin.jpg" alt=""><figcaption>Check-in booking: pindai QR (1) atau ketik kode (2), lalu Check-in (3).</figcaption></figure>
+    <figure><img src="img/portal/kiosk-04-checkin-galat.jpg" alt=""><figcaption>Contoh penolakan: check-in sebelum tanggal kunjungan.</figcaption></figure>
+  </div>
+  <h3>SEP mandiri (peserta BPJS)</h3>
+  <p>Tombol <span class="ui">SEP mandiri BPJS</span> hanya tampil di anjungan yang sudah didaftarkan petugas. Alurnya:</p>
+  <ol class="urut">
+    <li>Pilih dokumen yang dibawa: <span class="ui">Surat rujukan</span> (19 karakter), <span class="ui">Surat kontrol</span> (19 karakter), atau <span class="ui">Kartu JKN / KIS</span> (13 digit).</li>
+    <li>Pindai atau ketik nomornya, sentuh <span class="ui">Lanjut</span>. Bila ada beberapa rujukan, pilih rujukan yang dipakai hari ini.</li>
+    <li>Periksa data peserta. Bila tampil <span class="ui">Validasi biometrik diperlukan</span>, letakkan jari pada alat sidik jari atau lakukan pengenalan wajah (FRISTA), lalu sentuh <span class="ui">Periksa</span>.</li>
+    <li>Pilih dokter (lencana <span class="lencana">Sesuai surat kontrol</span> bila sesuai), lalu sentuh <span class="ui">Terbitkan SEP &amp; ambil nomor antrean</span>.</li>
+    <li>SEP terbit; lembar <b>Surat Eligibilitas Peserta</b> dan tiket antrean tercetak.</li>
+  </ol>
+  <p>Sesi SEP mandiri berlaku 10 menit dan layar kembali ke awal setelah 3 menit tanpa sentuhan. Riwayat transaksi dipantau petugas di menu <a href="#m-apm">Anjungan SEP Mandiri</a>.</p>
+  <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+    <tr><td>Check-in hanya pada tanggal kunjungan (dd/mm/yyyy)</td><td>Check-in sebelum/sesudah tanggal booking.</td><td>Datang pada tanggal booking, atau minta petugas menjadwal ulang.</td></tr>
+    <tr><td>Kode booking tidak valid</td><td>Salah ketik atau booking dibatalkan.</td><td>Periksa kode di Portal Pasien/Mobile JKN; tanyakan ke loket.</td></tr>
+    <tr><td>Booking sudah check-in</td><td>Kode sudah dipakai.</td><td>Lihat nomor antrean di tiket/portal.</td></tr>
+    <tr><td>Dokter berhalangan praktik hari ini…</td><td>Dokter cuti/berhalangan.</td><td>Ke loket pendaftaran untuk dialihkan ke dokter lain.</td></tr>
+    <tr><td>Jam praktik dokter hari ini sudah selesai…</td><td>Datang setelah jam praktik.</td><td>Ke loket pendaftaran.</td></tr>
+    <tr><td>Pasien baru: silakan ke loket pendaftaran untuk melengkapi data.</td><td>Pasien JKN belum terdaftar di RS.</td><td>Daftar di loket.</td></tr>
+    <tr><td>Terlalu banyak pengambilan nomor. Tunggu sebentar.</td><td>Tombol disentuh berulang-ulang.</td><td>Tunggu sebentar lalu ulangi sekali.</td></tr>
+    <tr><td>Rujukan … sudah tidak berlaku (lebih dari 90 hari) / Rujukan ini sudah pernah dipakai…</td><td>Rujukan kedaluwarsa atau kunjungan berikutnya perlu surat kontrol.</td><td>Ke loket pendaftaran; minta surat kontrol/rujukan baru.</td></tr>
+    <tr><td>Validasi biometrik (sidik jari / FRISTA) belum berhasil…</td><td>Sidik jari/wajah tidak cocok.</td><td>Ulangi; bila tetap gagal, ke loket pendaftaran.</td></tr>
+    <tr><td>Perangkat anjungan belum terdaftar. Hubungi petugas.</td><td>Token perangkat belum dipasang/diganti.</td><td>Petugas memasang ulang token dari menu <a href="#m-apm">Anjungan SEP Mandiri</a>.</td></tr>
+    <tr><td>Waktu sesi habis. Silakan mulai lagi.</td><td>Lebih dari 10 menit.</td><td>Mulai dari awal.</td></tr>
+  </tbody></table>
+  <div class="catatan tips"><b>Memasang anjungan (untuk petugas IT)</b>Buka <code>/kiosk?pasang-apm=1</code> di komputer anjungan, tempel token dari menu
+    <span class="jalur">Pendaftaran › Anjungan SEP Mandiri › Perangkat</span> (tombol <span class="ui">Simpan &amp; tampilkan token</span>), lalu sentuh <span class="ui">Pasang</span>.</div>
+
+  <!-- ================================================================== -->
+  <h2 id="portal-layar-tv">Layar TV antrean &amp; informasi</h2>
+  <dl class="info">
+    <dt>Untuk apa</dt><dd>Menampilkan panggilan antrean dengan suara, jadwal dokter, ketersediaan kamar, status IGD, dan pengumuman di ruang tunggu — tanpa identitas pasien.</dd>
+    <dt>Siapa</dt><dd>Dipasang IT/humas; ditonton pasien &amp; pengunjung.</dd>
+    <dt>Alamat</dt><dd><code>/display</code> (daftar layar) atau langsung <code>/display/&lt;jenis&gt;</code>. Profil per TV diatur di <a href="#m-pengaturan-layar-informasi">Layar Informasi (TV)</a>.</dd>
+  </dl>
+  <figure class="lebar"><img src="img/portal/tv-01-pilih.jpg" alt=""><figcaption>Halaman /display: pilih jenis layar untuk TV.</figcaption></figure>
+  <table><thead><tr><th>Layar</th><th>Alamat</th><th>Isi</th></tr></thead><tbody>
+    <tr><td>Antrean Poli / Loket</td><td><code>/display/antrean</code></td><td>Nomor yang dipanggil (besar) + suara, panggilan sebelumnya, jumlah menunggu per poli, nomor berikutnya. Opsi <code>?jenis=POLI|ADMISI|KASIR</code>, <code>?unit=…</code>.</td></tr>
+    <tr><td>Antrean Farmasi</td><td><code>/display/farmasi</code></td><td>Nomor resep yang siap diambil.</td></tr>
+    <tr><td>Jadwal Dokter</td><td><code>/display/jadwal-dokter</code></td><td>Jadwal praktik hari ini/minggu ini dan statusnya.</td></tr>
+    <tr><td>Ketersediaan Kamar</td><td><code>/display/kamar</code></td><td>Tempat tidur tersedia per kelas (sesuai data SIRANAP).</td></tr>
+    <tr><td>Informasi &amp; Pengumuman</td><td><code>/display/informasi</code></td><td>Slide pengumuman dan teks berjalan.</td></tr>
+    <tr><td>Status IGD</td><td><code>/display/igd</code></td><td>Kepadatan IGD tanpa nama pasien.</td></tr>
+    <tr><td>Layar Gabungan</td><td><code>/display/gabungan</code></td><td>Hingga 4 panel sekaligus, mis. <code>?panel=antrean,kamar,jadwal</code>.</td></tr>
+  </tbody></table>
+  <div class="kolom2">
+    <figure><img src="img/portal/tv-02-antrean.jpg" alt=""><figcaption>Layar antrean poliklinik.</figcaption></figure>
+    <figure><img src="img/portal/tv-05-gabungan.jpg" alt=""><figcaption>Layar gabungan: antrean, jadwal dokter, dan kamar.</figcaption></figure>
+  </div>
+  <ul>
+    <li><b>Suara panggilan:</b> peramban mewajibkan satu sentuhan/klik sebelum suara boleh diputar. Sentuh tulisan <span class="ui">Sentuh layar untuk mengaktifkan suara</span>
+      sampai berubah menjadi <span class="ui">Suara aktif</span>. Panggilan berbunyi “ding-dong” lalu “Nomor antrean, A, nol, nol, tujuh. Silakan menuju …”.
+      Untuk TV tanpa tetikus, jalankan Chrome dengan <code>--kiosk --autoplay-policy=no-user-gesture-required</code>.</li>
+    <li><b>Layar penuh:</b> klik dua kali pada layar, atau tombol <span class="ui">Layar penuh</span> tersembunyi di pojok kanan bawah.</li>
+    <li>Opsi tampilan lain lewat alamat: <code>tema=gelap|terang|otomatis</code>, <code>skala=0.7–1.6</code>, <code>interval=5–120</code> (detik pergantian halaman), <code>suara=0</code> (tanpa suara).</li>
+  </ul>
+
+  <!-- ================================================================== -->
+  <h2 id="portal-survei">Survei kepuasan pasien</h2>
+  <dl class="info">
+    <dt>Untuk apa</dt><dd>Mengukur Indeks Kepuasan Masyarakat (IKM) per unit secara anonim; hasilnya dipakai Komite Mutu.</dd>
+    <dt>Siapa</dt><dd>Pasien/keluarga, dengan memindai QR di ruang tunggu (<code>/survei?unit=KODE</code>) atau tautan sekali pakai yang dikirim otomatis setelah kunjungan.</dd>
+    <dt>Letak bagi petugas</dt><dd>QR per unit dicetak dari <a href="#m-kepuasan">Survei Kepuasan &amp; Pengaduan</a> (tab QR survei per unit, <span class="ui">Cetak semua QR</span>).</dd>
+  </dl>
+  <ol class="langkah">
+    <li>Pindai QR di ruang tunggu dengan kamera HP. Halaman <span class="ui">Bagaimana pelayanan kami?</span> terbuka, menampilkan nama unit (survei anonim, ±1 menit).</li>
+    <li>Jawab 9 pertanyaan dengan memilih <span class="ui">Tidak baik</span>, <span class="ui">Kurang baik</span>, <span class="ui">Baik</span>, atau <span class="ui">Sangat baik</span>.</li>
+    <li>(Opsional) Isi jenis kelamin, usia, dan saran/masukan.</li>
+    <li><span class="no">1</span>Ketuk <span class="ui">Kirim penilaian</span> (sebelum semua terjawab, tombol bertuliskan “Jawab semua pertanyaan (x/9)”). Tampil <span class="ui">Terima kasih!</span>.</li>
+  </ol>
+  <div class="kolom2">
+    <figure><img src="img/portal/survei-01-awal.jpg" alt=""><figcaption>Awal survei kepuasan unit Poli Penyakit Dalam.</figcaption></figure>
+    <figure><img src="img/portal/survei-02-isi.jpg" alt=""><figcaption>Pertanyaan terjawab; tombol Kirim penilaian (1).</figcaption></figure>
+  </div>
+  <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+    <tr><td>Tautan survei tidak lengkap. Pindai ulang QR di ruang tunggu.</td><td>Alamat terpotong / kode unit hilang.</td><td>Pindai ulang QR.</td></tr>
+    <tr><td>Pengisian terlalu cepat</td><td>Formulir dikirim dalam beberapa detik (dicurigai otomatis).</td><td>Baca pertanyaan, lalu kirim ulang.</td></tr>
+    <tr><td>Formulir kedaluwarsa, muat ulang halaman</td><td>Halaman dibiarkan terbuka terlalu lama.</td><td>Muat ulang lalu isi kembali.</td></tr>
+    <tr><td>Anda baru saja mengisi survei untuk layanan ini. Terima kasih!</td><td>Mengisi berulang dari HP yang sama.</td><td>Tidak perlu mengisi lagi.</td></tr>
+    <tr><td>Tautan survei sudah kedaluwarsa / Survei untuk kunjungan ini sudah diisi. Terima kasih!</td><td>Tautan sekali pakai sudah lewat atau sudah dipakai.</td><td>Tidak perlu tindakan.</td></tr>
+  </tbody></table>
+
+  <!-- ================================================================== -->
+  <h2 id="portal-verifikasi">Verifikasi keaslian dokumen (QR)</h2>
+  <dl class="info">
+    <dt>Untuk apa</dt><dd>Siapa pun (pasien, asuransi, perusahaan, instansi) dapat memastikan dokumen cetak RS asli dan belum diubah dengan memindai kode QR pada dokumen.</dd>
+    <dt>Dokumen ber-QR</dt><dd>Resume Medis, Bukti Kunjungan, Hasil Laboratorium, Hasil Radiologi, Surat Keterangan, Kuitansi Pembayaran, Rincian Tagihan, Resep, Formulir Persetujuan, Hasil/Sertifikat Medical Check Up.</dd>
+  </dl>
+  <ol class="urut">
+    <li>Pindai QR pada dokumen dengan kamera HP. Halaman <code>/verifikasi/&lt;kode&gt;</code> terbuka.</li>
+    <li>Cocokkan isi dokumen dengan ringkasan di layar: jenis dokumen, nomor, nama pasien (tersamar demi privasi), unit, waktu, dan waktu QR diterbitkan.</li>
+  </ol>
+  <div class="kolom2">
+    <figure><img src="img/portal/verifikasi-01-asli.jpg" alt=""><figcaption>Dokumen asli ✔ — hasil radiologi terverifikasi.</figcaption></figure>
+    <figure><img src="img/portal/verifikasi-02-tidak.jpg" alt=""><figcaption>Kode tidak dikenal — dokumen tidak terverifikasi.</figcaption></figure>
+  </div>
+  <table><thead><tr><th>Judul hasil</th><th>Arti &amp; tindakan</th></tr></thead><tbody>
+    <tr><td>Dokumen asli ✔</td><td>Dokumen diterbitkan resmi oleh RS. Pastikan isinya sama dengan ringkasan.</td></tr>
+    <tr><td>Dokumen belum final</td><td>Dokumen sumber masih dapat berubah (mis. hasil belum divalidasi). Minta versi final.</td></tr>
+    <tr><td>Dokumen tidak terverifikasi</td><td>Kode tidak dikenal, verifikasi dicabut/kedaluwarsa, dokumen sumber tidak berlaku, atau dokumen dibatalkan RS. <b>Jangan menerima</b> dokumen tersebut; konfirmasi ke RS.</td></tr>
+    <tr><td>Tidak dapat memeriksa saat ini</td><td>Gangguan jaringan/server. Coba lagi nanti.</td></tr>
+  </tbody></table>
+
+  <!-- ================================================================== -->
+  <h2 id="portal-korporat">Portal MCU Korporat (sisi HR perusahaan)</h2>
+  <dl class="info">
+    <dt>Untuk apa</dt><dd>HR perusahaan klien Medical Check Up dapat mengajukan daftar peserta, memantau kesimpulan kelaikan kerja karyawan, rekap per departemen, dan tagihan MCU.</dd>
+    <dt>Siapa</dt><dd>Petugas HR yang akunnya dibuat RS di menu <a href="#m-mcu-korporat">Portal MCU Korporat</a> (tab Akun &amp; Pengguna HR).</dd>
+    <dt>Alamat</dt><dd><code>/portal/korporat</code></dd>
+  </dl>
+  <ol class="langkah">
+    <li><span class="no">1</span>Isi <span class="ui">Email</span> akun HR.</li>
+    <li><span class="no">2</span>Isi <span class="ui">Kata sandi</span>.</li>
+    <li><span class="no">3</span>Klik <span class="ui">Lanjut</span>, lalu ketik <span class="ui">Kode masuk</span> 6 digit yang dikirim lewat email/WhatsApp (berlaku 5 menit).</li>
+    <li>Pada login pertama, ganti kata sandi sementara: isi <span class="ui">Kata sandi lama</span>, <span class="ui">Kata sandi baru</span>, dan <span class="ui">Ulangi kata sandi baru</span>.</li>
+  </ol>
+  <figure class="kecil"><img src="img/portal/korporat-01-masuk.jpg" alt=""><figcaption>Halaman masuk Portal MCU Korporat.</figcaption></figure>
+  <table><thead><tr><th>Tab</th><th>Isi</th></tr></thead><tbody>
+    <tr><td>Peserta</td><td>Daftar karyawan peserta MCU beserta kesimpulan kelaikan kerja: Fit, Fit dengan catatan, Temporary unfit, Unfit. Hasil rinci hanya tampil bila karyawan menyetujui di Portal Pasien. Dapat diunduh CSV.</td></tr>
+    <tr><td>Rekap Departemen</td><td>Ringkasan hasil per departemen.</td></tr>
+    <tr><td>Pengajuan Peserta</td><td>Pilih <span class="ui">Paket (sesuai kontrak)</span>, isi <span class="ui">Label rombongan</span> dan <span class="ui">Catatan untuk RS</span>, unggah <span class="ui">Daftar peserta (CSV)</span> (maks. 500 baris, 2 MB; <span class="ui">Unduh templat</span> tersedia), lalu <span class="ui">Kirim pengajuan</span>.</td></tr>
+    <tr><td>Tagihan</td><td>Tagihan MCU berstatus Belum dibayar, Dibayar sebagian, Lunas.</td></tr>
+    <tr><td>Akun</td><td>Ganti kata sandi dan data akun HR.</td></tr>
+  </tbody></table>
+  <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+    <tr><td>Email atau kata sandi salah</td><td>Salah ketik.</td><td>Ketik ulang; bila lupa, minta bagian MCU RS mengatur ulang.</td></tr>
+    <tr><td>Akun terkunci sementara…</td><td>Salah kata sandi berulang.</td><td>Tunggu, lalu coba lagi.</td></tr>
+    <tr><td>Akun portal korporat tidak aktif. Hubungi rumah sakit.</td><td>Akun dinonaktifkan RS.</td><td>Hubungi bagian MCU.</td></tr>
+    <tr><td>Terlalu banyak percobaan masuk. Coba lagi 15 menit lagi.</td><td>Percobaan masuk berulang.</td><td>Tunggu 15 menit.</td></tr>
+    <tr><td>Kode salah atau sudah kedaluwarsa</td><td>Kode OTP salah/lebih dari 5 menit.</td><td>Minta kode baru.</td></tr>
+  </tbody></table>
+  <div class="catatan info-biasa"><b>Halaman publik lain</b><code>/portal/pembayaran-selesai</code> tampil setelah pasien membayar tagihan secara daring (konfirmasi tercatat otomatis;
+    tombol <span class="ui">Lihat tagihan saya</span>). <code>/portal/kebijakan-privasi</code> memuat kebijakan privasi RS dan kontak Pejabat Pelindungan Data Pribadi.
+    <code>/login/grup</code> dipakai untuk masuk sekali (single sign-on) dari dashboard grup rumah sakit; tautannya hanya berlaku sekali selama 60 detik.</div>
+</section>

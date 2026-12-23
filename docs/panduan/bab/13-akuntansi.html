@@ -1,0 +1,734 @@
+<section class="bab" id="bab-akuntansi">
+  <h1 id="bab-akuntansi-judul">Akuntansi &amp; Keuangan</h1>
+  <p class="pengantar">Bab ini menjelaskan 16 menu kelompok <span class="jalur">Akuntansi &amp; Keuangan</span>: ringkasan keuangan, jurnal dan
+    persetujuannya, buku besar, piutang, utang usaha, pajak &amp; e-Bupot, kas &amp; bank (termasuk rekonsiliasi rekening koran), aset tetap
+    dan penyusutan, laporan keuangan SAK EP, anggaran, laporan basis SAP untuk BLU/BLUD, unit cost, biaya per pasien, tutup buku, serta master
+    akun. Pemakai utamanya adalah <b>Staf Keuangan &amp; Akuntansi</b>; <b>Manajemen</b> memakai menu yang sama untuk melihat laporan dan
+    mengesahkan anggaran; <b>Super Admin</b> (atau peran lain yang diberi izin) menyetujui jurnal manual dan menutup periode.</p>
+
+  <div class="catatan info-biasa"><b>Alur besar pembukuan</b>
+    Transaksi pelayanan, kasir, farmasi, logistik &amp; penggajian → <b>jurnal otomatis</b> (tanpa ketik ulang) · transaksi di luar sistem →
+    <b>jurnal manual</b> (buat → ajukan → disetujui orang lain) → <span class="ui">Buku Besar</span> → <span class="ui">Laporan Keuangan</span>
+    diperiksa tiap bulan → <span class="ui">Tutup Buku &amp; Posting</span> mengunci periode → akhir tahun: tutup tahun buku &amp; paket laporan tahunan.</div>
+
+  <div class="catatan penting"><b>Pemisahan tugas (wajib diketahui)</b>
+    Jurnal manual, anggaran, dan pergeseran anggaran <b>tidak pernah</b> boleh disetujui oleh pembuatnya sendiri. Pada data contoh buku ini,
+    jurnal dibuat oleh <span class="akun">keu.hendra</span> (Staf Keuangan) lalu disetujui oleh <span class="akun">admin</span> (Super Admin).
+    Peran Staf Keuangan bawaan <b>tidak</b> memiliki izin menyetujui jurnal dan menutup periode; minta Admin RS memberi izin
+    "akuntansi.setujui" / "akuntansi.tutup_buku" kepada pejabat keuangan (mis. Kepala Bagian Keuangan) bila RS Anda menghendakinya.</div>
+
+  <!-- ================================================================== -->
+  <section class="menu">
+    <h2 id="m-akuntansi">Ringkasan Keuangan</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Melihat posisi keuangan RS hari ini dalam satu layar: kas &amp; bank, piutang, utang pemasok, laba bulan berjalan, tren 6 bulan, dan peringatan yang perlu ditindaklanjuti.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Staf Keuangan &amp; Akuntansi, Manajemen.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Akuntansi &amp; Keuangan › Ringkasan Keuangan</span></dd>
+    </dl>
+    <figure class="lebar"><img src="img/akuntansi/ringkasan-01-menu.jpg" alt=""><figcaption>Menu Ringkasan Keuangan (1) dan empat kartu angka utama (2).</figcaption></figure>
+    <h3>Membaca ringkasan</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Klik <span class="ui">Ringkasan Keuangan</span> di sidebar. Angka dihitung per tanggal hari ini dengan basis akrual (SAK EP).</li>
+      <li><span class="no">2</span>Baca kartu <b>Kas &amp; setara kas</b> (jumlah seluruh rekening aktif), <b>Piutang terbuka</b> (pasien + penjamin), <b>Utang pemasok</b> (beserta yang jatuh tempo ≤ 7 hari), dan <b>Laba bulan ini</b>.</li>
+      <li>Gulir ke bawah untuk grafik &amp; tabel <b>Pendapatan &amp; beban 6 bulan terakhir</b>, daftar <b>Saldo kas &amp; bank</b> per rekening, dan <b>Piutang klaim BPJS</b> per status klaim.</li>
+      <li>Perhatikan kotak peringatan merah/kuning: <i>"Utang lewat jatuh tempo"</i> (klik <span class="ui">lihat</span> untuk membuka daftar utang yang lewat), <i>"… jurnal otomatis gagal"</i>, atau <i>"… jurnal menunggu persetujuan"</i> (hanya tampil bagi penyetuju).</li>
+    </ol>
+    <div class="catatan tips"><b>Tips</b>Angka laba bulan ini masih sementara sampai seluruh jurnal bulan tersebut diposting dan periode ditutup. Untuk angka resmi, gunakan <a href="#m-akuntansi-laporan">Laporan Keuangan</a>.</div>
+  </section>
+
+  <!-- ================================================================== -->
+  <section class="menu">
+    <h2 id="m-akuntansi-jurnal">Jurnal</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Melihat semua jurnal (otomatis dari pelayanan, kasir, farmasi, logistik, penggajian; maupun manual) dan membuat jurnal umum/penyesuaian untuk transaksi yang tidak tercatat otomatis, mis. tagihan listrik, koreksi, atau saldo awal.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Staf Keuangan &amp; Akuntansi, Manajemen (Manajemen hanya melihat).</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Akuntansi &amp; Keuangan › Jurnal</span></dd>
+      <dt>Sebelum mulai</dt><dd>Akun yang dipakai harus ada di <a href="#m-akuntansi-master">Master Akuntansi</a>, berupa akun rinci (bukan header) dan aktif. Periode tanggal jurnal harus masih terbuka.</dd>
+    </dl>
+    <figure class="lebar"><img src="img/akuntansi/jurnal-01-menu.jpg" alt=""><figcaption>Menu Jurnal (1), penyaring periode/status/sumber (2), dan tombol Jurnal baru (3).</figcaption></figure>
+
+    <h3>Mencari &amp; menyaring jurnal</h3>
+    <ol class="langkah">
+      <li><span class="no">2</span>Pilih <b>Periode cepat</b> (Bulan ini, Bulan lalu, Kuartal ini, Tahun ini, Tahun lalu) atau isi tanggal awal–akhir (rentang maksimal 3 tahun). Saring <b>Status</b> (Draf, Menunggu, Diposting, Ditolak, Dibalik) dan <b>Sumber</b> (Manual, Pendapatan tagihan, Pembayaran kasir, HPP obat, Penerimaan logistik, Penyusutan, dll.).</li>
+      <li>Ketik nomor jurnal atau kata dalam keterangan di kotak cari. Nomor <code>JU-…</code> = jurnal umum/manual, <code>JO-…</code> = jurnal otomatis.</li>
+      <li>Klik satu baris untuk membuka detailnya (akun, debit/kredit, pembuat, penyetuju, dan bukti transaksi).</li>
+    </ol>
+
+    <h3>Membuat jurnal umum baru</h3>
+    <ol class="langkah">
+      <li>Klik <span class="ui">Jurnal baru</span> (nomor 3 pada gambar sebelumnya). Formulir <b>Jurnal Umum Baru</b> terbuka di panel kanan, lalu isi sesuai nomor pada gambar berikut.</li>
+    </ol>
+    <figure class="lebar"><img src="img/akuntansi/jurnal-05-form-isi.jpg" alt=""><figcaption>Formulir jurnal yang sudah seimbang: kolom kepala (1–3), baris akun (4–7), indikator Seimbang (8), Simpan draf (9) dan Ajukan (10).</figcaption></figure>
+    <ol class="langkah">
+      <li><span class="no">1</span>Periksa <b>Tanggal</b> (otomatis hari ini). Tanggal menentukan periode buku.</li>
+      <li><span class="no">2</span>Pilih <b>Jenis</b>: Jurnal umum, Penyesuaian (akhir bulan/tahun), atau Saldo awal.</li>
+      <li><span class="no">3</span>Isi <b>Keterangan</b>, mis. "Biaya listrik, air &amp; telepon bulan November 2026".</li>
+      <li><span class="no">4</span>Pada baris 1 klik kolom <b>Akun</b>, ketik kode/nama (mis. <code>5-2201</code>), lalu pilih <i>Beban Listrik, Air dan Telepon</i>.</li>
+      <li><span class="no">5</span>(Opsional) Pilih <b>Unit (pusat biaya)</b> agar beban masuk ke unit yang tepat — dipakai oleh <a href="#m-akuntansi-unit-cost">Unit Cost</a> dan <a href="#m-akuntansi-anggaran">Anggaran</a>.</li>
+      <li><span class="no">6</span>Isi <b>Debit</b> <code>12.450.000</code>. Boleh diketik dengan titik ribuan; desimal memakai koma.</li>
+      <li><span class="no">7</span>Pada baris 2 pilih akun lawan (mis. <code>1-1110</code> Bank Operasional 1) dan isi <b>Kredit</b> dengan nilai yang sama. Satu baris hanya boleh berisi debit <b>atau</b> kredit.</li>
+      <li><span class="no">8</span>Pastikan indikator di kiri bawah berubah menjadi <span class="ui">✓ Seimbang</span>. Tambah baris dengan <span class="ui">Tambah baris</span> atau tekan <kbd>Enter</kbd> di kolom Kredit baris terakhir.</li>
+      <li><span class="no">9</span>Klik <span class="ui">Simpan draf</span> bila belum siap diajukan (draf masih bisa diubah/dihapus), <b>atau</b></li>
+      <li><span class="no">10</span>klik <span class="ui">Ajukan</span> untuk mengirim jurnal ke penyetuju. Tombol ini hanya aktif bila jurnal seimbang.</li>
+    </ol>
+    <table class="isian"><thead><tr><th>Kolom</th><th>Wajib</th><th>Format / contoh</th><th>Keterangan</th></tr></thead><tbody>
+      <tr><td>Tanggal</td><td class="wajib">Ya</td><td>18/11/2026</td><td>Tidak boleh jatuh pada periode yang sudah ditutup.</td></tr>
+      <tr><td>Jenis</td><td class="opsional">Tidak</td><td>Jurnal umum / Penyesuaian / Saldo awal</td><td>Bawaan: Jurnal umum.</td></tr>
+      <tr><td>Keterangan</td><td class="wajib">Ya</td><td>Teks, mis. "Biaya listrik November 2026"</td><td>Muncul di buku besar &amp; laporan; tulis jelas.</td></tr>
+      <tr><td>Akun (per baris)</td><td class="wajib">Ya</td><td><code>5-2201</code> Beban Listrik…</td><td>Hanya akun rinci yang aktif. Minimal 2 baris, maksimal 200.</td></tr>
+      <tr><td>Unit (pusat biaya)</td><td class="opsional">Tidak</td><td>Instalasi Gawat Darurat</td><td>Untuk analisis biaya per unit.</td></tr>
+      <tr><td>Debit / Kredit</td><td class="wajib">Ya</td><td><code>12.450.000</code> atau <code>12450000,50</code></td><td>Angka ≥ 0; isi salah satu sisi saja. Total debit harus sama dengan total kredit dan lebih dari 0.</td></tr>
+      <tr><td>Keterangan baris</td><td class="opsional">Tidak</td><td>"Tagihan PLN, PDAM &amp; Telkom"</td><td>Rincian per baris.</td></tr>
+    </tbody></table>
+
+    <h3>Jurnal yang tidak seimbang ditolak</h3>
+    <p>Selama total debit ≠ total kredit, indikator menampilkan <span class="ui">! Tidak seimbang · selisih Rp …</span> (1) dan tombol
+      <span class="ui">Ajukan</span> tidak aktif (3). Klik <span class="ui">Seimbangkan ke baris terakhir</span> (2) untuk mengisi selisih ke baris
+      terakhir secara otomatis — periksa kembali apakah hasilnya benar. Bila Anda tetap menekan <span class="ui">Simpan draf</span>, muncul pesan
+      <i>"Jurnal belum seimbang"</i> dan jurnal tidak disimpan.</p>
+    <div class="kolom2">
+      <figure><img src="img/akuntansi/jurnal-03-tidak-seimbang.jpg" alt=""><figcaption>Jurnal belum seimbang: indikator merah (1), tombol penyeimbang (2), Ajukan nonaktif (3).</figcaption></figure>
+      <figure><img src="img/akuntansi/jurnal-04-galat-seimbang.jpg" alt=""><figcaption>Pesan "Jurnal belum seimbang" (1) setelah Simpan draf.</figcaption></figure>
+    </div>
+    <figure><img src="img/akuntansi/jurnal-02-galat-kosong.jpg" alt=""><figcaption>Formulir dikirim kosong: "Keterangan wajib diisi" (1) dan pesan baris (2).</figcaption></figure>
+
+    <h3>Hasil setelah diajukan</h3>
+    <figure class="lebar"><img src="img/akuntansi/jurnal-06-diajukan.jpg" alt=""><figcaption>Pesan "Jurnal diajukan untuk disetujui" (1); jurnal baru berstatus Menunggu persetujuan (2).</figcaption></figure>
+    <p>Jurnal mendapat nomor <code>JU-yyyymmdd-nnnn</code> (mis. <code>JU-20261118-0001</code>) dan berstatus <b>Menunggu persetujuan</b>. Jurnal
+      belum masuk buku besar. Pembuat dapat membuka detailnya tetapi <b>tidak</b> melihat tombol setujui — persetujuan dilakukan orang lain di menu
+      <a href="#m-akuntansi-persetujuan">Persetujuan Jurnal</a>. Setelah disetujui, status menjadi <b>Diposting</b>.</p>
+    <div class="kolom2">
+      <figure><img src="img/akuntansi/jurnal-07-detail-pembuat.jpg" alt=""><figcaption>Detail jurnal bagi pembuat: status Menunggu persetujuan (1), tanpa tombol setujui.</figcaption></figure>
+      <figure><img src="img/akuntansi/jurnal-09-ditolak.jpg" alt=""><figcaption>Jurnal ditolak: alasan penolakan (1), lalu Ubah (2) dan Ajukan ulang (3).</figcaption></figure>
+    </div>
+
+    <h3>Memperbaiki jurnal yang ditolak</h3>
+    <ol class="langkah">
+      <li>Buka jurnal berstatus <b>Ditolak</b>. Baca alasan pada kotak merah <b>Ditolak</b> (1).</li>
+      <li>Lampirkan bukti yang diminta pada bagian <b>Bukti transaksi</b> (seret file, pilih file, tempel <kbd>Ctrl</kbd>+<kbd>V</kbd>, atau <span class="ui">Kamera</span>; gambar/PDF maks. 10 MB).</li>
+      <li><span class="no">2</span>Klik <span class="ui">Ubah</span> bila angka/akun perlu dikoreksi, simpan, lalu</li>
+      <li><span class="no">3</span>klik <span class="ui">Ajukan</span> kembali. Draf yang tidak jadi dipakai dapat dihapus dengan <span class="ui">Hapus</span> (hanya status Draf).</li>
+    </ol>
+
+    <h3>Membatalkan jurnal yang sudah diposting</h3>
+    <p>Jurnal berstatus Diposting <b>tidak dapat diubah atau dihapus</b>. Penyetuju membuka jurnal lalu klik <span class="ui">Batalkan (balik)</span>,
+      mengisi alasan, dan sistem membuat <b>jurnal pembalik</b> bertanggal hari ini; jurnal asal berstatus <b>Dibalik</b>. Jurnal otomatis yang terkait
+      buku pembantu (mis. pembayaran utang, pembayaran invoice penjamin) harus dikoreksi dari menu asalnya — sistem akan menolak dan menunjukkan menu yang benar.</p>
+
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Keterangan wajib diisi</td><td>Kolom Keterangan kosong.</td><td>Isi uraian transaksi.</td></tr>
+      <tr><td>Minimal 2 baris</td><td>Hanya satu baris terisi.</td><td>Tambahkan akun lawan.</td></tr>
+      <tr><td>Jurnal belum seimbang / Jurnal belum seimbang: selisih …</td><td>Total debit ≠ total kredit.</td><td>Perbaiki nominal atau klik Seimbangkan ke baris terakhir.</td></tr>
+      <tr><td>Baris N: pilih akun</td><td>Ada nominal tanpa akun.</td><td>Pilih akun atau hapus baris.</td></tr>
+      <tr><td>Baris N: isi debit ATAU kredit</td><td>Satu baris berisi debit dan kredit sekaligus.</td><td>Pecah menjadi dua baris.</td></tr>
+      <tr><td>Nilai jurnal masih nol</td><td>Semua nominal 0.</td><td>Isi nominal.</td></tr>
+      <tr><td>Akun 1-11 tidak bisa dijurnal (header / nonaktif)</td><td>Memilih akun induk atau akun nonaktif.</td><td>Pilih akun rinci yang aktif.</td></tr>
+      <tr><td>Periode 11/2026 sudah ditutup. Buka periode terlebih dahulu atau gunakan tanggal lain.</td><td>Tanggal jurnal jatuh di periode tertutup.</td><td>Pakai tanggal di periode terbuka, atau minta pejabat berwenang membuka periode di <a href="#m-akuntansi-tutup-buku">Tutup Buku</a>.</td></tr>
+      <tr><td>Hanya pembuat jurnal yang dapat mengubahnya</td><td>Mengubah jurnal milik orang lain.</td><td>Minta pembuatnya mengubah.</td></tr>
+      <tr><td>Jurnal berstatus POSTED tidak bisa diubah</td><td>Jurnal sudah diposting.</td><td>Gunakan Batalkan (balik) lalu buat jurnal baru.</td></tr>
+      <tr><td>Hanya DRAFT yang bisa dihapus</td><td>Menghapus jurnal yang sudah diajukan/ditolak.</td><td>Ubah lalu ajukan ulang, atau minta penyetuju menolak.</td></tr>
+      <tr><td>Jurnal otomatis tidak bisa diubah — batalkan lalu posting ulang</td><td>Mencoba mengubah jurnal dari sistem.</td><td>Koreksi di menu sumbernya.</td></tr>
+    </tbody></table>
+    <div class="catatan penting"><b>Penting</b>Selalu lampirkan bukti (nota, faktur, bukti transfer) sebelum mengajukan. Penyetuju diminta memeriksa bukti sebelum menyetujui; jurnal tanpa bukti biasanya ditolak.</div>
+  </section>
+
+  <!-- ================================================================== -->
+  <section class="menu">
+    <h2 id="m-akuntansi-persetujuan">Persetujuan Jurnal</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Kotak masuk jurnal manual yang diajukan staf keuangan. Penyetuju memeriksa baris &amp; bukti lalu menyetujui (jurnal masuk buku besar) atau menolak dengan alasan.</dd>
+      <dt>Siapa</dt><dd>Super Admin (bawaan). Peran lain dapat diberi izin "akuntansi.setujui" oleh Admin RS.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Akuntansi &amp; Keuangan › Persetujuan Jurnal</span></dd>
+      <dt>Sebelum mulai</dt><dd>Jurnal harus berstatus Menunggu persetujuan. Jurnal yang Anda buat sendiri <b>tidak</b> ditampilkan di sini.</dd>
+    </dl>
+    <figure class="lebar"><img src="img/akuntansi/persetujuan-01-menu.jpg" alt=""><figcaption>Menu Persetujuan Jurnal (1) dan jurnal yang menunggu (2).</figcaption></figure>
+    <h3>Menyetujui atau menolak jurnal</h3>
+    <ol class="langkah">
+      <li><span class="no">2</span>Klik baris jurnal. Kolom <b>Diajukan oleh</b> menampilkan nama pembuat dan waktu pengajuan.</li>
+      <li><span class="no">1</span>Periksa tabel akun: akun, unit, debit &amp; kredit harus masuk akal dan seimbang.</li>
+      <li><span class="no">2</span>Buka lampiran pada <b>Bukti transaksi</b> dan cocokkan nominal &amp; tanggal.</li>
+      <li><span class="no">4</span>Bila benar, klik <span class="ui">Setujui &amp; posting</span>. Muncul pesan <i>"Jurnal disetujui &amp; diposting"</i>; jurnal masuk buku besar.</li>
+      <li><span class="no">3</span>Bila salah, klik <span class="ui">Tolak</span>, isi <b>Alasan penolakan</b> (minimal 3 karakter), lalu klik <span class="ui">Tolak</span>. Pembuat melihat alasan tersebut di detail jurnal.</li>
+    </ol>
+    <div class="kolom2">
+      <figure><img src="img/akuntansi/persetujuan-02-detail.jpg" alt=""><figcaption>Detail untuk penyetuju: baris akun (1), bukti (2), Tolak (3), Setujui &amp; posting (4).</figcaption></figure>
+      <figure><img src="img/akuntansi/persetujuan-03-tolak.jpg" alt=""><figcaption>Dialog penolakan: alasan (1) lalu Tolak (2).</figcaption></figure>
+    </div>
+    <figure class="lebar"><img src="img/akuntansi/persetujuan-04-disetujui.jpg" alt=""><figcaption>Hasil: pesan "Jurnal disetujui &amp; diposting" (1); kotak masuk kosong kembali.</figcaption></figure>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Pengajuan tidak boleh disetujui oleh pembuatnya sendiri</td><td>Anda adalah pembuat jurnal.</td><td>Minta pejabat lain yang berwenang menyetujui.</td></tr>
+      <tr><td>Anda bukan atasan pemohon atau tidak memiliki wewenang persetujuan</td><td>Level peran Anda tidak di atas pembuat / tidak punya izin setujui.</td><td>Minta atasan pembuat atau Super Admin.</td></tr>
+      <tr><td>Jurnal berstatus … , bukan DIAJUKAN</td><td>Jurnal sudah diputuskan orang lain.</td><td>Muat ulang halaman.</td></tr>
+      <tr><td>Alasan penolakan wajib diisi</td><td>Kolom alasan kosong.</td><td>Tulis alasan yang jelas.</td></tr>
+      <tr><td>Pencatatan ditolak: … Ajukan pergeseran/revisi anggaran</td><td>Mode pengendalian anggaran "Blokir" aktif dan jurnal melampaui anggaran.</td><td>Ajukan pergeseran/revisi di <a href="#m-akuntansi-anggaran">Anggaran &amp; Realisasi</a>.</td></tr>
+    </tbody></table>
+    <div class="catatan tips"><b>Tips</b>Bila ada jurnal menunggu, penyetuju juga melihat kotak kuning "… jurnal menunggu persetujuan" di <a href="#m-akuntansi">Ringkasan Keuangan</a>.</div>
+  </section>
+
+  <!-- ================================================================== -->
+  <section class="menu">
+    <h2 id="m-akuntansi-buku-besar">Buku Besar</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Menampilkan seluruh mutasi satu akun beserta saldo berjalan — untuk menelusuri asal saldo, memeriksa kesalahan posting, dan bahan audit.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Staf Keuangan &amp; Akuntansi, Manajemen.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Akuntansi &amp; Keuangan › Buku Besar</span></dd>
+    </dl>
+    <figure class="lebar"><img src="img/akuntansi/bukubesar-01-menu.jpg" alt=""><figcaption>Buku Besar (1): pilih akun (2), periode (3), dan tabel mutasi + saldo berjalan (4).</figcaption></figure>
+    <h3>Melihat buku besar satu akun</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Klik <span class="ui">Buku Besar</span>.</li>
+      <li><span class="no">2</span>Klik kolom <b>Akun</b>, ketik kode atau nama (mis. <code>1-1110</code>), lalu pilih akunnya.</li>
+      <li><span class="no">3</span>Atur <b>Periode cepat</b> atau tanggal awal–akhir. Saldo awal dihitung otomatis dari semua jurnal sebelum tanggal awal.</li>
+      <li><span class="no">4</span>Baca tabel: tanggal, nomor jurnal, keterangan, debit, kredit, dan saldo. Klik satu baris untuk membuka jurnalnya.</li>
+    </ol>
+    <div class="catatan tips"><b>Tips</b>Bila muncul "Ditampilkan 5.000 baris pertama — persempit rentang tanggal", pilih periode yang lebih pendek (mis. per bulan).</div>
+  </section>
+
+  <!-- ================================================================== -->
+  <section class="menu">
+    <h2 id="m-akuntansi-piutang">Piutang</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Buku pembantu piutang pasien, asuransi/perusahaan, dan klaim BPJS. Piutang terbentuk otomatis saat tagihan difinalkan di kasir; menu ini dipakai untuk memantau umur piutang, mencatat penerimaan transfer dari penjamin, dan menghitung cadangan kerugian (CKPN).</dd>
+      <dt>Siapa</dt><dd>Super Admin, Kasir, Staf Keuangan &amp; Akuntansi, Admin RS. Tab <b>Penerimaan</b> dan tombol posting CKPN hanya tampil bagi pemegang izin kelola piutang (Staf Keuangan).</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Akuntansi &amp; Keuangan › Piutang</span></dd>
+    </dl>
+    <figure class="lebar"><img src="img/akuntansi/piutang-01-menu.jpg" alt=""><figcaption>Menu Piutang (1), empat tab (2), dan penyaring daftar piutang (3).</figcaption></figure>
+    <h3>Tab Daftar piutang</h3>
+    <p>Saring menurut status (Terbuka/Lunas/Semua), porsi (Pasien/Penjamin), penjamin, dan status klaim BPJS (Belum diajukan, Diajukan, Pending,
+      Dispute, Dibayar, Tidak layak). Ketik nomor tagihan, nama pasien, atau No. RM di kotak cari. Klik baris untuk membuka <b>Kartu piutang</b>:
+      riwayat timbul, pembayaran, dan sisa.</p>
+    <figure class="kecil"><img src="img/akuntansi/piutang-02-kartu.jpg" alt=""><figcaption>Kartu piutang satu tagihan.</figcaption></figure>
+    <h3>Tab Umur piutang</h3>
+    <p>Mengelompokkan sisa piutang per penjamin berdasarkan umur sejak tanggal piutang (mis. 0–30, 31–60, 61–90, &gt; 90 hari). Warna makin gelap =
+      makin lama. Ubah <b>Per tanggal</b> untuk melihat posisi pada tanggal tertentu, lalu ekspor bila perlu.</p>
+    <figure><img src="img/akuntansi/piutang-03-umur.jpg" alt=""><figcaption>Tab Umur piutang (1).</figcaption></figure>
+    <h3>Tab Penerimaan — mencatat transfer dari penjamin</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Pilih <b>Penjamin</b> (asuransi/perusahaan). Tabel menampilkan semua tagihan terbuka penjamin itu.</li>
+      <li><span class="no">2</span>Pilih rekening tempat dana <b>Masuk ke rekening</b>.</li>
+      <li><span class="no">3</span>Isi <b>Tanggal terima</b> sesuai rekening koran.</li>
+      <li><span class="no">4</span>Isi <b>No. referensi / bukti transfer</b>.</li>
+      <li><span class="no">5</span>Isi kolom <b>Dialokasikan</b> per tagihan (klik <span class="ui">Penuh</span> untuk melunasi sisa). Satu transfer boleh dialokasikan ke banyak tagihan.</li>
+      <li><span class="no">6</span>Klik <span class="ui">Simpan penerimaan</span>. Muncul pesan <i>"Penerimaan Rp … dicatat &amp; dijurnal"</i>; sisa piutang berkurang.</li>
+    </ol>
+    <figure class="lebar"><img src="img/akuntansi/piutang-04-penerimaan.jpg" alt=""><figcaption>Penerimaan pembayaran piutang penjamin: kolom 1–5 dan tombol simpan (6).</figcaption></figure>
+    <h3>Tab CKPN</h3>
+    <p>Menghitung Cadangan Kerugian Penurunan Nilai berdasarkan matriks persentase per umur piutang (diatur di
+      <a href="#m-akuntansi-master">Master Akuntansi › Pengaturan</a>). Pilih <b>Per tanggal</b> (biasanya akhir bulan), periksa hasilnya, lalu klik
+      <span class="ui">Posting CKPN</span> dan konfirmasi untuk membuat jurnal penyesuaian.</p>
+    <figure><img src="img/akuntansi/piutang-05-ckpn.jpg" alt=""><figcaption>Tab CKPN (1) dan tombol posting (2).</figcaption></figure>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Pilih rekening &amp; isi minimal satu alokasi</td><td>Rekening kosong atau belum ada nominal alokasi.</td><td>Pilih rekening dan isi kolom Dialokasikan.</td></tr>
+      <tr><td>Ada nominal alokasi yang tidak valid</td><td>Format angka salah.</td><td>Ketik angka saja, mis. 356062.</td></tr>
+      <tr><td>Alokasi piutang #… melebihi sisa (Rp …)</td><td>Nominal lebih besar dari sisa piutang.</td><td>Kurangi alokasi; kelebihan transfer dicatat sebagai pendapatan lain/uang muka lewat Kas &amp; Bank.</td></tr>
+      <tr><td>Piutang #… adalah porsi pasien — terima pembayarannya melalui menu Kasir</td><td>Mencoba melunasi porsi pasien di sini.</td><td>Terima di menu Kasir.</td></tr>
+      <tr><td>Piutang #… adalah piutang klaim BPJS — catat pelunasannya melalui menu Klaim</td><td>Piutang BPJS dilunasi lewat modul klaim.</td><td>Gunakan menu klaim JKN.</td></tr>
+      <tr><td>Satu piutang hanya boleh muncul sekali dalam alokasi</td><td>Tagihan dobel.</td><td>Gabungkan nominalnya.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ================================================================== -->
+  <section class="menu">
+    <h2 id="m-akuntansi-hutang">Utang Usaha</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Buku pembantu utang pemasok. Utang barang terbentuk otomatis dari <a href="#m-logistik-penerimaan">Penerimaan Barang</a> (logistik &amp; farmasi); utang jasa/umum (servis alat, kebersihan, dll.) dicatat manual di sini, termasuk pemotongan PPh 23. Pembayaran utang juga dicatat di sini.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Staf Keuangan &amp; Akuntansi.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Akuntansi &amp; Keuangan › Utang Usaha</span> (judul halaman: Utang Pemasok)</dd>
+      <dt>Sebelum mulai</dt><dd>Untuk memotong PPh 23, vendor harus terdaftar di <a href="#m-akuntansi-pajak">Pajak &amp; e-Bupot › Lawan transaksi</a>.</dd>
+    </dl>
+    <figure class="lebar"><img src="img/akuntansi/utang-01-menu.jpg" alt=""><figcaption>Menu Utang Usaha (1), tab (2), Catat utang (3), dan Bayar per baris (4).</figcaption></figure>
+    <h3>Mencatat utang manual</h3>
+    <ol class="langkah">
+      <li>Klik <span class="ui">Catat utang</span>. Formulir <b>Catat utang (manual)</b> terbuka.</li>
+      <li><span class="no">1</span>Isi nama <b>Pemasok</b>.</li>
+      <li><span class="no">2</span>Isi <b>No. faktur</b> pemasok.</li>
+      <li><span class="no">3</span><span class="no">4</span>Isi <b>Tanggal faktur</b> dan <b>Jatuh tempo</b>.</li>
+      <li><span class="no">5</span>Isi <b>Nominal</b> faktur.</li>
+      <li><span class="no">6</span>Pilih <b>Akun beban / persediaan (debit)</b>, mis. <code>5-2203</code> Beban Pemeliharaan Gedung dan Alat.</li>
+      <li><span class="no">7</span>Isi <b>Keterangan</b>.</li>
+      <li><span class="no">8</span>Untuk tagihan jasa vendor yang terkena PPh 23, aktifkan <span class="ui">Potong PPh 23</span> (lihat langkah berikut). Lalu klik <span class="ui">Simpan</span>.</li>
+    </ol>
+    <figure><img src="img/akuntansi/utang-03-form.jpg" alt=""><figcaption>Formulir Catat utang (manual), kolom 1–8.</figcaption></figure>
+    <p><b>Memotong PPh 23.</b> Setelah sakelar dinyalakan (1), pilih <b>Vendor (lawan transaksi ber-NPWP)</b>, pilih <b>Objek PPh 23</b> (2,
+      mis. 24-104-36 jasa kebersihan), dan bila perlu isi <b>DPP (tanpa PPN)</b> (3; kosong = sama dengan nominal). Sistem menampilkan PPh 23 dan
+      "Utang ke vendor" (nominal − PPh). Jurnalnya: Dr akun beban (nominal) · Cr utang usaha (nominal − PPh) · Cr Utang PPh 23, dan bukti potong
+      BPPU dibuat otomatis untuk diekspor ke Coretax.</p>
+    <figure><img src="img/akuntansi/utang-03b-pph23.jpg" alt=""><figcaption>Bagian PPh 23: sakelar (1), objek pajak (2), DPP (3).</figcaption></figure>
+    <p><b>Hasil:</b> pesan <i>"Utang dicatat &amp; dijurnal"</i> (atau <i>"… PPh 23 Rp … dipotong (BPPU dibuat)"</i>); utang baru bernomor
+      <code>HT-yyyymmdd-nnnn</code> muncul di daftar dengan status Terbuka.</p>
+    <figure class="lebar"><img src="img/akuntansi/utang-04-tersimpan.jpg" alt=""><figcaption>Pesan berhasil (1) dan utang baru di daftar (2).</figcaption></figure>
+    <table class="isian"><thead><tr><th>Kolom</th><th>Wajib</th><th>Format / contoh</th><th>Keterangan</th></tr></thead><tbody>
+      <tr><td>Pemasok</td><td class="wajib">Ya</td><td>CV Teknik Medika Servis</td><td>Nama penagih.</td></tr>
+      <tr><td>No. faktur</td><td class="opsional">Tidak</td><td>TMS/INV/2026/1187</td><td>Sangat dianjurkan untuk penelusuran.</td></tr>
+      <tr><td>Tanggal faktur</td><td class="opsional">Tidak</td><td>18/11/2026</td><td>Bawaan hari ini; menentukan periode jurnal.</td></tr>
+      <tr><td>Jatuh tempo</td><td class="opsional">Tidak</td><td>18/12/2026</td><td>Tidak boleh sebelum tanggal faktur. Dipakai pada tab Umur utang.</td></tr>
+      <tr><td>Nominal</td><td class="wajib">Ya</td><td>Rp 4.500.000</td><td>Harus &gt; 0.</td></tr>
+      <tr><td>Akun beban / persediaan</td><td class="wajib">Ya</td><td><code>5-2203</code></td><td>Akun debit.</td></tr>
+      <tr><td>Keterangan</td><td class="opsional">Tidak</td><td>Servis berkala mesin anestesi</td><td></td></tr>
+      <tr><td>Potong PPh 23 — Vendor, Objek, DPP</td><td class="opsional">Bila aktif: Vendor &amp; Objek wajib</td><td>DPP ≤ nominal</td><td>Vendor harus aktif dan ber-NPWP.</td></tr>
+    </tbody></table>
+    <h3>Membayar utang</h3>
+    <ol class="langkah">
+      <li>Pada baris utang berstatus Terbuka, klik <span class="ui">Bayar</span>.</li>
+      <li><span class="no">1</span>Isi <b>Tanggal</b> pembayaran.</li>
+      <li><span class="no">2</span>Isi <b>Jumlah</b> (klik <span class="ui">Lunas</span> untuk mengisi seluruh sisa). Pembayaran sebagian diperbolehkan.</li>
+      <li><span class="no">3</span>Pilih rekening <b>Dari rekening</b>.</li>
+      <li><span class="no">4</span>Isi <b>Referensi</b> (no. transfer/cek).</li>
+      <li><span class="no">5</span>Klik <span class="ui">Bayar</span>. Muncul <i>"Pembayaran utang dicatat"</i>; sisa utang berkurang dan jurnal "Bayar utang" terbentuk.</li>
+    </ol>
+    <div class="kolom2">
+      <figure><img src="img/akuntansi/utang-06-bayar.jpg" alt=""><figcaption>Dialog Bayar: kolom 1–4 dan tombol Bayar (5).</figcaption></figure>
+      <figure><img src="img/akuntansi/utang-05-bayar-galat.jpg" alt=""><figcaption>Jumlah melebihi sisa utang ditolak (1).</figcaption></figure>
+    </div>
+    <h3>Tab Umur utang</h3>
+    <p>Mengelompokkan sisa utang per pemasok berdasarkan jatuh tempo (belum jatuh tempo, lewat 1–30 hari, dst.) untuk menyusun jadwal pembayaran.</p>
+    <figure><img src="img/akuntansi/utang-07-umur.jpg" alt=""><figcaption>Tab Umur utang (1).</figcaption></figure>
+    <h3>Membatalkan utang manual</h3>
+    <p>Buka detail utang manual yang belum dibayar sama sekali, isi <b>Alasan pembatalan</b>, klik <span class="ui">Batalkan utang</span> dan konfirmasi.
+      Jurnalnya dibalik dan bukti potong PPh 23 terkait ikut dibatalkan. Utang dari penerimaan barang dikoreksi lewat <a href="#m-logistik-retur">Retur Pemasok</a>.</p>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Wajib diisi / Harus lebih dari 0</td><td>Nominal atau Jumlah kosong/nol.</td><td>Isi nilai &gt; 0.</td></tr>
+      <tr><td>Melebihi sisa Rp … / Pembayaran melebihi sisa utang (Rp …)</td><td>Jumlah bayar &gt; sisa.</td><td>Klik Lunas atau kurangi jumlah.</td></tr>
+      <tr><td>Jatuh tempo tidak boleh sebelum tanggal faktur</td><td>Tanggal terbalik.</td><td>Perbaiki tanggal.</td></tr>
+      <tr><td>Pilih vendor (NPWP) / Pilih objek PPh 23</td><td>PPh 23 aktif tetapi data kurang.</td><td>Lengkapi, atau tambahkan vendor di Pajak › Lawan transaksi.</td></tr>
+      <tr><td>DPP harus &gt; 0 dan ≤ nominal / PPh 23 tidak boleh ≥ nominal utang</td><td>DPP tidak wajar.</td><td>Periksa DPP (tanpa PPN).</td></tr>
+      <tr><td>Utang sudah lunas / batal</td><td>Membayar utang yang sudah tertutup.</td><td>Muat ulang daftar.</td></tr>
+      <tr><td>Utang sudah dibayar / diretur sebagian — tidak dapat dibatalkan</td><td>Membatalkan utang yang sudah ada pembayaran.</td><td>Koreksi dengan jurnal penyesuaian.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ================================================================== -->
+  <section class="menu">
+    <h2 id="m-akuntansi-pajak">Pajak &amp; e-Bupot</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Merekap pemotongan PPh per masa — PPh 21 pegawai (BPMP/BPA1) dari penggajian, PPh 21 dokter mitra (BP21) dari jasa pelayanan, dan PPh 23 vendor (BPPU) dari utang usaha — lalu mengekspor berkas impor ke Coretax DJP (menu e-Bupot › Impor Data).</dd>
+      <dt>Siapa</dt><dd>Super Admin, Staf Keuangan &amp; Akuntansi, Manajemen (lihat saja).</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Akuntansi &amp; Keuangan › Pajak &amp; e-Bupot</span></dd>
+      <dt>Sebelum mulai</dt><dd>Isi NPWP &amp; ID TKU pemotong di tab <b>Pengaturan</b>; daftarkan vendor/dokter mitra di tab <b>Lawan transaksi</b>.</dd>
+    </dl>
+    <figure class="lebar"><img src="img/akuntansi/pajak-01-menu.jpg" alt=""><figcaption>Menu Pajak &amp; e-Bupot (1), lima tab (2), dan pilihan tahun &amp; masa pajak (3).</figcaption></figure>
+    <h3>Tab Rekap &amp; ekspor — mengekspor berkas Coretax</h3>
+    <ol class="langkah">
+      <li>Pilih <b>tahun</b> dan <b>masa</b> (bulan) pajak. Kartu BPMP, BP21, dan BPPU menampilkan total PPh dan jumlah bukti.</li>
+      <li><span class="no">1</span>Pilih <b>Jenis bukti potong</b> yang akan diekspor (mis. BPMP — bulanan pegawai tetap (TER), BP21, BPPU, BPA1).</li>
+      <li>Periksa tabel pratinjau. Bila ada kotak merah "Data belum lengkap — ekspor ditolak sampai diperbaiki", lengkapi NPWP/NIK lawan transaksi lebih dulu.</li>
+      <li><span class="no">2</span>Klik <span class="ui">XML Coretax</span> untuk berkas impor resmi, atau <span class="ui">Excel</span> (3) untuk pemeriksaan. Unggah berkas XML di Coretax sebelum SPT Masa disampaikan.</li>
+    </ol>
+    <figure class="lebar"><img src="img/akuntansi/pajak-02-ekspor.jpg" alt=""><figcaption>Pratinjau &amp; ekspor: jenis bukti potong (1), XML Coretax (2), Excel (3).</figcaption></figure>
+    <h3>Tab Bukti potong</h3>
+    <p>Daftar semua bukti potong per masa. Gunakan <span class="ui">Bukti potong manual</span> untuk pemotongan yang jurnalnya dicatat terpisah (mis.
+      honor narasumber lewat kas keluar): isi Jenis (BPPU/BP21), Lawan transaksi, Objek pajak, Penghasilan bruto, DPP, dokumen dasar, dan tanggal
+      pemotongan (menentukan masa). Setelah Coretax menerbitkan nomor, catat lewat <b>Nomor bukti potong (Coretax)</b>. Bukti potong manual dapat
+      dibatalkan dengan alasan.</p>
+    <figure><img src="img/akuntansi/pajak-03-bupot.jpg" alt=""><figcaption>Tab Bukti potong (1).</figcaption></figure>
+    <h3>Tab Lawan transaksi</h3>
+    <p>Daftar penerima penghasilan (vendor badan, dokter/nakes mitra orang pribadi). Klik <span class="ui">Tambah</span>, isi Jenis wajib pajak, Nama,
+      NPWP/NIK (16 digit; NPWP lama 15 digit diubah otomatis), NITKU, Status PTKP (untuk BP21), alamat, email, lalu <span class="ui">Simpan</span>.</p>
+    <div class="kolom2">
+      <figure><img src="img/akuntansi/pajak-03-lawan.jpg" alt=""><figcaption>Tab Lawan transaksi (1).</figcaption></figure>
+      <figure><img src="img/akuntansi/pajak-04-lawan-form.jpg" alt=""><figcaption>Formulir lawan transaksi baru.</figcaption></figure>
+    </div>
+    <h3>Tab Objek pajak dan Tab Pengaturan</h3>
+    <p><b>Objek pajak</b> berisi kode objek PPh (mis. 24-104-36) beserta tarifnya, dipakai saat memilih objek pada utang/bukti potong.
+      <b>Pengaturan</b> berisi identitas pemotong (NPWP, ID TKU, penanda tangan) yang dicantumkan pada berkas XML.</p>
+    <div class="kolom2">
+      <figure><img src="img/akuntansi/pajak-03-objek.jpg" alt=""><figcaption>Tab Objek pajak (1).</figcaption></figure>
+      <figure><img src="img/akuntansi/pajak-03-pengaturan.jpg" alt=""><figcaption>Tab Pengaturan (1).</figcaption></figure>
+    </div>
+    <div class="catatan penting"><b>Penting</b>Batas waktu unggah bukti potong mengikuti ketentuan DJP (sebelum SPT Masa disampaikan). Bukti potong yang sudah diterbitkan di Coretax harus dibatalkan/diganti di Coretax lebih dulu sebelum dibatalkan di SIMRS.</div>
+  </section>
+
+  <!-- ================================================================== -->
+  <section class="menu">
+    <h2 id="m-akuntansi-kas-bank">Kas &amp; Bank</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Memantau saldo setiap rekening kas &amp; bank, mencatat kas masuk/keluar dan transfer antar rekening (langsung dijurnal), serta merekonsiliasi rekening koran bank dengan buku besar.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Staf Keuangan &amp; Akuntansi.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Akuntansi &amp; Keuangan › Kas &amp; Bank</span></dd>
+      <dt>Sebelum mulai</dt><dd>Rekening kas/bank didaftarkan di <a href="#m-akuntansi-master">Master Akuntansi › Rekening</a>.</dd>
+    </dl>
+    <figure class="lebar"><img src="img/akuntansi/kasbank-01-menu.jpg" alt=""><figcaption>Menu Kas &amp; Bank (1), tab (2), dan tombol Transaksi (3). Tab Saldo rekening menampilkan saldo tiap rekening.</figcaption></figure>
+    <h3>Mencatat kas masuk, kas keluar, atau transfer</h3>
+    <ol class="langkah">
+      <li>Klik <span class="ui">Transaksi</span>.</li>
+      <li><span class="no">1</span>Pilih jenis: <span class="ui">Kas masuk</span>, <span class="ui">Kas keluar</span>, atau <span class="ui">Transfer</span> (antar rekening).</li>
+      <li><span class="no">2</span>Isi <b>Tanggal</b>.</li>
+      <li><span class="no">3</span>Pilih <b>Rekening</b> (untuk transfer: Dari rekening dan Ke rekening).</li>
+      <li><span class="no">4</span>Pilih akun lawan: <b>Akun pendapatan / sumber</b> (kas masuk) atau <b>Akun beban / tujuan</b> (kas keluar), mis. <code>5-2202</code> Beban ATK dan Cetakan.</li>
+      <li><span class="no">5</span>Isi <b>Jumlah</b>.</li>
+      <li><span class="no">6</span>Isi <b>Keterangan</b>, lalu klik <span class="ui">Simpan</span>. Muncul <i>"Transaksi dicatat &amp; dijurnal"</i>; transaksi tampil di tab Transaksi dengan nomor bukti (mis. <code>BKK-…</code>).</li>
+    </ol>
+    <div class="kolom2">
+      <figure><img src="img/akuntansi/kasbank-02-form.jpg" alt=""><figcaption>Formulir transaksi kas keluar, kolom 1–6.</figcaption></figure>
+      <figure><img src="img/akuntansi/kasbank-03-transaksi.jpg" alt=""><figcaption>Tab Transaksi (1) dengan transaksi baru (2).</figcaption></figure>
+    </div>
+    <h3>Tab Rekonsiliasi bank</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Buka tab <span class="ui">Rekonsiliasi bank</span>.</li>
+      <li><span class="no">2</span>Pilih <b>Rekening bank</b> dan periode.</li>
+      <li><span class="no">3</span>Pilih file CSV rekening koran dari internet banking, atau tempel isinya. Kolom wajib: <code>tanggal; keterangan; debit; kredit</code> (debit = uang keluar, kredit = uang masuk), mis. <code>18/11/2026;BIAYA ADM BANK;15.000,00;0</code>.</li>
+      <li><span class="no">4</span>Klik <span class="ui">Impor</span>. Muncul <i>"N mutasi diimpor"</i> (baris yang sama dengan impor sebelumnya dilewati sebagai duplikat).</li>
+    </ol>
+    <figure class="lebar"><img src="img/akuntansi/kasbank-04-rekon-impor.jpg" alt=""><figcaption>Impor rekening koran: tab (1), rekening (2), isi CSV (3), Impor (4).</figcaption></figure>
+    <ol class="langkah">
+      <li><span class="no">1</span>Klik <span class="ui">Cocokkan otomatis</span>: mutasi bank dan baris buku besar dengan tanggal &amp; nominal yang sama dipasangkan (ikon rantai).</li>
+      <li><span class="no">2</span>Lihat kartu <b>Mutasi bank belum cocok</b> dan <b>Transaksi buku belum cocok</b>. Targetnya keduanya nol pada akhir bulan.</li>
+      <li><span class="no">3</span><span class="no">4</span>Bandingkan daftar <b>Rekening koran (bank)</b> dengan <b>Buku besar (sistem)</b>.</li>
+    </ol>
+    <figure class="lebar"><img src="img/akuntansi/kasbank-05-rekon-hasil.jpg" alt=""><figcaption>Hasil cocokkan otomatis (1), ringkasan selisih (2), mutasi bank (3) dan buku besar (4).</figcaption></figure>
+    <p><b>Mencocokkan manual.</b> Mutasi bank yang belum tercatat di buku (mis. biaya administrasi bank) dicatat lebih dulu sebagai kas keluar. Lalu
+      klik mutasi bank di kiri (1) — muncul info biru "Mutasi bank dipilih…" — dan klik transaksi buku dengan nominal sama di kanan (2). Muncul
+      <i>"Dicocokkan"</i>. Klik ikon putus rantai untuk melepas pasangan yang salah.</p>
+    <figure class="lebar"><img src="img/akuntansi/kasbank-06-cocok-manual.jpg" alt=""><figcaption>Mencocokkan manual: pilih mutasi bank (1) lalu baris buku besar (2).</figcaption></figure>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Wajib diisi / Harus lebih dari 0</td><td>Jumlah kosong/nol.</td><td>Isi jumlah.</td></tr>
+      <tr><td>Akun lawan (pendapatan/beban/dll.) wajib dipilih</td><td>Kas masuk/keluar tanpa akun lawan.</td><td>Pilih akun.</td></tr>
+      <tr><td>Pilih rekening tujuan yang berbeda</td><td>Transfer ke rekening yang sama.</td><td>Pilih rekening tujuan lain.</td></tr>
+      <tr><td>Akun lawan tidak boleh sama dengan akun rekening kas/bank</td><td>Akun lawan = akun rekening.</td><td>Gunakan Transfer untuk antar rekening.</td></tr>
+      <tr><td>Header CSV harus memuat kolom: tanggal, keterangan, debit, kredit</td><td>Baris judul CSV tidak sesuai.</td><td>Ubah baris pertama CSV.</td></tr>
+      <tr><td>Baris N: Tanggal tidak valid / Angka tidak valid</td><td>Format baris CSV salah.</td><td>Gunakan dd/mm/yyyy dan angka seperti 6.500,00.</td></tr>
+      <tr><td>Nominal / arah mutasi tidak sama dengan baris jurnal</td><td>Mencocokkan dua baris berbeda nilai.</td><td>Pilih pasangan yang tepat.</td></tr>
+      <tr><td>Mutasi sudah dicocokkan</td><td>Mutasi sudah berpasangan.</td><td>Lepas pasangan lama bila salah.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ================================================================== -->
+  <section class="menu">
+    <h2 id="m-akuntansi-aset">Aset Tetap</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Register aset tetap RS (tanah, gedung, alat medis, kendaraan, inventaris, software), perhitungan &amp; posting penyusutan bulanan, serta pelepasan/penjualan aset sesuai SAK EP.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Staf Keuangan &amp; Akuntansi.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Akuntansi &amp; Keuangan › Aset Tetap</span></dd>
+    </dl>
+    <figure class="lebar"><img src="img/akuntansi/aset-01-menu.jpg" alt=""><figcaption>Menu Aset Tetap (1), ringkasan nilai (2), dan tombol Aset baru (3).</figcaption></figure>
+    <h3>Mendaftarkan aset baru</h3>
+    <ol class="langkah">
+      <li>Klik <span class="ui">Aset baru</span>.</li>
+      <li><span class="no">1</span>Isi <b>Kode aset</b> (otomatis huruf besar), mis. <code>AST-KND-0001</code>.</li>
+      <li><span class="no">2</span>Isi <b>Nama aset</b>.</li>
+      <li><span class="no">3</span>Pilih <b>Kelompok</b>; umur manfaat terisi otomatis sesuai kelompok (dapat diubah).</li>
+      <li><span class="no">4</span>Isi <b>Tanggal perolehan</b>.</li>
+      <li><span class="no">5</span><span class="no">6</span>Isi <b>Harga perolehan</b> dan <b>Nilai residu</b> (nilai sisa di akhir umur).</li>
+      <li><span class="no">7</span><span class="no">8</span>Periksa <b>Umur manfaat (bulan)</b> dan <b>Metode penyusutan</b> (Garis lurus / Saldo menurun ganda).</li>
+      <li><span class="no">9</span><span class="no">10</span>Pilih <b>Unit / lokasi</b> dan isi <b>Merk / no. seri</b>.</li>
+      <li><span class="no">11</span><b>Catat jurnal perolehan dari akun</b>: isi hanya bila pembelian belum dijurnal (mis. Bank bila dibayar tunai, Utang usaha, atau Modal untuk saldo awal). Kosongkan bila sudah dijurnal.</li>
+      <li>Klik <span class="ui">Simpan</span>. Muncul <i>"Aset terdaftar"</i>; aset tampil di daftar.</li>
+    </ol>
+    <figure><img src="img/akuntansi/aset-03-form.jpg" alt=""><figcaption>Formulir Daftarkan aset tetap, kolom 1–11.</figcaption></figure>
+    <table class="isian"><thead><tr><th>Kolom</th><th>Wajib</th><th>Format / contoh</th><th>Keterangan</th></tr></thead><tbody>
+      <tr><td>Kode aset</td><td class="wajib">Ya</td><td>AST-KND-0001</td><td>Unik.</td></tr>
+      <tr><td>Nama aset</td><td class="wajib">Ya</td><td>Ambulans Toyota HiAce Commuter</td><td></td></tr>
+      <tr><td>Kelompok</td><td class="opsional">Tidak</td><td>Kendaraan</td><td>Bawaan: Alat kesehatan / medis. Tanah tidak disusutkan.</td></tr>
+      <tr><td>Tanggal perolehan</td><td class="opsional">Tidak</td><td>03/11/2026</td><td>Bawaan hari ini.</td></tr>
+      <tr><td>Harga perolehan</td><td class="wajib">Ya</td><td>Rp 685.000.000</td><td>Harus &gt; 0.</td></tr>
+      <tr><td>Nilai residu</td><td class="opsional">Tidak</td><td>Rp 50.000.000</td><td>Harus lebih kecil dari harga perolehan.</td></tr>
+      <tr><td>Umur manfaat (bulan)</td><td class="wajib">Ya (kecuali tanah)</td><td>96 bulan = 8 tahun</td><td>Bilangan bulat.</td></tr>
+      <tr><td>Metode penyusutan</td><td class="opsional">Tidak</td><td>Garis lurus</td><td></td></tr>
+      <tr><td>Unit / lokasi, Merk, No. seri</td><td class="opsional">Tidak</td><td>Instalasi Gawat Darurat · Toyota · MHFJW8…</td><td>Memudahkan inventarisasi &amp; BMN.</td></tr>
+      <tr><td>Catat jurnal perolehan dari akun</td><td class="opsional">Tidak</td><td><code>1-1110</code> Bank Operasional 1</td><td>Membuat jurnal Dr aset / Cr akun ini.</td></tr>
+    </tbody></table>
+    <figure class="kecil"><img src="img/akuntansi/aset-02-galat.jpg" alt=""><figcaption>Formulir dikirim kosong: "Wajib diisi (&gt; 0)" pada Harga perolehan.</figcaption></figure>
+    <h3>Detail aset &amp; pelepasan</h3>
+    <p>Klik baris aset untuk melihat jadwal penyusutan, akumulasi, nilai buku, dan dokumen aset (faktur, BAST, foto). Untuk menjual/menghapus aset,
+      klik <span class="ui">Lepas / jual aset</span> (1), isi tanggal, <b>Nilai jual / pelepasan</b> (0 bila dimusnahkan), akun penerimaan (bila dijual),
+      dan keterangan. Sistem menghitung laba/rugi pelepasan dan membuat jurnalnya.</p>
+    <figure class="kecil"><img src="img/akuntansi/aset-05-detail.jpg" alt=""><figcaption>Detail aset dengan tombol Lepas / jual aset (1).</figcaption></figure>
+    <div class="catatan bahaya"><b>Tidak dapat dibatalkan</b>Pelepasan aset menutup register aset dan membuat jurnal. Pastikan ada berita acara pelepasan/penghapusan yang sah sebelum menekan tombol konfirmasi.</div>
+    <h3>Memposting penyusutan bulanan</h3>
+    <ol class="langkah">
+      <li>Gulir ke kartu <b>Penyusutan bulanan</b>. Kartu ini menampilkan pratinjau penyusutan setiap aset aktif.</li>
+      <li><span class="no">1</span>Pilih bulan dan isi tahun.</li>
+      <li>Periksa daftar penyusutan, akumulasi, dan nilai buku per aset, serta total per kelompok.</li>
+      <li><span class="no">2</span>Klik <span class="ui">Posting penyusutan</span> <b>sekali</b> per bulan. Muncul <i>"Diposting: JO-…"</i> (jurnal Dr beban penyusutan / Cr akumulasi per kelompok).</li>
+    </ol>
+    <figure class="lebar"><img src="img/akuntansi/aset-06-penyusutan.jpg" alt=""><figcaption>Kartu Penyusutan bulanan: pilih bulan (1), Posting penyusutan (2).</figcaption></figure>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Wajib diisi (&gt; 0)</td><td>Harga perolehan kosong.</td><td>Isi harga.</td></tr>
+      <tr><td>Nilai residu harus lebih kecil dari harga perolehan</td><td>Residu ≥ harga.</td><td>Perbaiki nilai residu.</td></tr>
+      <tr><td>Umur manfaat wajib diisi (bulan) untuk aset selain tanah</td><td>Umur kosong.</td><td>Isi umur dalam bulan.</td></tr>
+      <tr><td>Penyusutan MM/YYYY sudah diposting (JO-…). Batalkan jurnalnya bila ingin mengulang.</td><td>Posting dua kali untuk bulan yang sama.</td><td>Tidak perlu diulang; bila salah, batalkan jurnal lama dulu.</td></tr>
+      <tr><td>Aset sudah disusutkan: nilai &amp; umur tidak bisa diubah</td><td>Mengubah aset yang sudah disusutkan.</td><td>Gunakan pelepasan atau jurnal koreksi.</td></tr>
+      <tr><td>Tanggal pelepasan sebelum tanggal perolehan</td><td>Tanggal salah.</td><td>Perbaiki tanggal.</td></tr>
+    </tbody></table>
+    <div class="catatan tips"><b>Tips</b>Data aset tetap juga dipakai menu <a href="#m-logistik-bmn">BMN (SAKTI / SIMAK-BMN)</a> untuk RS pemerintah.</div>
+  </section>
+
+  <!-- ================================================================== -->
+  <section class="menu">
+    <h2 id="m-akuntansi-laporan">Laporan Keuangan</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Menyusun laporan keuangan SAK EP secara otomatis dari jurnal: posisi keuangan (neraca), laba rugi &amp; penghasilan komprehensif lain, perubahan ekuitas, arus kas, neraca saldo, rincian pendapatan, kerangka CALK, dan paket laporan tahunan.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Staf Keuangan &amp; Akuntansi, Manajemen.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Akuntansi &amp; Keuangan › Laporan Keuangan</span></dd>
+      <dt>Sebelum mulai</dt><dd>Pastikan semua jurnal periode sudah diposting (tidak ada Draf/Menunggu) dan penyusutan sudah diposting.</dd>
+    </dl>
+    <figure class="lebar"><img src="img/akuntansi/laporan-01-menu.jpg" alt=""><figcaption>Laporan Keuangan (1): periode (2), tab laporan (3), indikator keseimbangan (4), Cetak (5).</figcaption></figure>
+    <h3>Menampilkan, mengekspor, dan mencetak laporan</h3>
+    <ol class="langkah">
+      <li><span class="no">2</span>Pilih periode (Periode cepat atau tanggal awal–akhir).</li>
+      <li><span class="no">3</span>Klik tab laporan yang diinginkan.</li>
+      <li><span class="no">4</span>Periksa indikator hijau di kanan atas, mis. <span class="ui">✓ Aset = Liabilitas + Ekuitas</span>. Bila merah, ada jurnal yang tidak seimbang atau pemetaan akun belum lengkap — hubungi penanggung jawab akuntansi.</li>
+      <li>Klik <span class="ui">Ekspor</span> untuk Excel, atau <span class="ui">Cetak</span> (5) untuk versi cetak/PDF berkop RS.</li>
+    </ol>
+    <h3>Tab Posisi keuangan</h3>
+    <p>Neraca per tanggal akhir periode dengan pembanding akhir tahun sebelumnya, disusun bertingkat sesuai bagan akun.</p>
+    <h3>Tab Laba rugi</h3>
+    <p>Laporan laba rugi &amp; penghasilan komprehensif lain dengan pembanding periode yang sama tahun lalu. Pilih format <b>Beban menurut fungsi</b> atau <b>Beban menurut sifat</b>.</p>
+    <figure><img src="img/akuntansi/laporan-03-lr.jpg" alt=""><figcaption>Tab Laba rugi (1).</figcaption></figure>
+    <h3>Tab Perubahan ekuitas dan Tab Arus kas</h3>
+    <p><b>Perubahan ekuitas</b> menampilkan saldo awal, laba periode, dan mutasi ekuitas (indikator "Rekonsiliasi cocok"). <b>Arus kas</b> memakai
+      metode tidak langsung, dikelompokkan operasi, investasi, pendanaan (indikator "Kas awal + arus = kas akhir"). Pengelompokan diambil dari
+      kolom <i>Klasifikasi arus kas</i> pada setiap akun.</p>
+    <div class="kolom2">
+      <figure><img src="img/akuntansi/laporan-04-ekuitas.jpg" alt=""><figcaption>Tab Perubahan ekuitas (1).</figcaption></figure>
+      <figure><img src="img/akuntansi/laporan-05-aruskas.jpg" alt=""><figcaption>Tab Arus kas (1).</figcaption></figure>
+    </div>
+    <h3>Tab Neraca saldo dan Tab Pendapatan</h3>
+    <p><b>Neraca saldo</b> menampilkan saldo awal, mutasi debit/kredit, dan saldo akhir semua akun — alat pertama untuk memeriksa keseimbangan buku.
+      <b>Pendapatan</b> merinci pendapatan bersih (setelah diskon &amp; selisih klaim) per unit, penjamin, atau kategori.</p>
+    <div class="kolom2">
+      <figure><img src="img/akuntansi/laporan-06-ns.jpg" alt=""><figcaption>Tab Neraca saldo (1).</figcaption></figure>
+      <figure><img src="img/akuntansi/laporan-07-pendapatan.jpg" alt=""><figcaption>Tab Pendapatan (1).</figcaption></figure>
+    </div>
+    <h3>Tab CALK dan Tab Paket tahunan</h3>
+    <p><b>CALK</b> adalah kerangka Catatan atas Laporan Keuangan sesuai SAK EP — lengkapi narasinya sebelum diserahkan ke auditor.
+      <b>Paket tahunan</b> menyiapkan paket laporan keuangan tahunan yang wajib disampaikan ke Kementerian Kesehatan setelah diaudit (Permenkes No. 6
+      Tahun 2026 Pasal 73). Isi data audit: Kantor Akuntan Publik, akuntan penanggung jawab, opini, nomor &amp; tanggal laporan auditor, lalu
+      <span class="ui">Simpan</span>. Bila muncul peringatan "Tahun … belum ditutup", lakukan tutup tahun terlebih dahulu.</p>
+    <div class="kolom2">
+      <figure><img src="img/akuntansi/laporan-08-calk.jpg" alt=""><figcaption>Tab CALK (1).</figcaption></figure>
+      <figure><img src="img/akuntansi/laporan-09-paket.jpg" alt=""><figcaption>Tab Paket tahunan (1).</figcaption></figure>
+    </div>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Tanggal akhir tidak boleh sebelum tanggal awal</td><td>Periode terbalik.</td><td>Perbaiki tanggal.</td></tr>
+      <tr><td>Rentang tanggal maksimal 3 tahun</td><td>Periode terlalu panjang.</td><td>Persempit periode.</td></tr>
+      <tr><td>Indikator merah (tidak seimbang / tidak cocok)</td><td>Ada akun tanpa klasifikasi atau jurnal bermasalah.</td><td>Periksa Neraca saldo dan pemetaan akun di Master Akuntansi.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ================================================================== -->
+  <section class="menu">
+    <h2 id="m-akuntansi-anggaran">Anggaran &amp; Realisasi</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Menyusun RKAP (RS swasta) atau RBA (BLU/BLUD) per akun &amp; pusat biaya, mengesahkannya berjenjang, lalu memantau realisasi otomatis dari jurnal, serapan, pergeseran, dan revisi beraudit.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Kepala Instalasi / Ruangan (lihat), Staf Keuangan &amp; Akuntansi (susun &amp; verifikasi), Manajemen (mengesahkan).</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Akuntansi &amp; Keuangan › Anggaran &amp; Realisasi</span></dd>
+      <dt>Sebelum mulai</dt><dd>Alur: <b>Susun</b> (penyusun) → <b>Ajukan</b> → <b>Verifikasi</b> (pemegang izin verifikasi, bukan penyusun) → <b>Sahkan</b> (Manajemen, bukan penyusun/verifikator).</dd>
+    </dl>
+    <figure class="lebar"><img src="img/akuntansi/anggaran-01-menu.jpg" alt=""><figcaption>Menu Anggaran (1): tahun (2), Susun anggaran (3), Pengendalian (4).</figcaption></figure>
+    <h3>Menyusun anggaran baru</h3>
+    <ol class="langkah">
+      <li><span class="no">2</span>Pilih tahun anggaran (mis. 2027).</li>
+      <li><span class="no">3</span>Klik <span class="ui">Susun anggaran</span>. Isi <b>Tahun</b> (1), <b>Jenis</b> RKAP/RBA (2), <b>Nama</b> (3), <b>Catatan</b> (4), lalu klik <span class="ui">Buat</span>. Untuk RBA tersedia kolom <b>Ambang batas belanja (%)</b>.</li>
+      <li>Klik <span class="ui">Tambah baris</span> untuk setiap akun: pilih <b>Akun</b> (1), <b>Pusat biaya</b> (2; kosong = tingkat RS), <b>Uraian</b> (3), <b>Cara isi</b> (4: Total tahunan dibagi rata, Volume × harga, atau per bulan), dan nilainya (5). Klik <span class="ui">Simpan</span>.</li>
+      <li>Atau klik <span class="ui">Dari realisasi tahun lalu</span>: isi tahun sumber dan kenaikan (%) — pola bulanan realisasi disalin otomatis.</li>
+      <li>Klik <span class="ui">Ajukan</span> dan konfirmasi. Status menjadi <b>Diajukan</b>.</li>
+    </ol>
+    <div class="kolom2">
+      <figure><img src="img/akuntansi/anggaran-02-baru.jpg" alt=""><figcaption>Susun anggaran baru: Tahun (1), Jenis (2), Nama (3), Catatan (4).</figcaption></figure>
+      <figure><img src="img/akuntansi/anggaran-03-baris.jpg" alt=""><figcaption>Tambah baris anggaran, kolom 1–5.</figcaption></figure>
+    </div>
+    <figure class="lebar"><img src="img/akuntansi/anggaran-04-diajukan.jpg" alt=""><figcaption>Anggaran berstatus Diajukan (1) dan tab detail (2).</figcaption></figure>
+    <h3>Memverifikasi dan mengesahkan</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Verifikator (pemegang izin verifikasi selain penyusun) membuka anggaran lalu klik <span class="ui">Verifikasi</span>, atau <span class="ui">Tolak</span> (2) dengan alasan.</li>
+      <li>Pejabat pengesah (Manajemen) membuka anggaran berstatus Diverifikasi, klik <span class="ui">Sahkan</span>, dan konfirmasi. Status menjadi <b>Disahkan</b>.</li>
+      <li>Setelah disahkan, tab <span class="ui">Realisasi &amp; serapan</span> menampilkan anggaran s.d. tanggal, realisasi dari jurnal, persentase serapan, dan sisa per baris.</li>
+    </ol>
+    <div class="kolom2">
+      <figure><img src="img/akuntansi/anggaran-05-verifikasi.jpg" alt=""><figcaption>Layar verifikator: Verifikasi (1) atau Tolak (2).</figcaption></figure>
+      <figure><img src="img/akuntansi/anggaran-06-sahkan.jpg" alt=""><figcaption>Layar Manajemen: tombol pengesahan (1).</figcaption></figure>
+    </div>
+    <figure class="lebar"><img src="img/akuntansi/anggaran-07-disahkan.jpg" alt=""><figcaption>Anggaran Disahkan dan tab Realisasi &amp; serapan (1).</figcaption></figure>
+    <h3>Tab detail anggaran</h3>
+    <p><b>Baris</b>: daftar akun yang dianggarkan (dapat diubah/dihapus selama Draf/Ditolak). <b>Realisasi &amp; serapan</b>: pemantauan serapan,
+      termasuk "Realisasi tanpa anggaran". <b>Pergeseran</b>: klik <span class="ui">Ajukan pergeseran</span> untuk memindahkan nilai dari satu baris
+      ke baris lain pada bulan tertentu (wajib alasan; disetujui pemegang izin pengesahan selain pengaju). <b>Riwayat</b>: jejak perubahan. Untuk
+      perubahan besar gunakan <span class="ui">Revisi</span> — versi baru (draf) dibuat; versi lama tetap berlaku sampai revisi disahkan.
+      <span class="ui">Cetak RKAP</span> mencetak dokumen anggaran.</p>
+    <h3>Pengendalian anggaran</h3>
+    <p>Tombol <span class="ui">Pengendalian</span> mengatur perilaku saat kas keluar, utang manual, dan persetujuan jurnal melampaui anggaran:
+      <b>Peringatan saja</b> (bawaan) atau <b>Blokir</b>, ambang peringatan serapan (1–100%), dan opsi memblokir akun yang tidak dianggarkan.</p>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Tahun 4 digit / Wajib diisi</td><td>Tahun/nama anggaran tidak valid.</td><td>Isi tahun (mis. 2027) dan nama.</td></tr>
+      <tr><td>Isi volume ≥ 0 / Isi harga satuan</td><td>Cara isi Volume × harga tetapi data kurang.</td><td>Lengkapi volume dan harga.</td></tr>
+      <tr><td>Tidak boleh negatif</td><td>Nilai bulanan negatif.</td><td>Isi angka ≥ 0.</td></tr>
+      <tr><td>Pencatatan ditolak: … Ajukan pergeseran/revisi anggaran</td><td>Mode Blokir aktif dan transaksi melampaui anggaran.</td><td>Ajukan pergeseran atau revisi.</td></tr>
+    </tbody></table>
+    <div class="catatan penting"><b>Pemisahan tugas</b>Tombol Verifikasi tidak tampil bagi penyusun/pengaju, dan tombol Sahkan tidak tampil bagi penyusun, pengaju, maupun verifikator. Pada contoh ini: disusun <span class="akun">keu.hendra</span>, diverifikasi <span class="akun">admin</span>, disahkan <span class="akun">direktur.hadi</span>.</div>
+  </section>
+
+  <!-- ================================================================== -->
+  <section class="menu">
+    <h2 id="m-akuntansi-blu">Laporan SAP (BLU/BLUD)</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Bagi RS berbentuk BLU (RS vertikal, PMK 220/2016, SAKTI) atau BLUD (RSUD, Permendagri 79/2018, SIPD): menurunkan laporan basis SAP — LRA, LO, Neraca, LPE, LAK, LP-SAL, CaLK — dan SP3B dari jurnal SAK EP tanpa input ganda.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Staf Keuangan &amp; Akuntansi, Manajemen.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Akuntansi &amp; Keuangan › Laporan SAP (BLU/BLUD)</span></dd>
+      <dt>Sebelum mulai</dt><dd>Bentuk pengelolaan keuangan diatur di tab <b>Pengaturan</b>. Untuk RS swasta fitur ini nonaktif.</dd>
+    </dl>
+    <figure class="lebar"><img src="img/akuntansi/blu-01-menu.jpg" alt=""><figcaption>Menu Laporan SAP (1): pada RS swasta tampil "Fitur nonaktif" (2); bentuk diatur di Pengaturan (3).</figcaption></figure>
+    <h3>Tab Pengaturan</h3>
+    <p>Pilih <b>Bentuk</b>: Swasta (SAK EP saja), BLU, atau BLUD. Isi nama satker/BLUD, kode satker (BLU) atau kode SKPD (BLUD), pemimpin dan NIP,
+      pejabat keuangan dan NIP, serta dasar penetapan BLU/BLUD, lalu <span class="ui">Simpan</span>. Tab Laporan, SP3B, dan CaLK muncul setelah bentuk
+      BLU/BLUD disimpan.</p>
+    <div class="catatan penting"><b>Pengaturan global</b>Bentuk pengelolaan keuangan berlaku untuk seluruh RS. Ubah hanya berdasarkan surat penetapan resmi. (Gambar berikut diambil dengan bentuk BLUD sementara, lalu dikembalikan ke Swasta.)</div>
+    <h3>Tab Laporan</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Buka tab <span class="ui">Laporan</span>.</li>
+      <li><span class="no">2</span>Pilih <b>Laporan</b> (Laporan Realisasi Anggaran, Laporan Operasional, Neraca, LPE, LAK, LP-SAL) dan periode <b>Dari</b>–<b>Sampai</b> (harus tahun yang sama).</li>
+      <li>Unduh <span class="ui">CSV SIPD-BLUD</span> atau <span class="ui">XLSX SAKTI</span> untuk diunggah ke aplikasi pemerintah, atau <span class="ui">Ekspor</span>/<span class="ui">Cetak</span>.</li>
+    </ol>
+    <figure class="lebar"><img src="img/akuntansi/blu-02-laporan.jpg" alt=""><figcaption>Tab laporan BLU/BLUD (1) dan pilihan jenis laporan (2).</figcaption></figure>
+    <h3>Tab SP3B, CaLK, dan Pemetaan SAP</h3>
+    <p><b>SP3B</b>: klik <span class="ui">Buat SP3B</span>, isi periode Dari–Sampai; realisasi kas pendapatan, belanja &amp; pembiayaan dihitung
+      otomatis. Setelah disahkan pejabat terkait, catat <b>Nomor SP2B</b> dan <b>Tanggal SP2B</b> lewat <span class="ui">Catat pengesahan</span>. Bila buku
+      besar berubah setelah SP3B dihitung, muncul peringatan kuning. <b>CaLK</b>: narasi ringkas yang dapat diedit; angka diambil otomatis.
+      <b>Pemetaan SAP</b>: setiap akun SAK dipetakan ke pos LRA, LO, dan Neraca beserta kode rekening resmi (BAS SAKTI / Permendagri 90/2019);
+      ubah pemetaan akun dengan ikon pensil atau kembalikan ke bawaan.</p>
+    <div class="kolom2">
+      <figure><img src="img/akuntansi/blu-03-sp3b.jpg" alt=""><figcaption>Tab SP3B (1).</figcaption></figure>
+      <figure><img src="img/akuntansi/blu-03-pemetaan.jpg" alt=""><figcaption>Tab Pemetaan SAP (1).</figcaption></figure>
+    </div>
+    <figure><img src="img/akuntansi/blu-03-calk.jpg" alt=""><figcaption>Tab CaLK (1).</figcaption></figure>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Harus tahun yang sama</td><td>Periode laporan melintasi tahun.</td><td>Pilih tanggal di tahun anggaran yang sama.</td></tr>
+      <tr><td>Belum ada anggaran DISETUJUI untuk tahun … — kolom anggaran bernilai 0</td><td>RBA tahun itu belum disahkan.</td><td>Sahkan anggaran di <a href="#m-akuntansi-anggaran">Anggaran &amp; Realisasi</a>.</td></tr>
+      <tr><td>Pos Laporan Operasional / Pos Neraca wajib</td><td>Pemetaan akun belum lengkap.</td><td>Pilih pos yang sesuai.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ================================================================== -->
+  <section class="menu">
+    <h2 id="m-akuntansi-unit-cost">Unit Cost &amp; Tarif</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Menghitung biaya satuan (unit cost) setiap layanan dengan metode distribusi biaya sederhana (activity-based), lalu membandingkannya dengan tarif berlaku sebagai dasar usulan tarif.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Staf Keuangan &amp; Akuntansi, Manajemen.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Akuntansi &amp; Keuangan › Unit Cost &amp; Tarif</span></dd>
+    </dl>
+    <figure class="lebar"><img src="img/akuntansi/unitcost-01-menu.jpg" alt=""><figcaption>Menu Unit Cost (1), periode (2), dan penjelasan cara membaca (3).</figcaption></figure>
+    <h3>Membaca hasil unit cost</h3>
+    <ol class="langkah">
+      <li><span class="no">2</span>Pilih periode (disarankan minimal satu kuartal agar volume cukup).</li>
+      <li><span class="no">3</span>Baca kotak <b>Cara membaca</b>: biaya langsung = beban yang dijurnal dengan unit; overhead (beban tanpa unit) dibagi ke unit penghasil berdasarkan porsi pendapatan, lalu ke layanan berdasarkan nilai relatif (volume × tarif).</li>
+      <li>Tabel <b>Biaya per unit</b> menampilkan biaya langsung, alokasi overhead, total biaya, dan pendapatan per unit.</li>
+      <li>Tabel <b>Unit cost per layanan vs tarif berlaku</b> (1) menampilkan volume, unit cost, tarif, dan margin. Margin negatif = tarif di bawah biaya. Klik <span class="ui">Ekspor</span> untuk bahan rapat penetapan tarif.</li>
+    </ol>
+    <figure class="lebar"><img src="img/akuntansi/unitcost-02-layanan.jpg" alt=""><figcaption>Unit cost per layanan vs tarif berlaku (1).</figcaption></figure>
+    <div class="catatan tips"><b>Tips</b>Hasil makin akurat bila setiap jurnal beban diberi <b>Unit (pusat biaya)</b>. Beban tanpa unit diperlakukan sebagai overhead.</div>
+  </section>
+
+  <!-- ================================================================== -->
+  <section class="menu">
+    <h2 id="m-akuntansi-costing">Biaya per Pasien</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Menghitung biaya riil per episode pasien (HPP obat/BMHP, jasa, biaya pusat biaya ber-RCC) dan membandingkannya dengan tarif RS serta tarif klaim INA-CBG/iDRG, sehingga terlihat margin per kasus, grup, DPJP, penjamin, dan unit.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Koder &amp; Klaim JKN, Staf Keuangan &amp; Akuntansi, Manajemen.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Akuntansi &amp; Keuangan › Biaya per Pasien</span></dd>
+    </dl>
+    <figure class="lebar"><img src="img/akuntansi/costing-01-menu.jpg" alt=""><figcaption>Menu Biaya per Pasien (1), penyaring (2), dan tab (3).</figcaption></figure>
+    <h3>Tab Ringkasan</h3>
+    <p>Pilih periode, dimensi pengelompokan (Grup INA-CBG/iDRG, CMG, DPJP, Penjamin, Unit), jenis kunjungan, dan jenis penjamin. Kartu menampilkan
+      jumlah episode pulang, biaya riil, pendapatan acuan (klaim/tarif), dan margin; tabel <b>Margin per kelompok</b> dapat diekspor.</p>
+    <h3>Tab Kesiapan iDRG</h3>
+    <p>Memantau kesiapan data episode JKN: persentase sudah di-grouping, koding diagnosis lengkap, terbiaya, sebaran rasio biaya riil ÷ tarif klaim
+      (&gt; 1 = biaya melebihi tarif), dan daftar grup/CMG dengan margin negatif terbesar.</p>
+    <figure><img src="img/akuntansi/costing-02-idrg.jpg" alt=""><figcaption>Tab Kesiapan iDRG (1).</figcaption></figure>
+    <h3>Tab Rekonsiliasi &amp; RCC dan Tab Daftar episode</h3>
+    <p><b>Rekonsiliasi &amp; RCC</b> menunjukkan rasio biaya terhadap tarif (RCC) per pusat biaya serta beban unit tanpa tagihan yang dialokasikan
+      sebagai overhead. <b>Daftar episode</b> menampilkan setiap episode (bisa diurut "Margin terendah" atau disaring "rugi saja"); klik baris untuk
+      melihat rincian item tagihan × RCC, HPP, dan jasa pelayanan.</p>
+    <div class="kolom2">
+      <figure><img src="img/akuntansi/costing-02-rcc.jpg" alt=""><figcaption>Tab Rekonsiliasi &amp; RCC (1).</figcaption></figure>
+      <figure><img src="img/akuntansi/costing-02-episode.jpg" alt=""><figcaption>Tab Daftar episode (1).</figcaption></figure>
+    </div>
+    <figure class="kecil"><img src="img/akuntansi/costing-03-episode-detail.jpg" alt=""><figcaption>Rincian biaya satu episode.</figcaption></figure>
+    <div class="catatan info-biasa"><b>Catatan</b>Hanya pemegang izin "rinci" (Staf Keuangan) yang dapat membuka rincian per episode. Data ini bersifat internal manajemen; jangan dibagikan ke luar RS.</div>
+  </section>
+
+  <!-- ================================================================== -->
+  <section class="menu">
+    <h2 id="m-akuntansi-tutup-buku">Tutup Buku &amp; Posting</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Mengunci periode bulanan setelah laporan diperiksa (jurnal baru ke tanggal tersebut ditolak), menutup tahun buku (saldo pendapatan &amp; beban dipindahkan ke Saldo Laba), dan memposting ulang transaksi yang belum/gagal dijurnal otomatis.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Staf Keuangan &amp; Akuntansi. Tombol tutup/buka periode dan tutup tahun hanya tampil bagi pemegang izin "akuntansi.tutup_buku" (bawaan: Super Admin); Staf Keuangan melihat status periode dan menjalankan posting ulang.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Akuntansi &amp; Keuangan › Tutup Buku &amp; Posting</span></dd>
+      <dt>Sebelum mulai</dt><dd>Semua jurnal periode sudah diposting, penyusutan &amp; CKPN sudah diposting, rekonsiliasi bank selesai, dan laporan bulanan sudah diperiksa.</dd>
+    </dl>
+    <figure class="lebar"><img src="img/akuntansi/tutup-01-keuangan.jpg" alt=""><figcaption>Menu Tutup Buku (1) dilihat Staf Keuangan: status 12 bulan tanpa tombol tutup.</figcaption></figure>
+    <h3>Menutup periode bulanan</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Pastikan tahun yang tampil benar.</li>
+      <li><span class="no">2</span>Periksa kartu bulan: jumlah jurnal dan peringatan "… belum posting". Ikon gembok terbuka = periode masih terbuka.</li>
+      <li><span class="no">3</span>Klik <span class="ui">Tutup periode</span> pada bulan tersebut. Bila masih ada jurnal Draf/Menunggu, muncul konfirmasi "Masih ada jurnal belum diposting … Tetap tutup?" — sebaiknya klik Batal dan selesaikan dulu jurnalnya.</li>
+      <li>Muncul <i>"Periode ditutup"</i>; ikon berubah menjadi gembok tertutup dan tombol menjadi <span class="ui">Buka kembali</span> (untuk koreksi yang disetujui pimpinan).</li>
+    </ol>
+    <figure class="lebar"><img src="img/akuntansi/tutup-02-periode.jpg" alt=""><figcaption>Layar Super Admin: tahun (1), kartu bulan (2), Tutup periode (3), Tutup tahun (4).</figcaption></figure>
+    <h3>Menutup tahun buku</h3>
+    <ol class="langkah">
+      <li><span class="no">4</span>Klik <span class="ui">Tutup tahun 2026…</span>. Dialog pratinjau menampilkan saldo setiap akun pendapatan &amp; beban dan "Laba (rugi) bersih dipindah ke Saldo Laba".</li>
+      <li>Periksa angka dengan laporan laba rugi tahunan yang sudah final. Bila masih ada jurnal Draf/Menunggu, tombol <span class="ui">Tutup tahun</span> tidak aktif.</li>
+      <li>Klik <span class="ui">Tutup tahun</span> untuk membuat jurnal penutup dan mengunci seluruh 12 bulan — <b>atau</b> klik <span class="ui">Batal</span> (1) bila belum yakin.</li>
+    </ol>
+    <figure><img src="img/akuntansi/tutup-03-tahun-dialog.jpg" alt=""><figcaption>Dialog pratinjau tutup tahun buku. Pada buku ini dialog ditutup dengan Batal (1).</figcaption></figure>
+    <div class="catatan bahaya"><b>Aksi penting — lakukan sekali setahun</b>Tutup tahun hanya dilakukan setelah laporan keuangan tahunan final (idealnya setelah audit). Pembatalannya (<span class="ui">Batalkan tutup tahun</span>) wajib disertai alasan minimal 5 karakter dan tidak bisa dilakukan bila tahun berikutnya sudah ditutup. Semua tindakan tercatat di jejak audit.</div>
+    <h3>Rekonsiliasi sumber → jurnal dan posting yang gagal</h3>
+    <p>Kartu <b>Rekonsiliasi sumber → jurnal</b> (1) mendaftar transaksi pelayanan, kasir, farmasi, stok, dan invoice yang belum punya jurnal pada
+      periode terpilih. Klik <span class="ui">Posting semua</span>; muncul ringkasan "Diposting N, dilewati N, gagal N". Kartu <b>Posting otomatis yang
+      gagal</b> (2) menampilkan penyebab kegagalan (mis. pemetaan akun belum diatur) — perbaiki penyebabnya di <a href="#m-akuntansi-master">Master
+      Akuntansi</a>, lalu klik ulangi.</p>
+    <figure class="lebar"><img src="img/akuntansi/tutup-04-posting.jpg" alt=""><figcaption>Rekonsiliasi sumber → jurnal (1) dan posting otomatis yang gagal (2).</figcaption></figure>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Masih ada N jurnal DRAFT/DIAJUKAN di periode ini. Selesaikan atau tutup paksa.</td><td>Jurnal belum diputuskan.</td><td>Setujui/tolak/hapus jurnal tersebut, lalu tutup lagi.</td></tr>
+      <tr><td>Tahun … sudah ditutup. Batalkan tutup tahun lebih dulu.</td><td>Membuka/menutup bulan pada tahun yang sudah ditutup.</td><td>Batalkan tutup tahun (dengan alasan) bila memang perlu koreksi.</td></tr>
+      <tr><td>Masih ada N jurnal DRAFT/DIAJUKAN di tahun …</td><td>Tutup tahun dengan jurnal tertunda.</td><td>Selesaikan jurnal tertunda.</td></tr>
+      <tr><td>Alasan pembatalan tutup tahun wajib diisi (min. 5 karakter)</td><td>Alasan terlalu pendek.</td><td>Tulis alasan lengkap.</td></tr>
+      <tr><td>Tahun … sudah ditutup; batalkan tahun tersebut dahulu</td><td>Membatalkan tutup tahun lama padahal tahun berikutnya sudah ditutup.</td><td>Batalkan dari tahun terbaru.</td></tr>
+      <tr><td>Pemetaan akun belum diatur untuk: … Atur di Akuntansi → Master → Pemetaan Akun.</td><td>Jurnal otomatis tidak menemukan akun.</td><td>Tambahkan pemetaan kunci tersebut.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ================================================================== -->
+  <section class="menu">
+    <h2 id="m-akuntansi-master">Master Akuntansi</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Mengelola bagan akun (COA) standar RS, pemetaan jurnal otomatis (transaksi → akun), rekening kas &amp; bank, serta pengaturan CKPN dan termin.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Staf Keuangan &amp; Akuntansi, Manajemen (lihat).</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Akuntansi &amp; Keuangan › Master Akuntansi</span></dd>
+    </dl>
+    <figure class="lebar"><img src="img/akuntansi/master-01-menu.jpg" alt=""><figcaption>Master Akuntansi (1): tab (2), tombol Akun baru (3), Tambah sub-akun (4), Ubah (5).</figcaption></figure>
+    <h3>Tab Bagan akun — menambah akun</h3>
+    <ol class="langkah">
+      <li><span class="no">3</span>Klik <span class="ui">Akun</span> (akun tingkat atas) atau <span class="ui">Tambah sub-akun</span> (4) pada baris header agar induk terisi otomatis.</li>
+      <li><span class="no">1</span>Isi <b>Kode</b> sesuai format <code>1-1101</code>.</li>
+      <li><span class="no">2</span>Isi <b>Nama akun</b>.</li>
+      <li><span class="no">3</span>Pilih <b>Tipe</b> (Aset, Liabilitas, Ekuitas, Pendapatan, Beban); saldo normal terisi otomatis.</li>
+      <li><span class="no">4</span>Pilih <b>Kategori laporan</b>.</li>
+      <li><span class="no">5</span>Periksa <b>Saldo normal</b> (akun kontra seperti akumulasi penyusutan berlawanan dengan tipenya).</li>
+      <li><span class="no">6</span>Pilih <b>Klasifikasi arus kas</b> (Kas &amp; setara kas, Operasi, Penyesuaian non-kas, Investasi, Pendanaan, Laba tahun berjalan).</li>
+      <li><span class="no">7</span>Pilih <b>Induk (akun header)</b>. Untuk akun beban isi juga <b>Fungsi beban</b>. Sakelar <b>Akun header</b> hanya untuk pengelompok (tidak dapat dijurnal). Klik <span class="ui">Simpan</span>.</li>
+    </ol>
+    <figure><img src="img/akuntansi/master-02-akun-form.jpg" alt=""><figcaption>Formulir Akun baru, kolom 1–7 (contoh ini ditutup dengan Batal).</figcaption></figure>
+    <div class="catatan penting"><b>Penting</b>Akun yang sudah bertransaksi tidak dapat dihapus (tombol Hapus tidak muncul) — nonaktifkan saja. Perubahan bagan akun memengaruhi seluruh laporan; lakukan dengan persetujuan kepala keuangan.</div>
+    <h3>Tab Pemetaan akun</h3>
+    <p>Menentukan akun yang dipakai jurnal otomatis. Sistem mencari kunci paling spesifik lebih dulu (mis. <code>PENDAPATAN.TINDAKAN.OPERASI</code> →
+      <code>PENDAPATAN.TINDAKAN.RI</code> → <code>PENDAPATAN.TINDAKAN</code> → <code>PENDAPATAN.LAINNYA</code>), dan pemetaan khusus unit mengalahkan
+      pemetaan umum. Untuk menambah/mengubah: isi <b>Kunci</b>, <b>Khusus unit (opsional)</b>, pilih <b>Akun</b>, lalu <span class="ui">Simpan</span>
+      (2). Ikon pensil pada daftar mengisi formulir dengan pemetaan yang ada.</p>
+    <figure class="lebar"><img src="img/akuntansi/master-03-pemetaan.jpg" alt=""><figcaption>Tab Pemetaan akun (1) dan formulir tambah/ubah pemetaan (2).</figcaption></figure>
+    <h3>Tab Rekening dan Tab Pengaturan</h3>
+    <p><b>Rekening</b>: daftar rekening kas &amp; bank; tambah dengan isi Kode, Nama, Jenis (Kas/Bank), Akun kas/bank (akun rinci kelompok Kas &amp;
+      Setara Kas), Nama bank, No. rekening, Aktif. <b>Pengaturan</b>: persentase CKPN per umur piutang (0–100%) dan termin default jatuh tempo piutang
+      penjamin &amp; utang pemasok (0–365 hari).</p>
+    <div class="kolom2">
+      <figure><img src="img/akuntansi/master-04-rekening.jpg" alt=""><figcaption>Tab Rekening (1).</figcaption></figure>
+      <figure><img src="img/akuntansi/master-05-pengaturan.jpg" alt=""><figcaption>Tab Pengaturan (1).</figcaption></figure>
+    </div>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Kode … sudah dipakai</td><td>Kode akun/rekening ganda.</td><td>Gunakan kode lain.</td></tr>
+      <tr><td>Akun harus akun rinci kelompok Kas &amp; Setara Kas</td><td>Rekening dihubungkan ke akun yang salah.</td><td>Pilih akun 1-11xx yang bukan header.</td></tr>
+      <tr><td>Isi 0–100 / Bilangan bulat 0–365</td><td>Nilai pengaturan di luar batas.</td><td>Perbaiki angka.</td></tr>
+      <tr><td>Periksa isian yang ditandai merah</td><td>Ada kolom pengaturan tidak valid.</td><td>Perbaiki kolom merah lalu simpan.</td></tr>
+    </tbody></table>
+  </section>
+</section>

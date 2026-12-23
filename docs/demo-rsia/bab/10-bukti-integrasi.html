@@ -1,0 +1,43 @@
+<section class="bab" id="bukti">
+  <h1 id="bukti-judul">Bukti Data Benar-Benar Terkirim &amp; Kepatuhan RME</h1>
+  <p class="pengantar">Klien ingin bukti, bukan janji. Bab ini dipakai di menit 31–35 dan saat tanya jawab. Login <span class="akun">admin</span>.</p>
+
+  <h2 id="bukti-satusehat">SATUSEHAT: bundle, respons, ID</h2>
+  <ol class="langkah">
+    <li><span class="no">1</span><span class="jalur">Integrasi Nasional › SATUSEHAT</span>: banner <i>"Integrasi SATUSEHAT aktif (Staging/Dev)"</i> dengan Organization ID sandbox RS demo. Tab <span class="ui">Ringkasan</span>, <span class="ui">Antrean Kirim</span>, <span class="ui">Prasyarat</span>, <span class="ui">Mapping</span>, <span class="ui">Sinkron IHS</span>, <span class="ui">Terminologi</span>.</li>
+    <li><span class="no">2</span><span class="ui">Antrean Kirim</span> → klik nama pasien → halaman kunjungan: per fase ada <span class="ui">Lihat bundle</span> (FHIR JSON yang dikirim) dan <span class="ui">Lihat respons</span> (jawaban Kemenkes: <code>201 Created</code>, <code>location</code> di <code>api-satusehat-stg.dto.kemkes.go.id</code>). Tabel <b>Resource di SATUSEHAT</b> berisi ID setiap resource.</li>
+    <li><span class="no">3</span><span class="jalur">Use Case Program SATUSEHAT</span>: ANC &amp; PNC, Bayi Baru Lahir (SHK, vit K1, KN), INC/Neonatus aktif; Data Kelahiran masih sandbox.</li>
+    <li><span class="no">4</span><span class="jalur">Kepatuhan SATUSEHAT</span>: lima modul wajib per unit dan alarm. Pilih filter unit <i>Poli Kebidanan &amp; Kandungan</i> agar fokus.</li>
+  </ol>
+  <figure class="kecil"><img src="img/ss-resource-84.png" alt=""><figcaption>ID resource yang diterima SATUSEHAT untuk kunjungan ANC.</figcaption></figure>
+  <div class="catatan tips"><b>Fakta yang boleh disampaikan</b>Integrasi ke <b>sandbox resmi Kemenkes</b> dengan Organization sandbox RS demo; lebih dari 270 resource FHIR sudah diterima; IHS pasien, dokter, dan lokasi; KFA (obat &amp; vaksin) dan LOINC sudah dipetakan. Selama uji, sandbox Kemenkes menemukan beberapa kesalahan format yang lalu diperbaiki: "Diuji langsung ke Kemenkes, bukan hanya simulasi."</div>
+  <div class="catatan penting"><b>Angka ringkasan berisi data uji lain</b>Tab Ringkasan dan Kepatuhan juga menghitung pasien uji lama (mis. unit Hemodialisis 0%). Jangan buka tanpa filter; atau katakan: "Halaman ini justru jujur menunjukkan kunjungan yang belum lengkap beserta alasannya."</div>
+
+  <h2 id="bukti-bpjs">BPJS: log per panggilan, TaskID, E-Klaim</h2>
+  <ol class="langkah">
+    <li><span class="no">1</span><span class="jalur">Konsol Super Admin</span> tab <span class="ui">Integrasi &amp; Kredensial</span>: kartu VClaim 2.0, Antrean RS, Aplicares, Apotek Online, SATUSEHAT, E-Klaim — <i>Aktif · DEV · Uji OK</i>.</li>
+    <li><span class="no">2</span>Tab <span class="ui">Log Integrasi</span>: setiap panggilan (waktu, endpoint, kode, durasi). Klik baris untuk melihat request &amp; response. No. kartu dan NIK disamarkan.</li>
+    <li><span class="no">3</span><span class="jalur">Bridging BPJS › Antrean Online</span> tab <span class="ui">Status TaskID</span>: kode booking dan T3–T7 per kunjungan; gagal dicoba ulang tiap 2 menit.</li>
+  </ol>
+  <div class="kolom2">
+    <figure><img src="img/bukti-log.png" alt=""><figcaption>Log Integrasi: VClaim, E-Klaim, SATUSEHAT per panggilan.</figcaption></figure>
+    <figure class="kecil"><img src="img/log-grouper.png" alt=""><figcaption>Detail log grouper E-Klaim.</figcaption></figure>
+  </div>
+  <div class="catatan penting"><b>Katakan terus terang</b>"Di demo, VClaim, Antrean RS, Aplicares, Apotek Online, dan E-Klaim memakai <b>simulator</b> yang meniru API resmi, termasuk tanda tangan HMAC, enkripsi AES-256 + LZ-string, dan validasi payload. Kredensial BPJS hanya diterbitkan untuk RS. Di RS Anda cukup isi Consumer ID, Secret, dan User Key resmi di Konsol Sistem, lalu klik uji koneksi."</div>
+
+  <h2 id="bukti-rme">Kepatuhan RME (PMK 24/2022)</h2>
+  <table class="rapat">
+    <thead><tr><th>Ketentuan</th><th>Di SIMRS DMP</th><th>Menu</th></tr></thead>
+    <tbody>
+      <tr><td>Hak akses per peran</td><td>Peran &amp; izin; halaman tanpa izin menampilkan "Anda tidak memiliki akses" (mis. dr. Rina tidak bisa buka laporan Robson)</td><td><span class="jalur">Pengguna &amp; Akses</span></td></tr>
+      <tr><td>Jejak audit tak bisa diubah</td><td>Setiap aksi tercatat; rantai hash: <i>"Rantai audit utuh — 2.919 catatan diverifikasi"</i></td><td><span class="jalur">Jejak Audit</span>; <span class="jalur">Keamanan &amp; Audit › Integritas audit</span></td></tr>
+      <tr><td>Log akses rekam medis</td><td>Siapa membaca/menulis RM pasien mana, kapan, dari IP mana; akses darurat ditinjau</td><td><span class="jalur">Keamanan &amp; Audit › Log akses RM</span></td></tr>
+      <tr><td>Tanda tangan elektronik</td><td>TTE tersertifikasi (PSrE) untuk resume, ringkasan pulang, surat; dokumen cetak ber-QR dicek keasliannya ("Dokumen asli ✔")</td><td><span class="jalur">Tanda Tangan Elektronik</span>; <code>/verifikasi/&lt;token&gt;</code></td></tr>
+      <tr><td>Retensi 25 tahun</td><td>RME aktif 5 th + inaktif 20 th sejak kunjungan terakhir; usulan &amp; berita acara pemusnahan</td><td><span class="jalur">Retensi &amp; Pemusnahan RM</span></td></tr>
+      <tr><td>Pembukaan isi RM</td><td>Permintaan salinan/akses RM dengan tenggat layanan</td><td><span class="jalur">Permintaan Data &amp; Salinan RM</span></td></tr>
+      <tr><td>Kelangsungan layanan</td><td>Formulir kertas, log gangguan, snapshot luring, input susulan; backup terenkripsi harian</td><td><span class="jalur">Mode Downtime</span>; <span class="jalur">Keamanan &amp; Audit › Backup</span></td></tr>
+      <tr><td>Integrasi SATUSEHAT</td><td>Otomatis saat daftar/pulang, kirim ulang, kepatuhan per modul</td><td><span class="jalur">SATUSEHAT</span>, <span class="jalur">Kepatuhan SATUSEHAT</span></td></tr>
+    </tbody>
+  </table>
+  <div class="catatan info-biasa"><b>Di server demo</b>Tab Backup menulis <i>"Belum ada backup tercatat"</i> dan TTE belum punya penanda tangan terdaftar (resume Ghina tampil "Akun DPJP belum terdaftar sebagai penanda tangan TTE"). Keduanya diaktifkan saat implementasi: jadwal backup di server RS dan akun PSrE dokter. Jangan membuka tab itu sebagai bukti.</div>
+</section>

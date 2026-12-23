@@ -1,0 +1,998 @@
+{
+  "_catatan": "Izin halaman (cukup salah satu; [] = semua pengguna login). Rute menu HARUS sama dengan izin menu di backend/src/config/menus/*.js (diuji backend/tests/r2-sweep-akses-halaman.test.js). Rute tanpa entri mewarisi entri awalan terpanjang; tanpa awalan = terbuka.",
+  "halaman": {
+    "/akun": [],
+    "/akuntansi": [
+      "akuntansi.lihat",
+      "akuntansi.laporan"
+    ],
+    "/akuntansi/accurate": [
+      "akuntansi.jurnal",
+      "akuntansi.master"
+    ],
+    "/akuntansi/anggaran": [
+      "anggaran.lihat",
+      "anggaran.susun",
+      "anggaran.verifikasi",
+      "anggaran.setujui"
+    ],
+    "/akuntansi/aset": [
+      "aset.lihat"
+    ],
+    "/akuntansi/blu": [
+      "blu.lihat",
+      "blu.kelola",
+      "blu.sp3b"
+    ],
+    "/akuntansi/buku-besar": [
+      "akuntansi.lihat",
+      "akuntansi.laporan"
+    ],
+    "/akuntansi/costing": [
+      "costing.lihat",
+      "costing.rinci"
+    ],
+    "/akuntansi/faktur-pemasok": [
+      "hutang.lihat",
+      "hutang.kelola",
+      "akuntansi.lihat"
+    ],
+    "/akuntansi/giro": [
+      "hutang.lihat",
+      "piutang.lihat"
+    ],
+    "/akuntansi/hutang": [
+      "hutang.lihat"
+    ],
+    "/akuntansi/jurnal": [
+      "akuntansi.lihat",
+      "akuntansi.jurnal"
+    ],
+    "/akuntansi/jurnal-berulang": [
+      "akuntansi.jurnal",
+      "akuntansi.setujui"
+    ],
+    "/akuntansi/kas-bank": [
+      "kasbank.lihat"
+    ],
+    "/akuntansi/kas-kecil": [
+      "kaskecil.lihat",
+      "kasbank.lihat"
+    ],
+    "/akuntansi/laporan": [
+      "akuntansi.laporan"
+    ],
+    "/akuntansi/master": [
+      "akuntansi.master",
+      "akuntansi.lihat"
+    ],
+    "/akuntansi/pajak": [
+      "pajak.lihat",
+      "pajak.kelola"
+    ],
+    "/akuntansi/penerimaan-klaim": [
+      "piutang.lihat"
+    ],
+    "/akuntansi/persetujuan": [
+      "akuntansi.setujui"
+    ],
+    "/akuntansi/piutang": [
+      "piutang.lihat"
+    ],
+    "/akuntansi/tutup-buku": [
+      "akuntansi.tutup_buku",
+      "akuntansi.jurnal"
+    ],
+    "/akuntansi/unit-cost": [
+      "akuntansi.laporan"
+    ],
+    "/alat": [
+      "alat.lihat",
+      "alat.kelola"
+    ],
+    "/alat/perbaikan": [
+      "alat.lihat",
+      "alat.kelola"
+    ],
+    "/alat/vigilans": [
+      "vigilans_alkes.lapor",
+      "vigilans_alkes.lihat",
+      "vigilans_alkes.kelola"
+    ],
+    "/ambulans": [
+      "ambulans.lihat",
+      "ambulans.pesan",
+      "ambulans.tugaskan",
+      "ambulans.kelola"
+    ],
+    "/antrean": [
+      "antrean.lihat"
+    ],
+    "/apm": [
+      "apm.lihat",
+      "apm.kelola"
+    ],
+    "/asesmen-keamanan": [
+      "asesmen_keamanan.lihat",
+      "asesmen_keamanan.kelola"
+    ],
+    "/asi-perah": [
+      "asi.lihat",
+      "asi.catat"
+    ],
+    "/bank-darah": [
+      "darah.lihat",
+      "darah.minta",
+      "darah.proses",
+      "darah.kelola"
+    ],
+    "/berkas-rm": [
+      "berkas_rm.lihat",
+      "berkas_rm.kelola"
+    ],
+    "/bpjs": [
+      "bpjs.lihat",
+      "bpjs.sep",
+      "bpjs.rujukan",
+      "bpjs.kontrol",
+      "bpjs.monitoring",
+      "bpjs.antrean",
+      "bpjs.aplicares",
+      "bpjs.mapping"
+    ],
+    "/bpjs/antrean": [
+      "bpjs.antrean"
+    ],
+    "/bpjs/aplicares": [
+      "bpjs.aplicares"
+    ],
+    "/bpjs/biometrik": [
+      "bpjs.monitoring",
+      "bpjs.sep",
+      "bpjs.lihat"
+    ],
+    "/bpjs/kontrol": [
+      "bpjs.lihat",
+      "bpjs.kontrol"
+    ],
+    "/bpjs/lpk": [
+      "bpjs.lpk"
+    ],
+    "/bpjs/mapping": [
+      "bpjs.mapping"
+    ],
+    "/bpjs/monitoring": [
+      "bpjs.monitoring"
+    ],
+    "/bpjs/peserta": [
+      "bpjs.lihat",
+      "pendaftaran.lihat"
+    ],
+    "/bpjs/prb": [
+      "bpjs.lihat",
+      "bpjs.prb"
+    ],
+    "/bpjs/rujukan": [
+      "bpjs.lihat",
+      "bpjs.rujukan"
+    ],
+    "/bpjs/sep": [
+      "bpjs.lihat",
+      "bpjs.sep"
+    ],
+    "/cdss": [
+      "cdss.kelola"
+    ],
+    "/clinical-pathway": [
+      "pathway.kelola",
+      "rme.lihat"
+    ],
+    "/consent": [
+      "consent.lihat"
+    ],
+    "/cssd": [
+      "cssd.lihat",
+      "cssd.proses",
+      "cssd.kelola"
+    ],
+    "/dashboard": [],
+    "/direksi": [
+      "bi.lihat"
+    ],
+    "/dokumentasi-cepat": [
+      "rme.tulis",
+      "farmasi.resep",
+      "dokumentasi_cepat.kelola_unit"
+    ],
+    "/downtime": [
+      "downtime.lihat",
+      "downtime.kelola",
+      "downtime.snapshot"
+    ],
+    "/ekspor": [
+      "laporan.lihat",
+      "laporan.ekspor",
+      "pasien.lihat",
+      "kasir.lihat",
+      "farmasi.lihat",
+      "master.lihat",
+      "sdm.lihat",
+      "audit.lihat"
+    ],
+    "/emar": [
+      "emar.lihat",
+      "emar.beri"
+    ],
+    "/endoskopi": [
+      "endoskopi.lihat",
+      "endoskopi.proses"
+    ],
+    "/estimasi-biaya": [
+      "estimasi_biaya.lihat",
+      "estimasi_biaya.buat"
+    ],
+    "/farmasi": [
+      "farmasi.lihat"
+    ],
+    "/farmasi/formularium": [
+      "formularium.lihat",
+      "formularium.kelola"
+    ],
+    "/farmasi/kekosongan": [
+      "obat_kosong.lihat",
+      "obat_kosong.verifikasi",
+      "obat_kosong.bayar",
+      "farmasi.serah"
+    ],
+    "/farmasi/meso": [
+      "meso.lihat",
+      "meso.lapor",
+      "meso.kelola"
+    ],
+    "/farmasi/ppra": [
+      "ppra.lihat",
+      "ppra.ajukan",
+      "ppra.setujui",
+      "ppra.evaluasi",
+      "ppra.kelola"
+    ],
+    "/farmasi/pto": [
+      "pto.lihat",
+      "pto.tulis"
+    ],
+    "/farmasi/resep-ulang": [
+      "resep_ulang.lihat",
+      "resep_ulang.validasi"
+    ],
+    "/farmasi/stok": [
+      "farmasi.stok"
+    ],
+    "/farmasi/udd": [
+      "udd.lihat",
+      "udd.siapkan",
+      "udd.terima"
+    ],
+    "/farmasi/waktu-tunggu": [
+      "farmasi.lihat",
+      "farmasi.telaah",
+      "farmasi.serah",
+      "laporan.operasional"
+    ],
+    "/gateway-hl7": [
+      "hl7.lihat",
+      "hl7.kelola"
+    ],
+    "/gizi": [
+      "gizi.lihat"
+    ],
+    "/gizi/kasus-anak": [
+      "gizi.lihat",
+      "gizi.kelola"
+    ],
+    "/grup-rs": [
+      "grup_rs.lihat",
+      "grup_rs.kelola",
+      "grup_rs.sso"
+    ],
+    "/grup-rs/master": [
+      "grup_rs.master"
+    ],
+    "/grup-rs/pengaturan": [
+      "grup_rs.kelola"
+    ],
+    "/grup-rs/rujukan": [
+      "grup_rs.rujukan"
+    ],
+    "/hemodialisa": [
+      "hd.lihat",
+      "hd.layani"
+    ],
+    "/icu": [
+      "icu.lihat"
+    ],
+    "/igd": [
+      "igd.lihat"
+    ],
+    "/igd/kinerja": [
+      "igd.lihat",
+      "mutu.lihat"
+    ],
+    "/impor": [
+      "impor.lihat",
+      "impor.proses"
+    ],
+    "/imunisasi": [
+      "imunisasi.lihat",
+      "imunisasi.catat"
+    ],
+    "/jenazah": [
+      "jenazah.lihat",
+      "jenazah.layani"
+    ],
+    "/kamar-operasi": [
+      "ok.lihat"
+    ],
+    "/kamar-operasi/utilisasi": [
+      "ok.lihat"
+    ],
+    "/kasir": [
+      "kasir.lihat"
+    ],
+    "/kasir/cicilan": [
+      "cicilan.lihat",
+      "cicilan.ajukan",
+      "cicilan.setujui"
+    ],
+    "/kasir/deposit": [
+      "kasir.lihat",
+      "kasir.deposit",
+      "kasir.deposit_setuju"
+    ],
+    "/kasir/e-meterai": [
+      "emeterai.lihat",
+      "emeterai.kelola"
+    ],
+    "/kasir/edc": [
+      "edc.kelola",
+      "kasir.lihat"
+    ],
+    "/kasir/pembayaran-online": [
+      "kasir.lihat"
+    ],
+    "/kasir/rekap": [
+      "kasir.lihat"
+    ],
+    "/kasir/shift": [
+      "kasir.bayar",
+      "kasir.deposit",
+      "kasir.shift_kelola"
+    ],
+    "/keamanan": [
+      "keamanan.sesi",
+      "keamanan.akses_log",
+      "keamanan.btg_tinjau",
+      "keamanan.integritas",
+      "keamanan.backup"
+    ],
+    "/kepuasan": [
+      "kepuasan.lihat",
+      "komplain.kelola"
+    ],
+    "/keuangan/persetujuan": [
+      "akuntansi.setujui",
+      "logistik.setujui",
+      "kasir.diskon_setuju",
+      "kasbank.kelola",
+      "hutang.kelola",
+      "logistik.beli",
+      "kasir.final"
+    ],
+    "/kia/robson": [
+      "pelaporan.lihat",
+      "mutu.lihat"
+    ],
+    "/kia/skrining-bbl": [
+      "rme.lihat"
+    ],
+    "/klaim": [
+      "klaim.lihat",
+      "klaim.kelola"
+    ],
+    "/klaim/[kunjunganId]": [
+      "klaim.lihat",
+      "klaim.koding",
+      "klaim.kelola"
+    ],
+    "/klaim/berkas": [
+      "klaim.lihat",
+      "klaim.koding",
+      "klaim.kelola"
+    ],
+    "/klaim/denda": [
+      "klaim.lihat",
+      "klaim.kelola"
+    ],
+    "/klaim/fraud": [
+      "klaim.fraud"
+    ],
+    "/klaim/koding": [
+      "klaim.koding",
+      "klaim.lihat"
+    ],
+    "/klaim/pengaturan": [
+      "klaim.kelola"
+    ],
+    "/klaim/sengketa": [
+      "klaim.lihat",
+      "klaim.koding",
+      "klaim.kelola"
+    ],
+    "/konsul": [
+      "konsul.jawab",
+      "konsul.minta"
+    ],
+    "/kontrak-penjamin": [
+      "penjamin.lihat",
+      "penjamin.kontrak"
+    ],
+    "/kontrak-penjamin/alat-bantu": [
+      "penjaminan.lihat",
+      "penjaminan.alat_bantu"
+    ],
+    "/kontrak-penjamin/cek-jaminan": [
+      "penjamin.lihat",
+      "penjamin.kontrak",
+      "pendaftaran.lihat"
+    ],
+    "/kontrak-penjamin/harga-obat": [
+      "penjamin.kontrak"
+    ],
+    "/kontrak-penjamin/invoice": [
+      "penjamin.invoice"
+    ],
+    "/kontrak-penjamin/jkn-tertunda": [
+      "penjaminan.lihat",
+      "penjaminan.kelola"
+    ],
+    "/kontrak-penjamin/kasus": [
+      "penjaminan.lihat",
+      "penjaminan.kelola"
+    ],
+    "/kontrak-penjamin/monitoring-jkn": [
+      "penjamin.lihat",
+      "klaim.lihat",
+      "kasir.lihat"
+    ],
+    "/kontrak-penjamin/obat-kronis": [
+      "farmasi.lihat",
+      "klaim.lihat"
+    ],
+    "/koreksi-data": [
+      "rm.koreksi"
+    ],
+    "/kunjungan/[id]": [
+      "pendaftaran.lihat",
+      "rawat_jalan.lihat",
+      "igd.lihat",
+      "rawat_inap.lihat",
+      "rme.lihat",
+      "kasir.lihat"
+    ],
+    "/laboratorium": [
+      "lab.lihat"
+    ],
+    "/lapor-insiden": [],
+    "/laporan": [
+      "laporan.lihat"
+    ],
+    "/laporan/[nama]": [
+      "laporan.lihat"
+    ],
+    "/layanan-ai": [
+      "ai.kelola",
+      "ai.audit"
+    ],
+    "/limbah-b3": [
+      "limbah_b3.lihat",
+      "limbah_b3.catat",
+      "limbah_b3.kelola"
+    ],
+    "/logistik": [
+      "logistik.lihat"
+    ],
+    "/logistik/bmn": [
+      "pengadaan_pemerintah.bmn",
+      "pengadaan_pemerintah.lihat"
+    ],
+    "/logistik/gudang": [
+      "logistik.gudang",
+      "logistik.lihat"
+    ],
+    "/logistik/inaproc": [
+      "pengadaan_pemerintah.inaproc",
+      "pengadaan_pemerintah.lihat"
+    ],
+    "/logistik/opname": [
+      "farmasi.stok",
+      "farmasi.lihat",
+      "logistik.gudang",
+      "logistik.lihat",
+      "persediaan.setujui"
+    ],
+    "/logistik/pemasok": [
+      "logistik.pemasok",
+      "logistik.lihat"
+    ],
+    "/logistik/pemusnahan": [
+      "farmasi.stok",
+      "farmasi.lihat",
+      "logistik.gudang",
+      "logistik.lihat",
+      "persediaan.setujui"
+    ],
+    "/logistik/penerimaan": [
+      "logistik.terima",
+      "logistik.lihat"
+    ],
+    "/logistik/perencanaan": [
+      "logistik.lihat"
+    ],
+    "/logistik/permintaan-unit": [
+      "logistik.minta",
+      "logistik.gudang",
+      "logistik.lihat"
+    ],
+    "/logistik/persetujuan": [
+      "logistik.setujui",
+      "logistik.minta"
+    ],
+    "/logistik/po": [
+      "logistik.beli",
+      "logistik.lihat"
+    ],
+    "/logistik/pr": [
+      "logistik.minta",
+      "logistik.lihat"
+    ],
+    "/logistik/retur": [
+      "logistik.terima",
+      "logistik.lihat"
+    ],
+    "/master": [
+      "master.lihat",
+      "master.kelola"
+    ],
+    "/mcu": [
+      "mcu.lihat",
+      "mcu.daftar",
+      "mcu.periksa"
+    ],
+    "/mcu/[id]": [
+      "mcu.lihat",
+      "mcu.daftar",
+      "mcu.periksa",
+      "mcu.simpulkan",
+      "mcu.kelola"
+    ],
+    "/mcu/korporat": [
+      "mcu_korporat.lihat",
+      "mcu_korporat.proses",
+      "mcu_korporat.kelola"
+    ],
+    "/mcu/rekap": [
+      "mcu.lihat",
+      "mcu.daftar",
+      "mcu.periksa",
+      "mcu.simpulkan",
+      "mcu.kelola"
+    ],
+    "/mfk": [
+      "mfk.lihat"
+    ],
+    "/mfk/b3": [
+      "b3.lihat",
+      "b3.inventaris",
+      "b3.kelola"
+    ],
+    "/mfk/bencana": [
+      "bencana.lihat",
+      "bencana.kelola",
+      "bencana.korban"
+    ],
+    "/mfk/icra": [
+      "icra.lihat",
+      "icra.ajukan",
+      "icra.setujui"
+    ],
+    "/mfk/k3rs": [
+      "k3rs.lapor",
+      "k3rs.lihat",
+      "k3rs.kelola"
+    ],
+    "/mfk/utilitas": [
+      "utilitas.lihat",
+      "utilitas.catat",
+      "utilitas.kelola"
+    ],
+    "/mikrobiologi": [
+      "mikro.lihat",
+      "mikro.proses"
+    ],
+    "/monitor-integrasi": [
+      "satusehat.lihat",
+      "bpjs.lihat",
+      "sistem.integrasi"
+    ],
+    "/mpp": [
+      "mpp.lihat",
+      "mpp.tulis"
+    ],
+    "/mutu": [
+      "mutu.lihat"
+    ],
+    "/mutu/audit-klinis": [
+      "audit_klinis.lihat",
+      "audit_klinis.isi",
+      "audit_klinis.kelola"
+    ],
+    "/mutu/indikator": [
+      "mutu.lihat"
+    ],
+    "/mutu/insiden": [
+      "ikp.lapor",
+      "ikp.kelola"
+    ],
+    "/mutu/luaran": [
+      "mutu.lihat",
+      "oppe.lihat",
+      "oppe.kelola",
+      "audit_klinis.lihat"
+    ],
+    "/mutu/risiko": [
+      "risiko.kelola",
+      "mutu.lihat"
+    ],
+    "/notifikasi": [
+      "notifikasi.kelola"
+    ],
+    "/notifikasi/inbox": [
+      "wa_inbox.lihat",
+      "wa_inbox.balas"
+    ],
+    "/odontogram": [
+      "odontogram.lihat",
+      "odontogram.tulis"
+    ],
+    "/paket": [
+      "paket.lihat",
+      "paket.kelola"
+    ],
+    "/pasien": [
+      "pasien.lihat"
+    ],
+    "/pasien-saya": [
+      "pasien_saya.lihat"
+    ],
+    "/pasien/[id]": [
+      "pasien.lihat",
+      "pendaftaran.lihat",
+      "rme.lihat"
+    ],
+    "/pasien/gabung": [
+      "pasien.gabung"
+    ],
+    "/patologi-anatomi": [
+      "pa.lihat",
+      "pa.proses"
+    ],
+    "/pelaporan": [
+      "pelaporan.lihat"
+    ],
+    "/pelaporan/[kode]": [
+      "pelaporan.lihat",
+      "pelaporan.ekspor"
+    ],
+    "/pelaporan/ppra": [
+      "ppra_sirs.lihat",
+      "ppra_sirs.ekspor",
+      "pelaporan.lihat",
+      "ppra.lihat",
+      "ppra.kelola"
+    ],
+    "/pelepasan-informasi": [
+      "permintaan_data.lihat",
+      "permintaan_data.kelola",
+      "permintaan_data.setujui",
+      "permintaan_data.serahkan"
+    ],
+    "/pelindungan-data": [
+      "pdp.lihat",
+      "pdp.kelola",
+      "pdp.dpo",
+      "pdp.insiden"
+    ],
+    "/pendaftaran": [
+      "pendaftaran.lihat"
+    ],
+    "/pendidikan": [
+      "pendidikan.lihat",
+      "pendidikan.kelola",
+      "pendidikan.logbook",
+      "pendidikan.verifikasi"
+    ],
+    "/penelitian": [
+      "penelitian.lihat",
+      "penelitian.ajukan",
+      "penelitian.setujui",
+      "penelitian.kelola",
+      "penelitian.akses_data"
+    ],
+    "/pengaturan": [
+      "pengaturan.lihat"
+    ],
+    "/pengaturan/audit": [
+      "audit.lihat"
+    ],
+    "/pengaturan/format-dokumen": [
+      "pengaturan.format_dokumen"
+    ],
+    "/pengaturan/formulir": [
+      "pengaturan.ubah"
+    ],
+    "/pengaturan/layar-informasi": [
+      "layar_informasi.kelola",
+      "pengaturan.ubah"
+    ],
+    "/penggajian": [
+      "gaji.lihat",
+      "gaji.proses"
+    ],
+    "/penggajian/jasa-pelayanan": [
+      "jaspel.lihat",
+      "jaspel.kelola"
+    ],
+    "/penggajian/parameter": [
+      "gaji.proses"
+    ],
+    "/pengguna": [
+      "pengguna.lihat"
+    ],
+    "/pengkajian-rm": [
+      "pengkajian_rm.lihat",
+      "pengkajian_rm.kaji",
+      "pengkajian_rm.kelola"
+    ],
+    "/perangkat": [
+      "perangkat.lihat",
+      "perangkat.validasi",
+      "perangkat.kelola"
+    ],
+    "/perangkat/nurse-call": [
+      "nurse_call.lihat",
+      "nurse_call.laporan",
+      "nurse_call.kelola"
+    ],
+    "/portal-pasien": [
+      "portal.kelola",
+      "pendaftaran.lihat"
+    ],
+    "/portal-pasien/edukasi": [
+      "edukasi.kelola",
+      "portal.kelola"
+    ],
+    "/ppi": [
+      "ppi.lihat"
+    ],
+    "/prognas": [
+      "prognas.lihat",
+      "prognas.ekspor"
+    ],
+    "/radiologi": [
+      "radiologi.lihat"
+    ],
+    "/radiologi/dosis": [
+      "dosis_radiasi.lihat",
+      "dosis_radiasi.catat",
+      "dosis_radiasi.kelola"
+    ],
+    "/rawat-inap": [
+      "rawat_inap.lihat"
+    ],
+    "/rawat-inap/kris": [
+      "kris.lihat",
+      "kris.kelola"
+    ],
+    "/rawat-inap/manajemen-bed": [
+      "bed.lihat"
+    ],
+    "/rawat-jalan": [
+      "rawat_jalan.lihat"
+    ],
+    "/registri-implan": [
+      "implan.lihat",
+      "implan.ekspor"
+    ],
+    "/registri-kjsu": [
+      "registri.lihat",
+      "registri.tulis",
+      "registri.verifikasi"
+    ],
+    "/rehab-medik": [
+      "rehab.lihat",
+      "rehab.asesmen",
+      "rehab.terapi"
+    ],
+    "/retensi-rm": [
+      "retensi_rm.lihat",
+      "retensi_rm.kelola"
+    ],
+    "/rrt": [
+      "rrt.lihat",
+      "rrt.respon"
+    ],
+    "/rujukan": [
+      "rujukan.lihat"
+    ],
+    "/rujukan/kompetensi": [
+      "rujukan.lihat",
+      "master.lihat"
+    ],
+    "/rujukan/masuk": [
+      "satusehat_interop.rujukan_masuk",
+      "rujukan.lihat"
+    ],
+    "/satusehat": [
+      "satusehat.lihat"
+    ],
+    "/satusehat/imaging": [
+      "satusehat.lihat",
+      "radiologi.lihat"
+    ],
+    "/satusehat/interop": [
+      "satusehat_interop.lihat",
+      "satusehat_interop.klaim"
+    ],
+    "/satusehat/kelahiran": [
+      "rme.lihat",
+      "pelaporan.lihat"
+    ],
+    "/satusehat/kepatuhan": [
+      "satusehat.lihat"
+    ],
+    "/satusehat/pasien-tanpa-nik": [
+      "satusehat.lihat"
+    ],
+    "/satusehat/program": [
+      "satusehat.lihat",
+      "satusehat.kirim",
+      "satusehat.mapping"
+    ],
+    "/satusehat/rme": [
+      "satusehat_rme.persetujuan",
+      "satusehat_rme.kyc",
+      "satusehat_rme.log"
+    ],
+    "/satusehat/siranap": [
+      "satusehat.mapping",
+      "rawat_inap.kelola_bed"
+    ],
+    "/saya": [],
+    "/sdm": [
+      "sdm.lihat"
+    ],
+    "/sdm/jadwal": [
+      "sdm.jadwal",
+      "sdm.lihat"
+    ],
+    "/sdm/kredensial": [
+      "sdm.lihat"
+    ],
+    "/sdm/master": [
+      "sdm.kelola"
+    ],
+    "/sdm/oppe": [
+      "oppe.lihat",
+      "oppe.kelola",
+      "oppe.diri",
+      "oppe.nilai_sejawat"
+    ],
+    "/sdm/pegawai": [
+      "sdm.lihat"
+    ],
+    "/sdm/pegawai/[id]": [
+      "sdm.lihat",
+      "sdm.kelola",
+      "gaji.proses"
+    ],
+    "/sdm/pengajuan": [
+      "sdm.setujui",
+      "sdm.kelola",
+      "sdm.lihat"
+    ],
+    "/sdm/pengembangan": [
+      "sdm.lihat"
+    ],
+    "/sdm/presensi": [
+      "sdm.presensi",
+      "sdm.lihat"
+    ],
+    "/serah-terima": [
+      "serah_terima.lihat",
+      "serah_terima.tulis",
+      "serah_terima.terima",
+      "ketergantungan.lihat",
+      "ketergantungan.nilai"
+    ],
+    "/serah-terima/kebutuhan-perawat": [
+      "ketergantungan.rekap"
+    ],
+    "/sistem": [
+      "sistem.kelola",
+      "sistem.integrasi",
+      "sistem.menu"
+    ],
+    "/sistem/fhir-api": [
+      "fhir_api.lihat",
+      "fhir_api.kelola"
+    ],
+    "/smpk": [
+      "surat.lihat",
+      "surat.tambah"
+    ],
+    "/surat": [
+      "surat.lihat"
+    ],
+    "/surveilans": [
+      "surveilans.lihat",
+      "surveilans.kelola",
+      "surveilans.ekspor"
+    ],
+    "/tele-ekspertise": [
+      "telekonsultasi.ekspertise",
+      "telekonsultasi.lihat",
+      "telekonsultasi.mitra"
+    ],
+    "/telekonsultasi": [
+      "telekonsultasi.lihat",
+      "telekonsultasi.layani",
+      "telekonsultasi.kelola"
+    ],
+    "/telekonsultasi/chat": [
+      "telekonsultasi.lihat",
+      "telekonsultasi.layani",
+      "telekonsultasi.kelola"
+    ],
+    "/tpa": [
+      "tpa.lihat",
+      "tpa.ajukan",
+      "tpa.kelola"
+    ],
+    "/transfusi": [
+      "transfusi.lihat",
+      "transfusi.verifikasi"
+    ],
+    "/tte": [
+      "tte.lihat",
+      "tte.unggah",
+      "tte.tandatangan",
+      "tte.kelola"
+    ],
+    "/tumbuh-kembang": [
+      "rme.lihat",
+      "rme.tulis"
+    ],
+    "/usg": [
+      "rme.lihat",
+      "radiologi.lihat",
+      "radiologi.proses",
+      "radiologi.validasi"
+    ],
+    "/verifikasi-cppt": [
+      "rme.verifikasi"
+    ],
+    "/visite": [
+      "visite.kelola",
+      "rawat_inap.lihat"
+    ]
+  }
+}

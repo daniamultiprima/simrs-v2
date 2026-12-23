@@ -1,0 +1,190 @@
+/* Gaya naskah demo RSIA (salinan docs/demo/gaya.css) — dicetak ke PDF A4 lewat Paged.js + Chromium. */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --utama: #0a6e77;
+  --utama-tua: #08545b;
+  --utama-muda: #e6f4f5;
+  --merah: #e11d48;
+  --teks: #1f2937;
+  --redup: #6b7280;
+  --garis: #e5e7eb;
+  --kuning: #fff7e6;
+  --kuning-garis: #f59e0b;
+  --biru: #eff6ff;
+  --biru-garis: #3b82f6;
+  --merah-muda: #fff1f2;
+}
+
+@page {
+  size: A4;
+  margin: 22mm 16mm 18mm 16mm;
+  @top-left { content: string(judulbab); font: 600 8.5pt 'Plus Jakarta Sans', 'Segoe UI', sans-serif; color: #6b7280; }
+  @top-right { content: 'Naskah Demo RSIA · SIMRS DMP'; font: 500 8.5pt 'Plus Jakarta Sans', 'Segoe UI', sans-serif; color: #9ca3af; }
+  @bottom-center { content: counter(page); font: 600 9pt 'Plus Jakarta Sans', 'Segoe UI', sans-serif; color: #6b7280; }
+}
+@page sampul { margin: 0; @top-left { content: none; } @top-right { content: none; } @bottom-center { content: none; } }
+@page depan { @top-left { content: none; } @top-right { content: none; } @bottom-center { content: counter(page, lower-roman); } }
+
+html { font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif; font-size: 10pt; color: var(--teks); line-height: 1.55; }
+body { margin: 0; counter-reset: gambar bab; }
+
+/* ---------- Sampul ---------- */
+.sampul { page: sampul; height: 296.8mm; width: 210mm; position: relative; overflow: hidden;
+  background: linear-gradient(160deg, #0a5c63 0%, #0e7c86 45%, #14a3a0 100%); color: #fff; }
+.sampul .isi { position: absolute; left: 22mm; right: 22mm; top: 48mm; }
+.sampul .label { display: inline-block; font: 700 9pt 'Plus Jakarta Sans', sans-serif; letter-spacing: .18em; text-transform: uppercase;
+  background: rgba(255,255,255,.16); padding: 2mm 4mm; border-radius: 99px; }
+.sampul .judul-buku { font-size: 34pt; line-height: 1.12; margin: 8mm 0 4mm; font-weight: 800; string-set: none; break-before: avoid; color: #fff; border: 0; padding: 0; }
+.sampul .sub { font-size: 14pt; opacity: .92; margin: 0 0 10mm; }
+.sampul .gambar { position: absolute; left: 22mm; right: 22mm; bottom: 46mm; border-radius: 4mm; overflow: hidden; box-shadow: 0 6mm 14mm rgba(0,0,0,.35); border: 1.5mm solid rgba(255,255,255,.25); }
+.sampul .gambar img { width: 100%; display: block; max-height: none; border: 0; border-radius: 0; }
+.sampul .kaki { position: absolute; left: 22mm; right: 22mm; bottom: 18mm; display: flex; justify-content: space-between; font-size: 10pt; opacity: .9; }
+
+/* ---------- Halaman depan (daftar isi, dsb.) ---------- */
+.depan { page: depan; }
+.toc { break-after: page; }
+.toc h1 { break-before: avoid; }
+.toc ol { list-style: none; padding: 0; margin: 0; }
+.toc > ol > li { margin: 3.2mm 0 1mm; }
+.toc > ol > li > a { font-weight: 700; color: var(--utama-tua); font-size: 10.5pt; }
+.toc li li { margin: .6mm 0 0 7mm; }
+.toc li li a { color: var(--teks); font-size: 9.3pt; }
+.toc a { text-decoration: none; display: flex; align-items: baseline; }
+.toc a .t { flex: 0 1 auto; }
+.toc a::before { content: ''; order: 2; flex: 1 1 auto; border-bottom: 1px dotted #9ca3af; margin: 0 2mm; transform: translateY(-1mm); }
+.toc a::after { content: target-counter(attr(href url), page); order: 3; font-variant-numeric: tabular-nums; color: var(--redup); }
+
+/* ---------- Bab & bagian ---------- */
+section.bab { counter-increment: bab; counter-reset: gambar; }
+h1 { string-set: judulbab content(text); break-before: page; font-size: 22pt; line-height: 1.2; color: var(--utama-tua); margin: 0 0 5mm;
+  padding-bottom: 3mm; border-bottom: 1.2mm solid var(--utama); font-weight: 800; }
+section.bab > h1::before { content: 'SIMRS DMP · Demo RSIA'; display: block; font-size: 10pt; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--utama); margin-bottom: 1.5mm; }
+h2 { font-size: 15pt; color: var(--utama-tua); margin: 9mm 0 3mm; break-after: avoid; font-weight: 800; }
+section.menu { break-before: page; }
+section.menu:first-of-type { break-before: auto; }
+h3 { font-size: 12pt; margin: 6mm 0 2mm; break-after: avoid; color: #111827; font-weight: 700; }
+h3::before { content: ''; display: inline-block; width: 1.4mm; height: 4mm; background: var(--merah); border-radius: 1mm; margin-right: 2mm; vertical-align: -0.6mm; }
+h4 { font-size: 10.5pt; margin: 4mm 0 1.5mm; break-after: avoid; color: var(--utama-tua); }
+p { margin: 0 0 2.5mm; orphans: 3; widows: 3; }
+.pengantar { font-size: 11pt; color: #374151; }
+a { color: var(--utama); }
+b, strong { font-weight: 700; }
+code, kbd { font-family: 'Cascadia Mono', Consolas, monospace; font-size: 8.8pt; background: #f3f4f6; border: 1px solid var(--garis); border-radius: 1mm; padding: 0 1mm; }
+.ui { font-weight: 700; color: var(--utama-tua); }            /* nama tombol/menu di teks: <span class="ui">Simpan</span> */
+.jalur { font-weight: 600; color: #374151; }                  /* "Pendaftaran › Data Pasien" */
+
+/* Kotak info di awal setiap menu */
+.info { display: grid; grid-template-columns: 30mm 1fr; gap: 1.2mm 4mm; background: var(--utama-muda); border: 1px solid #b7e0e3;
+  border-radius: 2.5mm; padding: 3mm 4mm; margin: 0 0 4mm; break-inside: avoid; font-size: 9.4pt; }
+.info dt { font-weight: 700; color: var(--utama-tua); }
+.info dd { margin: 0; }
+
+/* Gambar */
+figure { margin: 3mm 0 4.5mm; break-inside: avoid; text-align: center; }
+figure img { max-width: 100%; max-height: 118mm; border: 1px solid #d1d5db; }
+figure.kecil img { max-height: 80mm; }
+figure.lebar img { max-height: 150mm; }
+figcaption { counter-increment: gambar; font-size: 8.6pt; color: var(--redup); margin-top: 1.5mm; }
+figcaption::before { content: 'Gambar ' counter(bab) '.' counter(gambar) ' — '; font-weight: 700; color: #4b5563; }
+
+/* Langkah bernomor (nomor = lencana merah di gambar) */
+ol.langkah { list-style: none; padding: 0; margin: 2mm 0 4mm; }
+ol.langkah > li { position: relative; padding: 1.2mm 0 1.2mm 10mm; break-inside: avoid; }
+.no, ol.langkah > li > .no { display: inline-block; min-width: 5.6mm; height: 5.6mm; border-radius: 2.8mm; background: var(--merah); color: #fff;
+  font: 700 8.5pt/5.6mm 'Plus Jakarta Sans', sans-serif; text-align: center; padding: 0 1mm; box-sizing: border-box; }
+ol.langkah > li > .no { position: absolute; left: 0; top: 1.3mm; }
+ol.urut { padding-left: 6mm; }
+ul { padding-left: 6mm; margin: 1mm 0 3mm; }
+li { margin: .6mm 0; }
+
+/* Tabel */
+table { width: 100%; border-collapse: collapse; margin: 2mm 0 4.5mm; font-size: 8.9pt; break-inside: auto; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; }
+th { background: var(--utama); color: #fff; text-align: left; font-weight: 700; padding: 1.6mm 2mm; }
+td { border-bottom: 1px solid var(--garis); padding: 1.5mm 2mm; vertical-align: top; }
+tbody tr:nth-child(even) td { background: #f9fafb; }
+table.galat th { background: #be123c; }
+table.galat td:first-child { color: #9f1239; font-weight: 600; }
+td.wajib { color: var(--merah); font-weight: 700; text-align: center; white-space: nowrap; }
+td.opsional { color: var(--redup); text-align: center; }
+caption { caption-side: top; text-align: left; font-weight: 700; color: #374151; padding-bottom: 1mm; font-size: 9pt; }
+
+/* Kotak catatan */
+.catatan { border-left: 1.4mm solid; border-radius: 1.5mm; padding: 2.5mm 4mm; margin: 3mm 0 4mm; break-inside: avoid; font-size: 9.3pt; }
+.catatan > b:first-child, .catatan > strong:first-child { display: block; margin-bottom: .8mm; }
+.catatan.tips { background: var(--biru); border-color: var(--biru-garis); }
+.catatan.penting { background: var(--kuning); border-color: var(--kuning-garis); }
+.catatan.bahaya { background: var(--merah-muda); border-color: var(--merah); }
+.catatan.info-biasa { background: #f3f4f6; border-color: #9ca3af; }
+
+/* Kartu peran (bab peran pengguna) */
+.peran { border: 1px solid var(--garis); border-radius: 2.5mm; padding: 3mm 4mm; margin: 0 0 4mm; break-inside: avoid; }
+.peran h3 { margin-top: 0; }
+.akun { display: inline-block; font-family: 'Cascadia Mono', Consolas, monospace; font-size: 9pt; background: #111827; color: #fff; border-radius: 1.2mm; padding: .4mm 2mm; }
+.kolom2 { columns: 2; column-gap: 8mm; }
+.kolom2 li { break-inside: avoid; }
+.lencana { display: inline-block; font-size: 7.8pt; font-weight: 700; border-radius: 99px; padding: .2mm 2mm; background: var(--utama-muda); color: var(--utama-tua); border: 1px solid #b7e0e3; }
+
+/* Judul daftar isi (bukan <h1>: Paged.js memaksa pindah halaman sebelum setiap h1 → halaman kosong setelah sampul). */
+.judul-toc { string-set: judulbab 'Daftar Isi'; font-size: 22pt; line-height: 1.2; color: var(--utama-tua); margin: 0 0 5mm;
+  padding-bottom: 3mm; border-bottom: 1.2mm solid var(--utama); font-weight: 800; }
+
+/* ---------- Komponen bab pengenalan (kartu fitur, angka sorotan, diagram) ---------- */
+.kartu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5mm; margin: 3mm 0 5mm; }
+.kartu-grid.tiga { grid-template-columns: 1fr 1fr 1fr; }
+.kartu { border: 1px solid #cfe7e9; border-top: 1.2mm solid var(--utama); border-radius: 2.5mm; padding: 3mm 3.5mm; background: #fbfefe; break-inside: avoid; font-size: 9.2pt; }
+.kartu h4 { margin: 0 0 1.2mm; color: var(--utama-tua); font-size: 10.5pt; }
+.kartu p { margin: 0; }
+.kartu ul { margin: 1mm 0 0; padding-left: 4.5mm; }
+.kartu.merah { border-top-color: var(--merah); }
+.kartu.kuning { border-top-color: var(--kuning-garis); }
+.kartu.biru { border-top-color: var(--biru-garis); }
+.kartu .ikon { display: inline-grid; place-items: center; width: 8mm; height: 8mm; border-radius: 2mm; background: var(--utama-muda); color: var(--utama-tua); font-weight: 800; font-size: 10pt; margin-bottom: 1.5mm; }
+.angka-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin: 3mm 0 5mm; break-inside: avoid; }
+.angka { background: linear-gradient(160deg, #0a5c63, #0e7c86); color: #fff; border-radius: 2.5mm; padding: 3.5mm; text-align: center; }
+.angka b { display: block; font-size: 20pt; line-height: 1.1; font-weight: 800; }
+.angka span { font-size: 8.5pt; opacity: .92; }
+.diagram { margin: 3mm 0 5mm; break-inside: avoid; text-align: center; }
+.diagram svg { max-width: 100%; height: auto; }
+.kutipan { border-left: 1.4mm solid var(--utama); background: var(--utama-muda); padding: 3mm 5mm; border-radius: 1.5mm; font-size: 11pt; font-style: italic; color: #134e4a; margin: 3mm 0 5mm; break-inside: avoid; }
+table.matriks td.ya { color: #047857; font-weight: 800; text-align: center; }
+table.matriks td.tidak { color: #9ca3af; text-align: center; }
+
+.sampul .tagline { font-size: 17pt; font-weight: 700; line-height: 1.3; margin: 0 0 6mm; color: #d1fae5; }
+
+/* ---------- Tambahan naskah RSIA ---------- */
+.kolom2 figure { break-inside: avoid; }
+figure.hp img { max-height: 105mm; }
+.kalimat { border-left: 1.4mm solid var(--utama); background: var(--utama-muda); padding: 2.5mm 4mm; border-radius: 1.5mm; margin: 3mm 0 4mm; break-inside: avoid; font-size: 9.6pt; }
+.kalimat > b:first-child { display: block; margin-bottom: .8mm; color: var(--utama-tua); }
+.kalimat p { margin: 0 0 1.2mm; font-style: italic; }
+.bukti { border: 1px dashed #10b981; background: #ecfdf5; border-radius: 1.5mm; padding: 2.5mm 4mm; margin: 3mm 0 4mm; break-inside: avoid; font-size: 9.2pt; }
+.bukti > b:first-child { display: block; margin-bottom: .8mm; color: #047857; }
+table.rapat td, table.rapat th { padding: 1.1mm 1.6mm; font-size: 8.5pt; }
+
+/* Naskah RSIA dibuat ringkas (target ± 20 halaman) */
+@page { margin: 17mm 14mm 14mm 14mm; }
+html { font-size: 9.4pt; line-height: 1.45; }
+h1 { font-size: 19pt; margin-bottom: 3.5mm; padding-bottom: 2mm; }
+h2 { font-size: 13pt; margin: 5mm 0 2mm; }
+.pengantar { font-size: 10pt; }
+figure { margin: 2mm 0 3mm; }
+figure img { max-height: 82mm; }
+figure.kecil img { max-height: 58mm; }
+figure.lebar img { max-height: 100mm; }
+figure.hp img { max-height: 92mm; }
+ol.langkah > li { padding: .6mm 0 .6mm 9mm; }
+ol.langkah > li > .no { top: .7mm; }
+.catatan, .kalimat, .bukti { margin: 2mm 0 2.5mm; padding: 2mm 3.5mm; font-size: 8.9pt; }
+.info { margin-bottom: 3mm; padding: 2.2mm 3.5mm; font-size: 9pt; }
+.kartu-grid { margin: 2mm 0 3mm; gap: 2.5mm; }
+.kutipan { margin: 2mm 0 3mm; padding: 2.5mm 4mm; font-size: 10pt; }
+.toc > ol > li { margin: 1.6mm 0 .4mm; }
+.toc li li { margin: .2mm 0 0 7mm; }
+.toc li li a { font-size: 8.6pt; }
+.toc > ol > li > a { font-size: 10pt; }
+figure img { max-height: 74mm; }
+figure.kecil img { max-height: 50mm; }
+figure.hp img { max-height: 70mm; }

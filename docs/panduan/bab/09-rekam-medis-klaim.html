@@ -1,0 +1,479 @@
+<section class="bab" id="bab-rekam-medis-klaim">
+  <h1 id="bab-rekam-medis-klaim-judul">Rekam Medis &amp; Klaim</h1>
+  <p class="pengantar">Kelompok menu <b>Rekam Medis &amp; Klaim</b> dipakai unit rekam medis dan tim klaim JKN: mengode diagnosis/tindakan, menyiapkan
+    berkas klaim elektronik, menindaklanjuti pending/dispute BPJS, mencatat berita acara &amp; denda keterlambatan bayar, mencegah kecurangan JKN,
+    menerbitkan sertifikat penyebab kematian, mengelola registri penyakit, retensi &amp; peminjaman berkas, permintaan salinan RM, audit mutu rekam medis,
+    dan tanda tangan elektronik.</p>
+  <p>Akun contoh: <span class="akun">koder.maya</span> (Koder &amp; Klaim JKN), <span class="akun">rm.lestari</span> (Rekam Medis),
+    <span class="akun">pkjkn.rina</span> (Tim Pencegahan Kecurangan JKN), <span class="akun">direktur.hadi</span> (Manajemen).</p>
+  <h2 id="rekam-medis-klaim-alur">Alur klaim JKN dari pasien pulang sampai dibayar</h2>
+  <ol class="langkah">
+    <li><span class="no">1</span><b>Pasien pulang</b> (kunjungan JKN selesai) → klaim berstatus <i>Belum dikoding</i> di <a href="#m-klaim-koding">Koding &amp; Kelengkapan</a>.</li>
+    <li><span class="no">2</span><b>Koding</b> ICD-10 / ICD-9-CM → <b>Audit pra-kirim</b> lolos → <span class="ui">Tandai siap</span> (<i>Siap grouping</i>).</li>
+    <li><span class="no">3</span><b>Grouping</b> via E-Klaim (atau input hasil grouping manual) → <i>Sudah grouping</i>; berkas klaim elektronik dibangkitkan (<a href="#m-klaim-berkas">Berkas Klaim Elektronik</a>).</li>
+    <li><span class="no">4</span><b>Finalkan klaim</b> (tagihan sudah difinalkan kasir) → <b>Kirim</b> via E-Klaim / tandai terkirim kolektif → <i>Terkirim</i>.</li>
+    <li><span class="no">5</span><b>Hasil verifikasi BPJS</b>: Layak / Pending / Dispute / Tidak layak (pending &amp; dispute ditangani di <a href="#m-klaim-sengketa">Pending &amp; Dispute Klaim</a>).</li>
+    <li><span class="no">6</span><b>Berita acara kelengkapan</b> &amp; <b>pembayaran</b> dicatat (<a href="#m-klaim-denda">BA Kelengkapan &amp; Denda Bayar</a>) → <i>Dibayar</i>.</li>
+  </ol>
+  <div class="catatan penting"><b>Bridging BPJS &amp; E-Klaim</b>Grouping, kirim klaim, dan unggah berkas memerlukan integrasi E-Klaim (INA-CBG/iDRG) yang dikonfigurasi Super Admin. Di lingkungan contoh buku ini integrasi belum diaktifkan, sehingga langkah tersebut ditunjukkan dengan jalur manual yang tersedia (input hasil grouping manual, tandai terkirim kolektif). Setelah integrasi aktif, tombol "via E-Klaim" bekerja langsung.</div>
+
+  <!-- ===================================================== KODING -->
+  <section class="menu">
+    <h2 id="m-klaim-koding">Koding &amp; Kelengkapan</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Antrean kerja koder: daftar klaim JKN yang perlu dikoding (ICD-10 / ICD-9-CM) dan diperiksa kelengkapannya sebelum grouping. Koding yang tepat menentukan tarif INA-CBG yang diterima RS.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Admin RS, Koder &amp; Klaim JKN, Rekam Medis, Staf Keuangan &amp; Akuntansi, Manajemen, Tim Pencegahan Kecurangan JKN.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Rekam Medis &amp; Klaim › Koding &amp; Kelengkapan</span></dd>
+      <dt>Sebelum mulai</dt><dd>Kunjungan JKN sudah selesai (pasien pulang) dan dokter sudah mengisi diagnosis di RME. Kunjungan harus memiliki No. SEP.</dd>
+    </dl>
+    <figure><img src="img/rekam-medis/klaim-01-koding-menu.jpg" alt=""><figcaption>Menu (1), saringan status Belum dikoding (2), pencarian (3), baris klaim (4).</figcaption></figure>
+    <h3>Mencari &amp; memilih klaim</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Klik <span class="ui">Koding &amp; Kelengkapan</span>. Kotak merah <b>Batas waktu pengajuan klaim</b> mengingatkan klaim yang melewati/mendekati batas kirim (bawaan 10 hari kerja sejak pulang).</li>
+      <li><span class="no">2</span>Klik kotak status: <i>Semua</i>, <i>Belum dikoding</i>, <i>Koding</i>, <i>Siap grouping</i>, <i>Pending</i>.</li>
+      <li><span class="no">3</span>Cari nama, No. RM, No. SEP, atau No. registrasi; saring jenis (RJ/IGD/RI) dan tanggal pulang.</li>
+      <li><span class="no">4</span>Klik baris klaim untuk membuka halaman klaim. Kolom <b>Berkas / TTE</b> menunjukkan kelengkapan berkas &amp; tanda tangan resume.</li>
+    </ol>
+    <h3>Halaman klaim: audit pra-kirim</h3>
+    <figure><img src="img/rekam-medis/klaim-04-detail.jpg" alt=""><figcaption>Halaman klaim: No. SEP (1), Audit pra-kirim (2), tombol Tandai siap (3).</figcaption></figure>
+    <p>Bagian atas memuat No. SEP, jenis rawat, tanggal masuk–pulang, DPJP, tarif RS, hasil grouping, nominal disetujui &amp; dibayar BPJS, serta catatan verifikator.
+      Kartu <b>Audit pra-kirim</b> memeriksa otomatis: No. SEP, resume medis &amp; TTE DPJP, status tagihan, kelengkapan berkas, diagnosis utama, CPPT terverifikasi,
+      durasi wajar, readmisi ≤ 30 hari, SEP ganda, obat sesuai FORNAS, hasil penunjang, dan aturan koding ICD-10 (jenis kelamin, umur, asterisk).
+      Butir <b>error</b> (merah) memblokir finalisasi; butir <b>peringatan</b> (kuning) boleh dilanjutkan setelah diperiksa.</p>
+    <figure><img src="img/rekam-medis/klaim-05-audit.jpg" alt=""><figcaption>Audit pra-kirim dengan 1 kesalahan (Nomor SEP belum ada) — klaim tidak bisa difinalkan.</figcaption></figure>
+    <div class="catatan tips"><b>No. SEP belum ada?</b>Terbitkan SEP (menu Bridging BPJS › SEP) atau, bila SEP diterbitkan lewat aplikasi VClaim, minta petugas pendaftaran mengisinya melalui <span class="ui">Ubah penjamin / SEP</span> di <a href="#m-pendaftaran">Pendaftaran Kunjungan</a> (wajib alasan).</div>
+
+    <h3>Mengode diagnosis &amp; prosedur</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Kartu <b>Koding</b> terisi otomatis dari diagnosis &amp; prosedur RME. Ubah tipe (<i>Utama</i>/<i>Sekunder</i>/…) atau hapus kode dengan ikon tempat sampah. Perubahan di sini hanya menjadi koding klaim — RME tidak berubah.</li>
+      <li><span class="no">2</span>Tambah diagnosis: klik <b>Tambah kode…</b> di bawah DIAGNOSIS (ICD-10), ketik kode/nama, pilih.</li>
+      <li><span class="no">3</span>Tambah prosedur: klik <b>Tambah kode…</b> di bawah PROSEDUR (ICD-9-CM).</li>
+      <li><span class="no">4</span><span class="ui">Minta saran</span> (Saran koding AI) memberi usulan kode — selalu verifikasi sebelum dipakai; tersedia setelah Admin mengaktifkan Layanan AI.</li>
+    </ol>
+    <figure><img src="img/rekam-medis/klaim-06-koding-awal.jpg" alt=""><figcaption>Kartu Koding: diagnosis dari RME (1), tambah diagnosis (2), tambah prosedur (3), saran AI (4).</figcaption></figure>
+    <figure><img src="img/rekam-medis/klaim-07-koding-ubah.jpg" alt=""><figcaption>Prosedur 89.03 ditambahkan (1); klik Simpan koding (2). Teks oranye "Ada perubahan koding yang belum disimpan" tampil sampai disimpan.</figcaption></figure>
+    <p><b>Hasil:</b> pesan <i>"Koding tersimpan"</i>, status klaim menjadi <i>Koding</i>, dan Riwayat status mencatat <i>"Koding diperbarui"</i> beserta nama koder.</p>
+    <figure><img src="img/rekam-medis/klaim-08-koding-tersimpan.jpg" alt=""><figcaption>Koding tersimpan (1).</figcaption></figure>
+
+    <h3>Menandai siap &amp; grouping</h3>
+    <ol class="langkah">
+      <li>Pastikan Audit pra-kirim berlabel <b>Lolos</b> (0 kesalahan), lalu klik <span class="ui">Tandai siap</span> → <i>"Klaim siap grouping"</i>.</li>
+      <li>Klik <span class="ui">Grouping via E-Klaim</span> untuk mengirim koding ke grouper INA-CBG/iDRG. Bila integrasi E-Klaim belum aktif, muncul pesan galat.</li>
+      <li>Untuk RS yang melakukan grouping langsung di aplikasi E-Klaim, klik <span class="ui">Input hasil grouping manual</span>, isi <b>Kode CBG / iDRG</b> (wajib, huruf besar), <b>Tarif klaim (Rp)</b> (wajib), deskripsi grup, dan severity, lalu <span class="ui">Simpan</span> → <i>"Hasil grouping tersimpan"</i>.</li>
+    </ol>
+    <figure><img src="img/rekam-medis/klaim-09-audit-lolos.jpg" alt=""><figcaption>Audit pra-kirim lolos (0 kesalahan, beberapa peringatan).</figcaption></figure>
+    <figure><img src="img/rekam-medis/klaim-10-grouping-eklaim.jpg" alt=""><figcaption>Klaim berstatus Siap grouping: tombol Grouping via E-Klaim dan Input hasil grouping manual (2).</figcaption></figure>
+    <figure class="kecil"><img src="img/rekam-medis/klaim-11-grouping-manual.jpg" alt=""><figcaption>Formulir hasil grouping manual.</figcaption></figure>
+    <figure><img src="img/rekam-medis/klaim-12-sudah-grouping.jpg" alt=""><figcaption>Hasil grouping tampil (1); tombol Finalkan klaim (2).</figcaption></figure>
+
+    <h3>Finalkan, kirim, verifikasi, dan bayar</h3>
+    <ol class="langkah">
+      <li>Klik <span class="ui">Finalkan klaim</span>. Syarat: audit tanpa kesalahan dan tagihan kunjungan sudah difinalkan kasir (bagian ditanggung BPJS terisi).</li>
+      <li>Klaim <i>Final</i>: klik <span class="ui">Kirim via E-Klaim</span>, atau <span class="ui">Tandai terkirim (kolektif)</span> bila dikirim berkelompok dari aplikasi E-Klaim.</li>
+      <li>Setelah BPJS memverifikasi: <span class="ui">Input hasil verifikasi BPJS</span> — Status (Layak/Pending/Dispute/Tidak layak), nominal disetujui, tanggal, kategori alasan, catatan verifikator.</li>
+      <li>Saat dana diterima: <span class="ui">Catat pembayaran BPJS</span> — nominal dibayar (maks. sebesar nominal disetujui) dan tanggal bayar. Piutang BPJS dilunasi otomatis; selisih dengan tarif RS dicatat sebagai selisih klaim.</li>
+      <li><span class="ui">Buka ulang koding</span> (wajib alasan) mengembalikan klaim ke tahap koding dan menghapus hasil grouping. Tombol <span class="ui">LPK BPJS</span> mencetak Lembar Pengajuan Klaim.</li>
+    </ol>
+    <figure><img src="img/rekam-medis/klaim-13-finalkan.jpg" alt=""><figcaption>Finalisasi ditolak karena tagihan belum difinalkan kasir (1).</figcaption></figure>
+    <p>Panel kanan halaman klaim: <b>Payor E-Klaim</b> (jaminan JKN atau non-JKN seperti bayi baru lahir), <b>Data klinis E-Klaim</b> (hari rawat ICU, ventilator, persalinan, APGAR, kantong darah — otomatis dari RME, klik <span class="ui">Koreksi</span> bila perlu), <b>TTE resume medis</b>, <b>Rincian tagihan RS</b>, dan <b>Riwayat status</b>.</p>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Nomor SEP belum ada (audit, error)</td><td>Kunjungan JKN tanpa SEP.</td><td>Terbitkan SEP / isi No. SEP lewat Ubah penjamin / SEP.</td></tr>
+      <tr><td>Harus ada tepat satu diagnosis utama (PRIMER)</td><td>Tidak ada / lebih dari satu diagnosis utama.</td><td>Atur tipe diagnosis.</td></tr>
+      <tr><td>Kode diagnosis tidak boleh ganda / Kode ICD-10 (ICD-9-CM) tidak dikenal: …</td><td>Kode dobel atau tidak ada di master.</td><td>Hapus duplikat; pilih kode dari daftar.</td></tr>
+      <tr><td>Koding terkunci (status …). Buka ulang koding terlebih dahulu.</td><td>Klaim sudah grouping/final.</td><td>Klik Buka ulang koding (dengan alasan).</td></tr>
+      <tr><td>Klaim harus berstatus SIAP (audit lolos) sebelum grouping</td><td>Belum Tandai siap.</td><td>Perbaiki audit lalu Tandai siap.</td></tr>
+      <tr><td>Klaim harus di-grouping dahulu</td><td>Finalkan sebelum grouping.</td><td>Lakukan grouping.</td></tr>
+      <tr><td>Masih ada … kesalahan pada audit klaim — perbaiki terlebih dahulu</td><td>Audit punya butir error.</td><td>Perbaiki butir merah.</td></tr>
+      <tr><td>Tagihan kunjungan ini belum difinalkan di kasir. Finalkan tagihan (bagian ditanggung BPJS) sebelum memfinalkan klaim.</td><td>Tagihan masih terbuka.</td><td>Minta kasir memfinalkan tagihan.</td></tr>
+      <tr><td>Bagian ditanggung BPJS pada tagihan masih Rp0 …</td><td>Tanggungan BPJS belum diisi kasir.</td><td>Minta kasir mengisi tanggungan BPJS.</td></tr>
+      <tr><td>Hanya klaim FINAL / PENDING yang bisa dikirim</td><td>Status belum final.</td><td>Finalkan klaim dulu.</td></tr>
+      <tr><td>Klaim dengan diagnosis TB (A15–A19) wajib divalidasi nomor register SITB sebelum final</td><td>Aturan SITB aktif.</td><td>Isi &amp; validasi nomor register SITB di panel SITB.</td></tr>
+      <tr><td>Kunjungan ini bukan pasien JKN</td><td>Penjamin bukan BPJS.</td><td>Periksa penjamin kunjungan.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ===================================================== KLAIM JKN -->
+  <section class="menu">
+    <h2 id="m-klaim">Klaim JKN</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Memantau seluruh klaim JKN dari pasien pulang sampai dibayar: nilai klaim, selisih dengan tarif RS, pending rate, indeks case-mix, dan umur klaim belum terkirim.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Admin RS, Koder &amp; Klaim JKN, Rekam Medis, Staf Keuangan &amp; Akuntansi, Manajemen, Tim Pencegahan Kecurangan JKN.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Rekam Medis &amp; Klaim › Klaim JKN</span></dd>
+    </dl>
+    <figure><img src="img/rekam-medis/klaim-02-klaim-menu.jpg" alt=""><figcaption>Menu (1), peringatan batas waktu (2), kartu metrik (3), kotak status (4).</figcaption></figure>
+    <ol class="langkah">
+      <li><span class="no">2</span><b>Peringatan</b>: klaim yang melewati batas kirim (hari kerja), klaim <i>hampir kedaluwarsa</i>, dan <i>kedaluwarsa</i> (bawaan 6 bulan sejak pulang, Perpres 82/2018).</li>
+      <li><span class="no">3</span><b>Kartu metrik bulan ini</b>: nilai klaim (dan tarif RS), selisih klaim − RS (merah bila rugi), pending rate (kuning &gt; 10%), indeks case-mix &amp; persentase severity II–III.</li>
+      <li><span class="no">4</span><b>Kotak status</b> (Semua, Belum dikoding, Koding, Siap grouping, Sudah grouping, Final, Terkirim, Pending, Dispute, Layak, Tidak layak, Dibayar) — klik untuk menyaring. Klik baris untuk membuka halaman klaim (lihat <a href="#m-klaim-koding">Koding &amp; Kelengkapan</a>).</li>
+    </ol>
+    <figure><img src="img/rekam-medis/klaim-03-aging.jpg" alt=""><figcaption>Umur klaim belum terkirim per kelompok hari kerja (0–3, 4–7, 8–10, &gt;10).</figcaption></figure>
+    <div class="catatan penting"><b>Batas pengajuan</b>Klaim yang tidak diajukan dalam batas waktu tidak dapat ditagihkan. Prioritaskan kelompok "&gt;10 hari kerja" dan daftar "Klaim kedaluwarsa &amp; hampir kedaluwarsa".</div>
+  </section>
+
+  <!-- ===================================================== BERKAS KLAIM -->
+  <section class="menu">
+    <h2 id="m-klaim-berkas">Berkas Klaim Elektronik</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Memastikan berkas pendukung klaim (resume medis, tagihan, hasil lab, radiologi, ruang rawat, SEP) lengkap, dibangkitkan sebagai PDF dari RME &amp; tagihan, dan diunggah ke E-Klaim; serta memantau TTE resume medis.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Admin RS, Koder &amp; Klaim JKN, Rekam Medis, Staf Keuangan &amp; Akuntansi, Manajemen, Tim Pencegahan Kecurangan JKN.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Rekam Medis &amp; Klaim › Berkas Klaim Elektronik</span></dd>
+    </dl>
+    <figure><img src="img/rekam-medis/berkas-01-menu.jpg" alt=""><figcaption>Daftar kunjungan JKN 120 hari terakhir (1) dan tombol Pengaturan (2).</figcaption></figure>
+    <h3>Memantau &amp; membangkitkan berkas</h3>
+    <ol class="langkah">
+      <li>Lencana di atas menampilkan aturan aktif (gerbang TTE resume, gerbang berkas, unggah otomatis, daftar berkas wajib).</li>
+      <li>Saring dengan kotak <i>Belum dibangkitkan</i>, <i>Gagal unggah</i>, <i>Siap unggah</i>, <i>Resume belum ber-TTE</i>; cari pasien/SEP.</li>
+      <li>Klik baris → <span class="ui">Buka detail klaim</span>. Di kartu <b>Berkas klaim elektronik</b> klik <span class="ui">Bangkitkan berkas</span> untuk membuat PDF dari RME &amp; tagihan, atau <span class="ui">Unggah manual</span> untuk berkas pindaian.</li>
+    </ol>
+    <figure><img src="img/rekam-medis/berkas-03-dibangkitkan.jpg" alt=""><figcaption>Kartu Berkas klaim elektronik di halaman klaim: berkas wajib yang belum ada ditandai merah.</figcaption></figure>
+    <h3>Pengaturan klaim elektronik</h3>
+    <p>Tombol <span class="ui">Pengaturan</span> (pengelola klaim) mengatur: <b>Gerbang TTE resume medis</b> dan <b>Gerbang kelengkapan berkas</b> (<i>Peringatan saja</i> atau memblokir finalisasi), <b>Berkas wajib</b> per kelas E-Klaim, unggah otomatis setelah grouping, menyertakan salinan SEP, dan tambahan biaya naik kelas VIP (maks. 75%, Permenkes 3/2023). Perubahan tercatat di jejak audit → <i>"Pengaturan klaim elektronik disimpan"</i>.</p>
+    <figure class="kecil"><img src="img/rekam-medis/berkas-02-form.jpg" alt=""><figcaption>Dialog Pengaturan klaim elektronik (pada buku ini ditutup dengan Batal).</figcaption></figure>
+    <div class="catatan info-biasa"><b>E-Klaim belum aktif</b>Berkas tetap dapat dibangkitkan, dilihat, dan diperiksa kelengkapannya; unggah ke E-Klaim, rekonsiliasi status BPJS, dan cetak klaim tersedia setelah integrasi E-Klaim diaktifkan.</div>
+  </section>
+
+  <!-- ===================================================== SENGKETA -->
+  <section class="menu">
+    <h2 id="m-klaim-sengketa">Pending &amp; Dispute Klaim</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Menanggapi hasil verifikasi BPJS berstatus pending atau dispute sebelum tenggat: kategori alasan, PIC, jawaban &amp; bukti, serta eskalasi ke TKMKB untuk dispute yang tidak disepakati.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Admin RS, Koder &amp; Klaim JKN, Rekam Medis, Staf Keuangan &amp; Akuntansi, Manajemen, Tim Pencegahan Kecurangan JKN. Impor hasil verifikasi hanya untuk pemegang izin kelola klaim.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Rekam Medis &amp; Klaim › Pending &amp; Dispute Klaim</span></dd>
+    </dl>
+    <figure><img src="img/rekam-medis/sengketa-01-menu.jpg" alt=""><figcaption>Menu (1), tab Kasus (bawaan) dan tab Impor hasil verifikasi (3).</figcaption></figure>
+    <h3>Tab Kasus — menanggapi pending/dispute</h3>
+    <ol class="langkah">
+      <li>Saring status (<i>Belum selesai</i>, …), jenis (<i>Pending &amp; dispute</i>, <i>Pending</i>, <i>Dispute</i>), kategori, atau centang <b>Lewat tenggat</b>. Kolom <b>Tenggat</b> dihitung dari Pengaturan Klaim JKN.</li>
+      <li>Klik kasus → isi <b>Kategori</b>, <b>PIC</b>, <b>Tenggat</b> (<span class="ui">Ubah kategori / PIC / tenggat</span>), lalu <b>Jawaban / klarifikasi</b> beserta lampiran bukti.</li>
+      <li>Dispute yang tidak disepakati: <span class="ui">Eskalasi ke TKMKB</span> (pokok sengketa, tanggal eskalasi), lalu <span class="ui">Catat hasil TKMKB</span> sebagai hasil akhir (Layak / Tidak layak) dan nominal disetujui.</li>
+      <li><span class="ui">Buka klaim</span> untuk memperbaiki koding/berkas lalu mengirim ulang.</li>
+    </ol>
+    <h3>Tab Impor hasil verifikasi</h3>
+    <ol class="langkah">
+      <li>Unduh <span class="ui">Templat XLSX</span> atau <span class="ui">Templat CSV</span>. Kolom: <code>no_sep</code>, <code>status</code> (LAYAK/PENDING/DISPUTE/TIDAK_LAYAK), <code>tanggal</code>, <code>kategori</code>, <code>alasan</code>, <code>nominal_disetujui</code>.</li>
+      <li>Pilih berkas, klik <span class="ui">Periksa</span>. Tidak ada yang disimpan sampai Anda klik <span class="ui">Proses</span>; centang <i>Lewati baris bergalat</i> bila perlu.</li>
+    </ol>
+    <figure><img src="img/rekam-medis/sengketa-02-tab.jpg" alt=""><figcaption>Tab Impor hasil verifikasi (1) dan riwayat impor.</figcaption></figure>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Format berkas harus .xlsx atau .csv</td><td>Jenis berkas salah.</td><td>Gunakan templat.</td></tr>
+      <tr><td>Baris judul kolom tidak ditemukan (minimal kolom no_sep &amp; status). Gunakan templat.</td><td>Judul kolom diubah.</td><td>Salin data ke templat asli.</td></tr>
+      <tr><td>Eskalasi TKMKB hanya untuk kasus DISPUTE</td><td>Kasus pending dieskalasi.</td><td>Tanggapi pending dengan jawaban biasa.</td></tr>
+      <tr><td>Hasil TKMKB hanya untuk kasus yang sudah dieskalasi</td><td>Belum eskalasi.</td><td>Eskalasi dulu.</td></tr>
+      <tr><td>Kasus sudah ditutup</td><td>Kasus selesai.</td><td>Tidak perlu tindakan.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ===================================================== SMPK -->
+  <section class="menu">
+    <h2 id="m-smpk">Sertifikat Penyebab Kematian (SMPK)</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Menerbitkan Sertifikat Medis Penyebab Kematian format WHO (rangkaian penyebab I.a–I.d, kondisi lain II, cara mati, data janin/bayi &amp; maternal) dan mengirimkannya ke SATUSEHAT.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Admin RS, Dokter, Rekam Medis. Tombol <span class="ui">Terbitkan SMPK</span> hanya bagi pemegang izin membuat surat.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Rekam Medis &amp; Klaim › Sertifikat Penyebab Kematian (SMPK)</span></dd>
+      <dt>Sebelum mulai</dt><dd>Pasien tercatat meninggal dan kunjungan saat meninggal ada di SIMRS.</dd>
+    </dl>
+    <figure><img src="img/rekam-medis/smpk-01-menu.jpg" alt=""><figcaption>Daftar SMPK (1) dan tombol Terbitkan SMPK (2).</figcaption></figure>
+    <h3>Menerbitkan SMPK</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Klik <span class="ui">Terbitkan SMPK</span>, cari <b>Pasien (jenazah)</b>.</li>
+      <li><span class="no">2</span>Pilih <b>Kunjungan saat meninggal</b> (encounter acuan pengiriman SATUSEHAT).</li>
+      <li><span class="no">3</span>Isi <b>Waktu meninggal</b>, <b>Tempat meninggal</b>, centang <i>Meninggal saat tiba (DoA)</i> bila sesuai.</li>
+      <li><span class="no">4</span>Pilih <b>Cara mati</b> (Sakit, Kecelakaan, …). Kecelakaan/bunuh diri/kekerasan mewajibkan deskripsi penyebab eksternal.</li>
+      <li><span class="no">5</span>Isi <b>Data medis penyebab kematian</b>: satu penyebab per baris dari penyebab langsung (I.a) mundur ke penyebab dasar, dengan kode ICD-10 dan interval. Tambahkan <i>kondisi lain (II)</i>, data operasi, autopsi, kehamilan, dan janin/bayi bila relevan.</li>
+      <li>Klik <span class="ui">Terbitkan</span>. Dari detail SMPK: <span class="ui">Cetak</span>, <span class="ui">Kirim sekarang</span> ke SATUSEHAT, dan <span class="ui">Sinkron verifikasi kode</span>.</li>
+    </ol>
+    <figure><img src="img/rekam-medis/smpk-02-form.jpg" alt=""><figcaption>Formulir SMPK: jenazah (1), kunjungan (2), waktu meninggal (3), cara mati (4).</figcaption></figure>
+    <figure><img src="img/rekam-medis/smpk-03-penyebab.jpg" alt=""><figcaption>Rangkaian penyebab kematian I.a–I.d (5).</figcaption></figure>
+    <figure class="kecil"><img src="img/rekam-medis/smpk-04-galat.jpg" alt=""><figcaption>Isian wajib yang belum diisi ditandai saat Terbitkan diklik.</figcaption></figure>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>SMPK pasien ini sudah diterbitkan (…)</td><td>SMPK ganda.</td><td>Buka SMPK yang ada.</td></tr>
+      <tr><td>Surat keterangan kematian pasien ini sudah ada (…) — lengkapi surat tersebut menjadi SMPK</td><td>Sudah ada surat kematian lama.</td><td>Gunakan tombol melengkapi surat lama.</td></tr>
+      <tr><td>Buat NIK sementara jenazah tanpa identitas terlebih dahulu</td><td>Jenazah tanpa NIK.</td><td>Klik <span class="ui">Buat NIK sementara</span>.</td></tr>
+      <tr><td>SMPK sudah terkirim ke SATUSEHAT — data terkunci …</td><td>Sudah terkirim.</td><td>Koreksi kode dilakukan Tim Sentral Koder Kemenkes.</td></tr>
+      <tr><td>ID SATUSEHAT fasyankes … belum diisi …</td><td>Integrasi SATUSEHAT belum dikonfigurasi.</td><td>Hubungi Super Admin.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ===================================================== KJSU -->
+  <section class="menu">
+    <h2 id="m-registri-kjsu">Registri KJSU</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Registri kasus Kanker, Jantung, Stroke, dan Uronefrologi: kandidat ditangkap otomatis dari diagnosis, registrar melengkapi variabel, dokter memverifikasi, lalu dikirim ke SATUSEHAT dan dilaporkan ke RS pengampu.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Admin RS, Dokter, Koder &amp; Klaim JKN, Komite Mutu &amp; PPI, Rekam Medis, Manajemen.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Rekam Medis &amp; Klaim › Registri KJSU</span></dd>
+    </dl>
+    <figure><img src="img/rekam-medis/kjsu-01-menu.jpg" alt=""><figcaption>Menu (1) dan tombol Kasus manual (2); kartu Kandidat, Draf registrar, Menunggu verifikasi, Terverifikasi.</figcaption></figure>
+    <h3>Mengolah kasus registri</h3>
+    <ol class="langkah">
+      <li>Klik <span class="ui">Pindai bulan ini</span> untuk menangkap kandidat dari diagnosis baru. Saring jenis registri &amp; status (bawaan <i>Perlu tindakan</i>); kolom <b>Tenggat</b> menandai kasus lewat hari kerja.</li>
+      <li>Klik kasus → isi variabel inti sesuai jenis (mis. jantung: onset nyeri dada, EKG ST elevasi, Killip, GRACE; stroke: NIHSS, CT kepala, jenis stroke; kanker: morfologi ICD-O-3, TNM, stadium) → <span class="ui">Simpan draf</span> → <span class="ui">Ajukan verifikasi</span>.</li>
+      <li>Dokter verifikator (bukan registrar yang sama) klik <span class="ui">Verifikasi</span> atau <span class="ui">Kembalikan</span>. Kandidat yang bukan kasus: <span class="ui">Bukan kasus</span> (dapat <span class="ui">Buka kembali</span>).</li>
+      <li><span class="ui">Kasus manual</span>: untuk diagnosis yang tidak tertangkap otomatis — pilih jenis registri, ID kunjungan indeks, dan diagnosis ICD-10 yang masuk kriteria.</li>
+      <li>Bagian bawah: <b>Laporan bulanan ke RS pengampu</b> — pilih registri, rentang diagnosis, <span class="ui">Unduh Excel</span>.</li>
+    </ol>
+    <figure class="kecil"><img src="img/rekam-medis/kjsu-02-form.jpg" alt=""><figcaption>Dialog Kasus registri manual.</figcaption></figure>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Pasien ini sudah memiliki kasus registri yang sama</td><td>Kasus ganda.</td><td>Buka kasus yang ada.</td></tr>
+      <tr><td>Simpan formulir (draf) sebelum mengajukan verifikasi</td><td>Belum disimpan.</td><td>Klik Simpan draf.</td></tr>
+      <tr><td>Verifikator harus berbeda dari registrar yang mengajukan</td><td>Verifikasi sendiri.</td><td>Minta dokter lain memverifikasi.</td></tr>
+      <tr><td>Verifikator registri harus dokter …</td><td>Akun bukan dokter.</td><td>Gunakan akun dokter.</td></tr>
+      <tr><td>Status kasus berubah — muat ulang</td><td>Diubah pengguna lain.</td><td>Muat ulang halaman.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ===================================================== DENDA -->
+  <section class="menu">
+    <h2 id="m-klaim-denda">BA Kelengkapan &amp; Denda Bayar</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Mencatat berita acara (BA) kelengkapan berkas dari BPJS, memantau jatuh tempo pembayaran (15 hari kerja sejak BA), dan menghitung ganti rugi keterlambatan (1% per bulan, Perpres 82/2018).</dd>
+      <dt>Siapa</dt><dd>Super Admin, Admin RS, Koder &amp; Klaim JKN, Rekam Medis, Staf Keuangan &amp; Akuntansi, Manajemen, Tim Pencegahan Kecurangan JKN.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Rekam Medis &amp; Klaim › BA Kelengkapan &amp; Denda Bayar</span></dd>
+      <dt>Sebelum mulai</dt><dd>Klaim sudah berstatus terkirim. Aturan denda diatur di <a href="#m-klaim-pengaturan">Pengaturan Klaim JKN</a>.</dd>
+    </dl>
+    <figure><img src="img/rekam-medis/denda-01-menu.jpg" alt=""><figcaption>Menu (1), tombol BA baru (2), kotak aturan yang dipakai, kartu berita acara/estimasi denda/denda diterima/selisih.</figcaption></figure>
+    <h3>Mencatat berita acara</h3>
+    <ol class="langkah">
+      <li>Klik <span class="ui">BA baru</span>. Isi <b>Nomor BA</b> (wajib, unik) dan <b>Tanggal BA (berkas lengkap)</b> (wajib).</li>
+      <li>Pilih <b>Jenis rawat</b> (RJ &amp; RI, Rawat jalan / IGD, Rawat inap), <b>Periode pelayanan</b>, keterangan.</li>
+      <li>Centang klaim terkirim yang termasuk BA (cari pasien/SEP), lalu <span class="ui">Simpan</span>.</li>
+      <li>Saat BPJS membayar ganti rugi: <span class="ui">Ubah BA / denda diterima</span> — isi nominal &amp; tanggal denda diterima. Kolom <b>Selisih</b> membandingkan estimasi dan yang diterima. <span class="ui">Ekspor CSV</span> untuk penagihan.</li>
+    </ol>
+    <figure class="kecil"><img src="img/rekam-medis/denda-02-form.jpg" alt=""><figcaption>Formulir Berita acara kelengkapan berkas.</figcaption></figure>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Nomor BA … sudah tercatat</td><td>BA ganda.</td><td>Periksa nomor BA.</td></tr>
+      <tr><td>Klaim … dikirim setelah tanggal BA baru</td><td>Tanggal BA sebelum klaim dikirim.</td><td>Periksa tanggal BA.</td></tr>
+      <tr><td>BA memuat klaim rawat inap/rawat jalan — jenis rawat tidak bisa diubah …</td><td>Jenis rawat tidak sesuai isi BA.</td><td>Lepaskan klaim yang tidak sesuai dulu.</td></tr>
+      <tr><td>Nominal &amp; tanggal denda diterima diisi bersamaan</td><td>Salah satu kosong.</td><td>Isi keduanya.</td></tr>
+      <tr><td>BA masih memuat … klaim — lepaskan klaim terlebih dahulu</td><td>Menghapus BA berisi klaim.</td><td>Lepas klaim dari BA dulu.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ===================================================== FRAUD -->
+  <section class="menu">
+    <h2 id="m-klaim-fraud">Pencegahan Kecurangan JKN</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Deteksi dini pola klaim berisiko, register kasus dugaan kecurangan, tindak lanjut, dan laporan Tim Pencegahan Kecurangan (Permenkes 36/2015 jo. 16/2019).</dd>
+      <dt>Siapa</dt><dd>Super Admin dan Tim Pencegahan Kecurangan JKN (<span class="akun">pkjkn.rina</span>) — hanya pemegang izin khusus kecurangan.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Rekam Medis &amp; Klaim › Pencegahan Kecurangan JKN</span></dd>
+    </dl>
+    <figure><img src="img/rekam-medis/fraud-01-menu.jpg" alt=""><figcaption>Menu (1), tab Analitik pola (2), Register kasus (3), Laporan (4), tombol Kasus baru (5).</figcaption></figure>
+    <h3>Tab Analitik pola</h3>
+    <p>Pilih rentang tanggal pulang. Kartu indikator: <b>DPJP / koder menonjol</b> (skor z ≥ ambang, min. klaim per kelompok), <b>Dx ditambah koder (severity II–III)</b>, <b>Readmisi ≤ 30 hari</b>, <b>Fragmentasi / CPPT identik</b>; tabel severity III per DPJP dan per koder. Kotak kuning mengingatkan: pola adalah <b>indikator, bukan bukti</b> — konfirmasi lewat audit medis/koding.</p>
+    <h3>Tab Register kasus — mencatat dugaan</h3>
+    <ol class="langkah">
+      <li>Klik <span class="ui">Kasus baru</span>. Isi <b>Tanggal temuan</b>, <b>Sumber</b> (pengaduan, analitik, audit, …), <b>Jenis kecurangan</b>, terlapor, potensi kerugian (Rp), dan <b>Uraian</b> (wajib).</li>
+      <li>Buka kasus untuk <span class="ui">Tambah tindak lanjut</span>, ubah status, isi <b>Kesimpulan</b>, <b>Rekomendasi kepada direktur</b>, dan nilai koreksi/pengembalian.</li>
+    </ol>
+    <figure><img src="img/rekam-medis/fraud-02-tab.jpg" alt=""><figcaption>Tab Register kasus (1).</figcaption></figure>
+    <figure class="kecil"><img src="img/rekam-medis/fraud-04-form.jpg" alt=""><figcaption>Formulir Register kasus dugaan (ditutup tanpa menyimpan pada buku ini).</figcaption></figure>
+    <h3>Tab Laporan</h3>
+    <p>Rekap tahunan kasus per jenis/status, potensi kerugian, dan nilai pengembalian untuk laporan Tim PK kepada direktur; <span class="ui">Ekspor CSV</span>.</p>
+    <figure><img src="img/rekam-medis/fraud-03-tab.jpg" alt=""><figcaption>Tab Laporan (1).</figcaption></figure>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Kesimpulan wajib diisi sebelum kasus dinyatakan terbukti / tidak terbukti</td><td>Menutup kasus tanpa kesimpulan.</td><td>Isi kesimpulan.</td></tr>
+      <tr><td>Nakes / Pengguna terlapor tidak ditemukan</td><td>Terlapor tidak valid.</td><td>Pilih ulang dari daftar.</td></tr>
+      <tr><td>Halaman ini hanya untuk pemegang izin klaim.fraud</td><td>Akun tanpa izin.</td><td>Hubungi Admin.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ===================================================== RETENSI -->
+  <section class="menu">
+    <h2 id="m-retensi-rm">Retensi &amp; Pemusnahan RM</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Mengelola jadwal retensi rekam medis (RME: aktif 5 th + inaktif 20 th = 25 th sejak kunjungan terakhir, Permenkes 24/2022 Ps. 39; berkas kertas mengikuti PMK 269/2008), usulan pemusnahan berjenjang, berita acara &amp; daftar pertelaan, serta pelestarian dokumen penting.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Admin RS, Rekam Medis, Kepala Instalasi / Ruangan, Manajemen.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Rekam Medis &amp; Klaim › Retensi &amp; Pemusnahan RM</span></dd>
+    </dl>
+    <figure><img src="img/rekam-medis/retensi-01-menu.jpg" alt=""><figcaption>Menu (1), tab Jatuh Tempo (2), Usulan &amp; Berita Acara (3), Aturan &amp; Pelestarian (4).</figcaption></figure>
+    <h3>Tab Jatuh Tempo — mengusulkan pemusnahan</h3>
+    <ol class="langkah">
+      <li>Pilih <b>Media</b> (Rekam medis elektronik / Berkas kertas) dan <b>Tahap</b> (Aktif, Inaktif, Jatuh tempo pemusnahan).</li>
+      <li>Centang RM yang boleh dimusnahkan, klik <span class="ui">Usulkan terpilih</span> (atau <span class="ui">Usulkan semua (maks 500)</span>).</li>
+    </ol>
+    <h3>Tab Usulan &amp; Berita Acara</h3>
+    <ol class="langkah">
+      <li>Usulan berstatus <i>Draf</i>: periksa daftar, <span class="ui">Keluarkan</span> RM yang masih diperlukan, lalu <span class="ui">Ajukan</span>.</li>
+      <li>Pejabat berwenang <span class="ui">Setujui</span> atau <span class="ui">Tolak</span> (dengan alasan).</li>
+      <li><span class="ui">Laksanakan pemusnahan</span>: pilih metode (RME: penandaan &amp; penghapusan elektronik; kertas: pencacahan, pembakaran, penghancuran kimiawi), pelaksana, saksi, lokasi. Setiap RM divalidasi ulang; yang tidak lagi memenuhi syarat otomatis dikeluarkan.</li>
+      <li><span class="ui">Cetak berita acara</span> beserta daftar pertelaan; berita acara memiliki <i>hash</i> untuk pemeriksaan keutuhan.</li>
+    </ol>
+    <figure><img src="img/rekam-medis/retensi-02-tab.jpg" alt=""><figcaption>Tab Usulan &amp; Berita Acara (1).</figcaption></figure>
+    <h3>Tab Aturan &amp; Pelestarian</h3>
+    <p>Masa aktif, masa inaktif, dan masa pelestarian dokumen penting untuk RME dan berkas kertas, pengecualian pasien meninggal / rahasia-VIP, dasar hukum (<span class="ui">Simpan aturan</span>), serta <b>daftar pelestarian</b> (pasien/dokumen yang dikecualikan dari pemusnahan, dengan alasan dan masa berlaku).</p>
+    <figure><img src="img/rekam-medis/retensi-03-tab.jpg" alt=""><figcaption>Tab Aturan &amp; Pelestarian (1) — pengaturan RS; jangan diubah tanpa keputusan direktur.</figcaption></figure>
+    <div class="catatan bahaya"><b>Tidak dapat dibatalkan</b>Pemusnahan rekam medis bersifat permanen. Pastikan usulan sudah disetujui berjenjang dan tidak ada RM yang masih diperlukan (sengketa hukum, penelitian, klaim).</div>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Pilih minimal satu rekam medis</td><td>Tidak ada yang dicentang.</td><td>Centang RM.</td></tr>
+      <tr><td>… RM belum boleh dimusnahkan: …</td><td>Masa simpan belum habis / dikecualikan.</td><td>Keluarkan dari usulan.</td></tr>
+      <tr><td>Berkas … tidak dapat dimusnahkan (sedang dipinjam / sudah musnah)</td><td>Berkas fisik sedang dipinjam.</td><td>Tunggu dikembalikan.</td></tr>
+      <tr><td>Metode … tidak sesuai untuk media …</td><td>Metode salah untuk RME/kertas.</td><td>Pilih metode yang sesuai.</td></tr>
+      <tr><td>Item hanya bisa dikeluarkan dari usulan berstatus DRAFT</td><td>Usulan sudah diajukan.</td><td>Tolak usulan lalu buat ulang.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ===================================================== BERKAS RM -->
+  <section class="menu">
+    <h2 id="m-berkas-rm">Peminjaman Berkas RM</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Mencatat peminjaman map berkas rekam medis fisik (masa transisi), mencetak <i>tracer</i> pengganti di rak, memantau jatuh tempo &amp; keterlambatan pengembalian, serta register map berkas per pasien.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Admin RS, Rekam Medis, Kepala Instalasi / Ruangan, Petugas Pendaftaran.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Rekam Medis &amp; Klaim › Peminjaman Berkas RM</span></dd>
+    </dl>
+    <figure><img src="img/rekam-medis/berkasrm-01-menu.jpg" alt=""><figcaption>Menu (1), tab Peminjaman (2), tab Register Berkas (3); kartu sedang dipinjam, terlambat kembali, berkas inaktif.</figcaption></figure>
+    <h3>Meminjamkan berkas</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Klik <span class="ui">Pinjam berkas</span>, cari <b>Pasien</b>. Berkas volume terakhir yang dipinjamkan; bila belum terdaftar, volume 1 dibuat otomatis.</li>
+      <li><span class="no">2</span>Isi <b>Nama peminjam</b>.</li>
+      <li><span class="no">3</span>Pilih <b>Unit peminjam</b>.</li>
+      <li><span class="no">4</span>Pilih <b>Keperluan</b>: Pelayanan pasien, Penelitian, Keperluan hukum, Audit / verifikasi klaim, Lainnya.</li>
+      <li><span class="no">5</span>Isi <b>Jatuh tempo kembali</b> (tidak boleh lampau) dan keterangan, biarkan <i>Cetak tracer</i> tercentang, lalu <span class="ui">Simpan</span>.</li>
+    </ol>
+    <div class="kolom2">
+      <figure><img src="img/rekam-medis/berkasrm-04-galat.jpg" alt=""><figcaption>Isian wajib kosong.</figcaption></figure>
+      <figure><img src="img/rekam-medis/berkasrm-05-form.jpg" alt=""><figcaption>Formulir peminjaman terisi (1–5).</figcaption></figure>
+    </div>
+    <figure class="kecil"><img src="img/rekam-medis/berkasrm-06-tracer.jpg" alt=""><figcaption>Tracer diletakkan di rak menggantikan map yang dipinjam.</figcaption></figure>
+    <figure><img src="img/rekam-medis/berkasrm-07-dipinjam.jpg" alt=""><figcaption>Peminjaman tercatat (1); tombol Kembali (2).</figcaption></figure>
+    <h3>Menerima kembali berkas</h3>
+    <p>Klik <span class="ui">Kembali</span> pada barisnya, isi <b>Kondisi berkas saat kembali</b> (min. 3 karakter, mis. "Lengkap"), klik <span class="ui">Terima</span> → <i>"Berkas dikembalikan"</i>. Saringan <i>Hanya terlambat</i> menampilkan berkas yang melewati jatuh tempo.</p>
+    <figure class="kecil"><img src="img/rekam-medis/berkasrm-08-kembali.jpg" alt=""><figcaption>Konfirmasi penerimaan kembali berkas.</figcaption></figure>
+    <h3>Tab Register Berkas</h3>
+    <p>Daftar map berkas per pasien (volume, lokasi rak, status Aktif/Inaktif/Dipinjam/Dimusnahkan). <span class="ui">Daftarkan Berkas Fisik</span> untuk mencatat map lama: pasien, lokasi rak, tanggal kunjungan terakhir (kosong = ikut data SIMRS), catatan. Volume berikutnya dibuat otomatis untuk pasien yang sudah punya berkas.</p>
+    <figure><img src="img/rekam-medis/berkasrm-09-register.jpg" alt=""><figcaption>Register berkas — map volume 1 pasien (1).</figcaption></figure>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Lengkapi isian yang ditandai</td><td>Pasien / nama peminjam / jatuh tempo kosong.</td><td>Lengkapi isian.</td></tr>
+      <tr><td>Berkas sedang dipinjam dan belum dikembalikan</td><td>Berkas yang sama masih di luar.</td><td>Hubungi peminjam sebelumnya.</td></tr>
+      <tr><td>Berkas sudah dikembalikan / sudah dimusnahkan</td><td>Status berkas berubah.</td><td>Muat ulang daftar.</td></tr>
+      <tr><td>Berkas volume … untuk pasien ini sudah terdaftar</td><td>Volume ganda.</td><td>Periksa register.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ===================================================== PENGATURAN KLAIM -->
+  <section class="menu">
+    <h2 id="m-klaim-pengaturan">Pengaturan Klaim JKN</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Mengatur aturan klaim RS: batas pengajuan &amp; kedaluwarsa, validasi SITB, payor E-Klaim, tenggat tanggapan pending/dispute, denda keterlambatan bayar BPJS, dan ambang analitik kecurangan.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Admin RS, Koder &amp; Klaim JKN (pemegang izin kelola klaim).</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Rekam Medis &amp; Klaim › Pengaturan Klaim JKN</span></dd>
+    </dl>
+    <figure><img src="img/rekam-medis/klaimset-01-menu.jpg" alt=""><figcaption>Pengaturan Klaim JKN (1): batas pengajuan dan payor E-Klaim.</figcaption></figure>
+    <table class="isian"><thead><tr><th>Bagian</th><th>Isian</th><th>Keterangan</th></tr></thead><tbody>
+      <tr><td>Batas pengajuan klaim</td><td>Batas kirim (hari kerja), peringatan sebelum batas, kedaluwarsa (bulan), peringatan kedaluwarsa (hari); blokir finalisasi klaim TB tanpa validasi SITB</td><td>Dipakai peringatan di Koding &amp; Klaim JKN (Perpres 82/2018: 6 bulan).</td></tr>
+      <tr><td>Payor E-Klaim</td><td>Kode, label, payor_id, payor_cd; "pakai nomor klaim", "jaminan bayi baru lahir"</td><td>Salin dari aplikasi E-Klaim (Setup › Jaminan). <span class="ui">Tambah</span>/<span class="ui">Hapus</span> payor.</td></tr>
+      <tr><td>Tenggat tanggapan pending / dispute</td><td>Pending (hari), Dispute (hari)</td><td>Sesuaikan PKS &amp; juknis verifikasi.</td></tr>
+      <tr><td>Denda keterlambatan bayar BPJS</td><td>Jatuh tempo (hari), jenis hari, persen per bulan, cara hitung bulan</td><td>Perpres 82/2018: 15 hari sejak berkas lengkap; 1% per bulan.</td></tr>
+      <tr><td>Ambang analitik kecurangan</td><td>Ambang z, minimal klaim per kelompok, readmisi (hari), fragmentasi RJ (hari), CPPT identik minimal (karakter)</td><td>Disepakati Tim Pencegahan Kecurangan JKN.</td></tr>
+    </tbody></table>
+    <p>Klik <span class="ui">Simpan pengaturan</span> setelah mengubah. Perubahan berlaku untuk seluruh RS.</p>
+    <div class="catatan penting"><b>Pengaturan global</b>Ubah hanya atas keputusan manajemen/tim klaim. Payor yang sudah dipakai klaim tidak dapat diganti setelah nomor klaim dibuat.</div>
+  </section>
+
+  <!-- ===================================================== PELEPASAN -->
+  <section class="menu">
+    <h2 id="m-pelepasan-informasi">Permintaan Data &amp; Salinan RM</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Melayani hak subjek data (akses, salinan, koreksi, penghapusan, keberatan, penarikan persetujuan, pembatasan) dan pelepasan informasi rekam medis dengan tenggat 3×24 jam sejak diverifikasi (UU PDP).</dd>
+      <dt>Siapa</dt><dd>Super Admin, Admin RS, Rekam Medis, Kepala Instalasi / Ruangan, Manajemen.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Rekam Medis &amp; Klaim › Permintaan Data &amp; Salinan RM</span></dd>
+    </dl>
+    <figure><img src="img/rekam-medis/pelepasan-01-menu.jpg" alt=""><figcaption>Menu (1) dan tombol Permintaan baru (2); kartu tiket terbuka, lewat tenggat, mendekati tenggat, selesai 30 hari.</figcaption></figure>
+    <h3>Mencatat permintaan dari loket/surat/email</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Klik <span class="ui">Permintaan baru</span>, pilih <b>Jenis permintaan</b> (mis. Salinan rekam medis) dan <b>Diterima melalui</b>.</li>
+      <li><span class="no">2</span>Cari <b>Pasien (pemilik data)</b> dengan No. RM, NIK, atau nama — <b>pastikan No. RM benar</b>, karena nama bisa sama.</li>
+      <li><span class="no">3</span>Isi <b>Uraian permintaan</b> (wajib).</li>
+      <li><span class="no">4</span>Isi data <b>Pemohon</b>: nama (wajib), jenis &amp; nomor identitas, No. HP, email.</li>
+      <li><span class="no">5</span>Pilih <b>Hubungan dengan pasien</b>. Pemohon selain pasien sendiri wajib menunjukkan dasar otorisasi (surat kuasa, dokumen ahli waris, surat resmi APH/pengadilan). Klik <span class="ui">Buat tiket</span>.</li>
+    </ol>
+    <figure class="kecil"><img src="img/rekam-medis/pelepasan-02-form.jpg" alt=""><figcaption>Formulir Permintaan baru (kosong).</figcaption></figure>
+    <figure class="kecil"><img src="img/rekam-medis/pelepasan-03-form-isi.jpg" alt=""><figcaption>Formulir terisi (1–5).</figcaption></figure>
+    <p><b>Hasil:</b> tiket bernomor <code>PSD-yyyymmdd-urut</code> berstatus <i>Baru</i> dengan batas verifikasi identitas 24 jam. Permintaan dari portal pasien muncul otomatis di daftar ini.</p>
+    <figure><img src="img/rekam-medis/pelepasan-04-tiket.jpg" alt=""><figcaption>Tiket permintaan (1).</figcaption></figure>
+    <h3>Memproses tiket</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Klik tiket. Bagian <b>Verifikasi identitas &amp; otorisasi pemohon</b>: isi cara verifikasi (mis. KTP asli dicocokkan), dasar otorisasi, unggah bukti di Lampiran.</li>
+      <li><span class="no">2</span>Klik <span class="ui">Verifikasi</span> — tenggat layanan 72 jam mulai dihitung.</li>
+      <li>Siapkan salinan / koreksi data sesuai jenis, lalu selesaikan tiket (biaya salinan harus lunas sebelum diserahkan).</li>
+      <li><span class="no">3</span><span class="ui">Menunggu pemohon</span> bila dokumen pemohon belum lengkap; <span class="no">4</span><span class="ui">Batalkan</span> (wajib catatan) bila salah input.</li>
+    </ol>
+    <figure><img src="img/rekam-medis/pelepasan-05-detail.jpg" alt=""><figcaption>Detail tiket: verifikasi (1–2), menunggu pemohon (3), batalkan (4).</figcaption></figure>
+    <figure class="kecil"><img src="img/rekam-medis/pelepasan-07-batal.jpg" alt=""><figcaption>Membatalkan tiket yang salah pilih pasien (catatan wajib).</figcaption></figure>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Biaya salinan belum lunas</td><td>Salinan diserahkan sebelum dibayar.</td><td>Minta pemohon membayar di kasir.</td></tr>
+      <tr><td>Pelepasan informasi hanya untuk permintaan salinan RM / akses</td><td>Jenis permintaan lain.</td><td>Proses sesuai jenisnya.</td></tr>
+      <tr><td>Kolom bertanda * merah</td><td>Jenis, uraian, atau nama pemohon kosong.</td><td>Lengkapi isian.</td></tr>
+    </tbody></table>
+    <div class="catatan penting"><b>Tenggat</b>Verifikasi identitas paling lambat 24 jam sejak diterima; layanan diselesaikan dalam 3×24 jam sejak diverifikasi. Pantau kartu <i>Lewat tenggat</i> dan <i>Mendekati tenggat</i> setiap hari.</div>
+  </section>
+
+  <!-- ===================================================== PENGKAJIAN -->
+  <section class="menu">
+    <h2 id="m-pengkajian-rm">Pengkajian Rekam Medis</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Audit sampel rekam medis berkala (STARKES MRMIK 12): kelengkapan (kuantitatif), mutu isi (kualitatif), skor per unit &amp; DPJP, dan tren tahunan sebagai dasar perbaikan dokumentasi.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Admin RS, Rekam Medis, Koder &amp; Klaim JKN, Komite Mutu &amp; PPI, Manajemen.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Rekam Medis &amp; Klaim › Pengkajian Rekam Medis</span></dd>
+    </dl>
+    <figure><img src="img/rekam-medis/pengkajian-01-menu.jpg" alt=""><figcaption>Menu (1), tab Putaran (2), tab Tren (3).</figcaption></figure>
+    <h3>Membuat putaran pengkajian</h3>
+    <ol class="langkah">
+      <li>Klik <span class="ui">Putaran baru</span>. Isi <b>Judul</b>, <b>Periode pulang dari–sampai</b> (maks. 2 tahun), <b>Jenis kunjungan</b>, batasi unit (opsional), <b>Metode sampling</b> (acak / acak berstrata per unit), <b>Besar sampel</b>, dan seed (kosong = dibuat acak &amp; disimpan agar dapat diulang/diaudit).</li>
+      <li>Simpan — sampel diambil dari kunjungan yang sudah pulang dalam periode.</li>
+    </ol>
+    <figure class="kecil"><img src="img/rekam-medis/pengkajian-03-form.jpg" alt=""><figcaption>Formulir putaran baru.</figcaption></figure>
+    <h3>Mengkaji rekam medis sampel</h3>
+    <ol class="langkah">
+      <li>Klik putaran → <b>Daftar rekam medis sampel</b>. Klik satu RM untuk dikaji.</li>
+      <li><b>A. Kuantitatif — kelengkapan</b>: tiap butir <i>Ya / Tidak / NA</i>; skor = Ya ÷ (Ya + Tidak). Saran otomatis dari RME membantu, tetapi putuskan sendiri tiap butir.</li>
+      <li><b>B. Kualitatif — mutu isi</b>: skor 1–4 per butir (kosong = tidak dapat dinilai). Isi catatan temuan &amp; saran perbaikan, simpan.</li>
+      <li>Setelah semua sampel dikaji, isi <b>Kesimpulan &amp; rencana tindak lanjut</b> lalu tutup putaran — hasil terkunci. Rekap per unit &amp; per DPJP (urut dari kelengkapan terendah) dan sebaran skor tampil di <b>Hasil &amp; rekap</b>; cetak laporan.</li>
+    </ol>
+    <figure><img src="img/rekam-medis/pengkajian-04-putaran.jpg" alt=""><figcaption>Detail putaran: kelengkapan, mutu isi, dan daftar RM sampel.</figcaption></figure>
+    <figure><img src="img/rekam-medis/pengkajian-02-tab.jpg" alt=""><figcaption>Tab Tren (1): perbandingan antar periode.</figcaption></figure>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Tidak ada rekam medis (kunjungan selesai) pada kerangka sampel ini</td><td>Periode/unit tanpa pasien pulang.</td><td>Ubah periode atau unit.</td></tr>
+      <tr><td>Rentang periode maksimal 2 tahun / Tanggal akhir periode sebelum tanggal awal</td><td>Periode salah.</td><td>Perbaiki tanggal.</td></tr>
+      <tr><td>Butir kelengkapan belum dinilai: …</td><td>Ada butir kosong.</td><td>Nilai semua butir (atau NA).</td></tr>
+      <tr><td>Masih ada … rekam medis sampel yang belum selesai dikaji</td><td>Menutup putaran terlalu dini.</td><td>Selesaikan semua sampel.</td></tr>
+      <tr><td>Sampel tidak dapat diambil ulang: sudah ada rekam medis yang dikaji</td><td>Ambil ulang sampel setelah mulai mengkaji.</td><td>Buat putaran baru.</td></tr>
+      <tr><td>Pengkajian sudah ditutup — hasil tidak dapat diubah</td><td>Putaran terkunci.</td><td>—</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ===================================================== TTE -->
+  <section class="menu">
+    <h2 id="m-tte">Tanda Tangan Elektronik</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Tanda tangan elektronik tersertifikasi (PP 71/2019; Permenkes 24/2022 Ps. 31) untuk resume medis, ringkasan pulang, dan surat — wajib pada dokumen klaim JKN berbasis RME; serta memeriksa keaslian PDF bertanda tangan.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Admin RS, Dokter, Rekam Medis, Koder &amp; Klaim JKN, Kepala Instalasi / Ruangan.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Rekam Medis &amp; Klaim › Tanda Tangan Elektronik</span></dd>
+      <dt>Sebelum mulai</dt><dd>Penyedia TTE (PSrE) diatur Super Admin di Konsol Sistem › Integrasi (TTE). Penanda tangan didaftarkan di tab Penanda Tangan.</dd>
+    </dl>
+    <figure><img src="img/rekam-medis/tte-01-menu.jpg" alt=""><figcaption>Menu (1), tab Dokumen (2), Verifikasi (3), Penanda Tangan (4), SATUSEHAT (5), tombol Unggah PDF (6).</figcaption></figure>
+    <h3>Tab Dokumen — mengunggah &amp; menandatangani</h3>
+    <ol class="langkah">
+      <li>Buka halaman cetak dokumen (resume, surat, dll.) → Cetak → <i>Simpan sebagai PDF</i>.</li>
+      <li>Klik <span class="ui">Unggah PDF</span>: pilih <b>Berkas PDF</b> (maks. 20 MB), <b>Jenis dokumen</b>, judul, <b>Penanda tangan</b> (DPJP/pejabat yang NIK sertifikatnya terdaftar), pasien (opsional) → <i>"Dokumen diunggah — menunggu tanda tangan"</i>.</li>
+      <li>Penanda tangan membuka tab Dokumen (nyalakan <i>Ditujukan ke saya</i>), klik dokumen, masukkan <b>Passphrase</b> sertifikat → <i>"Dokumen berhasil ditandatangani secara elektronik"</i>.</li>
+    </ol>
+    <figure class="kecil"><img src="img/rekam-medis/tte-02-unggah.jpg" alt=""><figcaption>Dialog Unggah dokumen untuk TTE.</figcaption></figure>
+    <h3>Tab Verifikasi, Penanda Tangan, SATUSEHAT</h3>
+    <ul>
+      <li><b>Tab Verifikasi</b> — unggah PDF untuk memeriksa keaslian: hash SHA-256 dicocokkan dengan dokumen yang ditandatangani lewat SIMRS, lalu (bila integrasi aktif) tanda tangan &amp; sertifikat diperiksa PSrE.</li>
+      <li><b>Tab Penanda Tangan</b> — daftarkan pengguna, NIK sesuai sertifikat (16 digit), dan PSrE.</li>
+      <li><b>Tab SATUSEHAT</b> — kirim dokumen final bertanda tangan (mis. persetujuan tindakan) ke SATUSEHAT.</li>
+    </ul>
+    <figure><img src="img/rekam-medis/tte-03-tab.jpg" alt=""><figcaption>Tab Verifikasi (1).</figcaption></figure>
+    <figure><img src="img/rekam-medis/tte-04-tab.jpg" alt=""><figcaption>Tab Penanda Tangan (1).</figcaption></figure>
+    <figure><img src="img/rekam-medis/tte-05-tab.jpg" alt=""><figcaption>Tab SATUSEHAT (1).</figcaption></figure>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Pilih berkas PDF / Pilih penanda tangan</td><td>Isian kosong.</td><td>Lengkapi isian.</td></tr>
+      <tr><td>Pilih pengguna &amp; isi NIK 16 digit</td><td>Pendaftaran penanda tangan tidak lengkap.</td><td>Isi NIK sesuai sertifikat.</td></tr>
+      <tr><td>Dokumen ini ditujukan untuk penanda tangan lain</td><td>Bukan penanda tangan yang dituju.</td><td>Masuk dengan akun penanda tangan.</td></tr>
+      <tr><td>Dokumen yang sudah ditandatangani tidak bisa dibatalkan</td><td>Membatalkan dokumen final.</td><td>Buat dokumen koreksi baru.</td></tr>
+      <tr><td>Tidak cocok dengan dokumen bertanda tangan di SIMRS</td><td>PDF diubah setelah ditandatangani / bukan terbitan RS.</td><td>Minta dokumen asli.</td></tr>
+      <tr><td>Hanya dokumen yang sudah ditandatangani (final) yang dapat dikirim ke SATUSEHAT</td><td>Dokumen belum TTE.</td><td>Tandatangani dulu.</td></tr>
+    </tbody></table>
+    <div class="catatan info-biasa"><b>Catatan lingkungan contoh</b>Di lingkungan contoh buku ini akun DPJP belum didaftarkan sebagai penanda tangan dan PSrE belum dikonfigurasi, sehingga daftar dokumen masih kosong.</div>
+  </section>
+</section>

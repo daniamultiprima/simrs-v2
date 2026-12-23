@@ -1,0 +1,445 @@
+<section class="bab" id="bab-sistem">
+  <h1 id="bab-sistem-judul">Sistem</h1>
+  <p class="pengantar">Bab ini menjelaskan enam menu di kelompok <span class="jalur">Sistem</span>: tempat Super Admin mengatur aplikasi secara keseluruhan (tampilan, kredensial integrasi, susunan menu, kebijakan keamanan), memantau keamanan &amp; jejak audit, mengelola kepatuhan pelindungan data pribadi, menyiapkan prosedur saat SIMRS tidak tersedia (downtime), mendokumentasikan asesmen keamanan &amp; uji penetrasi, serta memberi akses API FHIR kepada sistem lain. Sebagian besar menu ini hanya terlihat oleh <span class="peran">Super Admin</span> dan <span class="peran">Admin RS</span>. Pengelolaan akun petugas, peran &amp; izin, pembatasan unit, reset password dan penonaktifan akun dijelaskan di menu <a href="#m-pengguna">Pengguna &amp; Akses</a> (bab Pengaturan RS).</p>
+  <div class="catatan penting"><b>Pengaturan di bab ini berlaku untuk SELURUH rumah sakit</b>Setiap perubahan langsung dirasakan semua pengguna dan tercatat di Jejak Audit. Ubah hanya bila Anda berwenang, sebaiknya di luar jam sibuk, dan catat nilai lama sebelum mengubah. Bila ragu, klik <span class="ui">Batalkan</span> pada bilah simpan — tidak ada yang tersimpan sebelum Anda menekan <span class="ui">Simpan perubahan</span>.</div>
+
+  <!-- ================================================================ KONSOL SUPER ADMIN -->
+  <section class="menu">
+    <h2 id="m-sistem">Konsol Super Admin</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Satu tempat untuk seluruh pengaturan tingkat sistem: identitas aplikasi, pengumuman &amp; mode pemeliharaan, logo &amp; warna, kredensial integrasi (BPJS, SATUSEHAT, E-Klaim, WhatsApp, dll.), susunan menu, kebijakan password/2FA/sesi, log integrasi, serta kondisi server.</dd>
+      <dt>Siapa</dt><dd><span class="peran">Super Admin</span>. Tab yang tampil mengikuti izin: <code>sistem.kelola</code> (Aplikasi, Tampilan, Keamanan, Info, Kesehatan), <code>sistem.integrasi</code> (Integrasi &amp; Kredensial, Log Integrasi), <code>sistem.menu</code> (Menu).</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Sistem › Konsol Super Admin</span></dd>
+      <dt>Sebelum mulai</dt><dd>Siapkan dokumen resmi kredensial dari BPJS/Kemenkes (bila mengatur integrasi) dan logo RS dalam format PNG/SVG maksimal 2 MB.</dd>
+    </dl>
+    <figure><img src="img/sistem/konsol-01-menu.jpg" alt=""><figcaption>Menu Konsol Super Admin (1) dan delapan tab pengaturannya (2).</figcaption></figure>
+    <p>Halaman ini terdiri atas delapan tab: <span class="ui">Aplikasi</span>, <span class="ui">Tampilan</span>, <span class="ui">Integrasi &amp; Kredensial</span>, <span class="ui">Menu</span>, <span class="ui">Keamanan</span>, <span class="ui">Log Integrasi</span>, <span class="ui">Info Sistem</span>, dan <span class="ui">Kesehatan Sistem</span>. Tombol <span class="ui">Format Dokumen &amp; Ekspor</span> di kanan atas adalah jalan pintas ke menu <a href="#m-pengaturan-format-dokumen">Format Dokumen &amp; Ekspor</a>.</p>
+
+    <h3>Tab Aplikasi — identitas, pengumuman &amp; mode pemeliharaan</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Isi <span class="ui">Nama aplikasi</span> (kosong = "SIMRS").</li>
+      <li><span class="no">2</span>Isi <span class="ui">Judul tab browser</span> bila berbeda dari nama RS.</li>
+      <li><span class="no">3</span>Klik <span class="ui">Unggah</span> untuk mengganti favicon atau ikon aplikasi (PWA).</li>
+      <li><span class="no">4</span>Tulis <span class="ui">Pengumuman</span> bila ingin menampilkan pita informasi di atas layar semua pengguna; pratinjaunya langsung tampil di bawah kotak. Kosongkan untuk menyembunyikan.</li>
+      <li><span class="no">5</span>Sakelar <span class="ui">Mode Pemeliharaan</span> mengunci aplikasi untuk semua pengguna selain Super Admin (lihat peringatan di bawah).</li>
+      <li><span class="no">6</span>Setelah ada perubahan, bilah <i>Ada perubahan yang belum disimpan</i> muncul. Klik <span class="ui">Simpan perubahan</span>,</li>
+      <li><span class="no">7</span>atau <span class="ui">Batalkan</span> untuk mengembalikan isian ke nilai tersimpan.</li>
+    </ol>
+    <figure class="lebar"><img src="img/sistem/konsol-02-aplikasi.jpg" alt=""><figcaption>Tab Aplikasi dengan pengumuman yang sedang diketik — bilah simpan muncul di bawah.</figcaption></figure>
+    <table class="isian"><thead><tr><th>Kolom</th><th>Wajib</th><th>Format / contoh</th><th>Keterangan</th></tr></thead><tbody>
+      <tr><td>Nama aplikasi</td><td class="opsional">Tidak</td><td>Maks. 60 karakter, mis. SIMRS</td><td>Tampil di sidebar &amp; saat aplikasi dipasang di HP.</td></tr>
+      <tr><td>Judul tab browser</td><td class="opsional">Tidak</td><td>Maks. 80 karakter</td><td>Kosong = memakai nama RS. Diperbarui di server paling lambat ±1 menit.</td></tr>
+      <tr><td>Favicon</td><td class="opsional">Tidak</td><td>PNG/SVG persegi, mis. 64×64</td><td>Kosong = logo RS.</td></tr>
+      <tr><td>Ikon aplikasi (PWA)</td><td class="opsional">Tidak</td><td>PNG persegi ≥ 512×512</td><td>Untuk ikon di layar beranda HP/tablet.</td></tr>
+      <tr><td>Teks footer</td><td class="opsional">Tidak</td><td>Maks. 150 karakter</td><td>Tampil di bawah setiap halaman, mis. nomor layanan TI.</td></tr>
+      <tr><td>Pengumuman</td><td class="opsional">Tidak</td><td>Maks. 300 karakter, mis. "Pemeliharaan server Sabtu 22.00–23.00 WIB"</td><td>Pita informasi untuk semua pengguna.</td></tr>
+      <tr><td>Pesan untuk pengguna</td><td class="opsional">Tidak</td><td>Maks. 255 karakter</td><td>Muncul hanya bila mode pemeliharaan aktif.</td></tr>
+    </tbody></table>
+    <figure class="kecil"><img src="img/sistem/konsol-03-pemeliharaan-konfirmasi.jpg" alt=""><figcaption>Konfirmasi sebelum mode pemeliharaan diaktifkan.</figcaption></figure>
+    <div class="catatan bahaya"><b>Mode pemeliharaan menghentikan pelayanan</b>Setelah disimpan, semua pengguna selain Super Admin tidak bisa memakai aplikasi — termasuk pendaftaran dan RME. Aktifkan hanya saat pembaruan sistem di luar jam sibuk, beri tahu seluruh unit lebih dulu, dan siapkan formulir kertas (lihat <a href="#m-downtime">Mode Downtime</a>).</div>
+
+    <h3>Tab Tampilan — logo, warna &amp; huruf</h3>
+    <figure class="lebar"><img src="img/sistem/konsol-04-tampilan.jpg" alt=""><figcaption>Tab Tampilan: logo (1), warna (2), tipografi &amp; bentuk (3), dan pratinjau langsung (4).</figcaption></figure>
+    <ol class="langkah">
+      <li><span class="no">1</span><b>Logo &amp; Gambar</b>: unggah logo utama (sidebar, kop surat, favicon), logo untuk latar gelap, dan gambar halaman login (foto gedung RS, rasio lebar). PNG/SVG transparan, maksimal 2 MB.</li>
+      <li><span class="no">2</span><b>Warna</b>: pilih warna utama &amp; aksen. Sistem menghitung kontras teks putih dan menampilkan label <i>Lolos WCAG AA</i> bila cukup terbaca.</li>
+      <li><span class="no">3</span><b>Tipografi &amp; Bentuk</b>: font aplikasi, sudut elemen (Tegas/Seimbang/Lembut), gaya sidebar, tema bawaan (Terang/Gelap/Ikuti perangkat), dan slogan di halaman login.</li>
+      <li><span class="no">4</span>Periksa <b>Pratinjau</b>, lalu klik <span class="ui">Simpan perubahan</span> pada bilah simpan.</li>
+    </ol>
+    <div class="catatan tips"><b>Tips</b>Pengguna tetap bisa memilih tema terang/gelap sendiri dari tombol matahari di topbar; tema di sini hanya bawaan untuk pengguna baru.</div>
+
+    <h3>Tab Integrasi &amp; Kredensial — menyambungkan layanan luar</h3>
+    <p>Tab ini memuat kartu untuk setiap integrasi (42 jenis: BPJS VClaim, Antrean RS, Aplicares, Apotek Online, SATUSEHAT, E-Klaim INA-CBG/iDRG, SIRANAP, Email SMTP, WhatsApp, LIS/PACS, pembayaran online, SITB, SIHA, SKDR, MPDN, TTE/PSrE, Dukcapil, e-Meterai, AI, dan lain-lain). Baris atas menunjukkan berapa integrasi yang aktif.</p>
+    <figure><img src="img/sistem/konsol-05-integrasi.jpg" alt=""><figcaption>Daftar integrasi (1); klik kartu, mis. SATUSEHAT (2), untuk membuka formulir kredensialnya.</figcaption></figure>
+    <ol class="langkah">
+      <li>Klik kartu integrasi. Kotak biru <i>Cara memperoleh kredensial</i> menjelaskan dari mana data diambil.</li>
+      <li><span class="no">1</span>Nyalakan sakelar <span class="ui">Integrasi aktif</span>.</li>
+      <li><span class="no">2</span>Pilih mode <span class="ui">Development</span> (sandbox/uji coba) atau <span class="ui">Produksi</span>. Bila tersedia, klik <span class="ui">Isi URL default DEV</span> untuk mengisi alamat sandbox resmi.</li>
+      <li><span class="no">3</span>Isi kolom kredensial (URL, ID, secret). Kolom rahasia tampil sebagai titik-titik; bila sudah pernah diisi, kosongkan untuk tetap memakai nilai lama.</li>
+      <li><span class="no">4</span>Klik <span class="ui">Simpan</span>.</li>
+      <li><span class="no">5</span>Klik <span class="ui">Uji koneksi</span>. Hasil hijau <i>Koneksi berhasil</i> atau merah <i>Koneksi gagal</i> beserta alasannya tampil di bawah formulir.</li>
+    </ol>
+    <figure class="lebar"><img src="img/sistem/konsol-06-integrasi-form.jpg" alt=""><figcaption>Formulir kredensial SATUSEHAT. Contoh hasil uji pada lingkungan yang belum dikonfigurasi: "Auth URL, Client ID, dan Client Secret SATUSEHAT belum lengkap".</figcaption></figure>
+    <div class="catatan penting"><b>Mode Produksi = data nyata</b>Saat beralih ke <span class="ui">Produksi</span>, muncul konfirmasi "Beralih ke mode PRODUKSI?". Pastikan URL &amp; kredensial adalah kredensial produksi, bukan DEV. Kredensial disimpan terenkripsi dan perubahan tercatat di jejak audit tanpa nilainya.</div>
+
+    <h3>Tab Menu — mengganti nama, ikon, urutan &amp; menyembunyikan menu</h3>
+    <figure><img src="img/sistem/konsol-07-menu.jpg" alt=""><figcaption>Editor menu: tab Menu (1), tombol Tautan kustom (2), label menu yang bisa diklik (3), dan tombol naik/turun/sembunyikan per baris (4).</figcaption></figure>
+    <ol class="langkah">
+      <li><span class="no">3</span>Klik <b>label</b> menu untuk mengganti namanya; klik <b>ikon</b> di kirinya untuk mengganti ikon.</li>
+      <li><span class="no">4</span>Pakai panah <span class="ui">Naikkan</span>/<span class="ui">Turunkan</span> untuk mengubah urutan, dan ikon mata untuk <span class="ui">Sembunyikan</span>/<span class="ui">Tampilkan</span>. Tombol <span class="ui">Tampil</span> di kepala grup menyembunyikan seluruh grup (ada konfirmasi).</li>
+      <li>Ikon panah melingkar <span class="ui">Kembalikan default</span> muncul pada menu yang pernah diubah.</li>
+      <li><span class="no">2</span>Klik <span class="ui">Tautan kustom</span> untuk menambah menu ke aplikasi lain (e-learning, SOP, situs Kemenkes/BPJS), isi formulir, lalu klik <span class="ui">Tambah</span>.</li>
+    </ol>
+    <figure class="kecil"><img src="img/sistem/konsol-08-menu-tautan.jpg" alt=""><figcaption>Formulir Tambah tautan menu yang dikirim kosong — kolom wajib ditandai merah.</figcaption></figure>
+    <table class="isian"><thead><tr><th>Kolom</th><th>Wajib</th><th>Format / contoh</th><th>Keterangan</th></tr></thead><tbody>
+      <tr><td>Label</td><td class="wajib">Ya</td><td>mis. E-Learning RS</td><td>Nama di sidebar; ikon dapat dipilih di kiri kolom.</td></tr>
+      <tr><td>Kode unik</td><td class="wajib">Ya</td><td>Huruf kecil, angka, titik, strip (2–60), mis. <code>elearning</code></td><td>Tidak boleh sama dengan tautan kustom lain.</td></tr>
+      <tr><td>Tautan</td><td class="wajib">Ya</td><td><code>/laporan</code> atau <code>https://…</code></td><td>Diawali "/" untuk halaman aplikasi, atau https:// untuk situs luar.</td></tr>
+      <tr><td>Grup</td><td class="opsional">Tidak</td><td>Pilihan grup sidebar</td><td>Kosong = "Lainnya (tanpa grup)".</td></tr>
+      <tr><td>Hanya untuk yang punya izin</td><td class="opsional">Tidak</td><td>Kode izin, mis. <code>laporan.lihat</code></td><td>Kosong = semua pengguna login.</td></tr>
+      <tr><td>Buka di tab baru</td><td class="opsional">Tidak</td><td>Sakelar</td><td>Disarankan untuk situs luar.</td></tr>
+    </tbody></table>
+    <div class="catatan info-biasa"><b>Menu per peran / per pengguna</b>Menu yang disembunyikan di sini hilang untuk SEMUA pengguna. Untuk mengatur menu per peran atau per orang, gunakan <a href="#m-pengguna">Pengguna &amp; Akses</a>.</div>
+
+    <h3>Tab Keamanan — kebijakan password, penguncian, 2FA &amp; sesi</h3>
+    <figure class="lebar"><img src="img/sistem/konsol-09-keamanan.jpg" alt=""><figcaption>Kebijakan keamanan. Pada contoh ini panjang minimal diisi 6 sehingga kolom memerah dan bilah simpan menolak (6).</figcaption></figure>
+    <table class="isian"><thead><tr><th>Kolom</th><th>Wajib</th><th>Format / contoh</th><th>Keterangan</th></tr></thead><tbody>
+      <tr><td><span class="no">1</span> Panjang minimal password</td><td class="wajib">Ya</td><td>8–64 karakter (bawaan 8)</td><td>Berlaku saat membuat pengguna, reset &amp; ganti password. Password selalu wajib berisi huruf dan angka. Password lama tetap berlaku sampai diganti.</td></tr>
+      <tr><td><span class="no">2</span> Kunci setelah salah password</td><td class="wajib">Ya</td><td>3–20 kali (bawaan 5)</td><td>Mencegah tebak-tebakan password.</td></tr>
+      <tr><td><span class="no">2</span> Lama terkunci</td><td class="wajib">Ya</td><td>1–1440 menit (bawaan 15)</td><td>Akun otomatis terbuka setelah waktu ini.</td></tr>
+      <tr><td><span class="no">3</span> Wajib 2FA untuk</td><td class="wajib">Ya</td><td>Tidak diwajibkan / Super Admin saja / Admin RS ke atas (disarankan) / Kepala unit ke atas / Semua staf / Semua pengguna</td><td>Pengguna yang belum mendaftar 2FA hanya bisa membuka halaman Akun → Keamanan sampai mendaftar.</td></tr>
+      <tr><td><span class="no">4</span> Logout otomatis bila tidak aktif</td><td class="wajib">Ya</td><td>0–720 menit (bawaan 30); 0 = nonaktif</td><td>Disarankan 15–30 menit agar layar RME tidak terbuka saat petugas meninggalkan meja.</td></tr>
+      <tr><td><span class="no">5</span> Petugas yang belum ditugaskan ke depo</td><td class="wajib">Ya</td><td>Tidak bisa membuka depo mana pun (disarankan) / Boleh semua depo (masa transisi)</td><td>Depo petugas diisi di Pengguna → Unit yang boleh diakses.</td></tr>
+    </tbody></table>
+    <div class="catatan bahaya"><b>Sebelum mewajibkan 2FA</b>Pastikan para admin sudah mendaftarkan 2FA di Akun → Keamanan. Bila tidak, mereka hanya bisa membuka halaman pendaftaran 2FA setelah login. Pantau kartu "Admin tanpa 2FA" di menu <a href="#m-keamanan">Keamanan &amp; Audit</a>.</div>
+
+    <h3>Tab Log Integrasi</h3>
+    <figure><img src="img/sistem/konsol-10-log.jpg" alt=""><figcaption>Log Integrasi: setiap permintaan ke layanan luar beserta kode respons dan lama prosesnya.</figcaption></figure>
+    <p>Pilih integrasi pada daftar <span class="ui">Semua integrasi</span> dan centang <span class="ui">Hanya yang gagal</span> untuk menelusuri masalah. Klik baris untuk melihat detail permintaan &amp; jawaban. Log ini dipakai saat menghubungi tim BPJS/Kemenkes atau vendor.</p>
+
+    <h3>Tab Info Sistem &amp; Kesehatan Sistem</h3>
+    <figure><img src="img/sistem/konsol-11-kesehatan.jpg" alt=""><figcaption>Kesehatan Sistem: kesiapan server, pool database, antrean integrasi, dan pekerja latar (diperbarui tiap 30 detik).</figcaption></figure>
+    <ul>
+      <li><b>Info Sistem</b> menampilkan versi Node.js &amp; MySQL, jumlah migrasi database, serta <b>Data Wilayah (Kepmendagri)</b> — provinsi sampai kelurahan/desa — dengan tombol <span class="ui">Muat snapshot</span> dan <span class="ui">Cek pembaruan</span> (otomatis dicek tiap minggu).</li>
+      <li><b>Kesehatan Sistem</b> menampilkan status <i>Siap</i>, jumlah alert aktif (dievaluasi tiap 5 menit, tombol <span class="ui">Evaluasi alert sekarang</span>), pemakaian pool database, antrean integrasi (jumlah tertunda, umur tertua, gagal 24 jam) dan status setiap pekerja latar (Sehat / Terlambat / Belum berjalan).</li>
+    </ul>
+    <figure><img src="img/sistem/konsol-12-info.jpg" alt=""><figcaption>Info Sistem: versi perangkat lunak dan data wilayah administrasi.</figcaption></figure>
+    <div class="catatan tips"><b>Membaca antrean integrasi</b>"Umur tertua" adalah item yang sudah jatuh tempo tetapi belum diproses. Bila integrasinya masih <i>Nonaktif</i>, antrean memang menumpuk dan akan terkirim setelah kredensial diisi dan integrasi diaktifkan.</div>
+
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Ada nilai di luar rentang yang diizinkan — periksa kolom bertanda merah</td><td>Angka di tab Keamanan di luar batas (mis. panjang password &lt; 8).</td><td>Perbaiki kolom merah sesuai rentang di bawahnya, atau klik <span class="ui">Batalkan</span>.</td></tr>
+      <tr><td>Simpan perubahan dulu sebelum uji koneksi</td><td>Kredensial diubah tetapi belum disimpan.</td><td>Klik <span class="ui">Simpan</span>, lalu <span class="ui">Uji koneksi</span>.</td></tr>
+      <tr><td>Koneksi gagal — … belum lengkap</td><td>Kolom kredensial wajib integrasi masih kosong.</td><td>Lengkapi URL, Client ID &amp; Secret sesuai dokumen resmi.</td></tr>
+      <tr><td>&lt;Nama kolom&gt;: URL harus diawali http:// atau https://</td><td>Alamat layanan ditulis tanpa protokol.</td><td>Tulis lengkap, mis. <code>https://api-satusehat-stg.dto.kemkes.go.id/…</code>.</td></tr>
+      <tr><td>Host SMTP: isi nama host atau alamat IP saja (tanpa http://, port, atau garis miring)</td><td>Host email ditulis sebagai URL.</td><td>Isi mis. <code>smtp.gmail.com</code>; port diisi di kolom sendiri.</td></tr>
+      <tr><td>Port SMTP harus angka 1–65535</td><td>Port tidak valid.</td><td>Isi port dari penyedia email (mis. 587).</td></tr>
+      <tr><td>Uji koneksi untuk integrasi ini belum tersedia</td><td>Integrasi tidak punya fungsi uji.</td><td>Periksa hasilnya di Log Integrasi setelah transaksi pertama.</td></tr>
+      <tr><td>Wajib diisi / Huruf kecil, angka, titik, strip (2–60) / Diawali "/" (halaman aplikasi) atau https://</td><td>Kolom tautan kustom kosong atau salah format.</td><td>Isi Label, Kode unik, dan Tautan sesuai format.</td></tr>
+      <tr><td>Kode menu sudah dipakai</td><td>Kode unik tautan kustom sudah ada.</td><td>Gunakan kode lain.</td></tr>
+      <tr><td>Menu bawaan tidak bisa dihapus — nonaktifkan saja</td><td>Mencoba menghapus menu bawaan aplikasi.</td><td>Gunakan ikon mata (Sembunyikan).</td></tr>
+      <tr><td>Grup/menu Konsol Super Admin tidak dapat disembunyikan (jalan satu-satunya ke editor menu)</td><td>Mencoba menyembunyikan grup Sistem/Konsol.</td><td>Biarkan tampil; batasi aksesnya lewat peran.</td></tr>
+      <tr><td>Ikon harus persegi (sekarang L×T) / Ikon minimal 512×512 piksel</td><td>Ikon PWA tidak sesuai.</td><td>Siapkan PNG persegi minimal 512×512.</td></tr>
+      <tr><td>Format harus PNG / SVG … / Ukuran gambar maksimal 2 MB</td><td>Berkas logo tidak sesuai.</td><td>Kompres atau ubah format gambar.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ================================================================ KEAMANAN & AUDIT -->
+  <section class="menu">
+    <h2 id="m-keamanan">Keamanan &amp; Audit</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Memantau keamanan akses rekam medis: akses darurat (<i>break the glass</i>) yang wajib ditinjau, log setiap pembukaan RM, sesi login per pengguna (keluarkan paksa, reset 2FA), riwayat login, integritas rantai jejak audit, dan status cadangan data (backup).</dd>
+      <dt>Siapa</dt><dd><span class="peran">Super Admin</span>, <span class="peran">Admin RS</span>.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Sistem › Keamanan &amp; Audit</span></dd>
+    </dl>
+    <figure><img src="img/sistem/keamanan-01-menu.jpg" alt=""><figcaption>Menu Keamanan &amp; Audit (1), kartu ringkasan (2), dan enam tab (3).</figcaption></figure>
+    <p>Kartu ringkasan (2) menampilkan: <b>Login gagal (24 jam)</b>, <b>Akses darurat belum ditinjau</b>, <b>Perangkat login aktif</b>, <b>Admin tanpa 2FA</b> (akun level ≥ Admin RS) dan <b>Audit belum tersambung</b> (normalnya 0 dalam hitungan detik). Kartu berwarna merah/kuning perlu ditindaklanjuti.</p>
+
+    <h3>Tab Akses darurat</h3>
+    <p>Daftar setiap pembukaan rekam medis pasien rahasia dengan akses darurat. Saring <span class="ui">Belum ditinjau</span> / <span class="ui">Sudah ditinjau</span> / <span class="ui">Semua</span>, lalu klik <span class="ui">Tinjau</span> pada baris, isi hasil tinjauan, dan simpan. Muncul pesan <i>Tinjauan disimpan</i>.</p>
+    <div class="catatan penting"><b>Prinsip empat mata</b>Akses darurat tidak boleh ditinjau oleh orang yang melakukannya sendiri.</div>
+
+    <h3>Tab Log akses RM</h3>
+    <figure><img src="img/sistem/keamanan-02-log-rm.jpg" alt=""><figcaption>Log akses RM: saring per pengguna (1) dan jenis akses (2).</figcaption></figure>
+    <ol class="langkah">
+      <li><span class="no">1</span>Pilih <span class="ui">Pengguna</span> (ketik nama), isi <span class="ui">Dari tanggal</span> dan <span class="ui">Sampai tanggal</span> (maksimal 1 tahun).</li>
+      <li><span class="no">2</span>Pilih <span class="ui">Jenis</span>: <i>Semua akses</i> atau <i>Akses darurat saja</i>.</li>
+      <li>Baca kolom WAKTU, PENGGUNA, PASIEN (No. RM &amp; kunjungan), AKSI (BACA/TULIS), HALAMAN, dan IP.</li>
+    </ol>
+    <div class="catatan tips"><b>Audit kerahasiaan</b>Gunakan log ini bila ada pengaduan "data saya dilihat orang yang tidak berkepentingan": saring nama pasien dan periode, lalu cocokkan dengan jadwal dinas petugas.</div>
+
+    <h3>Tab Sesi &amp; 2FA — mengeluarkan paksa &amp; reset 2FA</h3>
+    <figure><img src="img/sistem/keamanan-03-sesi.jpg" alt=""><figcaption>Sesi pengguna: pilih pengguna (1), keluarkan satu perangkat (2), atau reset 2FA (3).</figcaption></figure>
+    <ol class="langkah">
+      <li><span class="no">1</span>Klik <span class="ui">Pilih pengguna</span>, ketik nama/username, lalu pilih.</li>
+      <li>Daftar perangkat yang sedang login tampil (peramban, sistem operasi, IP, waktu login &amp; aktivitas terakhir).</li>
+      <li><span class="no">2</span>Klik <span class="ui">Keluarkan</span> pada satu perangkat, atau <span class="ui">Paksa logout semua perangkat</span> bila akun dicurigai dipakai orang lain (ada konfirmasi "Keluarkan pengguna dari semua perangkat?").</li>
+      <li><span class="no">3</span>Klik <span class="ui">Reset 2FA</span> bila HP authenticator pengguna hilang; isi alasan pada konfirmasi. Pengguna harus mendaftar ulang 2FA saat login berikutnya.</li>
+    </ol>
+    <div class="catatan bahaya"><b>Verifikasi identitas dulu</b>Reset 2FA hanya setelah identitas pemohon diverifikasi langsung (tatap muka/kartu pegawai). Anda tidak dapat me-reset 2FA atau mengelola sesi akun sendiri, maupun akun dengan tingkat setara atau lebih tinggi.</div>
+
+    <h3>Tab Riwayat login</h3>
+    <figure><img src="img/sistem/keamanan-04-riwayat.jpg" alt=""><figcaption>Riwayat login: waktu, hasil (Berhasil/Gagal), pengguna, metode, dan IP.</figcaption></figure>
+    <p>Pilih <span class="ui">Login gagal saja</span> untuk melihat percobaan tebak password. Banyak kegagalan dari satu IP adalah tanda serangan; laporkan ke tim TI.</p>
+
+    <h3>Tab Integritas audit — memeriksa rantai jejak audit</h3>
+    <figure><img src="img/sistem/keamanan-05-integritas.jpg" alt=""><figcaption>Klik Periksa sekarang (1); hasil "Rantai audit utuh" berarti tidak ada catatan yang diubah atau dihapus.</figcaption></figure>
+    <ol class="langkah">
+      <li><span class="no">1</span>Klik <span class="ui">Periksa sekarang</span>.</li>
+      <li>Hasil hijau <b>Rantai audit utuh</b> menyebut jumlah catatan yang diverifikasi. Hasil merah <b>PERINGATAN: jejak audit telah dimanipulasi</b> menunjukkan nomor catatan yang rusak.</li>
+    </ol>
+    <div class="catatan bahaya"><b>Bila muncul peringatan manipulasi</b>Jangan mengubah apa pun. Simpan tangkapan layar, laporkan ke Direktur dan tim TI, dan pulihkan dari backup terakhir yang utuh sesuai prosedur insiden keamanan.</div>
+
+    <h3>Tab Backup</h3>
+    <figure><img src="img/sistem/keamanan-06-backup.jpg" alt=""><figcaption>Status cadangan data: waktu backup terakhir, nama berkas terenkripsi, dan ukuran.</figcaption></figure>
+    <p>Backup terenkripsi berjalan otomatis setiap hari. Status hijau <i>Backup berjalan normal</i> menampilkan waktu dan berkas terakhir; daftar di bawahnya adalah riwayat backup. Bila muncul <b>Backup belum dikonfigurasi</b> atau backup terakhir lebih dari 24 jam, segera hubungi tim TI.</p>
+
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Akses darurat tidak boleh ditinjau oleh penggunanya sendiri</td><td>Anda meninjau akses darurat yang Anda lakukan.</td><td>Minta admin lain meninjau.</td></tr>
+      <tr><td>Akses darurat ini sudah ditinjau</td><td>Sudah ditinjau petugas lain.</td><td>Muat ulang daftar.</td></tr>
+      <tr><td>Tidak bisa me-reset 2FA akun sendiri</td><td>Memilih akun sendiri.</td><td>Minta admin lain, atau atur 2FA di Akun → Keamanan.</td></tr>
+      <tr><td>Gunakan menu Akun → Keamanan untuk sesi Anda sendiri</td><td>Mengeluarkan sesi akun sendiri dari sini.</td><td>Buka menu Akun (klik nama di kanan atas) → Keamanan.</td></tr>
+      <tr><td>Anda tidak dapat mengelola pengguna dengan tingkat setara atau lebih tinggi</td><td>Admin RS mencoba mengelola Super Admin/Admin RS lain.</td><td>Minta Super Admin.</td></tr>
+      <tr><td>Rentang tanggal maksimal 1 tahun</td><td>Filter tanggal Log akses RM terlalu panjang.</td><td>Persempit periode.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ================================================================ PDP -->
+  <section class="menu">
+    <h2 id="m-pelindungan-data">Pelindungan Data Pribadi</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Memenuhi UU 27/2022 dan PP 33/2026 tentang Pelindungan Data Pribadi: register kegiatan pemrosesan (ROPA), penilaian dampak (DPIA), daftar prosesor pihak ketiga &amp; PKS, pencatatan insiden kegagalan pelindungan data beserta notifikasinya, serta kontak Pejabat Pelindungan Data (DPO).</dd>
+      <dt>Siapa</dt><dd><span class="peran">Super Admin</span>, <span class="peran">Admin RS</span>, <span class="peran">Rekam Medis</span>, <span class="peran">Manajemen</span>.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Sistem › Pelindungan Data Pribadi</span></dd>
+      <dt>Sebelum mulai</dt><dd>Tunjuk DPO dan isi kontaknya di tab <span class="ui">Pengaturan DPO</span> — kontak ini tampil di portal pasien.</dd>
+    </dl>
+    <figure><img src="img/sistem/pdp-01-menu.jpg" alt=""><figcaption>Menu Pelindungan Data Pribadi (1) dan enam tab (2). Tab Ringkasan menampilkan tenggat berlakunya PP 33/2026 dan indikator kepatuhan.</figcaption></figure>
+
+    <h3>Tab Ringkasan</h3>
+    <p>Menampilkan hitung mundur berlakunya PP 33/2026, peringatan bila kontak DPO belum diisi, dan kartu: permintaan subjek data terbuka, lewat tenggat 3×24 jam, insiden terbuka, DPIA menunggu DPO, ROPA aktif/draf, prosesor aktif, dan PKS kedaluwarsa. Tautan <span class="ui">Buka daftar permintaan</span> menuju pengelolaan permintaan hak subjek data &amp; salinan rekam medis (dikelola Instalasi Rekam Medis).</p>
+
+    <h3>Tab ROPA — register kegiatan pemrosesan</h3>
+    <figure><img src="img/sistem/pdp-02-ropa.jpg" alt=""><figcaption>Daftar ROPA bawaan (status Draf). Tombol Tambah kegiatan (1) dan Cetak register (2).</figcaption></figure>
+    <ol class="langkah">
+      <li>Klik baris ROPA untuk meninjau/mengubah, lalu ubah status menjadi <i>Aktif</i> setelah disetujui.</li>
+      <li><span class="no">1</span>Klik <span class="ui">Tambah kegiatan</span> untuk kegiatan baru. Isi formulir lalu klik <span class="ui">Simpan</span>.</li>
+      <li><span class="no">2</span>Klik <span class="ui">Cetak register</span> untuk mencetak register ROPA (bukti kepatuhan UU PDP Ps. 31).</li>
+    </ol>
+    <figure class="lebar"><img src="img/sistem/pdp-03-ropa-galat.jpg" alt=""><figcaption>Formulir Tambah kegiatan pemrosesan yang dikirim kosong.</figcaption></figure>
+    <table class="isian"><thead><tr><th>Kolom</th><th>Wajib</th><th>Format / contoh</th><th>Keterangan</th></tr></thead><tbody>
+      <tr><td>Kode</td><td class="wajib">Ya</td><td>Huruf besar/angka/-, maks. 30, mis. ROPA-07</td><td>Unik.</td></tr>
+      <tr><td>Nama kegiatan</td><td class="wajib">Ya</td><td>mis. Layanan telekonsultasi</td><td></td></tr>
+      <tr><td>Unit pemilik proses, Status, Sistem / modul</td><td class="opsional">Tidak</td><td>Status: Draf / Aktif / Dihentikan</td><td></td></tr>
+      <tr><td>Tujuan pemrosesan</td><td class="wajib">Ya</td><td>Teks</td><td></td></tr>
+      <tr><td>Dasar pemrosesan</td><td class="wajib">Ya</td><td>Pilihan (UU PDP Ps. 20), mis. Kewajiban hukum</td><td>Bila persetujuan, pilih templat consent.</td></tr>
+      <tr><td>Kategori subjek &amp; data, data spesifik, data anak, wajib DPIA</td><td class="opsional">Tidak</td><td>Teks &amp; kotak centang</td><td>Centang <i>Wajib DPIA</i> untuk pemrosesan berisiko tinggi.</td></tr>
+    </tbody></table>
+
+    <h3>Tab Prosesor &amp; PKS</h3>
+    <p>Daftarkan pihak ketiga yang memproses data pasien (vendor SIMRS, gateway WhatsApp, payment gateway, cloud, laboratorium rujukan) dengan <span class="ui">Tambah prosesor</span>. Isian wajib: <b>Nama</b>, <b>Jenis prosesor</b>, dan <b>Layanan</b>. Lengkapi nomor &amp; masa berlaku PKS serta klausul PDP; ringkasan akan memperingatkan PKS yang akan berakhir ≤ 60 hari.</p>
+    <figure><img src="img/sistem/pdp-04-prosesor-galat.jpg" alt=""><figcaption>Formulir prosesor yang dikirim kosong.</figcaption></figure>
+
+    <h3>Tab DPIA — penilaian dampak</h3>
+    <figure><img src="img/sistem/pdp-05-dpia-form.jpg" alt=""><figcaption>Formulir DPIA baru: pemrosesan yang dinilai, risiko &amp; mitigasi, lalu keputusan DPO.</figcaption></figure>
+    <ol class="langkah">
+      <li>Klik <span class="ui">DPIA baru</span>, isi <b>Judul</b> dan <b>Deskripsi pemrosesan</b> (wajib), pilih ROPA terkait dan pemicu (mis. teknologi baru/AI).</li>
+      <li>Tambahkan risiko: kemungkinan &amp; dampak (skala 1–5; skor 1–4 rendah, 5–9 sedang, 10–15 tinggi, di atasnya sangat tinggi) dan <b>rencana mitigasi</b> untuk setiap risiko.</li>
+      <li>Simpan sebagai draf, lalu ajukan ke DPO. DPO menyetujui atau meminta revisi; DPIA yang disetujui tidak dapat diubah — buat revisi (versi baru).</li>
+    </ol>
+    <div class="catatan penting"><b>DPIA AI</b>Fitur di menu <a href="#m-layanan-ai">Layanan AI</a> hanya bisa aktif bila DPIA berpemicu "Teknologi baru (AI)" sudah disetujui DPO.</div>
+
+    <h3>Tab Insiden — mencatat kegagalan pelindungan data</h3>
+    <figure class="lebar"><img src="img/sistem/pdp-06-insiden-galat.jpg" alt=""><figcaption>Formulir Catat insiden pelindungan data yang dikirim kosong.</figcaption></figure>
+    <ol class="langkah">
+      <li>Klik <span class="ui">Catat insiden</span> sesegera mungkin walau informasi belum lengkap.</li>
+      <li>Isi <b>Judul singkat</b>, <b>Jenis insiden</b>, <b>Waktu diketahui</b>, dan <b>Kronologi</b> (wajib). Tambahkan kategori data, perkiraan jumlah subjek, dan penanganan.</li>
+      <li>Status berjalan: <i>Investigasi → Dipastikan → Ditangani → Ditutup</i> (atau <i>Bukan insiden</i>). Tenggat notifikasi 3×24 jam dihitung sejak insiden dipastikan.</li>
+      <li>Catat notifikasi ke subjek data dan lembaga, unggah bukti, lalu tutup insiden.</li>
+    </ol>
+    <div class="catatan bahaya"><b>Tenggat 3×24 jam</b>UU PDP Ps. 46 mewajibkan pemberitahuan tertulis kepada subjek data dan lembaga paling lambat 3×24 jam setelah kegagalan pelindungan data dipastikan.</div>
+
+    <h3>Tab Pengaturan DPO</h3>
+    <figure class="lebar"><img src="img/sistem/pdp-07-dpo.jpg" alt=""><figcaption>Pengaturan DPO: kontak, kebijakan privasi, tenggat layanan hak subjek data, biaya salinan RM, dan lembaga pelindungan data.</figcaption></figure>
+    <table class="isian"><thead><tr><th>Kolom</th><th>Wajib</th><th>Format / contoh</th><th>Keterangan</th></tr></thead><tbody>
+      <tr><td>Nama DPO</td><td class="wajib">Ya</td><td>mis. Rina Kusumawati, S.H.</td><td>Tampil di portal pasien (Privasi &amp; Data Saya).</td></tr>
+      <tr><td>Jabatan, Email, Telepon/WA, Alamat surat</td><td class="opsional">Tidak</td><td>Email valid, nomor 08…</td><td>Kanal pengaduan data pribadi.</td></tr>
+      <tr><td>Kebijakan privasi (versi, isi)</td><td class="opsional">Tidak</td><td>Teks biasa</td><td>Ditampilkan di portal pasien.</td></tr>
+      <tr><td>Tenggat per jenis permintaan (jam)</td><td class="opsional">Tidak</td><td>Bawaan 72 jam</td><td>Akses, salinan RM, koreksi, penghapusan, keberatan, penarikan persetujuan, penundaan.</td></tr>
+      <tr><td>Batas verifikasi identitas, peringatan mendekati tenggat (%)</td><td class="opsional">Tidak</td><td>Angka</td><td>Eskalasi level 1 saat waktu terpakai ≥ nilai ini.</td></tr>
+      <tr><td>Biaya salinan rekam medis</td><td class="opsional">Tidak</td><td>Rp per dokumen, maksimum</td><td>Biaya harus lunas sebelum salinan disetujui.</td></tr>
+      <tr><td>Lembaga pelindungan data (nama, kontak)</td><td class="opsional">Tidak</td><td>Teks</td><td>Tujuan notifikasi insiden.</td></tr>
+    </tbody></table>
+
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Data yang diisi belum benar — Kode huruf besar/angka/-, maks 30; Nama: Wajib diisi; Tujuan pemrosesan wajib diisi; Pilih dasar pemrosesan</td><td>Kolom wajib ROPA kosong/salah.</td><td>Lengkapi kolom bertanda merah.</td></tr>
+      <tr><td>Kode … sudah dipakai</td><td>Kode ROPA ganda.</td><td>Gunakan kode lain.</td></tr>
+      <tr><td>Pilih jenis prosesor / Layanan wajib diisi</td><td>Formulir prosesor belum lengkap.</td><td>Lengkapi.</td></tr>
+      <tr><td>Prosesor masih tertaut ke kegiatan pemrosesan (ROPA) — lepas dahulu atau ubah status menjadi Dihentikan</td><td>Menghapus prosesor yang masih dipakai ROPA.</td><td>Lepas tautannya di ROPA atau ubah statusnya.</td></tr>
+      <tr><td>Deskripsi pemrosesan wajib diisi</td><td>DPIA tanpa deskripsi.</td><td>Isi deskripsi.</td></tr>
+      <tr><td>Isi minimal satu risiko beserta mitigasinya sebelum diajukan ke DPO / Setiap risiko wajib memiliki rencana mitigasi</td><td>DPIA belum lengkap.</td><td>Tambahkan risiko &amp; mitigasi.</td></tr>
+      <tr><td>DPIA tidak boleh diputus oleh penyusunnya sendiri</td><td>Penyusun mencoba menyetujui DPIA sendiri.</td><td>Keputusan oleh DPO lain.</td></tr>
+      <tr><td>DPIA berstatus … tidak dapat diubah — buat revisi (versi baru)</td><td>DPIA sudah diajukan/disetujui.</td><td>Klik buat revisi.</td></tr>
+      <tr><td>Jenis: Pilihan tidak valid / Kronologi wajib diisi</td><td>Insiden belum lengkap.</td><td>Pilih jenis &amp; isi kronologi.</td></tr>
+      <tr><td>Notifikasi dicatat setelah insiden dipastikan</td><td>Mencatat notifikasi saat masih investigasi.</td><td>Ubah status menjadi Dipastikan dulu.</td></tr>
+      <tr><td>Notifikasi ke subjek data dan lembaga wajib dicatat sebelum insiden ditutup</td><td>Menutup insiden tanpa notifikasi.</td><td>Catat notifikasi, atau catat alasan tidak wajib notifikasi.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ================================================================ DOWNTIME -->
+  <section class="menu">
+    <h2 id="m-downtime">Mode Downtime</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Prosedur kelangsungan layanan saat SIMRS, jaringan, listrik, atau integrasi eksternal tidak tersedia (MRMIK 13.1): mencatat kejadian gangguan, menyediakan formulir kertas, snapshot luring terenkripsi (sensus pasien, alergi, obat aktif), checklist pemulihan, dan penanda input susulan.</dd>
+      <dt>Siapa</dt><dd>Melihat: <span class="peran">Super Admin</span>, <span class="peran">Admin RS</span>, <span class="peran">Dokter</span>, <span class="peran">Perawat / Bidan</span>, <span class="peran">Kepala Instalasi / Ruangan</span>, <span class="peran">Apoteker / TTK</span>, <span class="peran">Kepala Instalasi Farmasi</span>, <span class="peran">Petugas Pendaftaran</span>, <span class="peran">Rekam Medis</span>, <span class="peran">Manajemen</span>. Mendeklarasikan &amp; mengatur: pemegang izin <code>downtime.kelola</code>; mengunduh snapshot: <code>downtime.snapshot</code>.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Sistem › Mode Downtime</span></dd>
+      <dt>Sebelum mulai</dt><dd>Cetak formulir kertas untuk setiap unit dan aktifkan snapshot berkala di tab <span class="ui">Pengaturan</span> SEBELUM gangguan terjadi.</dd>
+    </dl>
+    <figure><img src="img/sistem/downtime-01-menu.jpg" alt=""><figcaption>Mode Downtime: menu (1), formulir kertas (2), tab (3), dan tombol Deklarasi downtime (4).</figcaption></figure>
+
+    <h3>Mencetak formulir kertas</h3>
+    <p>Pada kartu <b>Formulir kertas</b> (2), klik nama formulir: <i>Pendaftaran Darurat</i>, <i>CPPT</i>, <i>Catatan Pemberian Obat</i>, <i>Permintaan Pemeriksaan Penunjang</i>, atau <i>Sensus Harian Rawat Inap</i>. Cetak dan simpan di setiap unit. Setiap lembar memuat kotak penanda input susulan.</p>
+
+    <h3>Mendeklarasikan downtime</h3>
+    <ol class="langkah">
+      <li><span class="no">4</span>Klik <span class="ui">Deklarasi downtime</span>.</li>
+      <li>Pilih <b>Jenis</b> (Tidak terencana/gangguan atau Terencana/pemeliharaan) dan <b>Cakupan</b>; periksa <b>Waktu mulai</b>.</li>
+      <li>Isi sistem &amp; unit terdampak, nomor tiket vendor/provider, sebab, dampak pelayanan, dan tindakan.</li>
+      <li>Klik <span class="ui">Deklarasikan</span>. Muncul pesan <i>Downtime DT-… dideklarasikan — unit beralih ke prosedur kertas</i>.</li>
+    </ol>
+    <figure class="lebar"><img src="img/sistem/downtime-02-deklarasi-galat.jpg" alt=""><figcaption>Formulir Deklarasi downtime yang dikirim tanpa cakupan.</figcaption></figure>
+    <table class="isian"><thead><tr><th>Kolom</th><th>Wajib</th><th>Format / contoh</th><th>Keterangan</th></tr></thead><tbody>
+      <tr><td>Jenis</td><td class="wajib">Ya</td><td>Tidak terencana / Terencana</td><td></td></tr>
+      <tr><td>Cakupan</td><td class="wajib">Ya</td><td>Pilihan</td><td>Luas gangguan (seluruh SIMRS, sebagian modul, jaringan, integrasi eksternal, dll.).</td></tr>
+      <tr><td>Waktu mulai</td><td class="wajib">Ya</td><td>Tanggal &amp; jam</td><td>Acuan input susulan &amp; bukti pengecualian klaim elektronik.</td></tr>
+      <tr><td>Rencana selesai</td><td class="opsional">Tidak</td><td>Tanggal &amp; jam</td><td>Untuk pemeliharaan terjadwal.</td></tr>
+      <tr><td>Sistem terdampak / Unit terdampak</td><td class="opsional">Tidak</td><td>Maks. 255, mis. "Seluruh SIMRS / VClaim BPJS", "Semua unit / Gedung B"</td><td></td></tr>
+      <tr><td>No. tiket provider / vendor</td><td class="opsional">Tidak</td><td>Maks. 120</td><td>Bukti gangguan dari ISP, vendor, BPJS, Kemenkes.</td></tr>
+      <tr><td>Sebab, Dampak pelayanan, Tindakan</td><td class="opsional">Tidak</td><td>Teks</td><td>Dapat dilengkapi saat pemulihan.</td></tr>
+    </tbody></table>
+
+    <h3>Memulihkan &amp; menutup kejadian</h3>
+    <ol class="langkah">
+      <li>Klik baris kejadian di tab <span class="ui">Kejadian</span> untuk membuka detailnya.</li>
+      <li>Setelah sistem normal, isi <b>Waktu pulih</b>, sebab final &amp; tindakan, lalu tandai pulih. Status berubah menjadi <i>Pulih — pemulihan data</i>.</li>
+      <li>Centang setiap butir <b>checklist pemulihan</b> (boleh dengan catatan), lakukan input susulan, dan unggah bukti gangguan.</li>
+      <li>Tutup kejadian. Bila checklist belum lengkap, <b>Catatan penutupan</b> wajib diisi.</li>
+    </ol>
+
+    <h3>Tab Snapshot luring</h3>
+    <figure><img src="img/sistem/downtime-03-snapshot.jpg" alt=""><figcaption>Snapshot luring: buat snapshot sekarang (1); berkas HTML terenkripsi dapat dibuka tanpa jaringan.</figcaption></figure>
+    <ol class="langkah">
+      <li><span class="no">1</span>Klik <span class="ui">Buat snapshot sekarang</span> (atau tunggu snapshot otomatis).</li>
+      <li>Klik unduh pada baris snapshot, isi <b>Frasa sandi</b> (minimal 12 karakter, tidak memuat nama pengguna) dua kali dan <b>Alasan unduh</b> (minimal 10 karakter).</li>
+      <li>Simpan berkas di komputer unit. Saat SIMRS mati, buka berkas di peramban dan masukkan frasa sandi untuk melihat sensus pasien, alergi, obat aktif &amp; jadwal.</li>
+    </ol>
+    <div class="catatan bahaya"><b>Data pribadi spesifik</b>Snapshot berisi data kesehatan pasien. Bagikan frasa sandi hanya kepada petugas berwenang; setiap unduhan tercatat di <i>Log unduhan snapshot</i>.</div>
+
+    <h3>Tab Input susulan</h3>
+    <figure><img src="img/sistem/downtime-04-susulan.jpg" alt=""><figcaption>Input susulan: data yang dicatat di kertas lalu diinput setelah pulih, dengan waktu asli &amp; alasan.</figcaption></figure>
+    <p>Penanda dibuat otomatis dari jejak audit saat mode input susulan aktif. Bila data terlanjur diinput tanpa mode susulan, klik <span class="ui">Tandai manual</span> (1) dan isi <b>Kejadian downtime</b>, <b>Jenis data</b> (mis. <code>cppt</code>), <b>ID data</b>, <b>Waktu asli pelayanan</b>, dan <b>Alasan</b> (semua wajib).</p>
+
+    <h3>Tab Pengaturan</h3>
+    <figure class="lebar"><img src="img/sistem/downtime-05-pengaturan.jpg" alt=""><figcaption>Pengaturan snapshot berkala dan checklist pemulihan.</figcaption></figure>
+    <table class="isian"><thead><tr><th>Kolom</th><th>Wajib</th><th>Format / contoh</th><th>Keterangan</th></tr></thead><tbody>
+      <tr><td>Snapshot otomatis</td><td class="opsional">Tidak</td><td>Sakelar</td><td>Disarankan aktif.</td></tr>
+      <tr><td>Interval (menit)</td><td class="wajib">Ya</td><td>15–1440</td><td></td></tr>
+      <tr><td>Masa simpan (jam)</td><td class="wajib">Ya</td><td>1–336</td><td>Berkas lama dihapus otomatis.</td></tr>
+      <tr><td>Pasien rawat jalan / IGD aktif</td><td class="opsional">Tidak</td><td>Sakelar</td><td>Disertakan dalam snapshot.</td></tr>
+      <tr><td>Maks. baris per bagian, Kontak darurat TI</td><td class="opsional">Tidak</td><td>Angka; teks maks. 150</td><td></td></tr>
+      <tr><td>Butir checklist</td><td class="opsional">Tidak</td><td>Satu butir per baris, maks. 30</td><td>Disalin ke setiap kejadian baru.</td></tr>
+    </tbody></table>
+
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Data yang diisi belum benar — Pilih cakupan</td><td>Cakupan belum dipilih.</td><td>Pilih cakupan gangguan.</td></tr>
+      <tr><td>Tandai sistem pulih sebelum menutup kejadian</td><td>Menutup kejadian yang masih berlangsung.</td><td>Isi waktu pulih dulu.</td></tr>
+      <tr><td>Kejadian tidak sedang berlangsung / Kejadian sudah ditutup</td><td>Status kejadian sudah berubah.</td><td>Muat ulang halaman.</td></tr>
+      <tr><td>Kejadian sudah ditutup lebih dari … hari</td><td>Input susulan untuk kejadian lama.</td><td>Hubungi Rekam Medis untuk koreksi data.</td></tr>
+      <tr><td>Frasa sandi minimal 12 karakter / Alasan minimal 10 karakter</td><td>Isian unduh snapshot terlalu pendek.</td><td>Gunakan frasa sandi panjang dan alasan jelas.</td></tr>
+      <tr><td>Snapshot sedang dibuat proses lain — coba lagi sebentar</td><td>Snapshot otomatis sedang berjalan.</td><td>Tunggu satu menit lalu ulangi.</td></tr>
+      <tr><td>Berkas snapshot sudah dihapus oleh rotasi</td><td>Melewati masa simpan.</td><td>Unduh snapshot terbaru.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ================================================================ ASESMEN KEAMANAN -->
+  <section class="menu">
+    <h2 id="m-asesmen-keamanan">Asesmen Keamanan &amp; Pentest</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Mendokumentasikan <i>self security assessment</i> (OWASP ASVS 4.0.3 Level 2), jadwal &amp; hasil uji penetrasi (pentest) oleh pihak ketiga, dan remediasi temuan — bukti kredensialing FKRTL 2026.</dd>
+      <dt>Siapa</dt><dd><span class="peran">Super Admin</span>, <span class="peran">Admin RS</span>, <span class="peran">Manajemen</span>.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Sistem › Asesmen Keamanan &amp; Pentest</span></dd>
+    </dl>
+    <figure><img src="img/sistem/asesmen-01-menu.jpg" alt=""><figcaption>Menu Asesmen Keamanan &amp; Pentest (1) dan lima tab (2).</figcaption></figure>
+
+    <h3>Tab Ringkasan — pemeriksaan otomatis</h3>
+    <figure class="lebar"><img src="img/sistem/asesmen-02-ringkasan.jpg" alt=""><figcaption>Pemeriksaan otomatis dari konfigurasi sistem; klik Periksa ulang (1) setelah memperbaiki pengaturan.</figcaption></figure>
+    <p>Sistem memeriksa sendiri butir yang bisa diukur: panjang minimal password, penguncian login, logout otomatis, cookie HTTPS, 2FA akun admin, integritas rantai audit, ROPA aktif, mode produksi, pentest ≤ 12 bulan, PKS prosesor, kontak DPO, backup terbaru, snapshot downtime. Hasilnya <i>Memenuhi</i>, <i>Sebagian</i>, atau <i>Tidak memenuhi</i> — hanya saran bukti; penilai tetap memutuskan.</p>
+    <div class="catatan tips"><b>Memperbaiki butir "Tidak memenuhi"</b>Banyak butir dapat diperbaiki dari menu lain: 2FA admin (Akun → Keamanan), kontak DPO &amp; ROPA (<a href="#m-pelindungan-data">Pelindungan Data Pribadi</a>), snapshot downtime (<a href="#m-downtime">Mode Downtime</a>).</div>
+
+    <h3>Tab Asesmen — melakukan self assessment</h3>
+    <ol class="langkah">
+      <li>Klik <span class="ui">Asesmen baru</span>, isi judul &amp; periode (mis. "Semester II 2026"), lalu simpan. Butir ber-cek otomatis langsung diberi saran bukti.</li>
+      <li>Klik baris asesmen untuk membuka isinya, lalu klik <span class="ui">Nilai</span> pada setiap butir: <i>Memenuhi / Sebagian / Tidak memenuhi / Tidak berlaku</i>, beserta bukti.</li>
+      <li>Setelah semua butir dinilai, selesaikan asesmen untuk mendapatkan skor. Butir "Tidak memenuhi" dapat dijadikan temuan.</li>
+    </ol>
+    <figure><img src="img/sistem/asesmen-03-daftar.jpg" alt=""><figcaption>Daftar asesmen. Hanya satu asesmen yang boleh berjalan dalam satu waktu.</figcaption></figure>
+    <figure class="lebar"><img src="img/sistem/asesmen-03b-isi.jpg" alt=""><figcaption>Isi asesmen: progres penilaian, saringan status, dan butir per bab ASVS dengan saran cek otomatis.</figcaption></figure>
+
+    <h3>Tab Pentest</h3>
+    <p>Klik <span class="ui">Jadwalkan pentest</span>, isi <b>Pelaksana</b> (pihak ketiga independen) dan <b>Lingkup</b> (wajib), tanggal rencana, lalu simpan. Setelah selesai, catat hasil dan temuannya.</p>
+    <figure><img src="img/sistem/asesmen-04-pentest-galat.jpg" alt=""><figcaption>Formulir Jadwalkan pentest yang dikirim kosong.</figcaption></figure>
+
+    <h3>Tab Temuan — remediasi</h3>
+    <figure><img src="img/sistem/asesmen-05-temuan-galat.jpg" alt=""><figcaption>Formulir Catat temuan keamanan.</figcaption></figure>
+    <table class="isian"><thead><tr><th>Kolom</th><th>Wajib</th><th>Format / contoh</th><th>Keterangan</th></tr></thead><tbody>
+      <tr><td>Judul temuan</td><td class="wajib">Ya</td><td>mis. Cookie tanpa atribut Secure</td><td></td></tr>
+      <tr><td>Tingkat</td><td class="wajib">Ya</td><td>Kritis / Tinggi / Sedang / Rendah / Info</td><td></td></tr>
+      <tr><td>Skor CVSS</td><td class="opsional">Tidak</td><td>0–10</td><td></td></tr>
+      <tr><td>Dari pentest, Referensi</td><td class="opsional">Tidak</td><td>CWE / ASVS / CVE</td><td></td></tr>
+      <tr><td>Komponen terdampak, PIC perbaikan, Target selesai</td><td class="opsional">Tidak</td><td>Teks; tanggal HH/BB/TTTT</td><td>Target dipakai untuk kartu "Temuan lewat target".</td></tr>
+      <tr><td>Deskripsi, Rekomendasi</td><td class="opsional">Tidak</td><td>Teks</td><td></td></tr>
+    </tbody></table>
+    <p>Alur status temuan: dicatat → diperbaiki (catat perbaikan) → diverifikasi/uji ulang oleh petugas lain → ditutup, atau risiko diterima.</p>
+
+    <h3>Tab Katalog butir</h3>
+    <figure><img src="img/sistem/asesmen-06-katalog.jpg" alt=""><figcaption>Katalog butir: OWASP ASVS L2, Kredensialing FKRTL, dan butir internal RS.</figcaption></figure>
+    <p>Teks butir ASVS &amp; kredensialing mengikuti sumber resmi dan hanya dapat dinonaktifkan bila tidak berlaku. Tambahkan butir khusus RS dengan <span class="ui">Butir internal</span>.</p>
+
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Selesaikan/batalkan asesmen berjalan sebelum membuka yang baru<br>(Masih ada asesmen yang berjalan — selesaikan atau batalkan dahulu)</td><td>Sudah ada asesmen berstatus Berjalan.</td><td>Selesaikan atau batalkan asesmen tersebut.</td></tr>
+      <tr><td>… butir belum dinilai</td><td>Menyelesaikan asesmen yang belum lengkap.</td><td>Saring "Belum dinilai" dan nilai sisanya.</td></tr>
+      <tr><td>Pelaksana wajib diisi / Lingkup wajib diisi</td><td>Formulir pentest kosong.</td><td>Lengkapi.</td></tr>
+      <tr><td>Judul: Wajib diisi / Pilih tingkat</td><td>Formulir temuan kosong.</td><td>Lengkapi.</td></tr>
+      <tr><td>Verifikasi (uji ulang) harus oleh petugas lain dari pencatat perbaikan</td><td>Pencatat perbaikan memverifikasi sendiri.</td><td>Minta petugas lain.</td></tr>
+      <tr><td>Penerimaan risiko temuan kritis/tinggi hanya oleh Admin RS / pimpinan</td><td>Staf mencoba menerima risiko tinggi.</td><td>Ajukan ke Admin RS / Manajemen.</td></tr>
+      <tr><td>Status temuan … tidak dapat diubah ke …</td><td>Urutan status tidak sesuai alur.</td><td>Ikuti alur status.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ================================================================ FHIR -->
+  <section class="menu">
+    <h2 id="m-sistem-fhir-api">Klien API FHIR</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Memberi akses baca-saja (HL7 FHIR R4) kepada sistem lain — data warehouse, bridging E-Klaim, aplikasi grup RS — untuk data Patient, Encounter, Composition, DocumentReference, dan List (selaras IHE PDQm, PIXm &amp; MHD), dengan kredensial per klien, pembatasan IP, dan log setiap akses.</dd>
+      <dt>Siapa</dt><dd><span class="peran">Super Admin</span>.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Sistem › Klien API FHIR</span></dd>
+      <dt>Sebelum mulai</dt><dd>Pastikan ada PKS pemrosesan data dengan pemilik sistem klien dan catat prosesornya di <a href="#m-pelindungan-data">Pelindungan Data Pribadi</a>.</dd>
+    </dl>
+    <figure><img src="img/sistem/fhir-01-menu.jpg" alt=""><figcaption>Daftar klien API: Tambah klien (2), Ubah (3), Rotasi secret (4), Cabut (5).</figcaption></figure>
+    <p>Kotak <i>Cara pakai</i> berisi alamat dasar FHIR (<code>/api/v1/fhir/r4</code>), alamat token OAuth2 (<code>/api/v1/fhir/oauth/token</code>, <i>client_credentials</i>) atau header <code>X-API-Key</code>. Berikan informasi ini kepada tim TI sistem klien.</p>
+
+    <h3>Menambah klien</h3>
+    <ol class="langkah">
+      <li><span class="no">2</span>Klik <span class="ui">Tambah klien</span>.</li>
+      <li>Isi nama klien, deskripsi/pemilik/dasar PKS, centang scope seminimal mungkin, dan daftar IP yang diizinkan.</li>
+      <li>Klik <span class="ui">Buat klien &amp; tampilkan secret</span>. Jendela <i>Simpan kredensial klien sekarang</i> menampilkan Client ID, Client Secret &amp; API key — salin dan simpan di tempat aman.</li>
+    </ol>
+    <figure class="lebar"><img src="img/sistem/fhir-02-klien-galat.jpg" alt=""><figcaption>Formulir Tambah klien API FHIR yang dikirim kosong.</figcaption></figure>
+    <table class="isian"><thead><tr><th>Kolom</th><th>Wajib</th><th>Format / contoh</th><th>Keterangan</th></tr></thead><tbody>
+      <tr><td>Nama klien</td><td class="wajib">Ya</td><td>Maks. 120, mis. Bridging E-Klaim</td><td></td></tr>
+      <tr><td>Kedaluwarsa</td><td class="opsional">Tidak</td><td>Tanggal &amp; jam</td><td>Kosong = berlaku sampai dicabut.</td></tr>
+      <tr><td>Deskripsi / pemilik sistem / dasar PKS</td><td class="opsional">Tidak</td><td>Maks. 500</td><td>Sistem, vendor, penanggung jawab, nomor PKS.</td></tr>
+      <tr><td>Scope (hak baca)</td><td class="wajib">Ya</td><td>Minimal satu, mis. <code>system/Patient.read</code></td><td><code>simrs/identitas-lengkap.read</code> membuka NIK/telepon/alamat; <code>simrs/pasien-rahasia.read</code> membuka pasien RAHASIA/VIP; <code>system/*.read</code> semua resource — berikan hanya bila perlu.</td></tr>
+      <tr><td>IP yang diizinkan</td><td class="opsional">Tidak</td><td>Satu per baris, IP atau CIDR IPv4, mis. 10.10.1.5 atau 10.20.0.0/16</td><td>Kosong = semua IP (tidak disarankan untuk produksi).</td></tr>
+    </tbody></table>
+    <div class="catatan penting"><b>Secret hanya ditampilkan sekali</b>Perlakukan seperti password. Bila hilang, gunakan <span class="ui">Rotasi</span>.</div>
+
+    <h3>Rotasi secret &amp; mencabut klien</h3>
+    <div class="kolom2">
+      <figure><img src="img/sistem/fhir-03-rotasi.jpg" alt=""><figcaption>Konfirmasi rotasi secret.</figcaption></figure>
+      <figure><img src="img/sistem/fhir-04-cabut.jpg" alt=""><figcaption>Konfirmasi pencabutan dengan alasan.</figcaption></figure>
+    </div>
+    <ul>
+      <li><span class="no">4</span><span class="ui">Rotasi</span>: secret lama &amp; semua token yang sudah terbit langsung tidak berlaku; sistem klien harus memakai secret baru.</li>
+      <li><span class="no">5</span><span class="ui">Cabut</span>: klien tidak bisa dipakai lagi (permanen); wajib mengisi alasan pencabutan. Buat klien baru bila diperlukan.</li>
+    </ul>
+
+    <h3>Tab Log akses</h3>
+    <figure><img src="img/sistem/fhir-05-log.jpg" alt=""><figcaption>Log akses API: saring jenis aksi — penerbitan token, baca resource, pencarian, unduh berkas, operasi PIXm, atau ditolak (401/403/429).</figcaption></figure>
+
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Nama klien wajib diisi</td><td>Nama kosong.</td><td>Isi nama klien.</td></tr>
+      <tr><td>Pilih minimal satu scope</td><td>Tidak ada scope dicentang.</td><td>Centang scope yang dibutuhkan.</td></tr>
+      <tr><td>Alamat IP/CIDR tidak valid (contoh 10.10.1.5 atau 10.10.0.0/16)</td><td>Format IP salah.</td><td>Perbaiki penulisan IP.</td></tr>
+      <tr><td>Klien sudah dicabut dan tidak bisa diubah. Buat klien baru.</td><td>Mengubah klien yang sudah dicabut.</td><td>Buat klien baru.</td></tr>
+    </tbody></table>
+  </section>
+</section>

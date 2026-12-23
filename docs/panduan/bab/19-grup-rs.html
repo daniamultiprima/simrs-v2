@@ -1,0 +1,219 @@
+<section class="bab" id="bab-grup-rs">
+  <h1 id="bab-grup-rs-judul">Grup RS</h1>
+  <p class="pengantar">Bab ini menjelaskan fitur <b>federasi multi-RS</b>: beberapa rumah sakit dalam satu grup tetap memakai instalasi dan database
+    masing-masing, tetapi saling terhubung melalui API mesin-ke-mesin bertanda tangan (HMAC-SHA256) dengan kunci dua arah. Satu instalasi
+    menjadi <b>hub</b> (RS induk/kantor grup), instalasi lain menjadi <b>anggota</b>. Hub menampilkan dashboard KPI agregat seluruh RS,
+    menyebarkan paket master bersama (obat, layanan &amp; tarif acuan, ICD, templat formulir), dan meneruskan rujukan antar-RS grup.
+    Pengguna hub juga dapat membuka RS anggota tanpa login ulang (SSO grup) sesuai pemetaan peran di RS anggota.</p>
+  <p>Urutan penyiapan: Super Admin hub membuka <a href="#m-grup-rs-pengaturan">Pengaturan Grup RS</a> → <b>Jadikan hub</b> → <b>Daftarkan anggota</b>
+    (paket aktivasi tampil sekali) → admin RS anggota menempel paket di menu yang sama → <b>Aktivasi</b>. Setelah keduanya terhubung, menu
+    <a href="#m-grup-rs">Dashboard Grup RS</a>, <a href="#m-grup-rs-master">Master Bersama</a>, dan <a href="#m-grup-rs-rujukan">Rujukan Grup</a> aktif.</p>
+  <div class="catatan info-biasa"><b>Instalasi tunggal</b>Bila RS Anda tidak tergabung dalam grup, ketiga menu tersebut hanya menampilkan pesan
+    <i>"Instalasi ini belum tergabung dalam grup RS"</i> dan tidak perlu dipakai.</div>
+
+  <!-- ================= DASHBOARD GRUP RS ================= -->
+  <section class="menu">
+    <h2 id="m-grup-rs">Dashboard Grup RS</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Melihat KPI <b>agregat</b> seluruh RS dalam grup pada satu layar — kunjungan, BOR/ALOS/TOI/BTO, klaim JKN pending/dispute, pendapatan (bila anggota mengizinkan), capaian INM, dan kepatuhan SATUSEHAT — serta membandingkan antar-RS. Data ditarik otomatis setiap 60 menit; tidak ada data pasien yang dipertukarkan.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Admin RS, Manajemen.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Grup RS › Dashboard Grup RS</span></dd>
+      <dt>Sebelum mulai</dt><dd>Instalasi sudah berperan hub (atau anggota) di <a href="#m-grup-rs-pengaturan">Pengaturan Grup RS</a>.</dd>
+    </dl>
+    <figure class="lebar"><img src="img/grup-rs/dash-00-belum.jpg" alt=""><figcaption>Menu (1) pada instalasi yang belum tergabung grup: pesan "Instalasi ini belum tergabung dalam grup RS" (2).</figcaption></figure>
+    <h3>Membaca dashboard hub</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Klik menu <span class="ui">Dashboard Grup RS</span>.</li>
+      <li><span class="no">2</span>Pilih <span class="ui">Periode</span> (bulan).</li>
+      <li><span class="no">3</span>Klik <span class="ui">Tarik sekarang</span> bila ingin memperbarui data tanpa menunggu penarikan otomatis. Pesan <i>"KPI ditarik dari n RS"</i>, atau <i>"KPI ditarik: n berhasil, m gagal — lihat status sinkron"</i> bila ada RS yang tidak terjangkau.</li>
+      <li><span class="no">4</span>Baca kartu ringkasan grup: <b>Kunjungan grup</b> (RJ · IGD · RI), <b>BOR grup</b> (ALOS · TOI · BTO), <b>Klaim JKN pending/dispute</b>, <b>Pendapatan grup</b> (bila dibagikan), dan <b>INM mencapai target</b>.</li>
+      <li><span class="no">5</span>Tabel <b>Perbandingan antar-RS</b> menampilkan per RS: umur data, kunjungan, BOR, ALOS, TOI, BTO, klaim pending, INM capai target, dan encounter SATUSEHAT. Data lebih tua dari 130 menit ditandai <i>basi</i>.</li>
+      <li><span class="no">6</span>Klik <span class="ui">Rincian</span> pada baris RS untuk melihat riwayat KPI bulanan (maks. 12 bulan tersimpan di hub), status sinkron, kontak terakhir, versi aplikasi, dan galat sinkron terakhir.</li>
+    </ol>
+    <figure class="lebar"><img src="img/grup-rs/dash-01-menu.jpg" alt=""><figcaption>Dashboard Grup RS di hub: menu (1), Periode (2), Tarik sekarang (3), kartu ringkasan (4), tabel perbandingan (5), Rincian (6).</figcaption></figure>
+    <figure><img src="img/grup-rs/dash-02-rincian.jpg" alt=""><figcaption>Panel Rincian RS. Bila kosong, tekan "Tarik sekarang" di dashboard.</figcaption></figure>
+    <h3>Membuka RS anggota (SSO grup)</h3>
+    <p>Bila RS anggota mengaktifkan <i>Terima SSO grup</i> dan mengisi URL web, tombol <span class="ui">Buka RS anggota (SSO grup)</span> tersedia di dashboard hub. Anda masuk ke RS anggota tanpa login ulang; hak akses ditentukan oleh pemetaan peran lokal RS anggota dan 2FA tetap berlaku. Izinkan pop-up browser bila tab baru tidak terbuka.</p>
+    <h3>Tampilan di RS anggota</h3>
+    <p>Pada instalasi anggota, menu ini menampilkan identitas RS, hub, status keanggotaan, status SSO grup, dan daftar data yang dibagikan ke hub. Dashboard konsolidasi hanya tersedia di hub.</p>
+    <h3>Pesan galat</h3>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Instalasi ini belum tergabung dalam grup RS</td><td>Peran grup masih NONAKTIF.</td><td>Super Admin mengatur peran di Pengaturan Grup RS.</td></tr>
+      <tr><td>Ada RS yang gagal disinkronkan</td><td>RS anggota tidak terjangkau atau kunci tidak cocok.</td><td>Klik Rincian untuk melihat galat; uji koneksi anggota di Pengaturan.</td></tr>
+      <tr><td>Periode harus berformat YYYY-MM · Periode belum berjalan</td><td>Periode tidak sah atau di masa depan.</td><td>Pilih bulan berjalan atau sebelumnya.</td></tr>
+      <tr><td>Tarik KPI beberapa bulan sekaligus memerlukan izin grup_rs.kelola</td><td>Pengguna tanpa izin kelola menarik banyak bulan.</td><td>Minta Super Admin.</td></tr>
+      <tr><td>Izinkan pop-up untuk membuka RS anggota, atau ulangi.</td><td>Browser memblokir tab baru SSO.</td><td>Izinkan pop-up untuk alamat SIMRS.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ================= MASTER BERSAMA ================= -->
+  <section class="menu">
+    <h2 id="m-grup-rs-master">Master Bersama</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Menyeragamkan data master di seluruh RS grup melalui <b>paket master berversi</b>: obat &amp; atribut keselamatan, layanan &amp; tarif acuan, nama tampilan ICD-10/ICD-9-CM, dan templat formulir. Hub menyusun dan menerbitkan paket; setiap anggota meninjau dan memutuskan per item (tambah/ubah/tolak).</dd>
+      <dt>Siapa</dt><dd>Super Admin, Admin RS.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Grup RS › Master Bersama</span></dd>
+      <dt>Sebelum mulai</dt><dd>Instalasi sudah berperan hub atau anggota aktif. Data master di hub sudah rapi (paket memotret master hub saat itu).</dd>
+    </dl>
+    <figure class="lebar"><img src="img/grup-rs/master-00-belum.jpg" alt=""><figcaption>Menu (1) pada instalasi yang belum tergabung grup (2).</figcaption></figure>
+    <figure class="lebar"><img src="img/grup-rs/master-01-menu.jpg" alt=""><figcaption>Master Bersama di hub: menu (1), saringan Jenis (2) dan Status (3), Susun paket (4).</figcaption></figure>
+    <h3>Menyusun paket master (hub)</h3>
+    <ol class="langkah">
+      <li><span class="no">4</span>Klik <span class="ui">Susun paket</span>.</li>
+      <li>Pilih <b>Jenis master</b> dan isi <b>Judul paket</b> (mis. "Formularium grup 2027 rev. 1").</li>
+      <li>Tulis <b>Catatan untuk anggota</b> (dasar keputusan, hal yang perlu diperhatikan).</li>
+      <li>Atur pilihan tambahan: <i>Sertakan status formularium &amp; restriksi</i> (obat) atau <i>Sertakan tarif acuan per kelas</i> (layanan).</li>
+      <li>Cari dan centang item master hub yang akan dibagikan.</li>
+      <li>Klik <span class="ui">Simpan draf</span> → <i>"Paket disimpan sebagai draf — periksa lalu terbitkan"</i>.</li>
+      <li>Buka paket draf, periksa isinya, lalu klik <b>Terbitkan</b> → <i>"Terbit — terkirim ke n anggota"</i>. Paket yang gagal terkirim dapat <b>Dikirim ulang</b>.</li>
+    </ol>
+    <figure><img src="img/grup-rs/master-02-susun.jpg" alt=""><figcaption>Dialog Susun paket master. Field lokal RS (harga, stok, unit, GTIN kemasan) tidak ikut.</figcaption></figure>
+    <table class="isian"><thead><tr><th>Kolom</th><th>Wajib</th><th>Format / contoh</th><th>Keterangan</th></tr></thead><tbody>
+      <tr><td>Jenis master</td><td class="wajib">Ya</td><td>Obat &amp; atribut keselamatan; Layanan &amp; tarif acuan; ICD-10; ICD-9-CM; Templat formulir</td><td>Satu jenis per paket.</td></tr>
+      <tr><td>Judul paket</td><td class="wajib">Ya</td><td>Formularium grup 2027 rev. 1</td><td>Tampil di RS anggota.</td></tr>
+      <tr><td>Catatan untuk anggota</td><td class="opsional">Tidak</td><td>Dasar keputusan SK KFT grup</td><td></td></tr>
+      <tr><td>Item</td><td class="wajib">Ya</td><td>Centang dari daftar master hub</td><td>Paket terlalu besar harus dipecah.</td></tr>
+    </tbody></table>
+    <h3>Meninjau paket masuk (anggota)</h3>
+    <ol class="langkah">
+      <li>Di RS anggota, buka tab <span class="ui">Paket masuk</span>; saring status Baru/Sebagian/Selesai.</li>
+      <li>Buka paket. Sistem menyusun pratinjau per item: <i>TAMBAH</i> (belum ada di RS ini), <i>UBAH</i> (berbeda), atau <i>SAMA</i>. Baca <b>Catatan hub</b>.</li>
+      <li>Centang item yang diterima, lalu simpan keputusan → <i>"Selesai: n ditambah, n diubah, n sudah sama, n ditolak"</i>; laporan otomatis dikirim ke hub.</li>
+      <li>Tab <span class="ui">Log sinkron</span> mencatat riwayat penerapan paket.</li>
+    </ol>
+    <div class="catatan penting"><b>Keputusan tetap di RS anggota</b>Paket hub tidak mengubah data anggota secara otomatis. Item yang memerlukan izin lokal (mis. mengubah tarif) hanya dapat diterapkan oleh pengguna anggota yang memiliki izin tersebut.</div>
+    <h3>Pesan galat</h3>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Instalasi ini belum tergabung dalam grup RS</td><td>Peran grup NONAKTIF.</td><td>Atur peran di Pengaturan Grup RS.</td></tr>
+      <tr><td>Pilih item lebih dulu</td><td>Menyimpan keputusan/paket tanpa item.</td><td>Centang minimal satu item.</td></tr>
+      <tr><td>Paket terlalu besar — pecah menjadi beberapa paket</td><td>Item terlalu banyak.</td><td>Buat beberapa paket.</td></tr>
+      <tr><td>Jenis master tidak dikenal</td><td>Jenis tidak valid.</td><td>Pilih jenis dari daftar.</td></tr>
+      <tr><td>Paket yang sudah terbit tidak bisa dihapus · Paket sudah terbit · Paket belum terbit</td><td>Aksi tidak sesuai status paket.</td><td>Hapus hanya draf; kirim ulang hanya paket terbit.</td></tr>
+      <tr><td>Item ganda dalam keputusan</td><td>Item yang sama diputuskan dua kali.</td><td>Muat ulang pratinjau.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ================= RUJUKAN GRUP ================= -->
+  <section class="menu">
+    <h2 id="m-grup-rs-rujukan">Rujukan Grup</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Mengirim ringkasan rujukan pasien ke RS lain dalam grup melalui hub, dan menerima/menolak rujukan masuk. Hanya ringkasan rujukan yang dipertukarkan (nama, jenis kelamin, tanggal lahir, NIK &amp; No. BPJS, serta isi klinis rujukan) — alamat, telepon, dan rekam medis lain tidak dikirim.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Dokter, Petugas Pendaftaran, Admin RS, Rekam Medis.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Grup RS › Rujukan Grup</span></dd>
+      <dt>Sebelum mulai</dt><dd>RS ini anggota aktif, atau hub yang diatur <i>ikut layanan</i>. Rujukan keluar sudah dibuat di menu Rujukan (status DIKIRIM).</dd>
+    </dl>
+    <figure class="lebar"><img src="img/grup-rs/rujukan-00-belum.jpg" alt=""><figcaption>Menu (1) pada RS yang belum menjadi simpul layanan grup (2).</figcaption></figure>
+    <figure class="lebar"><img src="img/grup-rs/rujukan-01-menu.jpg" alt=""><figcaption>Rujukan Grup: menu (1), tab Masuk/Keluar (2), saringan Status (3), Kirim rujukan (4).</figcaption></figure>
+    <h3>Mengirim rujukan ke RS grup</h3>
+    <ol class="langkah">
+      <li>Buat rujukan keluar pasien di menu Rujukan seperti biasa (lihat <a href="#m-rujukan">Rujukan</a>).</li>
+      <li>Buka <span class="ui">Rujukan Grup</span>, klik <span class="no">4</span> <span class="ui">Kirim rujukan</span>.</li>
+      <li>Pilih <b>RS tujuan</b> (RS anggota grup) dan cari <b>rujukan keluar berstatus DIKIRIM</b> (nomor rujukan, nama pasien, atau No. RM).</li>
+      <li>Baca kotak <b>Data yang dikirim</b>, lalu klik <span class="ui">Kirim</span> → <i>"Rujukan terkirim ke RS tujuan"</i>. Bila RS tujuan sedang tidak terjangkau: <i>"Rujukan tersimpan &amp; akan dikirim ulang otomatis"</i>.</li>
+      <li>Pantau statusnya di tab <span class="ui">Keluar</span> (Menunggu, Diterima, Ditolak, Batal). Rujukan yang masih menunggu dapat dibatalkan oleh RS asal.</li>
+    </ol>
+    <figure><img src="img/grup-rs/rujukan-02-kirim.jpg" alt=""><figcaption>Dialog Kirim rujukan ke RS grup.</figcaption></figure>
+    <table class="isian"><thead><tr><th>Kolom</th><th>Wajib</th><th>Format / contoh</th><th>Keterangan</th></tr></thead><tbody>
+      <tr><td>RS tujuan</td><td class="wajib">Ya</td><td>RS anggota grup</td><td>Tidak boleh RS ini sendiri.</td></tr>
+      <tr><td>Rujukan keluar (status DIKIRIM)</td><td class="wajib">Ya</td><td>No. rujukan / nama pasien / No. RM</td><td>Hanya rujukan keluar yang belum dijawab.</td></tr>
+    </tbody></table>
+    <h3>Menerima atau menolak rujukan masuk</h3>
+    <ol class="langkah">
+      <li>Buka tab <span class="ui">Masuk</span>, klik rujukan berstatus <i>Menunggu</i>. Panel menampilkan pasien, NIK/No. BPJS, jenis &amp; alasan rujukan, kompetensi dibutuhkan, poli tujuan, diagnosis, dokter perujuk, tanggal, No. rujukan BPJS, transportasi &amp; pendamping.</li>
+      <li>Untuk menerima: pilih pasien lokal yang cocok (sistem menyarankan kandidat) atau <b>cari pasien</b>; daftarkan pasien baru bila belum ada. Lalu klik terima → status <i>Diterima</i> dan jawaban dikirim ke RS asal.</li>
+      <li>Untuk menolak: klik tolak dan isi <b>Alasan</b> → status <i>Ditolak</i>.</li>
+      <li>Bila jawaban belum terkirim (<i>"Belum terkirim — dicoba ulang otomatis"</i>), sistem mengulang otomatis; pesan gagal dapat dikirim ulang manual.</li>
+    </ol>
+    <h3>Pesan galat</h3>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Belum menjadi simpul layanan grup</td><td>RS bukan anggota aktif atau hub tidak ikut layanan.</td><td>Super Admin mengatur di Pengaturan Grup RS.</td></tr>
+      <tr><td>Tidak ada rujukan keluar berstatus DIKIRIM</td><td>Belum ada rujukan keluar yang siap dikirim.</td><td>Buat rujukan keluar di menu Rujukan.</td></tr>
+      <tr><td>Tujuan tidak boleh RS ini sendiri</td><td>Memilih RS sendiri sebagai tujuan.</td><td>Pilih RS anggota lain.</td></tr>
+      <tr><td>Hanya rujukan KELUAR yang dapat dikirim ke RS grup · Rujukan berstatus … — hanya rujukan DIKIRIM (belum dijawab) yang dapat dikirim</td><td>Status rujukan tidak sesuai.</td><td>Pilih rujukan keluar yang belum dijawab.</td></tr>
+      <tr><td>Rujukan ini sudah dikirim ke …</td><td>Rujukan sudah dikirim ke RS grup.</td><td>Pantau di tab Keluar.</td></tr>
+      <tr><td>Data rujukan belum lengkap untuk dikirim: …</td><td>Isian rujukan belum lengkap.</td><td>Lengkapi rujukan di menu Rujukan.</td></tr>
+      <tr><td>Pilih pasien lokal lebih dulu (daftarkan pasien baru bila belum ada)</td><td>Menerima rujukan tanpa memilih pasien.</td><td>Cari atau daftarkan pasien.</td></tr>
+      <tr><td>Hanya RS asal yang dapat membatalkan rujukan · Hanya RS tujuan yang dapat menjawab rujukan</td><td>Aksi oleh RS yang salah.</td><td>Lakukan dari RS yang berwenang.</td></tr>
+      <tr><td>Hanya pesan berstatus GAGAL yang dapat dikirim ulang</td><td>Kirim ulang pesan yang sudah terkirim.</td><td>Tidak perlu tindakan.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ================= PENGATURAN GRUP RS ================= -->
+  <section class="menu">
+    <h2 id="m-grup-rs-pengaturan">Pengaturan Grup RS</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Menetapkan peran instalasi dalam grup (NONAKTIF, HUB, atau ANGGOTA), mendaftarkan RS anggota beserta kunci M2M dua arah, mengatur opsi berbagi data dan SSO grup, serta memantau log M2M.</dd>
+      <dt>Siapa</dt><dd>Super Admin saja (izin kelola grup RS).</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Grup RS › Pengaturan Grup RS</span></dd>
+      <dt>Sebelum mulai</dt><dd>Ada perjanjian kerja sama (PKS) pertukaran data antar-RS; alamat API setiap RS dapat dijangkau satu sama lain (mode produksi wajib https://, atau jaringan privat/VPN antar-RS).</dd>
+    </dl>
+    <figure class="lebar"><img src="img/grup-rs/atur-01-menu.jpg" alt=""><figcaption>Menu (1), peran saat ini (2), kartu Jadikan HUB (3), kartu Aktivasi sebagai ANGGOTA (4).</figcaption></figure>
+    <div class="catatan bahaya"><b>Pengaturan global</b>Peran grup memengaruhi seluruh instalasi. Lakukan hanya sesuai keputusan manajemen grup dan setelah PKS pertukaran data ditandatangani.</div>
+
+    <h3>Menjadikan instalasi ini HUB</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Isi <b>Kode RS hub</b> (huruf besar/angka/_/-, 2–20 karakter; mis. kode RS Kemenkes atau kode internal grup).</li>
+      <li><span class="no">2</span>Isi <b>Nama hub / RS induk</b>.</li>
+      <li><span class="no">3</span>Isi <b>URL API publik hub</b> yang dapat dijangkau server anggota, diakhiri <code>/api/v1</code>.</li>
+      <li><span class="no">4</span>Biarkan <i>Hub juga RS pelayanan</i> aktif bila hub juga melayani pasien (ikut rujukan grup &amp; perbandingan KPI). <span class="no">5</span> Aktifkan <i>Izinkan alamat jaringan privat</i> hanya bila antar-RS memakai VPN.</li>
+      <li><span class="no">6</span>Klik <span class="ui">Jadikan hub</span> → <i>"Instalasi ini sekarang menjadi HUB grup"</i>. Halaman berganti menjadi tab <span class="ui">Anggota</span>, <span class="ui">Identitas hub</span>, dan <span class="ui">Log M2M</span>.</li>
+    </ol>
+    <figure><img src="img/grup-rs/atur-02-hub-form.jpg" alt=""><figcaption>Formulir Jadikan instalasi ini HUB grup.</figcaption></figure>
+    <figure class="lebar"><img src="img/grup-rs/atur-04-hub.jpg" alt=""><figcaption>Setelah menjadi hub: tab Anggota, Identitas hub, Log M2M (1).</figcaption></figure>
+
+    <h3>Tab Anggota — mendaftarkan RS anggota</h3>
+    <ol class="langkah">
+      <li>Klik <span class="ui">Daftarkan anggota</span>.</li>
+      <li><span class="no">1</span>Isi kode RS anggota, <span class="no">2</span> nama RS, <span class="no">3</span> URL API anggota (base URL backend, diakhiri <code>/api/v1</code>), <span class="no">4</span> URL web anggota untuk SSO (kosong = SSO ke RS ini tidak tersedia).</li>
+      <li><span class="no">5</span>Centang <i>Minta agregat keuangan</i> bila hub memerlukan data pendapatan (anggota tetap memutuskan berbagi atau tidak). <span class="no">6</span> Tulis catatan/dasar PKS.</li>
+      <li>Klik <span class="ui">Daftarkan &amp; tampilkan paket</span>. <b>Paket aktivasi</b> (diawali <code>SIMRSGRUP1.</code>) tampil <b>sekali saja</b>: klik <span class="ui">Salin paket aktivasi</span>, serahkan ke admin RS anggota melalui saluran aman, lalu klik <span class="ui">Sudah saya serahkan</span>.</li>
+      <li>Daftar anggota menampilkan status (menunggu aktivasi/aktif/dicabut), kontak terakhir, dan tombol untuk <b>uji koneksi</b>, <b>terbitkan ulang paket aktivasi</b>, <b>rotasi kunci</b>, ubah data, dan <b>cabut</b> anggota.</li>
+    </ol>
+    <figure><img src="img/grup-rs/atur-06-anggota-form.jpg" alt=""><figcaption>Formulir Daftarkan RS anggota.</figcaption></figure>
+    <div class="catatan bahaya"><b>Perlakukan seperti password</b>Paket aktivasi berisi kunci rahasia M2M dua arah. Jangan dikirim lewat grup percakapan umum atau email terbuka. Bila bocor, segera rotasi kunci atau terbitkan ulang paket.</div>
+
+    <h3>Tab Identitas hub</h3>
+    <p>Mengubah nama dan URL API hub serta opsi <i>ikut layanan</i> dan jaringan privat, lalu <span class="ui">Simpan</span> → <i>"Identitas hub disimpan"</i>. Kode hub tidak dapat diubah selama masih ada anggota. Di bagian bawah terdapat tombol <span class="ui">Hentikan peran hub</span>.</p>
+    <figure class="lebar"><img src="img/grup-rs/atur-07-identitas.jpg" alt=""><figcaption>Tab Identitas hub (1).</figcaption></figure>
+    <h3>Tab Log M2M</h3>
+    <p>Riwayat panggilan API antar-RS (arah masuk/keluar, mitra, jenis pesan, status, durasi). Saring dengan <span class="ui">Arah</span> (Semua, Masuk dari mitra, Keluar ke mitra) untuk menelusuri kegagalan sinkron.</p>
+    <figure class="lebar"><img src="img/grup-rs/atur-08-log.jpg" alt=""><figcaption>Tab Log M2M (1).</figcaption></figure>
+
+    <h3>Mengaktifkan instalasi sebagai ANGGOTA</h3>
+    <ol class="langkah">
+      <li>Di RS anggota, Super Admin membuka <span class="ui">Pengaturan Grup RS</span>.</li>
+      <li><span class="no">1</span>Tempel <b>Paket aktivasi</b> dari admin hub. Aktifkan <i>Hub berada di jaringan privat</i> bila memakai VPN.</li>
+      <li><span class="no">2</span>Klik <span class="ui">Aktivasi</span>. Aktivasi selesai bila hub dan RS ini saling terhubung dua arah → <i>"Terhubung ke hub … (kode)"</i>.</li>
+    </ol>
+    <figure><img src="img/grup-rs/atur-05-aktivasi.jpg" alt=""><figcaption>Kartu Aktivasi sebagai ANGGOTA: paket aktivasi (1), tombol Aktivasi (2). Contoh ini menampilkan galat paket tidak valid.</figcaption></figure>
+    <p>Setelah aktif, tab <span class="ui">Keanggotaan</span> menampilkan RS ini, hub, status, waktu aktivasi, ID kunci, dan galat terakhir, serta opsi:
+      <i>Bagikan agregat pendapatan &amp; penerimaan ke hub</i>, <i>Terima SSO grup</i>, <i>Login 2FA di hub dianggap memenuhi 2FA RS ini</i>, dan <i>Hub di jaringan privat</i> (pesan <i>"Opsi disimpan"</i>).
+      Tab <span class="ui">SSO grup</span> mengatur <b>pemetaan peran</b>: kode peran di hub (mis. MANAJEMEN, AUDITOR_GRUP), username hub tertentu (opsional), peran lokal yang diberikan, wajib 2FA, aktif, dan catatan; serta daftar <b>akun SSO grup</b> yang dapat dinonaktifkan.</p>
+
+    <h3>Memutuskan, menghentikan, atau mereset</h3>
+    <ul>
+      <li><b>Anggota:</b> <span class="ui">Putuskan dari hub</span> (dengan alasan) lalu <span class="ui">Kembalikan ke NONAKTIF</span> → <i>"Konfigurasi grup direset"</i>.</li>
+      <li><b>Hub:</b> cabut semua anggota terlebih dahulu, lalu klik <span class="ui">Hentikan peran hub</span> → konfirmasi <i>"Hentikan peran HUB? Hanya bisa bila semua anggota sudah dicabut."</i> → <span class="ui">Hentikan</span> → <i>"Instalasi kembali NONAKTIF"</i>.</li>
+    </ul>
+    <figure class="kecil"><img src="img/grup-rs/atur-09-hentikan.jpg" alt=""><figcaption>Konfirmasi Hentikan peran HUB.</figcaption></figure>
+
+    <h3>Pesan galat</h3>
+    <figure><img src="img/grup-rs/atur-03-galat.jpg" alt=""><figcaption>Formulir hub tidak valid: kode RS (1), nama (2), URL (3).</figcaption></figure>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Huruf besar/angka/_/- (2–20 karakter) · Kode RS: huruf besar/angka/_/- (2–20 karakter)</td><td>Kode RS terlalu pendek atau memuat karakter lain.</td><td>Perbaiki kode.</td></tr>
+      <tr><td>Nama wajib diisi · Nama RS wajib diisi</td><td>Nama kosong/kurang dari 3 karakter.</td><td>Isi nama RS.</td></tr>
+      <tr><td>URL tidak valid · URL API tidak valid · URL web tidak valid</td><td>Alamat bukan URL lengkap (tanpa https://).</td><td>Tulis lengkap, mis. https://simrs.rs-induk.id/api/v1.</td></tr>
+      <tr><td>Paket aktivasi harus diawali SIMRSGRUP1. · Tempel paket aktivasi dari hub</td><td>Paket salah/terpotong.</td><td>Salin ulang paket utuh dari admin hub.</td></tr>
+      <tr><td>Instalasi ini berperan sebagai HUB — tidak bisa sekaligus menjadi anggota</td><td>Mengaktivasi anggota di instalasi hub.</td><td>Hentikan peran hub dahulu.</td></tr>
+      <tr><td>Instalasi ini sudah AKTIF sebagai anggota. Putuskan dulu bila ingin pindah hub. · Instalasi ini anggota grup — putuskan &amp; reset dulu sebelum menjadi hub</td><td>Berganti peran tanpa memutus keanggotaan.</td><td>Putuskan dari hub, reset, lalu atur peran baru.</td></tr>
+      <tr><td>Kode hub tidak bisa diubah selama masih ada anggota</td><td>Paket aktivasi dan SSO memakai kode ini.</td><td>Biarkan kode tetap.</td></tr>
+      <tr><td>Lengkapi kode RS &amp; URL API hub di Pengaturan sebelum mendaftarkan anggota</td><td>Identitas hub belum lengkap.</td><td>Lengkapi tab Identitas hub.</td></tr>
+      <tr><td>Kode sama dengan kode hub</td><td>Kode anggota sama dengan hub.</td><td>Gunakan kode RS anggota.</td></tr>
+      <tr><td>Anggota menjawab dengan kode … — paket aktivasi tidak cocok</td><td>Uji koneksi ke RS yang salah/paket lain.</td><td>Terbitkan ulang paket aktivasi.</td></tr>
+      <tr><td>Rotasi otomatis hanya untuk anggota AKTIF … · Rotasi lain sedang berjalan</td><td>Rotasi kunci tidak dapat dilakukan saat ini.</td><td>Terbitkan ulang paket, atau coba lagi sebentar.</td></tr>
+      <tr><td>Masih ada n anggota belum dicabut · Putuskan keanggotaan dari hub lebih dulu</td><td>Menghentikan hub/reset terlalu dini.</td><td>Cabut semua anggota / putuskan dahulu.</td></tr>
+      <tr><td>URL web anggota belum diisi · Anggota berstatus … · Akun SSO grup Anda dinonaktifkan di RS ini</td><td>SSO grup tidak dapat dipakai.</td><td>Lengkapi URL web, aktifkan anggota, atau hubungi admin RS anggota.</td></tr>
+      <tr><td>Tidak ada akses — Pengaturan grup RS hanya untuk pemegang izin grup_rs.kelola</td><td>Dibuka oleh selain Super Admin.</td><td>Minta Super Admin.</td></tr>
+    </tbody></table>
+  </section>
+</section>

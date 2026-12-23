@@ -1,0 +1,26 @@
+Data ICD-9-CM prosedur (icd9cm-cms-v32.txt.gz) = berkas CMS32_DESC_LONG_SG.txt (3.882 kode
+prosedur ICD-9-CM Volume 3, judul lengkap/long title, bahasa Inggris), versi 32 (berlaku 1 Oktober 2014,
+versi terakhir ICD-9-CM sebelum AS beralih ke ICD-10-PCS), tanpa perubahan isi, hanya dikompres gzip.
+
+Sumber resmi : Centers for Medicare & Medicaid Services (CMS), AS
+  https://www.cms.gov/medicare/coding-billing/icd-10-codes/icd-9-cm-diagnosis-procedure-codes-abbreviated-and-full-code-titles
+  Berkas: https://www.cms.gov/medicare/coding/icd9providerdiagnosticcodes/downloads/icd-9-cm-v32-master-descriptions.zip
+  SHA-256 zip (diunduh 4 Nov 2026): 45a7d05ddcadf124af88375b64cdf068bb1e3f999ce7fdacb91f65f4e6d55f08
+  SHA-256 CMS32_DESC_LONG_SG.txt     : 6e2b5ae376afecee0872bc71df89d8e1acf1ce8ea09332037fe8c5e47ad77722
+
+Status lisensi: DOMAIN PUBLIK (Amerika Serikat).
+  - ICD-9-CM dikembangkan & dipelihara oleh lembaga pemerintah federal AS (NCHS/CDC dan CMS).
+    Karya pemerintah federal AS tidak dilindungi hak cipta (17 U.S.C. § 105).
+  - CMS menyatakan situsnya "a public domain web site":
+    https://www.cms.gov/about-cms/web-policies-important-links/about-website/link-to-us
+  - NLM UMLS mencatat sumber ICD9CM dengan "restriction level 0" (tidak perlu lisensi tambahan):
+    https://www.nlm.nih.gov/research/umls/sourcereleasedocs/index.html
+
+Catatan:
+  - Berkas hanya memuat kode "valid" (paling rinci/billable). Judul kategori (mis. 89.5) tidak termasuk.
+  - INA-CBG/E-Klaim memakai ICD-9-CM edisi 2010 (+ modifikasi Indonesia, ICD-9-CM-IM untuk iDRG).
+    Versi 32 CMS mencakup hampir seluruh kode edisi 2010. Kode khusus IM tetap diimpor dari berkas E-Klaim/iDRG.
+  - Nama tampilan berbahasa Indonesia yang sudah diisi RS TIDAK ditimpa oleh impor ini (lihat docs/BPJS.md).
+
+Muat: Master Data → ICD-10 & ICD-9-CM → Impor → "Data bawaan ICD-9-CM (CMS v32)"
+  atau: node scripts/import-icd.js --bawaan

@@ -1,0 +1,84 @@
+<section class="bab" id="t2">
+  <h1 id="t2-judul">Tahap 2 — Pendaftaran &amp; BPJS</h1>
+  <p class="pengantar">Di Loket 1, petugas Yusuf mencari Pak Tigor dengan NIK di KTP-nya. Kepesertaan BPJS diperiksa, rujukan dari FKTP
+    diambil, dan kunjungan ke Poli Penyakit Dalam tersimpan. Tanpa pindah menu, SEP diterbitkan dari layar yang sama, lalu bukti
+    pendaftaran dan gelang dicetak.</p>
+  <dl class="info">
+    <dt>Login sebagai</dt><dd>Petugas Pendaftaran <span class="akun">daftar.yusuf</span></dd>
+    <dt>Menu</dt><dd><span class="jalur">Pendaftaran › Pendaftaran Kunjungan</span> (atau tombol <span class="ui">Daftarkan Pasien</span> dari antrean); <span class="jalur">Bridging BPJS › Cek Kepesertaan</span>, <span class="jalur">SEP</span>, <span class="jalur">Antrean Online</span></dd>
+    <dt>Waktu demo</dt><dd>± 6 menit</dd>
+    <dt>Paling menarik untuk</dt><dd>Keuangan &amp; klaim, IT (bridging), Direksi</dd>
+  </dl>
+
+  <h2 id="t2-langkah">Langkah demo</h2>
+  <h3>A. Cari pasien dengan NIK</h3>
+  <ol class="langkah">
+    <li><span class="no">1</span>Dari wizard yang terbuka di Tahap 1 (atau klik <span class="ui">Daftar Kunjungan</span>), ketik <b>NIK</b> Pak Tigor. Pencarian juga menerima No. RM, No. BPJS, nama, atau tanggal lahir.</li>
+    <li><span class="no">2</span>Klik baris pasien. Periksa nama, umur, tanggal lahir, dan alamat agar tidak tertukar. Bila pasien punya alergi tercatat, kotak merah <b>Riwayat alergi</b> tampil di setiap langkah.</li>
+    <li>Bila belum terdaftar, klik <span class="ui">Pasien Baru</span>: NIK 16 digit langsung dibaca untuk provinsi, tanggal lahir, dan jenis kelamin; NIK yang sudah terdaftar ditolak agar tidak terjadi No. RM ganda.</li>
+  </ol>
+
+  <h3>B. Kunjungan rawat jalan dengan penjamin BPJS</h3>
+  <ol class="langkah">
+    <li><span class="no">1</span>Pilih <span class="ui">Rawat Jalan</span>, lalu klik kartu dokter Poli Penyakit Dalam. Setiap kartu menampilkan jam praktik dan <b>sisa kuota</b>.</li>
+    <li><span class="no">2</span>Di kartu <b>Penjamin &amp; rujukan</b>, penjamin <span class="ui">BPJS Kesehatan</span> terisi dari data pasien, begitu pula No. kartu BPJS.</li>
+    <li><span class="no">3</span>Klik <span class="ui">Cek Kepesertaan BPJS</span>: status aktif, jenis peserta, hak kelas, dan faskes tingkat 1 diperiksa lewat VClaim.</li>
+    <li><span class="no">4</span>Klik <span class="ui">Pilih rujukan</span>: No. rujukan, perujuk, dan cara masuk terisi otomatis dari rujukan FKTP.</li>
+    <li>Isi keluhan utama ("gula darah tinggi, sering haus, lemas"), klik <span class="ui">Lanjut</span>, periksa ringkasan, lalu <span class="ui">Simpan Pendaftaran</span>.</li>
+  </ol>
+  <figure><img src="img/pendaftaran/kunjungan-13-bpjs.jpg" alt=""><figcaption>Pasien BPJS dengan No. kartu dari data pasien: penjamin (1), cek kepesertaan (3), perujuk (4).</figcaption></figure>
+  <div class="catatan penting"><b>Bridging BPJS di lingkungan demo</b>Di lingkungan demo, bridging VClaim belum memakai kredensial resmi, sehingga muncul pesan <i>"Bridging BPJS belum diaktifkan. Lanjutkan pendaftaran secara manual."</i> Pendaftaran tetap tersimpan. Katakan terus terang: "Di RS Anda, cek kepesertaan, rujukan, dan SEP aktif setelah kredensial BPJS diisi Super Admin di Konsol Sistem › Integrasi."</div>
+
+  <h3>C. Terbitkan SEP dari layar hasil</h3>
+  <ol class="langkah">
+    <li><span class="no">1</span>Layar hasil menampilkan No. registrasi (<code>RJ-yyyymmdd-urut</code>) dan nomor antrean poli (mis. <b>C-008</b>). Panel <b>Pasien JKN</b> menampilkan tombol <span class="ui">Terbitkan SEP</span>.</li>
+    <li><span class="no">2</span>Klik <span class="ui">Terbitkan SEP</span>. Form SEP terisi otomatis dari kunjungan: No. kartu, No. RM, telepon, rujukan, poli BPJS, DPJP, hak kelas.</li>
+    <li><span class="no">3</span>Baca kotak peringatan di atas form (mis. kode DPJP atau poli BPJS belum dipetakan). Sistem memberi tahu <b>sebelum</b> SEP ditolak BPJS.</li>
+    <li><span class="no">4</span>Pilih <span class="ui">Diagnosis awal (ICD-10)</span>, lalu klik <span class="ui">Terbitkan SEP</span>. Bila bridging aktif, muncul <i>"SEP terbit: &lt;nomor&gt;"</i> dan tombol <span class="ui">Cetak SEP</span>.</li>
+  </ol>
+  <figure class="kecil"><img src="img/pendaftaran/kunjungan-14-bpjs-berhasil.jpg" alt=""><figcaption>Hasil pendaftaran pasien BPJS: No. registrasi, nomor antrean poli, tombol Bukti, Kartu / label, Gelang, dan panel Terbitkan SEP.</figcaption></figure>
+  <figure><img src="img/bpjs/sep-03-form-draf.jpg" alt=""><figcaption>Form Terbitkan SEP yang terisi otomatis dari kunjungan.</figcaption></figure>
+
+  <h3>D. Cetak bukti, kartu, gelang</h3>
+  <ol class="langkah">
+    <li><span class="no">1</span>Klik <span class="ui">Bukti</span>: struk berisi nomor antrean poli, data pasien, dokter, dan barcode registrasi.</li>
+    <li><span class="no">2</span>Klik <span class="ui">Kartu / label</span> (No. RM, barcode, QR) dan <span class="ui">Gelang</span>. Bila pasien punya alergi tercatat, pita merah <b>ALERGI</b> otomatis ikut tercetak di gelang.</li>
+  </ol>
+  <figure class="kecil"><img src="img/pendaftaran/kunjungan-10-gelang.jpg" alt=""><figcaption>Gelang pasien; pita merah "ALERGI" otomatis tercetak bila pasien memiliki riwayat alergi.</figcaption></figure>
+
+  <h3>E. TaskID antrean terkirim sendiri</h3>
+  <ol class="langkah">
+    <li><span class="no">1</span>Buka <span class="jalur">Bridging BPJS › Antrean Online</span>, tab <span class="ui">Status TaskID</span>. Kunjungan Pak Tigor sudah tercatat dengan task pertamanya.</li>
+    <li><span class="no">2</span>Jelaskan: setiap tahap layanan (tiba, mulai dilayani, dokter, farmasi, selesai) tercatat sebagai TaskID dan dikirim ke BPJS di latar belakang. Pelayanan tidak pernah menunggu BPJS.</li>
+    <li><span class="no">3</span>Arahkan kursor ke lencana task untuk melihat waktu dan respons BPJS. Pasien yang datang tanpa booking dapat dilaporkan dengan <span class="ui">Laporkan</span>.</li>
+  </ol>
+  <figure><img src="img/bpjs/antrean-02-task.jpg" alt=""><figcaption>Tab Status TaskID: Kirim semua tertunda (1), Laporkan (2), dan lencana task per kunjungan (3).</figcaption></figure>
+  <div class="catatan info-biasa"><b>Di lingkungan demo</b>Karena bridging Antrean RS belum aktif, lencana task berwarna abu-abu (belum dicoba) dan label <i>Belum dilaporkan</i>. Di RS, lencana hijau berarti terkirim; task yang gagal dicoba ulang otomatis tiap 2 menit (maksimal 10 kali).</div>
+
+  <h2 id="t2-katakan">Yang ditunjukkan &amp; dikatakan</h2>
+  <div class="catatan tips"><b>Kalimat kunci — SEP tanpa pindah aplikasi</b>"Petugas tidak perlu membuka aplikasi BPJS terpisah dan mengetik ulang. Cek kepesertaan, ambil rujukan, dan terbitkan SEP, semuanya dari layar pendaftaran. Datanya terisi sendiri dari kunjungan."</div>
+  <div class="catatan tips"><b>Kalimat kunci — kesalahan dicegah sebelum ditolak BPJS</b>"Sebelum SEP dikirim, sistem sudah memberi tahu kalau ada mapping poli atau dokter yang kurang. Petugas tidak menunggu ditolak dulu baru mencari penyebabnya."</div>
+  <div class="catatan tips"><b>Kalimat kunci — TaskID otomatis</b>"Waktu layanan Pak Tigor dilaporkan ke BPJS secara otomatis di latar belakang. Tidak ada petugas yang harus menekan tombol satu per satu, dan kalau gagal, sistem mencoba lagi sendiri."</div>
+
+  <h2 id="t2-keluaran">Keluaran &amp; dokumen</h2>
+  <table>
+    <thead><tr><th>Keluaran / dokumen</th><th>Isi</th><th>Cetak / digital / terkirim ke</th></tr></thead>
+    <tbody>
+      <tr><td>Kunjungan &amp; No. registrasi</td><td><code>RJ-yyyymmdd-urut</code>, poli, dokter, penjamin, rujukan</td><td>Digital; muncul di daftar Rawat Jalan perawat &amp; dokter</td></tr>
+      <tr><td>Nomor antrean poli</td><td>Mis. C-008</td><td>Bukti pendaftaran dan layar TV poli</td></tr>
+      <tr><td>Bukti pendaftaran</td><td>Antrean poli, data pasien, dokter, barcode registrasi</td><td>Cetak (struk termal)</td></tr>
+      <tr><td>Kartu berobat / label</td><td>No. RM, barcode, kode QR</td><td>Cetak (printer kartu/label)</td></tr>
+      <tr><td>Gelang pasien</td><td>Nama, No. RM, tanggal lahir, No. registrasi, barcode &amp; QR; pita ALERGI berisi nama alergen bila ada alergi</td><td>Cetak (printer gelang)</td></tr>
+      <tr><td>SEP</td><td>Nomor SEP, peserta, rujukan, diagnosis awal, poli, DPJP</td><td>Terkirim ke BPJS (VClaim) dan dicetak; nomor tersimpan di kunjungan</td></tr>
+      <tr><td>TaskID antrean</td><td>Waktu tiap tahap layanan (T1–T7)</td><td>Terkirim otomatis ke BPJS (Antrean RS / Mobile JKN)</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="t2-andalan">Fitur andalan</h2>
+  <div class="kartu-grid">
+    <div class="kartu"><h4>SEP satu klik dari kunjungan</h4><p>Tombol Terbitkan SEP langsung di layar hasil pendaftaran. Form terisi otomatis dan SEP terhubung ke kunjungan.</p></div>
+    <div class="kartu biru"><h4>Cek kepesertaan &amp; rujukan di tempat</h4><p>Status aktif, hak kelas, faskes tingkat 1, dan rujukan aktif diambil dari VClaim tanpa meninggalkan wizard pendaftaran.</p></div>
+    <div class="kartu kuning"><h4>NIK dibaca &amp; dijaga</h4><p>NIK otomatis mengisi tanggal lahir dan jenis kelamin, memberi peringatan bila tidak cocok, dan menolak NIK ganda.</p></div>
+    <div class="kartu"><h4>TaskID Mobile JKN otomatis</h4><p>Waktu layanan terkirim di latar belakang, dicoba ulang bila gagal, dan bisa dipantau per kunjungan.</p></div>
+  </div>
+</section>

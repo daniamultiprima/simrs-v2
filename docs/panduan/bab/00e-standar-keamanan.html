@@ -1,0 +1,166 @@
+<section class="bab" id="bab-standar-keamanan">
+  <h1 id="bab-standar-keamanan-judul">Standar, Regulasi &amp; Keamanan</h1>
+  <p class="pengantar">Bab ini menjelaskan regulasi Indonesia yang menjadi acuan rancangan SIMRS, standar data dan interoperabilitas
+    yang dipakai, praktik keamanan informasi dan pelindungan data pribadi, keandalan layanan, serta pengaman keselamatan pasien.
+    Bab ini ditujukan bagi direksi, komite, petugas pelindungan data, tim IT, dan auditor internal.</p>
+
+  <div class="catatan penting"><b>Cara membaca bab ini</b>Pemetaan di bawah adalah rujukan teknis tentang <b>apa yang disediakan aplikasi</b>,
+    bukan nasihat hukum dan bukan pernyataan sertifikasi. SIMRS <b>dirancang selaras dengan</b> dan <b>mendukung</b> pemenuhan aturan dan
+    standar yang disebut; kepatuhan akhir ditentukan oleh penerapan, kebijakan, dan audit di rumah sakit Anda. Regulasi berubah dari waktu
+    ke waktu — minta bagian hukum, komite, dan petugas pelindungan data memverifikasi ketentuan terbaru.</div>
+
+  <!-- ================================================================== -->
+  <h2 id="standar-regulasi">Regulasi yang didukung</h2>
+  <table>
+    <thead><tr><th>Aturan</th><th>Apa yang didukung SIMRS</th></tr></thead>
+    <tbody>
+      <tr><td><b>UU 17/2023</b> tentang Kesehatan &amp; <b>PP 28/2024</b></td><td>Persetujuan umum dan persetujuan tindakan elektronik, kerahasiaan rekam medis, RME terintegrasi, pemantauan masa berlaku STR/SIP tenaga kesehatan.</td></tr>
+      <tr><td><b>Permenkes 24/2022</b> tentang Rekam Medis</td><td>RME terstruktur dan terhubung SATUSEHAT; kerahasiaan, integritas, dan ketersediaan (hak akses, jejak audit berantai, cadangan); data RM tidak dihapus permanen; retensi 25 tahun untuk RME; tanda tangan elektronik.</td></tr>
+      <tr><td><b>Permenkes 6/2026</b> tentang Rumah Sakit</td><td>Indikator mutu, insiden keselamatan pasien, dan manajemen risiko; tarif berbasis unit cost; pelaporan rutin RS; pencatatan fungsi pendidikan dan penelitian.</td></tr>
+      <tr><td><b>KMK 1596/2024</b> Standar Akreditasi RS (STARKES)</td><td>Sasaran keselamatan pasien, MRMIK (termasuk pengkajian RM dan prosedur downtime), PPI, PMKP, MFK, PKPO, dan program nasional (PROGNAS).</td></tr>
+      <tr><td><b>Permenkes 30/2022</b> (INM) &amp; <b>Permenkes 11/2017</b> (Keselamatan Pasien)</td><td>13 Indikator Mutu Nasional, pelaporan dan investigasi insiden keselamatan pasien.</td></tr>
+      <tr><td><b>KMK 1423/2022</b> (standar data demografi)</td><td>Kode jenis kelamin, agama, pendidikan, pekerjaan, status kawin, alamat, dan format tanggal mengikuti kamus data Kemenkes.</td></tr>
+      <tr><td><b>Permenkes 72/2016</b> (kefarmasian) &amp; <b>Permenkes 28/2021</b> (PPRA)</td><td>Telaah resep, penyiapan FEFO, penyerahan dengan PIO, formularium; pengendalian antimikroba dan laporannya.</td></tr>
+      <tr><td><b>Permenkes 16/2024</b> (sistem rujukan)</td><td>Rujukan berbasis kompetensi layanan dan profil kompetensi rumah sakit.</td></tr>
+      <tr><td><b>Perpres 59/2024</b> (KRIS)</td><td>Pemantauan 12 kriteria Kelas Rawat Inap Standar, pemisahan kelas rawat dan hak kelas penjamin.</td></tr>
+      <tr><td><b>Perpres 82/2018</b> (JKN) dan ketentuan BPJS Kesehatan</td><td>SEP, rujukan, antrean online &amp; TaskID, klaim INA-CBG/iDRG lewat E-Klaim, batas pengajuan klaim, ganti rugi keterlambatan bayar.</td></tr>
+      <tr><td><b>UU 27/2022</b> Pelindungan Data Pribadi &amp; <b>PP 33/2026</b></td><td>Lihat bagian <a href="#standar-pdp">Pelindungan data pribadi</a> di bawah.</td></tr>
+      <tr><td><b>PP 71/2019</b> (sistem &amp; transaksi elektronik)</td><td>Tanda tangan elektronik tersertifikasi melalui PSrE untuk resume medis dan surat.</td></tr>
+      <tr><td><b>UU 10/2020</b> (bea meterai)</td><td>Penandaan dokumen wajib meterai dan pembubuhan e-Meterai.</td></tr>
+      <tr><td><b>SAK EP</b>; <b>PMK 220/2016</b> (BLU) &amp; <b>Permendagri 79/2018</b> (BLUD)</td><td>Akuntansi SAK EP dengan jurnal otomatis; laporan basis SAP untuk RS berbentuk BLU/BLUD.</td></tr>
+      <tr><td><b>PP 58/2023</b> &amp; <b>PMK 168/2023</b> (PPh 21 TER); Coretax</td><td>Penggajian dengan tarif efektif rata-rata, bukti potong, dan berkas impor e-Bupot Coretax.</td></tr>
+      <tr><td><b>Permenkes 66/2016</b> (K3RS) &amp; <b>Permenkes 1/2026</b> (KLB, wabah &amp; bencana)</td><td>Pelaporan kecelakaan kerja, B3, utilitas, rencana dan simulasi bencana, notifikasi penyakit potensial KLB.</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ================================================================== -->
+  <h2 id="standar-data">Standar data &amp; interoperabilitas</h2>
+  <p>Data dicatat dengan kode baku sejak di formulir, sehingga dapat dipertukarkan tanpa pemetaan ulang. Aturan validasi yang sama
+    diterapkan di layar, di server, saat impor, dan pada integrasi.</p>
+  <table>
+    <thead><tr><th>Standar</th><th>Dipakai untuk</th></tr></thead>
+    <tbody>
+      <tr><td><b>HL7 FHIR R4</b></td><td>Pengiriman RME ke SATUSEHAT dan API baca-saja untuk sistem lain di rumah sakit (dengan profil IHE PDQm, PIXm, MHD).</td></tr>
+      <tr><td><b>HL7 v2</b> &amp; <b>ASTM E1381/E1394</b></td><td>Order dan hasil dengan LIS, RIS/Modality Worklist, dan alat laboratorium; pesan ADT; data perangkat ICU (IHE PCD-01) dan nurse call (IHE PCD-04).</td></tr>
+      <tr><td><b>DICOM</b> / DICOMweb</td><td>Accession Number radiologi, worklist modalitas, dan penampil citra dari PACS.</td></tr>
+      <tr><td><b>ICD-10</b> &amp; <b>ICD-9-CM</b></td><td>Diagnosis dan prosedur untuk RME, klaim INA-CBG/iDRG, SATUSEHAT, dan pelaporan RL.</td></tr>
+      <tr><td><b>LOINC</b> &amp; <b>UCUM</b></td><td>Kode pemeriksaan laboratorium, tanda vital, dan bagian resume medis; satuan hasil yang baku.</td></tr>
+      <tr><td><b>SNOMED CT</b></td><td>Konsep klinis tertentu (mis. jenis spesimen, golongan darah) sesuai kebutuhan SATUSEHAT.</td></tr>
+      <tr><td><b>KFA</b> &amp; <b>ATC</b></td><td>Kamus Farmasi dan Alat Kesehatan Kemenkes untuk obat dan vaksin; kelas terapi WHO-ATC.</td></tr>
+      <tr><td><b>ISO 8601, ISO 3166-1, ISO 4217, BCP 47, ITU-T E.164</b></td><td>Format tanggal-waktu, negara, mata uang rupiah, bahasa, dan nomor telepon yang disimpan seragam.</td></tr>
+      <tr><td><b>Identitas nasional</b></td><td>Validasi struktur NIK, No. KK, NPWP 16 digit, No. kartu BPJS, NIP ASN, dan kode wilayah Kemendagri.</td></tr>
+      <tr><td><b>GS1</b></td><td>Pemindaian barcode kemasan obat dan penelusuran implan (GTIN, lot, nomor seri).</td></tr>
+    </tbody>
+  </table>
+  <p>Rincian per sistem tujuan ada di bab <a href="#bab-integrasi-judul">Integrasi &amp; Interoperabilitas</a>.</p>
+
+  <!-- ================================================================== -->
+  <h2 id="standar-keamanan">Keamanan informasi</h2>
+  <p>Kontrol keamanan di aplikasi dirancang selaras dengan kontrol <b>ISO/IEC 27001:2022 Annex A</b> yang relevan untuk perangkat lunak, dan
+    pengembangannya mengacu pada <b>OWASP ASVS Level 2</b>. Kontrol organisasi — kebijakan, SDM, keamanan fisik, dan pemasok — tetap menjadi
+    tanggung jawab rumah sakit.</p>
+  <div class="kartu-grid">
+    <div class="kartu merah"><span class="ikon">A</span><h4>Autentikasi &amp; sesi</h4>
+      <ul><li>Password disimpan sebagai hash bcrypt dan tunduk pada kebijakan password yang diatur Super Admin.</li><li>Verifikasi 2 langkah (TOTP) dengan kode pemulihan; dapat diwajibkan per level peran.</li><li>Penguncian akun dan pembatasan laju login.</li><li>Sesi dapat dilihat dan dicabut seketika; logout otomatis saat tidak aktif.</li></ul></div>
+    <div class="kartu merah"><span class="ikon">H</span><h4>Hak akses</h4>
+      <ul><li>Izin per peran diperiksa di setiap permintaan ke server, bukan hanya disembunyikan di layar.</li><li>Pembatasan per unit kerja dan per depo farmasi.</li><li>Pasien rahasia (VIP, kasus tertentu) dengan akses darurat 60 menit yang beralasan dan ditinjau.</li></ul></div>
+    <div class="kartu"><span class="ikon">J</span><h4>Jejak &amp; integritas</h4>
+      <ul><li>Jejak audit hanya-tambah dengan rantai hash SHA-256 yang dapat diverifikasi.</li><li>Log setiap pembukaan rekam medis per pengguna.</li><li>Riwayat login dan peristiwa keamanan, dapat diteruskan ke SIEM.</li></ul></div>
+    <div class="kartu"><span class="ikon">K</span><h4>Kriptografi</h4>
+      <ul><li>AES-256-GCM untuk cadangan data, kredensial integrasi, dan snapshot downtime.</li><li>HTTPS dengan cookie aman; token sesi tidak dapat dibaca skrip halaman.</li></ul></div>
+    <div class="kartu biru"><span class="ikon">W</span><h4>Aplikasi web</h4>
+      <ul><li>Query berparameter, validasi skema masukan, perlindungan CSRF.</li><li>Content Security Policy dan header keamanan.</li><li>Unggahan dibatasi ukuran dan jenis berkas.</li></ul></div>
+    <div class="kartu biru"><span class="ikon">P</span><h4>Asesmen berkala</h4>
+      <ul><li>Menu <a href="#m-asesmen-keamanan">Asesmen Keamanan &amp; Pentest</a>: daftar periksa ASVS L2, jadwal uji penetrasi pihak ketiga, dan remediasi temuan.</li></ul></div>
+  </div>
+  <table>
+    <thead><tr><th>Kontrol ISO/IEC 27001:2022 (Annex A)</th><th>Dukungan di SIMRS</th></tr></thead>
+    <tbody>
+      <tr><td>A.5.15 / A.5.18 Kontrol &amp; hak akses</td><td>Izin per peran, pembatasan unit, pasien rahasia</td></tr>
+      <tr><td>A.5.17 / A.8.5 Informasi autentikasi &amp; autentikasi aman</td><td>Hash bcrypt, 2FA TOTP, penguncian akun, pencabutan sesi</td></tr>
+      <tr><td>A.5.33 Perlindungan catatan</td><td>Jejak audit hanya-tambah dengan verifikasi integritas</td></tr>
+      <tr><td>A.5.34 Privasi &amp; data pribadi</td><td>Penyamaran data, log akses RM, minimisasi data di daftar</td></tr>
+      <tr><td>A.8.2 Hak akses istimewa</td><td>Level peran berjenjang; akses darurat ditinjau</td></tr>
+      <tr><td>A.8.12 Pencegahan kebocoran data</td><td>Penyamaran, CSP, ekspor tercatat di audit</td></tr>
+      <tr><td>A.8.13 Cadangan informasi</td><td>Cadangan terenkripsi, rotasi, dan uji pemulihan</td></tr>
+      <tr><td>A.8.15 / A.8.16 Logging &amp; pemantauan</td><td>Jejak audit, log keamanan, penerusan ke SIEM</td></tr>
+      <tr><td>A.8.24 Kriptografi</td><td>AES-256-GCM, SHA-256</td></tr>
+      <tr><td>A.8.26 / A.8.28 Keamanan aplikasi &amp; secure coding</td><td>Validasi skema, query berparameter, acuan OWASP ASVS L2</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ================================================================== -->
+  <h2 id="standar-pdp">Pelindungan data pribadi pasien</h2>
+  <p>Data kesehatan termasuk <b>data pribadi yang bersifat spesifik</b> menurut UU 27/2022. SIMRS menyediakan sarana teknis berikut untuk
+    mendukung kewajiban tersebut:</p>
+  <ul>
+    <li><b>Penyamaran bawaan</b> — NIK, nomor BPJS, nomor HP, email, dan alamat disamarkan di daftar dan pencarian; data lengkap hanya bagi yang berwenang.</li>
+    <li><b>Transparansi</b> — log akses RM menjawab permintaan pasien tentang siapa yang membuka datanya.</li>
+    <li><b>Hak subjek data</b> — permintaan akses, salinan, koreksi, penghapusan, keberatan, dan penarikan persetujuan dicatat dan dipantau tenggatnya di <a href="#m-pelepasan-informasi">Permintaan Data &amp; Salinan RM</a>.</li>
+    <li><b>Tata kelola</b> — register kegiatan pemrosesan (ROPA), penilaian dampak (DPIA), daftar prosesor pihak ketiga &amp; PKS, pencatatan insiden kegagalan pelindungan data beserta notifikasinya (paling lambat 3 × 24 jam), dan kontak DPO di <a href="#m-pelindungan-data">Pelindungan Data Pribadi</a>.</li>
+    <li><b>Minimisasi</b> — ekspor data pribadi tersamar sesuai izin dan tercatat; log integrasi dan SIEM tidak memuat isi rekam medis; penelitian memakai data tersamar.</li>
+    <li><b>Persetujuan</b> — persetujuan umum (termasuk privasi data) dan persetujuan pasien sebelum riwayat lintas fasyankes dibaca dari SATUSEHAT.</li>
+  </ul>
+  <div class="catatan info-biasa"><b>Kewajiban organisasi</b>Penunjukan DPO, pendaftaran Penyelenggara Sistem Elektronik (PSE) bila SIMRS diakses publik,
+    kebijakan privasi, PKS dengan setiap prosesor, dan prosedur notifikasi insiden yang disetujui direksi adalah tindakan rumah sakit — aplikasi
+    menyediakan tempat pencatatannya.</div>
+
+  <!-- ================================================================== -->
+  <h2 id="standar-keandalan">Keandalan &amp; kelangsungan layanan</h2>
+  <p>Rekam medis harus selalu tersedia. SIMRS menyediakan beberapa lapis pengaman ketersediaan:</p>
+  <table>
+    <thead><tr><th>Lapis</th><th>Yang disediakan</th></tr></thead>
+    <tbody>
+      <tr><td><b>Cadangan terenkripsi</b></td><td>Basis data dan berkas unggahan dicadangkan, dikompresi, dan dienkripsi AES-256-GCM dengan kunci terpisah; rotasi 14 harian, 8 mingguan, 12 bulanan; berkas rusak atau dimanipulasi ditolak saat pemulihan. Status cadangan tampil di menu Keamanan.</td></tr>
+      <tr><td><b>Pemulihan ke titik waktu</b></td><td>Cadangan log transaksi berkala memungkinkan pemulihan ke menit tertentu (target kehilangan data sekitar 15 menit bila dijadwalkan tiap 15 menit).</td></tr>
+      <tr><td><b>Ketersediaan tinggi</b></td><td>Beberapa instans server aplikasi dan replikasi basis data primary–replica dengan prosedur failover.</td></tr>
+      <tr><td><b>Mode downtime</b></td><td>Deklarasi gangguan, snapshot luring terenkripsi, formulir kertas, input susulan bertanda, dan checklist pemulihan (STARKES MRMIK).</td></tr>
+      <tr><td><b>Pemantauan</b></td><td>Cek kesiapan untuk load balancer, metrik untuk sistem pemantauan, alert bawaan, dan panel Kesehatan Sistem (pool basis data, antrean integrasi, pekerja latar).</td></tr>
+    </tbody>
+  </table>
+  <table>
+    <thead><tr><th>Tingkat susunan (rekomendasi teknis)</th><th>Target kehilangan data (RPO)</th><th>Target pemulihan (RTO)</th></tr></thead>
+    <tbody>
+      <tr><td>T1 — satu server + cadangan harian</td><td>≤ 24 jam</td><td>4–8 jam</td></tr>
+      <tr><td>T2 — T1 + cadangan log tiap 15 menit di lokasi lain (minimum yang disarankan)</td><td>≤ 15 menit</td><td>2–4 jam</td></tr>
+      <tr><td>T3 — T2 + replika basis data + ≥ 2 instans aplikasi</td><td>hitungan detik</td><td>15–30 menit</td></tr>
+    </tbody>
+  </table>
+  <p>Angka di atas adalah rekomendasi teknis; target resmi ditetapkan dalam rencana kelangsungan layanan rumah sakit bersama direksi, dan
+    dibuktikan dengan uji pemulihan berkala (disarankan sebulan sekali) dan simulasi failover.</p>
+
+  <!-- ================================================================== -->
+  <h2 id="standar-keselamatan">Keselamatan pasien</h2>
+  <table>
+    <thead><tr><th>Sasaran / risiko</th><th>Pengaman di SIMRS</th></tr></thead>
+    <tbody>
+      <tr><td>Identifikasi pasien</td><td>Gelang pasien berbarcode dengan penanda alergi; pindai gelang pada pemberian obat (eMAR) dan transfusi; satu No. RM seumur hidup dan penggabungan RM ganda.</td></tr>
+      <tr><td>Komunikasi efektif</td><td>Serah terima SBAR, verifikasi CPPT dan instruksi lisan/telepon (TBaK) oleh DPJP, pelaporan nilai kritis laboratorium.</td></tr>
+      <tr><td>Keamanan obat</td><td>CDSS alergi, interaksi, duplikasi, dosis maksimum; penanda high-alert dan LASA; telaah apoteker; eMAR 6 benar; obat kedaluwarsa ditolak.</td></tr>
+      <tr><td>Keselamatan bedah</td><td>Checklist pra-operasi dan WHO Surgical Safety Checklist (sign in, time out, sign out).</td></tr>
+      <tr><td>Infeksi &amp; jatuh</td><td>Surveilans PPI, audit kebersihan tangan; formulir risiko jatuh dengan skor otomatis.</td></tr>
+      <tr><td>Perburukan klinis</td><td>Skor NEWS2 otomatis dari TTV; NEWS2 ≥ 7 dapat mengaktifkan tim reaksi cepat dengan alarm realtime.</td></tr>
+      <tr><td>Transfusi darah</td><td>Pencocokan identitas, golongan darah, uji silang, dan masa berlaku kantong dengan verifikasi petugas kedua; pemantauan reaksi.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Perangkat lunak pendukung keputusan klinis</h3>
+  <p>CDSS keamanan obat, skor NEWS2, pemicu RRT, serta fitur AI (saran koding dan AI scribe) dirancang sebagai <b>alat bantu</b>. Setiap fitur
+    tersebut menampilkan penanda "<i>Alat bantu keputusan, bukan pengganti penilaian klinis</i>", tidak ada keputusan otomatis yang mengubah
+    terapi, pengabaian peringatan wajib beralasan dan tercatat, dan aturan CDSS dikurasi oleh apoteker serta Komite Farmasi dan Terapi
+    rumah sakit. Dokumentasi tujuan penggunaan dan batasan setiap fitur telah disiapkan sebagai bahan penilaian terhadap
+    <b>KMK HK.01.07/MENKES/951/2026</b> tentang pedoman izin edar alat kesehatan berbasis perangkat lunak.</p>
+  <div class="catatan bahaya"><b>Batasan yang perlu diketahui klinisi</b>NEWS2 hanya tervalidasi untuk pasien dewasa non-obstetri — jangan dipakai untuk anak,
+    ibu hamil/nifas, atau pasien PPOK dengan target SpO₂ 88–92%. CDSS hanya sebaik aturan yang dikurasi rumah sakit: tidak adanya peringatan
+    bukan jaminan resep aman. Status regulasi fitur-fitur ini (apakah memerlukan izin edar) ditetapkan rumah sakit bersama pengembang setelah
+    menelaah naskah resmi aturan tersebut.</div>
+
+  <!-- ================================================================== -->
+  <h2 id="standar-catatan">Catatan jujur tentang kepatuhan</h2>
+  <ul>
+    <li>Buku ini <b>tidak menyatakan</b> bahwa SIMRS telah memperoleh sertifikasi ISO/IEC 27001, sertifikasi lain, atau izin edar alat kesehatan. Kata "selaras dengan" berarti kontrol aplikasi dipetakan ke standar tersebut sebagai acuan rancangan.</li>
+    <li>Sebagian integrasi masih menunggu spesifikasi, PKS, atau uji dengan kredensial sandbox/produksi (lihat <a href="#integrasi-status">status kesiapan integrasi</a>).</li>
+    <li>Sertifikasi, akreditasi, dan kepatuhan bergantung pada konfigurasi yang benar (HTTPS, verifikasi 2 langkah wajib untuk administrator, pembatasan unit, cadangan terjadwal dan diuji), kebijakan dan pelatihan petugas, infrastruktur, serta audit di masing-masing rumah sakit.</li>
+    <li>Daftar periksa sebelum operasional dan tugas rutin keamanan dijelaskan di bab <a href="#bab-sistem-judul">Sistem</a>, terutama <a href="#m-keamanan">Keamanan &amp; Audit</a> dan <a href="#m-asesmen-keamanan">Asesmen Keamanan &amp; Pentest</a>.</li>
+  </ul>
+</section>

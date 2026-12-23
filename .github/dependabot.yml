@@ -1,0 +1,26 @@
+# Pembaruan dependensi otomatis (SATUSEHAT Security Assessment — manajemen kerentanan & patch).
+# Ditulis dengan folder v2/ sebagai akar repositori (lihat catatan di workflows/ci.yml).
+# PR Dependabot tetap melewati CI (tes + audit + gitleaks) dan ditinjau sebelum digabung.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /backend
+    schedule: { interval: weekly, day: monday, time: "07:00", timezone: Asia/Jakarta }
+    open-pull-requests-limit: 10
+    groups:
+      patch-minor:
+        update-types: [patch, minor]
+  - package-ecosystem: npm
+    directory: /frontend
+    schedule: { interval: weekly, day: monday, time: "07:00", timezone: Asia/Jakarta }
+    open-pull-requests-limit: 10
+    groups:
+      patch-minor:
+        update-types: [patch, minor]
+  - package-ecosystem: npm
+    directory: /web
+    schedule: { interval: weekly, day: monday, time: "07:00", timezone: Asia/Jakarta }
+    open-pull-requests-limit: 5
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly }

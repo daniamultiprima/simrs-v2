@@ -1,0 +1,154 @@
+# =============================================================================
+# SIMRS v2 — docker compose (N2-34). Panduan lengkap: docs/KONTAINER-CI.md
+#
+#   cp .env.compose.example .env        # isi rahasia (APP_KEY, JWT_*, BACKUP_KEY, password DB)
+#   docker compose build
+#   docker compose up -d mysql
+#   docker compose run --rm backend node scripts/migrate.js       # migrasi (sadar, setelah backup)
+#   docker compose run --rm backend node database/seeds/seed.js   # data awal (sekali)
+#   docker compose up -d                                          # backend + frontend
+#   docker compose --profile alat run --rm backup                 # backup penuh terenkripsi
+#   docker compose --profile alat run --rm backup node scripts/backup.js --binlog   # inkremental
+#
+# Opsi multi-instans (Socket.IO lintas instans via Redis): isi SOCKET_ADAPTER=redis &
+# REDIS_URL=redis://redis:6379/0 di .env lalu `docker compose --profile multi up -d`.
+# Menjalankan >1 replika backend butuh reverse proxy ber-sticky-session untuk /socket.io
+# (lihat docs/HA-DR.md §2) — compose ini menjalankan SATU instans secara bawaan.
+# =============================================================================
+name: simrs
+
+services:
+  mysql:
+    image: mysql:8.4.3
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?isi MYSQL_ROOT_PASSWORD di .env}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-simrs_v2}
+      MYSQL_USER: ${MYSQL_USER:-simrs}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?isi MYSQL_PASSWORD di .env}
+      TZ: ${TZ:-Asia/Jakarta}
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --default-time-zone=${DB_TIMEZONE:-+07:00}
+      # Binary log untuk PITR & replikasi (docs/HA-DR.md). Trigger/prosedur di migrasi butuh
+      # log_bin_trust_function_creators=1 bila binlog aktif dan user aplikasi bukan SUPER.
+      - --log-bin=binlog
+      - --server-id=${MYSQL_SERVER_ID:-1}
+      - --binlog-format=ROW
+      - --binlog-expire-logs-seconds=${BINLOG_EXPIRE_SECONDS:-604800}
+      - --sync-binlog=1
+      - --innodb-flush-log-at-trx-commit=1
+      - --log-bin-trust-function-creators=1
+      - --innodb-buffer-pool-size=${INNODB_BUFFER_POOL:-1G}
+      - --max-connections=300
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+    # Port MySQL TIDAK dibuka ke host secara bawaan (KEAMANAN.md §6). Untuk administrasi lokal:
+    # ports: ["127.0.0.1:3306:3306"]
+
+  redis:
+    image: redis:7.4.1-alpine
+    profiles: ["multi"]
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "no", "--save", "", "--requirepass", "${REDIS_PASSWORD:-}"]
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a \"$$REDIS_PASSWORD\" ping | grep -q PONG"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-}
+
+  backend:
+    build:
+      context: ./backend
+      target: runtime
+    image: simrs-backend:${SIMRS_VERSI:-latest}
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+        required: false
+    environment: &backend-env
+      NODE_ENV: production
+      PORT: 4000
+      TZ: ${TZ:-Asia/Jakarta}
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_USER: ${MYSQL_USER:-simrs}
+      DB_PASSWORD: ${MYSQL_PASSWORD}
+      DB_NAME: ${MYSQL_DATABASE:-simrs_v2}
+      DB_POOL_SIZE: ${DB_POOL_SIZE:-20}
+      DB_TIMEZONE: ${DB_TIMEZONE:-+07:00}
+      APP_KEY: ${APP_KEY:?isi APP_KEY (≥ 32 karakter acak)}
+      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:?isi JWT_ACCESS_SECRET}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:?isi JWT_REFRESH_SECRET}
+      CORS_ORIGINS: ${PUBLIC_URL:-http://localhost:3000}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      AUTO_MIGRATE: "false"
+      UPLOAD_DIR: /app/uploads
+      BACKUP_DIR: /app/backups
+      BACKUP_KEY: ${BACKUP_KEY:-}
+      BACKUP_BINLOG: ${BACKUP_BINLOG:-false}
+      SOCKET_ADAPTER: ${SOCKET_ADAPTER:-}
+      REDIS_URL: ${REDIS_URL:-}
+      METRICS_TOKEN: ${METRICS_TOKEN:-}
+      METRICS_IZIN_IP: ${METRICS_IZIN_IP:-}
+    volumes:
+      - uploads:/app/uploads
+      - backups:/app/backups
+    # Backend tidak dibuka ke host: browser → frontend (rewrites /api, /files, /socket.io).
+    # Prometheus mengakses http://backend:4000/metrics dari jaringan compose yang sama.
+    expose: ["4000"]
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        BACKEND_URL: http://backend:4000
+        ENABLE_HSTS: ${ENABLE_HSTS:-false}
+    image: simrs-frontend:${SIMRS_VERSI:-latest}
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    environment:
+      TZ: ${TZ:-Asia/Jakarta}
+    # KEAMANAN: di produksi taruh reverse proxy TLS (nginx/Caddy/Cloudflare Tunnel) di depan port ini yang
+    # menambahkan IP klien ke X-Forwarded-For; jangan ekspos port 3000 langsung ke jaringan pengguna.
+    # Tanpa itu IP klien di log/rate limit/pembatasan IP admin tidak dapat dipercaya
+    # (docs/keamanan-satusehat/ARSITEKTUR-JARINGAN.md). Bind ke 127.0.0.1 bila proxy satu host.
+    ports:
+      - "${FRONTEND_PORT:-3000}:3000"
+
+  backup:
+    build:
+      context: ./backend
+      target: backup
+    image: simrs-backup:${SIMRS_VERSI:-latest}
+    profiles: ["alat"]
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      <<: *backend-env
+      # User backup sebaiknya terpisah & berhak minimal (docs/KEAMANAN.md §6, docs/HA-DR.md §4).
+      DB_USER: ${BACKUP_DB_USER:-root}
+      DB_PASSWORD: ${BACKUP_DB_PASSWORD:-${MYSQL_ROOT_PASSWORD}}
+    volumes:
+      - uploads:/app/uploads:ro
+      - backups:/app/backups
+
+volumes:
+  mysql-data:
+  uploads:
+  backups:

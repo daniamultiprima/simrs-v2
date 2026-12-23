@@ -1,0 +1,85 @@
+<section class="bab" id="t10">
+  <h1 id="t10-judul">Tahap 10 — Pulang: resume, surat kontrol, bed dibebaskan</h1>
+  <p class="pengantar">Setelah beberapa hari, gula darah Pak Tigor terkendali dan ia boleh pulang. dr. Siti menyelesaikan pelayanan dari satu dialog:
+    cara pulang, keadaan pulang, dan tanggal kontrol. Untuk pasien JKN, tanggal pulang SEP dan surat kontrol dapat diterbitkan sekaligus.
+    Resume medis siap dicetak, dan tempat tidurnya langsung masuk antrean kebersihan untuk pasien berikutnya.</p>
+  <dl class="info">
+    <dt>Login sebagai</dt><dd>Dokter <span class="akun">dr.siti</span>; apoteker <span class="akun">apt.fajar</span> (obat pulang)</dd>
+    <dt>Menu</dt><dd>RME rawat inap › <span class="ui">Pulangkan</span> dan <span class="ui">Cetak</span>; <span class="jalur">Bridging BPJS › Rencana Kontrol &amp; SPRI</span></dd>
+    <dt>Waktu demo</dt><dd>± 4 menit</dd>
+    <dt>Paling menarik untuk</dt><dd>Klinis, Rekam Medis &amp; Klaim, Direksi (arus bed)</dd>
+  </dl>
+
+  <h2 id="t10-langkah">Langkah demo</h2>
+  <ol class="langkah">
+    <li><span class="no">1</span>Sebelum pulang, dokter menulis resep obat pulang di tab <span class="ui">Resep</span>. Resep masuk ke farmasi dengan jenis <i>Obat Pulang</i>
+      dan diproses seperti Tahap 7.</li>
+    <li><span class="no">2</span>Klik <span class="ui">Pulangkan</span> di kepala pasien. Bila diagnosis belum diisi, muncul peringatan kuning <i>"Diagnosis belum diisi"</i>.</li>
+    <li><span class="no">3</span><b>Peragakan validasi</b>: klik <span class="ui">Selesaikan Pelayanan</span> tanpa memilih cara pulang. Sistem menolak dengan pesan <i>"Pilih cara pulang"</i>.</li>
+  </ol>
+  <div class="kolom2">
+    <figure><img src="img/pelayanan/rme-50-pulang-galat.jpg" alt=""><figcaption>Validasi: "Pilih cara pulang".</figcaption></figure>
+    <figure><img src="img/pelayanan/rme-53-pulang-selesai.jpg" alt=""><figcaption>Status kunjungan menjadi Selesai.</figcaption></figure>
+  </div>
+  <ol class="langkah">
+    <li><span class="no">4</span>Pilih <b>Cara pulang</b> <i>Kontrol ulang</i> dan <b>Keadaan pulang</b> (wajib untuk rawat inap), periksa <b>Waktu pulang</b>,
+      isi <b>Tanggal kontrol</b> (wajib bila kontrol ulang), dan catatan.</li>
+    <li><span class="no">5</span>Klik <span class="ui">Selesaikan Pelayanan</span>. Muncul <i>"Pelayanan pasien selesai"</i>; status menjadi <b>Selesai</b>.
+      Bed dibebaskan dan biaya kamar dihitung final saat itu juga. Bed masuk daftar <i>Kebersihan</i> di
+      <span class="jalur">Pelayanan › Manajemen Bed</span>; setelah petugas kebersihan menekan <span class="ui">Selesai</span>, bed kembali <i>Kosong</i>.</li>
+  </ol>
+  <figure><img src="img/pelayanan/rme-52-pulang-form.jpg" alt=""><figcaption>Dialog Pulangkan Pasien: cara pulang, keadaan pulang, waktu pulang, tanggal kontrol, catatan.</figcaption></figure>
+  <ol class="langkah">
+    <li><span class="no">6</span>Klik <span class="ui">Cetak</span> di kepala pasien. Tunjukkan pilihannya: resume medis, CPPT, lembar observasi TTV &amp; EWS, ringkasan masuk &amp; keluar
+      (RM 1, rawat inap), gelang, dan label identitas.</li>
+  </ol>
+  <figure class="kecil"><img src="img/pelayanan/rme-02-cetak.jpg" alt=""><figcaption>Pilihan menu Cetak.</figcaption></figure>
+  <ol class="langkah">
+    <li><span class="no">7</span>Buka <span class="jalur">Bridging BPJS › Rencana Kontrol &amp; SPRI</span> untuk menunjukkan surat kontrol yang tercatat. Bila dibuat dari dialog
+      pulang, No. SEP, No. kartu, kode poli, dan kode DPJP terisi otomatis; dokter cukup memilih tanggal.</li>
+  </ol>
+  <figure class="lebar"><img src="img/bpjs/kontrol-01-menu.jpg" alt=""><figcaption>Halaman Rencana Kontrol &amp; SPRI. Daftar langsung dimuat saat halaman dibuka (5).</figcaption></figure>
+  <div class="catatan info-biasa"><b>Catatan lingkungan demo</b>Penerbitan surat kontrol dan SPRI memanggil VClaim BPJS. Di lingkungan demo bridging memakai mode
+    pengembangan (atau belum aktif); di RS, nomor surat terbit setelah kredensial BPJS diisi di Konsol.</div>
+
+  <h3>Tanda tangan elektronik resume</h3>
+  <p>Resume medis dan ringkasan pulang dapat ditandatangani secara elektronik oleh DPJP di <span class="jalur">Rekam Medis &amp; Klaim › Tanda Tangan Elektronik</span>
+    (PDF diunggah, DPJP memasukkan passphrase sertifikat). TTE resume diperiksa otomatis pada audit klaim di Tahap 12.
+    Fitur ini aktif setelah penyedia TTE (PSrE) dikonfigurasi dan DPJP didaftarkan sebagai penanda tangan; di lingkungan demo daftar dokumennya masih kosong,
+    jadi cukup dijelaskan.</p>
+
+  <h3>Obat rutin berikutnya lewat portal</h3>
+  <p>Sebagai pasien diabetes, Pak Tigor akan butuh obat rutin. Ia dapat mengajukan <b>resep ulang</b> dari portal pasien (Tahap 13). Permintaan masuk ke
+    <span class="jalur">Penunjang › Resep Ulang Portal</span>; apoteker atau dokter menyetujui dan menentukan tanggal ambil, lalu dokter tetap menulis resep baru di RME.</p>
+  <figure class="kecil"><img src="img/penunjang/resepulang-01-menu.jpg" alt=""><figcaption>Daftar permintaan resep ulang (saring status; dokter dapat mencentang "Hanya pasien saya").</figcaption></figure>
+
+  <h2 id="t10-katakan">Yang ditunjukkan &amp; dikatakan</h2>
+  <div class="catatan tips"><b>Kalimat kunci</b>"Satu dialog menutup semuanya: status kunjungan, tanggal pulang SEP, surat kontrol, biaya kamar, dan bed.
+    Petugas kebersihan langsung mendapat tugas membersihkan bed itu, dan admisi melihatnya siap dipakai begitu selesai dibersihkan."</div>
+  <div class="catatan tips"><b>Kalimat kunci</b>"Sistem tidak membiarkan pasien pulang dengan data setengah jadi. Cara pulang, keadaan pulang, dan tanggal kontrol
+    divalidasi sebelum disimpan."</div>
+  <div class="catatan tips"><b>Kalimat kunci</b>"Begitu pasien pulang, datanya otomatis antre untuk SATUSEHAT dan klaimnya muncul di daftar kerja koder. Itu dua tahap berikutnya."</div>
+
+  <h2 id="t10-keluaran">Keluaran &amp; dokumen</h2>
+  <table>
+    <thead><tr><th>Keluaran / dokumen</th><th>Isi</th><th>Cetak / digital / terkirim ke</th></tr></thead>
+    <tbody>
+      <tr><td>Resume medis</td><td>Ringkasan diagnosis, terapi, kondisi pulang; QR verifikasi</td><td>Cetak / PDF; TTE bila aktif</td></tr>
+      <tr><td>Ringkasan masuk &amp; keluar (RM 1)</td><td>Data admisi dan pulang rawat inap</td><td>Cetak</td></tr>
+      <tr><td>CPPT &amp; lembar observasi TTV/EWS</td><td>Catatan terintegrasi dan tren tanda vital</td><td>Cetak / digital</td></tr>
+      <tr><td>Surat kontrol</td><td>Tanggal kontrol, poli, DPJP; nomor dipakai untuk SEP kunjungan berikutnya</td><td>Terkirim ke BPJS (VClaim) / cetak</td></tr>
+      <tr><td>Tanggal pulang SEP</td><td>Pembaruan SEP rawat inap</td><td>Terkirim ke BPJS (VClaim)</td></tr>
+      <tr><td>Resep obat pulang</td><td>Obat yang dibawa pulang</td><td>Digital → Farmasi; etiket dicetak</td></tr>
+      <tr><td>Bed dibebaskan &amp; biaya kamar final</td><td>Status bed (masuk antrean kebersihan), hari rawat, tarif kamar</td><td>Digital → Peta bed, Manajemen Bed, Kasir, Aplicares</td></tr>
+      <tr><td>Antrean SATUSEHAT &amp; klaim</td><td>Kunjungan selesai masuk antrean kirim dan daftar <i>Belum dikoding</i></td><td>Digital → Tahap 11 &amp; 12</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="t10-andalan">Fitur andalan</h2>
+  <div class="kartu-grid">
+    <div class="kartu"><h4>Satu klik, banyak efek</h4><p>Selesaikan Pelayanan menutup kunjungan, membebaskan bed, menghitung biaya kamar, dan memicu SATUSEHAT serta klaim.</p></div>
+    <div class="kartu biru"><h4>Surat kontrol terisi otomatis</h4><p>No. SEP, No. kartu, kode poli, dan DPJP diambil dari kunjungan; tidak perlu membuka aplikasi VClaim terpisah.</p></div>
+    <div class="kartu kuning"><h4>Validasi sebelum pulang</h4><p>Cara pulang, keadaan pulang, dan tanggal kontrol wajib benar. Cara pulang "Dirawat Inap" ditolak dan diarahkan ke Rawat Inapkan.</p></div>
+    <div class="kartu merah"><h4>Dokumen ber-QR &amp; TTE</h4><p>Resume medis dapat diverifikasi keasliannya dengan QR dan ditandatangani elektronik melalui PSrE tersertifikasi.</p></div>
+  </div>
+</section>

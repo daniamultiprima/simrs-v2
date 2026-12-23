@@ -1,0 +1,48 @@
+<section class="bab" id="penutup">
+  <h1 id="penutup-judul">Penutup &amp; Jawaban Keberatan</h1>
+  <div class="kutipan">"Satu sistem untuk ibu dan anak: RME lengkap sesuai standar, telemedisin yang menyatu dengan RME, dan SATUSEHAT serta BPJS yang bisa Anda periksa sendiri buktinya — bundle, respons, dan log per panggilan."</div>
+
+  <h2 id="penutup-keberatan">Jawaban siap pakai</h2>
+  <table class="rapat">
+    <thead><tr><th>Pertanyaan klien</th><th>Jawaban</th></tr></thead>
+    <tbody>
+      <tr><td>"Apakah BPJS sudah bridging?"</td><td>Sudah dibangun sesuai spesifikasi resmi (VClaim 2.0, Antrean RS/TaskID, Aplicares, Apotek Online, E-Klaim). Di demo memakai simulator yang meniru tanda tangan, enkripsi, dan validasi BPJS. Di RS Anda cukup isi Consumer ID/Secret/User Key resmi milik RS, lalu uji koneksi di Konsol Sistem.</td></tr>
+      <tr><td>"Sudah terhubung SATUSEHAT?"</td><td>Sudah diuji langsung ke sandbox resmi Kemenkes (lebih dari 270 resource diterima; bundle &amp; respons bisa dilihat). Untuk produksi RS memakai Organization ID dan kredensial SATUSEHAT milik RS sendiri.</td></tr>
+      <tr><td>"ICD-10 lengkap?"</td><td>Pencarian ICD-10/ICD-9-CM dipakai di diagnosis, SEP, dan koding. RS mengimpor berkas ICD-10 berlisensi miliknya lewat menu <span class="jalur">Impor Data</span> (templat ICD).</td></tr>
+      <tr><td>"Telemedisin ditanggung JKN?"</td><td>Tidak. Form jadwal sendiri menulis "JKN tidak menjamin telekonsultasi RS", jadi telekonsultasi memakai cara bayar Umum/asuransi. Persetujuan telemedis pasien wajib sebelum ruang dibuka.</td></tr>
+      <tr><td>"Pasien difoto di loket BPJS?"</td><td>Itu FRISTA/sidik jari milik BPJS. SIMRS membaca status validasinya saat SEP, dengan gerbang Nonaktif/Peringatan/Blokir dan laporan kepatuhan per loket.</td></tr>
+      <tr><td>"Bayi tanpa NIK ke SATUSEHAT?"</td><td>Didaftarkan lewat NIK ibu dan urutan kelahiran (kembar didukung).</td></tr>
+      <tr><td>"Kalau server mati?"</td><td>Mode Downtime: formulir kertas siap cetak, log gangguan, snapshot luring terenkripsi, input susulan; backup terenkripsi harian.</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="penutup-contekan">Lampiran A — Lembar contekan urutan klik</h2>
+  <table class="rapat">
+    <thead><tr><th>#</th><th>Akun</th><th>Urutan klik</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>daftar.yusuf</td><td>Pendaftaran Kunjungan › Pasien Baru › NIK 9204014804000002 › BPJS 0002214477001 › Cek peserta BPJS › Isi otomatis dari BPJS › Simpan &amp; Daftarkan Kunjungan › dr. Rina › BPJS Kesehatan › Cek Kepesertaan › Pilih rujukan › prioritas › Lanjut › Simpan Pendaftaran › Terbitkan SEP (O34.2)</td></tr>
+      <tr><td>2</td><td>bd.nurhayati</td><td>Rawat Jalan › Layani › Mulai Layani › KIA &amp; KB › Catat kehamilan (G2P1A0, HPHT −37 mg, KSPR no. 10) › Simpan › Catat ANC kunjungan ini › Simpan</td></tr>
+      <tr><td>3</td><td>dr.rina</td><td>CPPT › Simpan CPPT › Diagnosis O34.2 + Z34.8 › Resep: tambah darah 30 (1x1 malam), kalsium 30 (1x1) › Periksa keamanan › Kirim Resep</td></tr>
+      <tr><td>4</td><td>apt.fajar</td><td>Farmasi › resep › Semua sesuai › Simpan Telaah › Obat Siap › Siap Diserahkan › centang 2 › Serahkan Obat</td></tr>
+      <tr><td>5</td><td>dr.rina</td><td>Salsabilla: Pulangkan (Kontrol Ulang) · Ghina RI: Asesmen › Resume Medis › + › Simpan Asesmen › Pulangkan (biarkan 2 centang BPJS)</td></tr>
+      <tr><td>6</td><td>daftar.yusuf → dr.rina</td><td>Data Pasien › BY NY GHINA › Cari IHS (NIK ibu) › Daftarkan bayi / Pilih › RME bayi › Pulangkan</td></tr>
+      <tr><td>7</td><td>koder.maya (+ kasir.lina)</td><td>Klaim JKN › GHINA › Tandai siap › Grouping via E-Klaim › (kasir: Finalkan tagihan) › Finalkan klaim › Kirim via E-Klaim</td></tr>
+      <tr><td>8</td><td>dr.rina + HP</td><td>Telekonsultasi › Buka ruang · HP: Telekonsultasi › Masuk ruang video · Buka RME › Mulai Layani › CPPT › O91.2 › Cefadroxil + Paracetamol › Kirim Resep › Selesaikan sesi › Pulangkan</td></tr>
+      <tr><td>9</td><td>dr.budi</td><td>Data Pasien › ALIFA ZAHRA › Imunisasi &amp; Tumbuh Kembang</td></tr>
+      <tr><td>10</td><td>admin</td><td>SATUSEHAT › Antrean Kirim › pasien › Lihat bundle / Lihat respons · Konsol Super Admin › Log Integrasi · Keamanan &amp; Audit › Integritas audit › Periksa sekarang</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="penutup-cadangan">Lampiran B — Rencana cadangan</h2>
+  <table class="rapat">
+    <thead><tr><th>Masalah</th><th>Tindakan</th></tr></thead>
+    <tbody>
+      <tr><td>Tombol <i>Buka ruang</i> ditolak (terlalu awal)</td><td>Ruang terbuka 60 menit sebelum jadwal (atur di Pengaturan Telekonsultasi). Tukar urutan: tampilkan Anak dulu. Bila sesi sudah lewat/hari berganti: tim teknis jalankan ulang skrip penyiapan.</td></tr>
+      <tr><td>Video tidak tersambung</td><td>Periksa izin kamera/mikrofon dan jaringan HP; lanjutkan dengan <span class="ui">Buka RME</span> — inti demo adalah RME + Encounter virtual.</td></tr>
+      <tr><td>Kunjungan SATUSEHAT masih "Menunggu"</td><td>Worker berjalan tiap 2 menit; klik <span class="ui">Kirim sekarang</span> di halaman kunjungan, atau tunjukkan kunjungan ANC Ghina H-7 yang sudah terkirim semua.</td></tr>
+      <tr><td>Kandidat bayi di sandbox</td><td>Jelaskan NIK uji dipakai bersama penguji lain; klik <span class="ui">Pilih</span> kandidat pertama.</td></tr>
+      <tr><td><i>Finalkan klaim</i> ditolak</td><td>Finalkan tagihan di kasir dulu; bila audit error tanggal pulang SEP, pakai <span class="ui">Tgl. pulang SEP</span> (akun admin).</td></tr>
+      <tr><td>Data rusak di tengah demo</td><td>Tim teknis menjalankan <code>/opt/simrs/bin/siapkan-demo-rsia.sh</code> (± 3 menit, akhir: "✓ Selesai tanpa kegagalan").</td></tr>
+    </tbody>
+  </table>
+</section>

@@ -1,0 +1,59 @@
+<section class="bab" id="persiapan">
+  <h1 id="persiapan-judul">Sebelum Demo</h1>
+  <p class="pengantar">Naskah ini untuk presenter PT Dania Multi Prima yang mendemokan SIMRS DMP kepada Rumah Sakit Ibu &amp; Anak.
+    Peserta: direksi, IT, klaim/keuangan, dokter Sp.OG/Sp.A, dan bidan. Durasi 30–35 menit. Setiap langkah sudah dicoba
+    klik demi klik di <code>https://demo-simrs.dania.id</code>.</p>
+
+  <h2 id="persiapan-pesan">Tujuan &amp; tiga pesan utama</h2>
+  <div class="kartu-grid tiga">
+    <div class="kartu"><h4>1. RME lengkap standar RSIA</h4><p>ANC 10T + skor Poedji Rochjati, persalinan SC + Robson, nifas KF1–KF4, bayi baru lahir (IMD, vit K1, SHK, KN), imunisasi &amp; tumbuh kembang anak.</p></div>
+    <div class="kartu biru"><h4>2. Telemedisin menyatu dengan RME</h4><p>Video dokter–pasien dari portal. Dokter menulis CPPT, diagnosis, dan e-resep di RME yang sama, sambil video tetap tampil.</p></div>
+    <div class="kartu merah"><h4>3. SATUSEHAT &amp; BPJS siap — ada buktinya</h4><p>Tunjukkan bundle FHIR yang dikirim, respons Kemenkes, ID resource, log VClaim/E-Klaim per panggilan.</p></div>
+  </div>
+  <div class="kutipan">"Hari ini kita ikuti satu keluarga RSIA: ibu hamil kontrol, ibu yang baru operasi sesar dan bayinya, ibu nifas yang konsultasi video, dan seorang bayi yang imunisasi. Setiap data yang dikirim ke SATUSEHAT dan BPJS akan saya tunjukkan buktinya."</div>
+
+  <h2 id="persiapan-siap">Persiapan</h2>
+  <ol class="langkah">
+    <li><span class="no">1</span><b>Jalankan skrip penyiapan 40–60 menit sebelum demo</b> (tim teknis): <code>/opt/simrs/bin/siapkan-demo-rsia.sh</code> (± 3 menit, harus berakhir <i>"✓ Selesai tanpa kegagalan"</i>). Skrip mengatur ulang data RSIA dan menjadwalkan telekonsultasi Sonia ± 45 menit setelah skrip selesai.</li>
+    <li><span class="no">2</span><b>Ruang video baru bisa dibuka 60 menit sebelum jadwal</b> dan hanya pada hari yang sama. Jangan menjalankan skrip mendekati tengah malam.</li>
+    <li><span class="no">3</span>Siapkan <b>dua jendela browser</b> (Chrome biasa + jendela Incognito, agar dua akun bisa login bersamaan) dan <b>satu HP</b> untuk portal pasien. Izinkan kamera &amp; mikrofon di keduanya.</li>
+    <li><span class="no">4</span>Catat hasil ringkasan skrip: No. RM, No. kunjungan, nomor sesi telekonsultasi. Tempel di lembar contekan (Lampiran).</li>
+    <li><span class="no">5</span>Pastikan tidak ada orang lain yang sedang memakai server demo. Saat uji coba, aktivitas penguji lain ikut muncul di log.</li>
+  </ol>
+  <div class="catatan penting"><b>Gladi bersih di hari lain</b>Sandbox SATUSEHAT dan simulator BPJS "mengingat" nomor registrasi dan bayi yang sudah didaftarkan. Bila Anda gladi bersih di hari yang sama lalu menjalankan skrip lagi, pencarian bayi atau nomor registrasi bisa bentrok. Lakukan gladi bersih minimal sehari sebelumnya, lalu jalankan skrip lagi pada hari demo.</div>
+
+  <h2 id="persiapan-akun">Akun demo</h2>
+  <p>Semua password staf: <code>demo12345</code>. Login staf di <code>/login</code>, portal pasien di <code>/portal</code>.</p>
+  <table class="rapat">
+    <thead><tr><th>Akun</th><th>Nama / peran</th><th>Dipakai di</th></tr></thead>
+    <tbody>
+      <tr><td><span class="akun">daftar.yusuf</span></td><td>Yusuf Maulana — Petugas Pendaftaran</td><td>Pasien baru, BPJS, SEP, IHS bayi</td></tr>
+      <tr><td><span class="akun">bd.nurhayati</span></td><td>Nurhayati Lubis, S.Tr.Keb. — Bidan</td><td>ANC 10T, KSPR</td></tr>
+      <tr><td><span class="akun">dr.rina</span></td><td>dr. Rina Wijaya, Sp.OG — Poli Kebidanan</td><td>CPPT, diagnosis, e-resep, resume, pulang, telekonsultasi</td></tr>
+      <tr><td><span class="akun">dr.budi</span></td><td>dr. Budi Santoso, Sp.A — Poli Anak</td><td>Imunisasi &amp; tumbuh kembang</td></tr>
+      <tr><td><span class="akun">apt.fajar</span></td><td>Apoteker</td><td>Telaah &amp; serah obat</td></tr>
+      <tr><td><span class="akun">kasir.lina</span></td><td>Lina Marlina — Kasir</td><td>Finalisasi tagihan JKN</td></tr>
+      <tr><td><span class="akun">koder.maya</span></td><td>Maya Anggraini — Koder Klaim JKN</td><td>Koding, grouping E-Klaim, kirim</td></tr>
+      <tr><td><span class="akun">direktur.hadi</span></td><td>Direktur</td><td>Laporan Robson &amp; SC</td></tr>
+      <tr><td><span class="akun">admin</span></td><td>Super Admin</td><td>SATUSEHAT, Konsol Sistem (integrasi &amp; log), audit</td></tr>
+      <tr><td>Portal Sonia</td><td colspan="2">Tab <span class="ui">Password</span> · NIK <code>9201394901000008</code> · tgl lahir <code>09-01-2000</code> · password <code>Sonia2026demo</code></td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="persiapan-acara">Susunan acara (± 35 menit)</h2>
+  <table class="rapat">
+    <thead><tr><th>Menit</th><th>Bagian</th><th>Isi singkat</th></tr></thead>
+    <tbody>
+      <tr><td>0–2</td><td>Pembukaan</td><td>Tiga pesan utama, peta cerita (Bab 2).</td></tr>
+      <tr><td>2–7</td><td>Pendaftaran &amp; BPJS</td><td>Salsabilla pasien baru: NIK → cek peserta → rujukan → SEP + status biometrik.</td></tr>
+      <tr><td>7–13</td><td>RME ANC</td><td>Bidan: kehamilan + KSPR + ANC 10T. Sp.OG: CPPT, ICD-10, e-resep. Pulang → SATUSEHAT.</td></tr>
+      <tr><td>13–18</td><td>SC &amp; nifas</td><td>Ghina: consent, laporan operasi, Robson, nifas, resume, pulang.</td></tr>
+      <tr><td>18–21</td><td>Bayi baru lahir</td><td>Esensial, SHK, KN; daftarkan bayi ke SATUSEHAT via NIK ibu.</td></tr>
+      <tr><td>21–24</td><td>Klaim JKN</td><td>Audit pra-kirim, grouping E-Klaim (O-6-10-I), kirim.</td></tr>
+      <tr><td>24–29</td><td>Telemedisin</td><td>Sonia dari HP, dr. Rina di RME, Encounter kelas virtual.</td></tr>
+      <tr><td>29–31</td><td>Anak</td><td>Alifa: imunisasi kejar, grafik WHO, KPSP.</td></tr>
+      <tr><td>31–35</td><td>Bukti &amp; kepatuhan RME</td><td>Bundle/respons SATUSEHAT, log BPJS, audit hash-chain. Lalu tanya jawab.</td></tr>
+    </tbody>
+  </table>
+  <div class="catatan tips"><b>Bila waktu telekonsultasi belum tiba</b>Tukar urutan: tampilkan Anak (Bab 9) lebih dulu, lalu Telemedisin.</div>
+</section>

@@ -1,0 +1,862 @@
+<section class="bab" id="bab-pelayanan-pasien">
+  <h1 id="bab-pelayanan-pasien-judul">Pelayanan Pasien</h1>
+  <p class="pengantar">Bab ini menjelaskan menu kelompok <b>Pelayanan</b> yang dipakai setiap hari oleh dokter dan perawat: daftar kerja
+    Rawat Jalan, Gawat Darurat, dan Rawat Inap; <b>Ruang Kerja Rekam Medis Elektronik (RME)</b> tempat seluruh catatan klinis satu kunjungan
+    ditulis; serta menu pendukung keselamatan pasien seperti ICU/HCU, Pemberian Obat (eMAR), RRT/Code Blue, Serah Terima Dinas, Konsultasi,
+    Visite, Verifikasi CPPT, dan Clinical Pathway.</p>
+  <p>Pemakai utama: <b>Dokter</b> (<span class="akun">dr.siti</span>, <span class="akun">dr.andi</span>), <b>Perawat / Bidan</b>
+    (<span class="akun">ns.dewi</span>, <span class="akun">ns.ratna</span>), <b>Kepala Instalasi / Ruangan</b> (<span class="akun">karu.lusiana</span>),
+    dan <b>Manajer Pelayanan Pasien</b> (<span class="akun">mpp.yanti</span>). Contoh di bab ini memakai tiga pasien demo:
+    <b>Bambang Suryanto</b> (rawat jalan Poli Penyakit Dalam), <b>Sri Wahyuni</b> (IGD lalu rawat inap Ruang Melati), dan
+    <b>Hendra Gunawan</b> (IGD lalu ICU).</p>
+
+  <h2 id="pelayanan-alur">Alur besar pelayanan pasien</h2>
+  <ol class="langkah">
+    <li><span class="no">1</span>Petugas pendaftaran membuat kunjungan (lihat bab Pendaftaran). Pasien muncul di daftar <a href="#m-rawat-jalan">Rawat Jalan</a> atau <a href="#m-igd">Gawat Darurat</a>.</li>
+    <li><span class="no">2</span>Perawat mengkaji alergi, mengukur TTV, mengisi asesmen awal keperawatan (IGD: triase P1–P5).</li>
+    <li><span class="no">3</span>Dokter menekan <span class="ui">Layani</span> / <span class="ui">Mulai Layani</span>, lalu mengisi asesmen medis, CPPT (SOAP), diagnosis ICD-10, tindakan, order penunjang, dan resep di <a href="#pelayanan-rme">Ruang Kerja RME</a>.</li>
+    <li><span class="no">4</span>Pasien dipulangkan (<span class="ui">Pulangkan</span>) atau dirawat inap (<span class="ui">Rawat Inapkan</span>).</li>
+    <li><span class="no">5</span>Selama rawat inap: pindah bed, pemberian obat dengan eMAR, asuhan keperawatan, clinical pathway, serah terima dinas SBAR, visite DPJP, dan bila memburuk: RRT atau pindah ICU.</li>
+  </ol>
+  <div class="catatan penting"><b>Penting</b>Rekam medis yang sudah ditulis tidak dapat dihapus diam-diam. Setiap hapus/ubah meminta alasan dan tercatat di jejak audit. Kunjungan yang <b>selesai lebih dari 48 jam</b> atau <b>dibatalkan</b> otomatis menjadi <b>Mode baca saja</b>.</div>
+
+  <!-- ================================================================ PASIEN SAYA -->
+  <section class="menu">
+    <h2 id="m-pasien-saya">Pasien Saya</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Satu daftar semua pasien aktif yang menjadi tanggung jawab Anda (sebagai DPJP, konsulen, atau ditugaskan) di semua unit, lengkap dengan tugas yang tertunda: RRT aktif, nilai kritis, obat terlambat, konsul untuk Anda, CPPT yang perlu diverifikasi, dan dokumen TTE.</dd>
+      <dt>Siapa</dt><dd>Dokter, Perawat / Bidan, Kepala Instalasi / Ruangan, Admin RS, Manajer Pelayanan Pasien (MPP), Super Admin.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Pelayanan › Pasien Saya</span></dd>
+    </dl>
+    <figure class="lebar"><img src="img/pelayanan/ps-01-menu.jpg" alt=""><figcaption>Pasien Saya (dr.siti): kartu ringkasan tugas di atas, daftar pasien di bawah.</figcaption></figure>
+    <h3>Memakai daftar Pasien Saya</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Klik <span class="ui">Pelayanan › Pasien Saya</span>.</li>
+      <li>Baca kartu ringkasan di atas: <b>Pasien</b>, <b>RRT aktif</b>, <b>Nilai kritis</b>, <b>Obat terlambat</b>, <b>Konsul untuk saya</b>, <b>CPPT verifikasi</b>, <b>Dokumen TTE</b>. Klik kartu untuk menyaring.</li>
+      <li>Saring menurut jenis (<b>Rawat inap</b>, <b>IGD</b>, <b>Rawat jalan</b>), hubungan (<b>Sebagai DPJP</b>, <b>Sebagai konsulen</b>, <b>Ditugaskan</b>), atau centang <b>Hanya yang ada tugas</b>.</li>
+      <li>Klik <span class="ui">Buka RME</span> pada kartu pasien untuk masuk ke <a href="#pelayanan-rme">Ruang Kerja RME</a>.</li>
+      <li>Klik <span class="ui">Tandai pasien</span> untuk menambahkan pasien lain ke daftar Anda (mis. pasien titipan), dan <span class="ui">Notifikasi</span> untuk mengatur pemberitahuan.</li>
+    </ol>
+    <div class="catatan tips"><b>Tips</b>Jadikan Pasien Saya halaman pertama setiap pagi sebelum visite: semua pekerjaan yang tertunda tampil di satu tempat.</div>
+  </section>
+
+  <!-- ================================================================ RAWAT JALAN -->
+  <section class="menu">
+    <h2 id="m-rawat-jalan">Rawat Jalan</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Daftar kerja poliklinik: pasien yang menunggu, sudah ditriase, sedang dilayani, dan selesai, per poli dan dokter. Dari sini dokter memulai pelayanan dan membuka Ruang Kerja RME.</dd>
+      <dt>Siapa</dt><dd>Dokter, Perawat / Bidan, Kepala Instalasi / Ruangan, Admin RS, Rekam Medis, Fisioterapis / Terapis Rehab Medik, Super Admin.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Pelayanan › Rawat Jalan</span></dd>
+      <dt>Sebelum mulai</dt><dd>Pasien sudah didaftarkan kunjungan rawat jalan (poli + dokter) oleh petugas pendaftaran.</dd>
+    </dl>
+    <figure class="lebar"><img src="img/pelayanan/rj-01-daftar.jpg" alt=""><figcaption>Daftar Rawat Jalan: menu (1), daftar pasien poli (2), nama pasien dengan tanda alergi (3), tombol Layani (4).</figcaption></figure>
+    <h3>Mencari &amp; menyaring pasien</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Klik <span class="ui">Pelayanan › Rawat Jalan</span>.</li>
+      <li>Pilih <b>poli</b>, <b>dokter</b>, <b>status</b> (bawaan <i>Belum selesai</i>), dan <b>tanggal</b>. Ketik nama/No. RM di kotak cari (tekan <kbd>/</kbd> untuk langsung ke kotak cari).</li>
+      <li><span class="no">2</span>Setiap baris menampilkan nomor antrean, jam daftar, nama, No. RM, umur, poli, dokter, keluhan, penjamin, status, dan lama menunggu.</li>
+      <li><span class="no">3</span>Tanda <b>⚠ Alergi</b> merah di samping nama berarti pasien punya alergi tercatat.</li>
+    </ol>
+    <h3>Memulai pelayanan</h3>
+    <ol class="langkah">
+      <li><span class="no">4</span>Klik <span class="ui">Layani</span> pada baris pasien. Status berubah menjadi <b>Dilayani</b>, muncul pesan "<i>NAMA mulai dilayani</i>", dan Ruang Kerja RME pasien langsung terbuka.</li>
+      <li>Untuk sekadar membuka RME tanpa memulai pelayanan (mis. perawat mengisi TTV), klik nama pasien atau tanda <b>›</b>.</li>
+    </ol>
+    <div class="catatan info-biasa"><b>Catatan</b>Tombol <span class="ui">Layani</span> hanya tampil untuk akun yang berizin melayani rawat jalan (dokter/perawat). Waktu klik dicatat sebagai waktu mulai pelayanan (dasar indikator waktu tunggu rawat jalan).</div>
+  </section>
+
+  <!-- ================================================================ RUANG KERJA RME -->
+  <section class="menu">
+    <h2 id="pelayanan-rme">Ruang Kerja Rekam Medis Elektronik (RME)</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Satu layar untuk seluruh pelayanan satu kunjungan (rawat jalan, IGD, atau rawat inap): TTV, triase, asesmen, CPPT, diagnosis, tindakan, order penunjang, resep, persetujuan, konsultasi, pemberian obat, askep, clinical pathway, sampai tagihan.</dd>
+      <dt>Siapa</dt><dd>Tenaga kesehatan berizin rekam medis (Dokter, Perawat / Bidan, dll.). Peran non-klinis (pendaftaran, kasir) hanya melihat kepala kunjungan dan tagihan.</dd>
+      <dt>Letak</dt><dd>Dibuka dari <a href="#m-rawat-jalan">Rawat Jalan</a>, <a href="#m-igd">Gawat Darurat</a>, <a href="#m-rawat-inap">Rawat Inap</a>, atau <a href="#m-pasien-saya">Pasien Saya</a> (alamat <code>/kunjungan/&lt;nomor&gt;</code>).</dd>
+    </dl>
+
+    <h3>Kepala pasien (selalu tampil di atas)</h3>
+    <figure class="lebar"><img src="img/pelayanan/rme-01-kepala.jpg" alt=""><figcaption>Kepala pasien Ruang Kerja RME sebelum pelayanan dimulai.</figcaption></figure>
+    <ol class="langkah">
+      <li><span class="no">1</span><b>Identitas</b>: nama, status kunjungan (Menunggu/Triase/Dilayani/Selesai/Batal), No. RM (klik untuk membuka data pasien), jenis kelamin, umur, nomor registrasi. Pasien IGD juga menampilkan level triase.</li>
+      <li><span class="no">2</span><span class="ui">Mulai Layani</span> (status Menunggu/Triase) → berganti menjadi <span class="ui">Pulangkan</span> setelah dilayani. Tombol lain sesuai jenis kunjungan &amp; izin: <span class="ui">Rawat Inapkan</span> (RJ/IGD, perawat/admisi), <span class="ui">Pindah Bed</span> (RI), <span class="ui">Flowsheet ICU</span> (pasien di ICU/HCU), tombol SEP/iCare (pasien BPJS).</li>
+      <li><span class="no">3</span><span class="ui">Panggil RRT</span> memanggil tim reaksi cepat untuk pasien ini (lihat <a href="#m-rrt">RRT / Code Blue</a>).</li>
+      <li><span class="no">4</span><span class="ui">Cetak</span>: resume medis, CPPT, lembar triase (IGD), lembar observasi TTV &amp; EWS, ringkasan masuk &amp; keluar/RM 1 (RI), partograf (pasien perempuan RI/IGD), gelang identitas, label identitas.</li>
+      <li><span class="no">5</span>Baris data kunjungan: unit, DPJP, penjamin (tautan <span class="ui">Ubah</span> untuk petugas pendaftaran), antrean atau bed/kelas, waktu masuk, keluhan.</li>
+      <li><span class="no">6</span><b>Pita alergi</b>: oranye "<i>Status alergi belum dikaji</i>" atau merah "<i>ALERGI: …</i>". Klik untuk membuka laci alergi.</li>
+    </ol>
+    <figure class="kecil"><img src="img/pelayanan/rme-02-cetak.jpg" alt=""><figcaption>Pilihan menu Cetak.</figcaption></figure>
+    <div class="catatan info-biasa"><b>Mode baca saja</b>Bila muncul kotak "<i>Mode baca saja</i>", formulir tidak tampil karena: kunjungan dibatalkan, kunjungan selesai lebih dari 48 jam, atau akun Anda tidak berizin menulis rekam medis.</div>
+
+    <h3>Tab yang tersedia per jenis kunjungan</h3>
+    <table class="isian"><thead><tr><th>Tab</th><th>Rawat Jalan</th><th>IGD</th><th>Rawat Inap</th><th>Isi singkat</th></tr></thead><tbody>
+      <tr><td>Ringkasan, TTV, Asesmen, CPPT, Diagnosis, Tindakan, Penunjang, Resep, Persetujuan, Konsultasi, BMHP, KIA &amp; KB, Tagihan</td><td class="wajib">Ya</td><td class="wajib">Ya</td><td class="wajib">Ya</td><td>Tab dasar semua kunjungan</td></tr>
+      <tr><td>Triase</td><td class="opsional">—</td><td class="wajib">Ya</td><td class="opsional">—</td><td>Level P1–P5, ABCDE, waktu tanggap IGD</td></tr>
+      <tr><td>Operasi</td><td class="opsional">—</td><td class="wajib">Ya</td><td class="wajib">Ya</td><td>Jadwal &amp; checklist keselamatan bedah (bab Kamar Operasi)</td></tr>
+      <tr><td>Gizi</td><td class="opsional">—</td><td class="opsional">—</td><td class="wajib">Ya</td><td>Skrining gizi, order diet, asesmen gizi ADIME</td></tr>
+      <tr><td>Pemberian Obat, Askep</td><td class="opsional">—</td><td class="wajib">Ya</td><td class="wajib">Ya</td><td>eMAR 6 benar; asuhan keperawatan SDKI–SLKI–SIKI</td></tr>
+      <tr><td>Pathway</td><td class="opsional">—</td><td class="opsional">—</td><td class="wajib">Ya</td><td>Clinical pathway &amp; varian</td></tr>
+      <tr><td>Gigi, Rehab Medik, Riwayat SATUSEHAT</td><td colspan="3">Sesuai unit &amp; izin</td><td>Odontogram (poli gigi), program KFR, riwayat lintas fasyankes</td></tr>
+    </tbody></table>
+    <p>Tab yang aktif tersimpan di alamat halaman (mis. <code>?tab=cppt</code>), sehingga tautan bisa dibagikan ke rekan.</p>
+
+    <h3>Tab Ringkasan</h3>
+    <figure class="lebar"><img src="img/pelayanan/rme-03-ringkasan.jpg" alt=""><figcaption>Setelah Layani: pesan "mulai dilayani" (1), tombol Pulangkan (2), tab Ringkasan aktif (4).</figcaption></figure>
+    <p>Menampilkan <b>tanda vital terakhir</b> (dengan skor NEWS2 dan tingkat risikonya), <b>diagnosis</b> (tautan <span class="ui">Kelola</span>), dan <b>Kronologi</b> seluruh catatan kunjungan (terbaru di atas). Perubahan yang dibuat rekan di layar lain (mis. perawat menyimpan TTV) langsung muncul tanpa memuat ulang.</p>
+    <figure class="lebar"><img src="img/pelayanan/rme-04-ringkasan-lengkap.jpg" alt=""><figcaption>Ringkasan setelah TTV, asesmen, CPPT, diagnosis, tindakan, order, dan resep tercatat.</figcaption></figure>
+
+    <h3>Mengkaji alergi (pita alergi)</h3>
+    <p>Data alergi terstruktur dipakai CDSS resep, gelang/label pasien, dan SATUSEHAT. Kaji alergi pada kontak pertama.</p>
+    <ol class="langkah">
+      <li>Klik pita oranye "<i>Status alergi belum dikaji — klik untuk mengkaji</i>". Laci <b>Alergi pasien</b> terbuka.</li>
+      <li><span class="no">1</span>Bila ada alergi, klik <span class="ui">Tambah alergi</span>. <span class="no">2</span>Bila pasien/keluarga menyatakan tidak ada alergi, klik <span class="ui">Tidak ada alergi</span> (tercatat sebagai NKA).</li>
+    </ol>
+    <figure class="kecil"><img src="img/pelayanan/rme-05-alergi-laci.jpg" alt=""><figcaption>Laci alergi saat status belum dikaji.</figcaption></figure>
+    <ol class="langkah">
+      <li><span class="no">1</span>Pilih <b>Sumber zat</b>: <i>Referensi alergen (berkode)</i>, <i>Obat formularium</i>, atau <i>Teks bebas</i>. Untuk alergi obat, pilih <i>Obat formularium</i> agar CDSS dapat mencocokkan golongan obat.</li>
+      <li><span class="no">2</span>Cari dan pilih obat (ketik minimal 2 huruf). Nama zat terisi otomatis.</li>
+      <li><span class="no">3</span>Isi manifestasi, reaksi, keparahan, kritikalitas, onset, dan sumber informasi.</li>
+      <li><span class="no">4</span>Klik <span class="ui">Simpan</span> → pesan "<i>Alergi dicatat</i>"; pita berubah merah "<i>ALERGI: Amoxicillin (…)</i>".</li>
+    </ol>
+    <figure><img src="img/pelayanan/rme-06-alergi-form.jpg" alt=""><figcaption>Formulir Catat alergi / intoleransi.</figcaption></figure>
+    <table class="isian"><thead><tr><th>Kolom</th><th>Wajib</th><th>Format / contoh</th><th>Keterangan</th></tr></thead><tbody>
+      <tr><td>Sumber zat</td><td class="wajib">Ya</td><td>Referensi / Obat formularium / Teks bebas</td><td>Zat berkode wajib untuk pengiriman SATUSEHAT</td></tr>
+      <tr><td>Obat / Alergen / Nama zat</td><td class="wajib">Ya</td><td>Amoxicillin 500 mg</td><td>Teks bebas: nama zat wajib diisi</td></tr>
+      <tr><td>Kategori</td><td class="wajib">Ya (teks bebas)</td><td>Obat, Makanan, Lingkungan, Biologis</td><td></td></tr>
+      <tr><td>Jenis</td><td class="opsional">Tidak</td><td>Alergi / Intoleransi</td><td></td></tr>
+      <tr><td>Manifestasi, Reaksi</td><td class="opsional">Tidak</td><td>Urtikaria (biduran); "gatal setelah minum obat"</td><td>Manifestasi berkode SNOMED CT</td></tr>
+      <tr><td>Keparahan, Kritikalitas</td><td class="opsional">Tidak</td><td>Ringan/Sedang/Berat; Rendah/Tinggi</td><td>Kritikalitas Tinggi = riwayat anafilaksis/SJS</td></tr>
+      <tr><td>Tanggal onset, Onset (keterangan), Sumber informasi, Catatan</td><td class="opsional">Tidak</td><td>"masa kanak-kanak"; Pasien</td><td>Centang <i>Langsung konfirmasi</i> bila sudah diverifikasi dokter/apoteker</td></tr>
+    </tbody></table>
+    <figure class="kecil"><img src="img/pelayanan/rme-07-alergi-tercatat.jpg" alt=""><figcaption>Alergi tercatat, berstatus "Belum terverifikasi".</figcaption></figure>
+
+    <h3>Tab TTV (tanda vital)</h3>
+    <p>Perawat atau dokter mencatat tanda vital. Skor <b>NEWS2</b> dihitung otomatis oleh server.</p>
+    <ol class="langkah">
+      <li>Klik tab <span class="ui">TTV</span>. Isi hanya nilai yang diukur; kosongkan sisanya.</li>
+      <li><span class="no">1</span>Isi tekanan darah, nadi, respirasi, suhu (boleh koma: <code>37,8</code>), SpO₂, nyeri, BB, TB. Teks oranye "<i>Di luar normal dewasa</i>" hanya peringatan — data tetap boleh disimpan.</li>
+      <li><span class="no">2</span>Pilih kesadaran AVPU, oksigen tambahan, GCS E/V/M, dan gula darah bila ada.</li>
+      <li><span class="no">3</span><b>Waktu pengukuran</b> dikosongkan bila diukur sekarang; isi bila mencatat pengukuran yang sudah lewat.</li>
+      <li><span class="no">4</span>Klik <span class="ui">Simpan TTV</span>.</li>
+    </ol>
+    <figure class="lebar"><img src="img/pelayanan/rme-13-ttv-form.jpg" alt=""><figcaption>Formulir input tanda vital.</figcaption></figure>
+    <table class="isian"><thead><tr><th>Kolom</th><th>Wajib</th><th>Rentang yang diterima</th><th>Keterangan</th></tr></thead><tbody>
+      <tr><td>Sistolik / Diastolik</td><td class="opsional">Minimal satu TTV</td><td>40–300 / 20–200 mmHg</td><td>Diastolik harus lebih kecil dari sistolik</td></tr>
+      <tr><td>Nadi / Respirasi</td><td class="opsional">—</td><td>20–250 / 4–80 x/menit</td><td>Bilangan bulat</td></tr>
+      <tr><td>Suhu / SpO₂</td><td class="opsional">—</td><td>30–45 °C / 50–100 %</td><td></td></tr>
+      <tr><td>Nyeri (NRS), BB, TB</td><td class="opsional">—</td><td>0–10; 0,3–400 kg; 20–260 cm</td><td>BB dipakai CDSS dosis anak</td></tr>
+      <tr><td>Kesadaran (AVPU), Oksigen tambahan</td><td class="opsional">—</td><td>Alert…Unresponsive; Ya/Tidak</td><td>Masuk perhitungan NEWS2</td></tr>
+      <tr><td>GCS E / V / M</td><td class="opsional">—</td><td>1–4 / 1–5 / 1–6</td><td></td></tr>
+      <tr><td>Gula darah (GDS), Waktu, Catatan</td><td class="opsional">—</td><td>"110" atau "HI"; tidak boleh melebihi sekarang</td><td></td></tr>
+    </tbody></table>
+    <p><b>Hasil:</b> pesan "<i>TTV tersimpan · NEWS2 n</i>"; baris baru di tabel riwayat (kolom NEWS2 berwarna). Bila NEWS2 <b>TINGGI</b> muncul peringatan "<i>NEWS2 TINGGI — segera lapor DPJP / tim reaksi cepat</i>". Grafik tren tampil setelah ada dua pengukuran. Data TTV dapat dihapus (dengan alasan) hanya oleh pencatatnya dalam 24 jam.</p>
+    <figure class="lebar"><img src="img/pelayanan/rme-14-ttv-tersimpan.jpg" alt=""><figcaption>TTV tersimpan (1) dan riwayat dengan skor NEWS2 (2).</figcaption></figure>
+    <div class="kolom2">
+      <figure><img src="img/pelayanan/rme-11-ttv-galat-kosong.jpg" alt=""><figcaption>Simpan tanpa isian.</figcaption></figure>
+      <figure><img src="img/pelayanan/rme-12-ttv-galat-isian.jpg" alt=""><figcaption>Diastolik ≥ sistolik (1) dan suhu di luar rentang (2).</figcaption></figure>
+    </div>
+
+    <h3>Tab Asesmen</h3>
+    <p>Berisi formulir asesmen baku: Asesmen Awal Medis, Asesmen Awal Keperawatan, Skrining Gizi (MST/STRONGkids), Resume Medis, Pra-Anestesi, Pra-Sedasi, Edukasi Terintegrasi, Transfusi, Skala Nyeri FLACC, PRMRJ, Skrining Gejala TB, dan formulir lain yang disiapkan RS.</p>
+    <ol class="langkah">
+      <li><span class="no">1</span>Klik tab <span class="ui">Asesmen</span>. <span class="no">2</span>Pilih formulir di <b>Isi formulir baru</b>. <span class="no">3</span>Klik tombol <b>+</b>.</li>
+      <li>Isi formulir. Pilihan berbentuk tombol (klik untuk memilih). Skor (mis. risiko jatuh Get Up &amp; Go) dihitung otomatis. Isian disimpan sebagai draf selama mengetik.</li>
+      <li>Klik <span class="ui">Simpan Asesmen</span> → pesan "<i>Asesmen tersimpan</i>"; formulir muncul di daftar <b>Asesmen terisi</b> dan dapat dibuka, dicetak, diubah, atau dihapus (dengan alasan).</li>
+    </ol>
+    <figure class="lebar"><img src="img/pelayanan/rme-15-asesmen-pilih.jpg" alt=""><figcaption>Memilih formulir asesmen.</figcaption></figure>
+    <h4>Asesmen awal keperawatan (perawat)</h4>
+    <p>Bagian: Psikososial, Spiritual &amp; Ekonomi; Status Fungsional &amp; Kebutuhan Edukasi; Risiko Jatuh (Get Up &amp; Go untuk rawat jalan; IGD/RI lanjutkan Morse/Humpty Dumpty); Asesmen Nyeri; Masalah &amp; Rencana Keperawatan (diagnosis SDKI dan intervensi).</p>
+    <ol class="langkah">
+      <li><span class="no">1</span>Bila <b>Ada nyeri = Ya</b>, <b>Skala nyeri (NRS)</b> menjadi wajib; isi juga lokasi dan karakter.</li>
+      <li><span class="no">2</span>Pilih diagnosis keperawatan (boleh lebih dari satu) dan tulis rencana/intervensi. <span class="no">3</span>Klik <span class="ui">Simpan Asesmen</span>.</li>
+    </ol>
+    <div class="kolom2">
+      <figure><img src="img/pelayanan/rme-16-asesmen-galat.jpg" alt=""><figcaption>Isian wajib kosong: "Skala nyeri (NRS) wajib diisi".</figcaption></figure>
+      <figure><img src="img/pelayanan/rme-17-asesmen-kep-isi.jpg" alt=""><figcaption>Skala nyeri terisi.</figcaption></figure>
+    </div>
+    <figure class="lebar"><img src="img/pelayanan/rme-18-asesmen-tersimpan.jpg" alt=""><figcaption>Asesmen tersimpan muncul di daftar (1) dengan tombol Cetak, Ubah, Hapus.</figcaption></figure>
+    <h4>Asesmen awal medis (dokter)</h4>
+    <p>Bagian: Anamnesis (sumber, keluhan utama*, riwayat penyakit sekarang/dahulu/keluarga/pengobatan, riwayat alergi), Pemeriksaan Fisik (keadaan umum, kesadaran, kepala-leher, thorax, abdomen, ekstremitas, status lokalis; TTV diambil dari tab TTV), Kesimpulan &amp; Rencana (diagnosis kerja*, diagnosis banding, rencana terapi, edukasi).</p>
+    <ol class="langkah">
+      <li><span class="no">1</span>Pilih sumber anamnesis. <span class="no">2</span>Isi keluhan utama (wajib). <span class="no">3</span>Bila riwayat alergi = Obat/Makanan/Lainnya, kolom <b>Sebutkan alergi</b> menjadi wajib.</li>
+      <li>Isi pemeriksaan fisik dan <b>Diagnosis kerja</b> (wajib), lalu <span class="ui">Simpan Asesmen</span>.</li>
+    </ol>
+    <figure><img src="img/pelayanan/rme-19-asesmen-medis.jpg" alt=""><figcaption>Bagian Anamnesis pada Asesmen Awal Medis.</figcaption></figure>
+
+    <h3>Tab CPPT (SOAP)</h3>
+    <p>Catatan Perkembangan Pasien Terintegrasi ditulis setiap profesi (dokter, perawat, gizi, farmasi) dalam format SOAP.</p>
+    <ol class="langkah">
+      <li><span class="no">1</span>Bila perlu, pakai <span class="ui">Templat</span>, <span class="ui">Teks cepat</span> (ketik <code>/kata-kunci</code> lalu <kbd>Tab</kbd>), atau <span class="ui">Salin CPPT sebelumnya</span>.</li>
+      <li><span class="no">2</span>Isi <b>S — Subjective</b>, <b>O — Objective</b>, <b>A — Assessment</b>, <span class="no">3</span><b>P — Plan</b>, serta <b>Instruksi PPA / pasca bedah</b> bila ada.</li>
+      <li><span class="no">4</span>Untuk instruksi lisan/telepon dari dokter, centang <b>TBaK</b>: isi instruksi, pilih dokter pemberi instruksi, dan centang konfirmasi baca ulang.</li>
+      <li><span class="no">5</span>Klik <span class="ui">Simpan CPPT</span> → "<i>CPPT tersimpan</i>".</li>
+    </ol>
+    <figure class="lebar"><img src="img/pelayanan/rme-22-cppt-form.jpg" alt=""><figcaption>Formulir Tulis CPPT.</figcaption></figure>
+    <figure><img src="img/pelayanan/rme-24-cppt-tbak.jpg" alt=""><figcaption>Kolom tambahan saat TBaK dicentang.</figcaption></figure>
+    <figure class="lebar"><img src="img/pelayanan/rme-23-cppt-riwayat.jpg" alt=""><figcaption>Riwayat CPPT. DPJP dapat langsung memverifikasi catatan (1).</figcaption></figure>
+    <div class="catatan penting"><b>Penting</b>CPPT yang disalin dan tidak diubah sama sekali harus dikonfirmasi ("isi masih berlaku"). CPPT profesi lain dan instruksi TBaK wajib diverifikasi DPJP — lihat menu <a href="#m-verifikasi-cppt">Verifikasi CPPT</a>.</div>
+
+    <h3>Tab Diagnosis (ICD-10 &amp; ICD-9-CM)</h3>
+    <ol class="langkah">
+      <li>Klik tab <span class="ui">Diagnosis</span>.</li>
+      <li><span class="no">2</span>Di kotak <b>Diagnosis ICD-10</b> ketik kode atau nama penyakit (minimal 2 huruf, mis. <code>K30</code>, "demam") lalu pilih.</li>
+      <li><span class="no">3</span>Pilih tipe: <i>Otomatis</i> (diagnosis pertama otomatis menjadi primer), <i>Primer</i>, <i>Sekunder</i>, <i>Komplikasi</i>, atau <i>Penyebab luar (V–Y)</i>. <span class="no">4</span>Klik <span class="ui">Tambah</span>.</li>
+      <li>Pada <b>Prosedur ICD-9-CM</b>, cari kode prosedur (mis. <code>89.03</code>) lalu <span class="ui">Tambah</span>.</li>
+      <li>Gunakan ikon bintang untuk menjadikan diagnosis primer, ikon tempat sampah untuk menghapus.</li>
+    </ol>
+    <div class="kolom2">
+      <figure><img src="img/pelayanan/rme-25-diagnosis-cari.jpg" alt=""><figcaption>Memilih diagnosis.</figcaption></figure>
+      <figure><img src="img/pelayanan/rme-26-diagnosis-hasil.jpg" alt=""><figcaption>Diagnosis primer, sekunder, dan prosedur ICD-9-CM (1).</figcaption></figure>
+    </div>
+    <p>Di bawahnya, <b>Data klinis berkode (SATUSEHAT)</b> untuk keluhan, prognosis, kondisi pulang, edukasi, riwayat keluarga, tujuan perawatan, dan penilaian risiko berkode SNOMED CT — dikirim ke SATUSEHAT saat pasien pulang. Peringatan koding (mis. kode tidak spesifik) tampil sebagai pesan kuning.</p>
+
+    <h3>Tab Tindakan</h3>
+    <p>Mencatat tindakan/layanan yang ditagihkan (tarif sesuai master tarif &amp; kelas). Prosedur untuk koding klaim dicatat di tab Diagnosis.</p>
+    <ol class="langkah">
+      <li>Klik tab <span class="ui">Tindakan</span>, cari tindakan (mis. "EKG", "nebulizer"), isi <b>Jumlah</b> (bilangan bulat &gt; 0), <b>Pelaksana</b> (kosong = Anda sendiri), dan <b>Catatan</b>.</li>
+      <li>Klik <span class="ui">Tambah</span> → "<i>Rekam EKG dicatat &amp; masuk tagihan</i>". Tindakan dibatalkan dengan ikon tempat sampah.</li>
+    </ol>
+    <figure class="lebar"><img src="img/pelayanan/rme-29-tindakan-hasil.jpg" alt=""><figcaption>Tindakan tercatat beserta tarif dan subtotal.</figcaption></figure>
+
+    <h3>Tab Penunjang (order Lab/Radiologi)</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Pilih jenis: Laboratorium, Radiologi, Patologi Anatomi, Mikrobiologi, atau Endoskopi. Klik <span class="ui">CITO</span> untuk permintaan segera.</li>
+      <li><span class="no">2</span>Pilih <b>Unit tujuan</b>. <span class="no">3</span><b>Diagnosis klinis / indikasi</b> terisi otomatis dari diagnosis — ubah bila perlu.</li>
+      <li>Centang pemeriksaan (cari dengan kotak <i>Cari pemeriksaan…</i>); harga tampil di samping. Tambahkan catatan untuk petugas (mis. "puasa sejak 22.00").</li>
+      <li><span class="no">5</span>Klik <span class="ui">Kirim Order (n)</span> → "<i>Order LAB-… terkirim</i>"; order masuk worklist unit penunjang.</li>
+    </ol>
+    <figure class="lebar"><img src="img/pelayanan/rme-30-penunjang-form.jpg" alt=""><figcaption>Order laboratorium.</figcaption></figure>
+    <p>Hasil tampil otomatis di <b>Riwayat Order &amp; Hasil</b> setelah divalidasi; nilai kritis memunculkan peringatan merah "<i>NILAI KRITIS …</i>". <b>Paket Layanan</b> mengorder beberapa pemeriksaan/tindakan sekaligus.</p>
+
+    <h3>Tab Resep (dengan pemeriksaan keamanan CDSS)</h3>
+    <ol class="langkah">
+      <li>Klik tab <span class="ui">Resep</span>. Bila pasien punya alergi, kotak <b>Riwayat alergi pasien</b> tampil di atas.</li>
+      <li>Pilih obat (ketik nama), isi <b>Jml</b>, <b>Aturan pakai (signa)</b> — klik tombol cepat 3x1, 2x1, … — dan <b>Rute</b>. Klik <span class="ui">Tambah obat</span> untuk baris berikutnya atau <span class="ui">Tambah racikan</span> untuk puyer/racikan.</li>
+      <li>Klik <span class="ui">Periksa keamanan</span> untuk memeriksa alergi, interaksi, duplikasi, dosis maksimum, formularium, LASA, dan antibiotik PPRA tanpa mengirim.</li>
+      <li>Klik <span class="ui">Kirim Resep</span> → "<i>Resep RSP-… terkirim ke farmasi</i>".</li>
+    </ol>
+    <h4>Bila obat berisiko alergi</h4>
+    <figure class="lebar"><img src="img/pelayanan/rme-33-resep-alergi.jpg" alt=""><figcaption>Amoxicillin pada pasien alergi Amoxicillin: peringatan merah (1), baris obat (2), Periksa keamanan (3), hasil Kontraindikasi · Alergi (4).</figcaption></figure>
+    <p>Resep yang berisi obat berisiko alergi <b>ditahan server</b>. Saat <span class="ui">Kirim Resep</span> diklik muncul dialog <b>Peringatan alergi obat</b>. <span class="no">2</span>Klik <span class="ui">Batal</span> lalu ganti obat dari golongan lain. Hanya bila dokter yakin obat aman, klik <span class="no">1</span><span class="ui">Saya yakin, tetap kirim</span> (tercatat sebagai override).</p>
+    <figure><img src="img/pelayanan/rme-34-resep-alergi-dialog.jpg" alt=""><figcaption>Dialog peringatan alergi obat.</figcaption></figure>
+    <h4>Bila dosis melebihi batas maksimum</h4>
+    <p>Sesuai kebijakan Komite Farmasi dan Terapi, resep dengan dosis per kali atau per hari di atas batas maksimum <b>wajib disertai alasan klinis minimal 10 karakter</b>.</p>
+    <ol class="langkah">
+      <li><span class="no">1</span>Dialog <b>Dosis melebihi batas maksimum</b> menampilkan rincian (mis. "<i>Dosis sekali Paracetamol 1.500 mg melebihi maksimum 1.000 mg</i>").</li>
+      <li><span class="no">2</span>Bila tetap dilanjutkan, tulis alasan klinis lalu klik <span class="ui">Tetap kirim</span>. <span class="no">3</span>Alasan kurang dari 10 karakter ditolak: "<i>Alasan klinis minimal 10 karakter (sekarang 5)</i>".</li>
+      <li><span class="no">4</span>Atau klik <span class="ui">Perbaiki resep</span> untuk menyesuaikan dosis (dianjurkan).</li>
+    </ol>
+    <figure><img src="img/pelayanan/rme-35-resep-dosis-dialog.jpg" alt=""><figcaption>Dialog dosis melebihi maksimum.</figcaption></figure>
+    <figure class="lebar"><img src="img/pelayanan/rme-36-resep-siap.jpg" alt=""><figcaption>Resep diperbaiki: signa (1), Tambah obat (2), hasil pemeriksaan aman (3), Kirim Resep (4).</figcaption></figure>
+    <figure class="lebar"><img src="img/pelayanan/rme-37-resep-terkirim.jpg" alt=""><figcaption>Resep terkirim tampil di "Resep Kunjungan Ini" beserta statusnya di farmasi.</figcaption></figure>
+    <div class="catatan bahaya"><b>Keselamatan pasien</b>Override alergi dan dosis tercatat di Log override CDSS dan ditinjau Komite Farmasi dan Terapi. Interaksi mayor dan duplikasi tidak ditahan server tetapi wajib dibaca dokter sebelum resep terkirim. Antibiotik <i>Reserve</i> memerlukan persetujuan Tim PPRA (panel <b>Persetujuan Antibiotik (PPRA)</b>).</div>
+
+    <h3>Tab Persetujuan</h3>
+    <p>Daftar persetujuan umum (general consent), persetujuan tindakan kedokteran, anestesi, transfusi, dan penolakan tindakan. Klik <span class="ui">Buat</span> → isi penjelasan dokter (langkah 1) → <span class="ui">Lanjut ke tanda tangan</span> (langkah 2). Rincian lengkap ada di bab menu <b>Persetujuan Umum &amp; Tindakan</b>.</p>
+    <div class="kolom2">
+      <figure><img src="img/pelayanan/rme-40-persetujuan.jpg" alt=""><figcaption>Tab Persetujuan (1) dan tombol Buat (2).</figcaption></figure>
+      <figure><img src="img/pelayanan/rme-41-persetujuan-dialog.jpg" alt=""><figcaption>Langkah 1 — penjelasan oleh dokter.</figcaption></figure>
+    </div>
+
+    <h3>Tab Konsultasi</h3>
+    <p>Klik <span class="ui">Minta konsultasi</span>, pilih <i>Ke dokter tertentu</i> atau <i>Ke poli/unit</i>, jenis (Konsultasi / Rawat bersama / Alih rawat), urgensi (Biasa ≤ 24 jam / CITO), dan tulis pertanyaan. Langkah lengkap di menu <a href="#m-konsul">Konsultasi Dokter</a>.</p>
+    <figure><img src="img/pelayanan/rme-42-konsul-dialog.jpg" alt=""><figcaption>Dialog Minta konsultasi dengan pesan wajib "Pilih dokter tujuan" dan "Tuliskan pertanyaan / alasan konsul".</figcaption></figure>
+
+    <h3>Tab BMHP, KIA &amp; KB, Rehab Medik, Tagihan, Riwayat SATUSEHAT</h3>
+    <ul>
+      <li><b>BMHP</b>: catat pemakaian kasa, spuit, kateter, dll. Stok diambil dari unit terpilih (kedaluwarsa terdekat lebih dulu) dan otomatis masuk tagihan.</li>
+      <li><b>KIA &amp; KB</b>: catatan neonatal/bayi/balita dan pelayanan KB (sumber laporan RL 3.6, 3.7, 3.16).</li>
+      <li><b>Rehab Medik</b>: program terapi KFR (untuk dokter SpKFR/terapis).</li>
+      <li><b>Tagihan</b>: rincian tagihan berjalan kunjungan (RI juga menampilkan hitung biaya kamar).</li>
+      <li><b>Riwayat SATUSEHAT</b>: riwayat lintas fasyankes, baca-saja, hanya atas persetujuan pasien dan bila integrasi aktif.</li>
+    </ul>
+    <div class="kolom2">
+      <figure><img src="img/pelayanan/rme-43-bmhp.jpg" alt=""><figcaption>Tab BMHP.</figcaption></figure>
+      <figure><img src="img/pelayanan/rme-46-tagihan.jpg" alt=""><figcaption>Tab Tagihan.</figcaption></figure>
+    </div>
+
+    <h3>Memulangkan pasien (Pulangkan)</h3>
+    <ol class="langkah">
+      <li>Klik <span class="ui">Pulangkan</span> di kepala pasien (hanya untuk status Dilayani). Bila diagnosis belum ada, muncul peringatan kuning "<i>Diagnosis belum diisi</i>".</li>
+      <li><span class="no">1</span>Pilih <b>Cara pulang</b>. <span class="no">2</span>Pilih <b>Keadaan pulang</b> (wajib untuk rawat inap).</li>
+      <li><span class="no">3</span>Periksa <b>Waktu pulang</b>. <span class="no">4</span>Isi <b>Tanggal kontrol</b> (wajib bila cara pulang "Kontrol Ulang"). <span class="no">5</span>Isi catatan.</li>
+      <li><span class="no">6</span>Klik <span class="ui">Selesaikan Pelayanan</span> → "<i>Pelayanan pasien selesai</i>"; status menjadi <b>Selesai</b>. Pasien JKN ber-SEP: tanggal pulang SEP dan surat kontrol BPJS dapat diterbitkan sekaligus.</li>
+    </ol>
+    <figure><img src="img/pelayanan/rme-52-pulang-form.jpg" alt=""><figcaption>Dialog Pulangkan Pasien (pesan merah di bawah tanggal kontrol adalah sisa percobaan sebelumnya; hilang saat disimpan).</figcaption></figure>
+    <table class="isian"><thead><tr><th>Kolom</th><th>Wajib</th><th>Pilihan / format</th><th>Keterangan</th></tr></thead><tbody>
+      <tr><td>Cara pulang</td><td class="wajib">Ya</td><td>Atas persetujuan dokter, APS, Dirujuk, Meninggal, Melarikan diri, Kontrol ulang</td><td>"Dirawat Inap" tidak boleh — pakai <span class="ui">Rawat Inapkan</span></td></tr>
+      <tr><td>Keadaan pulang</td><td class="wajib">RI: Ya</td><td>Sembuh, Membaik, Belum sembuh, Meninggal &lt; 48 jam, Meninggal ≥ 48 jam</td><td>Meninggal: terisi otomatis dari lama dirawat</td></tr>
+      <tr><td>Waktu pulang</td><td class="opsional">Tidak</td><td>tanggal-jam</td><td>Tidak boleh melebihi sekarang / sebelum waktu daftar</td></tr>
+      <tr><td>Tanggal kontrol</td><td class="opsional">Bila "Kontrol Ulang"</td><td>tanggal</td><td>Tidak boleh sebelum tanggal pulang</td></tr>
+      <tr><td>Catatan</td><td class="opsional">Tidak</td><td>maks. 400 karakter</td><td></td></tr>
+    </tbody></table>
+    <div class="kolom2">
+      <figure><img src="img/pelayanan/rme-50-pulang-galat.jpg" alt=""><figcaption>"Pilih cara pulang".</figcaption></figure>
+      <figure><img src="img/pelayanan/rme-53-pulang-selesai.jpg" alt=""><figcaption>Status kunjungan menjadi Selesai.</figcaption></figure>
+    </div>
+    <div class="catatan bahaya"><b>Perhatian</b>Cara pulang <b>Meninggal</b> menandai pasien meninggal di data induk; terbitkan Surat Keterangan Kematian dari menu Surat. Untuk rawat inap, bed dibebaskan dan biaya kamar dihitung final saat dipulangkan.</div>
+
+    <h3>Pesan galat Ruang Kerja RME</h3>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Isi minimal satu tanda vital</td><td>Simpan TTV tanpa satu pun nilai ukur</td><td>Isi minimal satu nilai</td></tr>
+      <tr><td>Rentang 30–45 (dsb.) / … harus bilangan bulat</td><td>Nilai di luar batas fisiologis atau berdesimal</td><td>Periksa ulang alat ukur &amp; ketikan</td></tr>
+      <tr><td>Diastolik harus lebih kecil dari sistolik</td><td>Nilai tertukar</td><td>Perbaiki tekanan darah</td></tr>
+      <tr><td>Waktu tidak boleh melebihi sekarang</td><td>Waktu pengukuran di masa depan</td><td>Kosongkan atau perbaiki waktu</td></tr>
+      <tr><td>Masih ada isian wajib yang kosong / … wajib diisi</td><td>Kolom bertanda * pada asesmen kosong</td><td>Lengkapi kolom yang ditandai merah</td></tr>
+      <tr><td>Formulir masih kosong — isi minimal satu isian</td><td>Asesmen disimpan kosong</td><td>Isi formulir</td></tr>
+      <tr><td>Isi minimal salah satu bagian S / O / A / P</td><td>CPPT kosong</td><td>Isi minimal satu bagian</td></tr>
+      <tr><td>Tuliskan instruksi lisan/telepon… / Pilih dokter pemberi instruksi / Konfirmasi baca ulang wajib</td><td>TBaK dicentang tetapi belum lengkap</td><td>Lengkapi isian TBaK</td></tr>
+      <tr><td>Jumlah harus bilangan bulat lebih dari 0</td><td>Jumlah tindakan salah</td><td>Isi 1, 2, …</td></tr>
+      <tr><td>Unit tujuan belum dipilih / Diagnosis klinis / indikasi wajib diisi / Pilih minimal satu pemeriksaan</td><td>Order penunjang belum lengkap</td><td>Lengkapi order</td></tr>
+      <tr><td>Pasien memiliki riwayat alergi "…". Obat berisiko: …</td><td>Obat cocok dengan alergi pasien</td><td>Ganti obat; override hanya bila yakin aman</td></tr>
+      <tr><td>Alasan klinis minimal 10 karakter (sekarang n) / Alasan klinis wajib diisi untuk tetap mengirim resep</td><td>Dosis di atas maksimum tanpa alasan cukup</td><td>Sesuaikan dosis atau tulis alasan klinis</td></tr>
+      <tr><td>Resep mengandung kontraindikasi: …</td><td>Kontraindikasi/formularium RS</td><td>Ubah resep atau tulis alasan override</td></tr>
+      <tr><td>Pilih cara pulang / Isi tanggal kontrol ulang / Keadaan pulang wajib dipilih untuk rawat inap</td><td>Dialog pulang belum lengkap</td><td>Lengkapi kolom</td></tr>
+      <tr><td>Untuk rawat inap gunakan tombol "Rawat Inapkan" (admisi) — bukan Pulangkan</td><td>Memilih cara pulang "Dirawat Inap"</td><td>Tutup dialog, klik <span class="ui">Rawat Inapkan</span></td></tr>
+      <tr><td>Tanggal kontrol tidak boleh sebelum tanggal pulang / Waktu pulang tidak boleh melebihi sekarang</td><td>Tanggal salah</td><td>Perbaiki tanggal</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ================================================================ IGD -->
+  <section class="menu">
+    <h2 id="m-igd">Gawat Darurat</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Daftar kerja IGD yang diurutkan menurut tingkat kegawatan (triase) lalu waktu datang, sehingga pasien paling gawat ditangani lebih dulu.</dd>
+      <dt>Siapa</dt><dd>Dokter, Perawat / Bidan, Kepala Instalasi / Ruangan, Admin RS, Rekam Medis, Super Admin.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Pelayanan › Gawat Darurat</span></dd>
+      <dt>Sebelum mulai</dt><dd>Pasien didaftarkan kunjungan IGD (pasien tanpa identitas boleh didaftarkan langsung dari IGD).</dd>
+    </dl>
+    <figure class="lebar"><img src="img/pelayanan/igd-01-daftar.jpg" alt=""><figcaption>Daftar IGD: menu (1), pasien (2), status "Belum triase" (3).</figcaption></figure>
+
+    <h3>Tab Triase (perawat IGD)</h3>
+    <ol class="langkah">
+      <li>Buka pasien dari daftar IGD, klik tab <span class="ui">Triase</span>.</li>
+      <li><span class="no">1</span>Pilih <b>Level kegawatan</b>: <b>P1</b> Resusitasi (segera), <b>P2</b> Emergensi (≤ 10 menit), <b>P3</b> Urgen (≤ 30 menit), <b>P4</b> Semi-urgen (≤ 60 menit), <b>P5</b> Tidak urgen (≤ 120 menit). P1–P2 menampilkan pengingat penanganan di ruang resusitasi.</li>
+      <li><span class="no">2</span>Isi <b>Keluhan utama</b> (wajib). <span class="no">3</span>Pilih cara datang, sarana transportasi, centang <i>Meninggal saat tiba (DOA)</i> bila sesuai, isi mekanisme cedera untuk trauma.</li>
+      <li><span class="no">4</span>Isi penilaian <b>A–B–C–D–E</b> (Airway, Breathing, Circulation, Disability, Exposure).</li>
+      <li><span class="no">5</span>Klik <span class="ui">Simpan Triase</span> → "<i>Triase P3 tersimpan</i>". Status kunjungan berubah menjadi <b>Triase</b>; triase berikutnya tercatat sebagai <i>Triase ulang</i>.</li>
+    </ol>
+    <figure><img src="img/pelayanan/igd-04-triase-form.jpg" alt=""><figcaption>Formulir triase.</figcaption></figure>
+    <figure class="lebar"><img src="img/pelayanan/igd-05-triase-tersimpan.jpg" alt=""><figcaption>Riwayat triase dan panel waktu tanggap IGD di bawahnya.</figcaption></figure>
+
+    <h3>Melayani pasien IGD (dokter)</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Di daftar IGD, pasien bertanda level triase. <span class="no">2</span>Klik <span class="ui">Layani</span> → Ruang Kerja RME terbuka; waktu ini tercatat sebagai <b>kontak pertama dokter</b>.</li>
+      <li>Isi TTV, CPPT, diagnosis, tindakan, order, dan resep seperti pada <a href="#pelayanan-rme">Ruang Kerja RME</a>.</li>
+    </ol>
+    <figure class="lebar"><img src="img/pelayanan/igd-02-layani.jpg" alt=""><figcaption>Pasien P3 (1) siap dilayani (2).</figcaption></figure>
+    <h4>Panel waktu tanggap IGD</h4>
+    <p>Di bawah tab Triase tampil kartu <b>Door-to-triage</b>, <b>Door-to-doctor (≤ 5 menit)</b>, <b>Lama tinggal/LOS (≤ 6 jam)</b>, dan <b>Boarding (≤ 2 jam)</b>, serta garis waktu: tiba → triase → kontak dokter → keputusan rawat inap → masuk ruang rawat → keluar IGD. Tombol <span class="ui">Dokter mulai memeriksa</span> dan <span class="ui">Keputusan rawat inap</span> mencatat waktu tersebut; <span class="ui">Koreksi waktu</span> untuk memperbaiki dengan alasan.</p>
+    <figure class="lebar"><img src="img/pelayanan/igd-06-waktu.jpg" alt=""><figcaption>Panel waktu tanggap IGD; tombol Keputusan rawat inap (2).</figcaption></figure>
+    <figure class="kecil"><img src="img/pelayanan/igd-07-keputusan.jpg" alt=""><figcaption>Dialog Keputusan rawat inap (waktu &amp; catatan).</figcaption></figure>
+
+    <h3>Merawatinapkan pasien (admisi dari IGD/RJ)</h3>
+    <p>Dilakukan perawat/petugas admisi yang berizin mengelola bed (tombol <span class="ui">Rawat Inapkan</span> tidak tampil untuk akun dokter).</p>
+    <ol class="langkah">
+      <li><span class="no">1</span>Di kepala pasien, klik <span class="ui">Rawat Inapkan</span>.</li>
+    </ol>
+    <figure class="lebar"><img src="img/pelayanan/igd-08-kepala.jpg" alt=""><figcaption>Tombol Rawat Inapkan (1).</figcaption></figure>
+    <ol class="langkah">
+      <li><span class="no">1</span>Pilih <b>Tempat tidur</b> kosong (dikelompokkan per ruang; keterangan kelas &amp; tarif per hari tampil di bawahnya).</li>
+      <li><span class="no">2</span>Pilih <b>DPJP</b> rawat inap. <span class="no">3</span><b>Penjamin</b> mengikuti kunjungan asal bila dikosongkan; isi hak kelas dan No. SEP bila perlu (pasien JKN dapat langsung menerbitkan SPRI).</li>
+      <li><span class="no">4</span>Lengkapi <b>Indikasi rawat inap / diagnosis masuk</b> (wajib).</li>
+      <li><span class="no">5</span>Klik <span class="ui">Masukkan ke Rawat Inap</span> → "<i>Pasien masuk rawat inap — RI-…</i>". Kunjungan IGD otomatis ditutup dengan cara pulang "Dirawat Inap" dan RME kunjungan rawat inap terbuka.</li>
+    </ol>
+    <figure><img src="img/pelayanan/igd-10-admisi-form.jpg" alt=""><figcaption>Dialog Admisi Rawat Inap.</figcaption></figure>
+    <table class="isian"><thead><tr><th>Kolom</th><th>Wajib</th><th>Contoh</th><th>Keterangan</th></tr></thead><tbody>
+      <tr><td>Tempat tidur</td><td class="wajib">Ya</td><td>Melati 02 — TT-B (Kelas II)</td><td>Hanya bed Kosong/Dipesan</td></tr>
+      <tr><td>DPJP</td><td class="wajib">Ya</td><td>dr. Siti Rahmawati, Sp.PD</td><td>Terisi dokter kunjungan asal</td></tr>
+      <tr><td>Penjamin, Hak kelas, No. SEP</td><td class="opsional">Tidak</td><td>Umum / BPJS</td><td>Penjamin wajib bila admisi tanpa kunjungan asal</td></tr>
+      <tr><td>Indikasi rawat inap / diagnosis masuk</td><td class="wajib">Ya</td><td>Pneumonia komunitas dengan hipoksemia</td><td>Permenkes 24/2022: indikasi tercatat sejak admisi</td></tr>
+    </tbody></table>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Pilih level triase / Keluhan wajib diisi</td><td>Triase belum lengkap</td><td>Pilih P1–P5 dan isi keluhan</td></tr>
+      <tr><td>Pilih tempat tidur / Pilih DPJP</td><td>Admisi belum lengkap</td><td>Pilih bed &amp; DPJP</td></tr>
+      <tr><td>Indikasi rawat inap / diagnosis masuk wajib diisi</td><td>Indikasi kosong</td><td>Tulis indikasi rawat inap</td></tr>
+      <tr><td>Tidak ada bed kosong…</td><td>Semua bed terisi/kotor</td><td>Cek <a href="#m-rawat-inap-manajemen-bed">Manajemen Bed</a> (kebersihan) atau buat permintaan bed</td></tr>
+      <tr><td>Bed tidak berada di ruang yang dipilih</td><td>Bed dan ruang tidak cocok</td><td>Pilih ulang bed</td></tr>
+    </tbody></table>
+    <figure class="kecil"><img src="img/pelayanan/igd-09-admisi-galat.jpg" alt=""><figcaption>Pesan galat admisi.</figcaption></figure>
+    <div class="catatan info-biasa"><b>Temuan</b>Pada dialog admisi, kolom DPJP dan Penjamin yang terisi otomatis dari kunjungan asal sempat tampil sebagai angka (mis. "1"), bukan nama. Nilainya tetap benar; pilih ulang dari daftar bila ragu.</div>
+  </section>
+
+  <!-- ================================================================ KINERJA IGD -->
+  <section class="menu">
+    <h2 id="m-igd-kinerja">Kinerja IGD</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Memantau mutu IGD: door-to-doctor, door-to-triage, lama tinggal (LOS), boarding, jumlah dirawat inap, meninggal di IGD, dan DOA — untuk indikator mutu dan rapat evaluasi.</dd>
+      <dt>Siapa</dt><dd>Dokter, Perawat / Bidan, Kepala Instalasi / Ruangan, Komite Mutu &amp; PPI, Admin RS, Rekam Medis, Manajemen, Komite Medik, Super Admin.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Pelayanan › Kinerja IGD</span></dd>
+    </dl>
+    <figure class="lebar"><img src="img/pelayanan/ki-01-menu.jpg" alt=""><figcaption>Kinerja IGD (karu.lusiana).</figcaption></figure>
+    <ol class="langkah">
+      <li><span class="no">1</span>Klik <span class="ui">Pelayanan › Kinerja IGD</span>.</li>
+      <li>Isi periode <b>Tiba dari … Sampai</b> (kosong = 30 hari terakhir), unit IGD, dan ambang: door-to-doctor (menit), LOS (jam), boarding (jam). Klik <span class="ui">Tampilkan</span>.</li>
+      <li>Baca kartu: persentase pasien memenuhi ambang, median dan P90. Grafik <b>Kepatuhan per hari</b> dan <b>Kedatangan per jam</b> membantu mengatur jadwal jaga.</li>
+      <li>Klik <span class="ui">Ekspor</span> (Excel) atau <span class="ui">Cetak</span> untuk laporan.</li>
+    </ol>
+    <div class="catatan tips"><b>Tips</b>Angka door-to-doctor bergantung pada dokter menekan <span class="ui">Layani</span>/<span class="ui">Dokter mulai memeriksa</span> tepat saat mulai memeriksa. Biasakan menekannya saat itu juga.</div>
+  </section>
+
+  <!-- ================================================================ RAWAT INAP -->
+  <section class="menu">
+    <h2 id="m-rawat-inap">Rawat Inap</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Peta ketersediaan tempat tidur (bed board) dan daftar pasien yang sedang dirawat; pintu masuk ke RME rawat inap, admisi langsung, dan pindah bed.</dd>
+      <dt>Siapa</dt><dd>Dokter, Perawat / Bidan, Kepala Instalasi / Ruangan, Nutrisionis / Gizi, Petugas Pendaftaran, Admin RS, Rekam Medis, MPP, Fisioterapis / Terapis Rehab Medik, Super Admin.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Pelayanan › Rawat Inap</span></dd>
+    </dl>
+    <figure class="lebar"><img src="img/pelayanan/ri-01-peta-bed.jpg" alt=""><figcaption>Rawat Inap: menu (1), ringkasan bed &amp; BOR (2), tab Peta Bed (3) dan Pasien Dirawat (4), tombol Admisi Pasien (5).</figcaption></figure>
+    <h3>Membaca peta bed</h3>
+    <ol class="langkah">
+      <li><span class="no">2</span>Kartu atas: total bed, terisi (dengan BOR), kosong, dibersihkan, dipesan/rusak. Panggilan nurse call aktif tampil di bawahnya.</li>
+      <li><span class="no">3</span>Tab <b>Peta Bed</b>: setiap ruang dan kamar dengan warna status (Kosong, Terisi, Dibersihkan, Dipesan, Rusak). Kartu bed terisi menampilkan nama, No. RM, hari rawat, dan DPJP.</li>
+      <li>Klik kartu bed terisi untuk membuka RME; klik bed kosong (<i>+ Admisi pasien</i>) untuk admisi langsung ke bed itu.</li>
+      <li>Menu <b>⋮</b> (Aksi bed) pada kartu: pindahkan pasien atau ubah status bed (petugas berizin kelola bed).</li>
+      <li><span class="no">4</span>Tab <b>Pasien Dirawat</b>: tabel pasien dengan ruang/bed, DPJP, penjamin, lama rawat, dan biaya berjalan.</li>
+    </ol>
+    <div class="kolom2">
+      <figure><img src="img/pelayanan/ri-02-kartu-bed.jpg" alt=""><figcaption>Kartu bed (1) dan tombol Aksi bed (2).</figcaption></figure>
+      <figure><img src="img/pelayanan/ri-03-menu-bed.jpg" alt=""><figcaption>Pilihan Aksi bed.</figcaption></figure>
+    </div>
+    <figure class="lebar"><img src="img/pelayanan/ri-04-pasien-dirawat.jpg" alt=""><figcaption>Tab Pasien Dirawat.</figcaption></figure>
+
+    <h3>Memindahkan pasien ke bed lain (Pindah Bed)</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Di RME rawat inap klik <span class="ui">Pindah Bed</span> (perawat/admisi). <span class="no">2</span>Bed saat ini tampil di kolom Bed/kelas.</li>
+    </ol>
+    <figure class="lebar"><img src="img/pelayanan/ri-05-kepala.jpg" alt=""><figcaption>Kepala pasien rawat inap.</figcaption></figure>
+    <ol class="langkah">
+      <li><span class="no">1</span>Pilih <b>Bed tujuan</b> (kosong). <span class="no">2</span>Isi <b>Alasan pindah</b> (wajib). <span class="no">3</span>Klik <span class="ui">Pindahkan</span> → "<i>Pasien dipindahkan</i>".</li>
+      <li>Bed lama otomatis berstatus kotor (tugas kebersihan dibuat di Manajemen Bed); biaya kamar dihitung per bed/kelas.</li>
+    </ol>
+    <div class="kolom2">
+      <figure><img src="img/pelayanan/ri-06-pindah-bed.jpg" alt=""><figcaption>Dialog Pindah Bed.</figcaption></figure>
+      <figure><img src="img/pelayanan/ri-07-pindah-hasil.jpg" alt=""><figcaption>Bed baru tampil di kepala pasien (2).</figcaption></figure>
+    </div>
+    <div class="catatan penting"><b>Penting</b>Serah terima antar ruang didokumentasikan dengan formulir <b>Transfer Pasien (SBAR)</b> di tab Asesmen.</div>
+
+    <h3>Tab Askep (asuhan keperawatan)</h3>
+    <p>Standar SDKI–SLKI–SIKI (PPNI). Tersedia untuk kunjungan IGD dan rawat inap.</p>
+    <ol class="langkah">
+      <li>Klik tab <span class="ui">Askep</span> → <span class="ui">Diagnosis keperawatan</span>.</li>
+      <li><span class="no">1</span>Cari diagnosis (mis. "pola napas"). <span class="no">2</span>Isi penyebab (berhubungan dengan) dan tanda/gejala (dibuktikan dengan), target waktu.</li>
+      <li><span class="no">3</span>Luaran (SLKI) dan <span class="no">4</span>intervensi (SIKI) terkait disarankan otomatis — centang yang dipakai, atur skor awal &amp; target kriteria hasil.</li>
+      <li><span class="no">5</span>Klik <span class="ui">Simpan rencana</span> → "<i>Rencana asuhan keperawatan disimpan</i>".</li>
+    </ol>
+    <figure><img src="img/pelayanan/askep-01-rencana.jpg" alt=""><figcaption>Rencana asuhan keperawatan.</figcaption></figure>
+    <ol class="langkah">
+      <li><span class="no">2</span><span class="ui">Implementasi</span>: catat tindakan yang dilakukan &amp; respons pasien (wajib).</li>
+      <li><span class="no">3</span><span class="ui">Evaluasi</span>: SOAP per shift dengan <b>Status masalah</b> (Belum teratasi / Teratasi sebagian / Teratasi). Evaluasi "Teratasi" menutup rencana otomatis.</li>
+      <li><span class="no">4</span><span class="ui">Teratasi</span>/<span class="ui">Hentikan</span> menutup rencana secara langsung.</li>
+    </ol>
+    <figure class="lebar"><img src="img/pelayanan/askep-04-daftar.jpg" alt=""><figcaption>Rencana aktif dengan riwayat implementasi dan evaluasi.</figcaption></figure>
+    <div class="kolom2">
+      <figure><img src="img/pelayanan/askep-02-implementasi.jpg" alt=""><figcaption>Catat implementasi.</figcaption></figure>
+      <figure><img src="img/pelayanan/askep-03-evaluasi.jpg" alt=""><figcaption>Evaluasi (SOAP).</figcaption></figure>
+    </div>
+    <h3>Tab Pathway, Gizi, dan Operasi</h3>
+    <p><b>Pathway</b>: lihat <a href="#m-clinical-pathway">Clinical Pathway</a>. <b>Gizi</b>: skrining gizi (dari tab Asesmen), <span class="ui">Order diet</span>, dan asesmen gizi ADIME oleh nutrisionis. <b>Operasi</b>: jadwal operasi, checklist keselamatan bedah, dan laporan operasi (bab Kamar Operasi). <b>Pemberian Obat</b>: lihat <a href="#m-emar">Pemberian Obat (eMAR)</a>.</p>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Pilih bed tujuan / Alasan pindah wajib</td><td>Dialog pindah bed belum lengkap</td><td>Lengkapi</td></tr>
+      <tr><td>Tindakan yang dilakukan &amp; respons pasien wajib / Status masalah wajib</td><td>Implementasi/evaluasi askep belum lengkap</td><td>Lengkapi isian</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ================================================================ MANAJEMEN BED -->
+  <section class="menu">
+    <h2 id="m-rawat-inap-manajemen-bed">Manajemen Bed</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Mengatur arus pasien rawat inap: okupansi per ruang, daftar tunggu bed, kebersihan bed (turnaround), rencana pulang, dan metrik (discharge before noon, waktu tunggu bed).</dd>
+      <dt>Siapa</dt><dd>Dokter, Perawat / Bidan, Kepala Instalasi / Ruangan, Petugas Pendaftaran, Admin RS, Manajemen, MPP, Petugas Kebersihan Ruang Rawat, Super Admin.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Pelayanan › Manajemen Bed</span> (juga tombol <span class="ui">Manajemen bed</span> di halaman Rawat Inap)</dd>
+    </dl>
+    <figure class="lebar"><img src="img/pelayanan/mb-01-menu.jpg" alt=""><figcaption>Tab Okupansi: BOR, bed siap, kotor, daftar tunggu, estimasi pulang, per ruang.</figcaption></figure>
+    <h3>Tab Okupansi</h3>
+    <p>Kartu BOR saat ini, bed siap pakai, kotor/dibersihkan, daftar tunggu, estimasi pulang hari ini, order pulang; lalu kartu per ruang (BOR, terisi L/P, siap, kotor, dipesan, pulang hari ini/besok) dengan tombol pintas ke Daftar tunggu, Kebersihan, Rencana pulang.</p>
+    <h3>Tab Daftar Tunggu (permintaan bed)</h3>
+    <ol class="langkah">
+      <li>Klik tab <span class="ui">Daftar Tunggu</span> → <span class="ui">Permintaan bed</span>.</li>
+      <li>Isi pasien*, prioritas*, sumber permintaan, kunjungan asal, rencana tanggal masuk (wajib untuk elektif), ruang &amp; kelas tujuan, DPJP rencana, kebutuhan isolasi (jenis isolasi wajib bila dicentang), indikasi rawat inap* dan catatan.</li>
+      <li>Simpan → "<i>Permintaan PB-… masuk daftar tunggu</i>". Petugas admisi lalu memesan bed (<i>… dipesan untuk …</i>) dan mengadmisi pasien.</li>
+    </ol>
+    <div class="kolom2">
+      <figure><img src="img/pelayanan/mb-02-daftar-tunggu.jpg" alt=""><figcaption>Tab Daftar Tunggu.</figcaption></figure>
+      <figure><img src="img/pelayanan/mb-06-permintaan-form.jpg" alt=""><figcaption>Formulir Permintaan bed beserta pesan wajib.</figcaption></figure>
+    </div>
+    <h3>Tab Kebersihan</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Klik tab <span class="ui">Kebersihan</span>. <span class="no">2</span>Bed yang kotor (mis. setelah pasien pulang/pindah) tampil dengan lama kotor.</li>
+      <li><span class="no">3</span>Klik <span class="ui">Mulai</span> saat petugas mulai membersihkan. <span class="no">4</span>Klik <span class="ui">Selesai</span>, isi checklist/catatan → "<i>… siap dipakai (turnaround …)</i>"; bed kembali Kosong.</li>
+      <li><span class="ui">Tandai bed kotor</span> untuk membuat tugas kebersihan manual (pilih bed &amp; jenis pembersihan).</li>
+    </ol>
+    <div class="kolom2">
+      <figure><img src="img/pelayanan/mb-03-kebersihan.jpg" alt=""><figcaption>Tugas kebersihan bed.</figcaption></figure>
+      <figure><img src="img/pelayanan/mb-07-kebersihan-selesai.jpg" alt=""><figcaption>Dialog Kebersihan Selesai.</figcaption></figure>
+    </div>
+    <h3>Tab Rencana Pulang</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Klik tab <span class="ui">Rencana Pulang</span>. <span class="no">2</span>Cari pasien. <span class="no">3</span>Klik <b>⋮</b> → pilih <span class="ui">Estimasi tanggal pulang</span>, <span class="ui">Order pulang (DPJP)</span>, atau <span class="ui">Catat keluar ruangan</span>.</li>
+      <li>Isi tanggal (format HH/BB/TTTT; tidak boleh sebelum tanggal masuk) dan catatan → <span class="ui">Simpan</span> → "<i>Estimasi pulang 23 November 2026 disimpan</i>".</li>
+    </ol>
+    <div class="kolom2">
+      <figure><img src="img/pelayanan/mb-04-rencana-pulang.jpg" alt=""><figcaption>Tab Rencana Pulang.</figcaption></figure>
+      <figure><img src="img/pelayanan/mb-09-estimasi.jpg" alt=""><figcaption>Estimasi tanggal pulang.</figcaption></figure>
+    </div>
+    <h3>Tab Metrik</h3>
+    <p>Pilih periode → turnaround kebersihan (respon &amp; durasi), pasien pulang, pulang sebelum 12.00, order → keluar ruangan, ketepatan estimasi pulang, waktu tunggu bed per sumber. <span class="ui">Unduh Excel</span> untuk laporan.</p>
+    <figure class="lebar"><img src="img/pelayanan/mb-05-metrik.jpg" alt=""><figcaption>Tab Metrik.</figcaption></figure>
+  </section>
+
+  <!-- ================================================================ KRIS -->
+  <section class="menu">
+    <h2 id="m-rawat-inap-kris">Kepatuhan KRIS &amp; Sarana TT</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Memantau kesiapan Kelas Rawat Inap Standar (KRIS, Perpres 59/2024): 12 kriteria per kamar, kapasitas &amp; pembagian ruang, alokasi TT JKN, TT isolasi, dan skor sarana tempat tidur.</dd>
+      <dt>Siapa</dt><dd>Kepala Instalasi / Ruangan, Komite Mutu &amp; PPI, Admin RS, Manajemen, Super Admin. Mengubah atribut kamar, penilaian, dan alokasi JKN hanya untuk akun berizin kelola KRIS (mis. Admin RS); peran lain melihat saja.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Pelayanan › Kepatuhan KRIS &amp; Sarana TT</span></dd>
+    </dl>
+    <figure class="lebar"><img src="img/pelayanan/kris-02-skor-sarana-tt.jpg" alt=""><figcaption>Tab Skor Sarana TT.</figcaption></figure>
+    <h3>Tab Skor Sarana TT</h3>
+    <p>Tiga indikator: TT di kamar memenuhi 12 kriteria (target ≥ 40%), TT dialokasikan untuk JKN (≥ 60%), TT ruang isolasi (≥ 10%); jumlah kamar belum dinilai/memenuhi/belum memenuhi/dikecualikan, rincian per ruang, dan daftar kamar yang perlu tindak lanjut. Saring per ruang; <span class="ui">Unduh Excel</span>.</p>
+    <h3>Tab Kamar &amp; Penilaian</h3>
+    <figure class="lebar"><img src="img/pelayanan/kris-03-kamar-penilaian.jpg" alt=""><figcaption>Daftar kamar dan status KRIS.</figcaption></figure>
+    <ol class="langkah">
+      <li>Klik baris kamar untuk melihat rincian TT, atribut, riwayat penilaian, dan bukti foto.</li>
+      <li><b>Atribut kamar</b> (akun berizin): peruntukan KRIS, kapasitas maksimal TT, pembagian ruang menurut jenis kelamin/usia (K07), kamar isolasi (jenis, tekanan negatif), pengecualian KRIS (dasar pengecualian wajib).</li>
+      <li><b>Penilaian</b>: tanggal verifikasi* dan tim penilai*, lalu nilai setiap kriteria K01–K12 (Memenuhi/Belum) beserta catatan → "<i>Penilaian tersimpan — skor n/12</i>". Unggah bukti foto/dokumen per kriteria.</li>
+      <li>Saklar <b>JKN/Non-JKN</b> per TT mengatur alokasi tempat tidur peserta JKN.</li>
+    </ol>
+    <h3>Tab Kriteria &amp; Target</h3>
+    <p>Uraian ke-12 kriteria KRIS beserta bukti yang dibutuhkan (mis. hasil ukur ventilasi, luxmeter) dan target indikator.</p>
+    <figure class="lebar"><img src="img/pelayanan/kris-04-kriteria-target.jpg" alt=""><figcaption>Kriteria &amp; Target.</figcaption></figure>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Lengkapi penilaian (n/12 butir dinilai)</td><td>Ada kriteria yang belum dinilai</td><td>Nilai semua K01–K12</td></tr>
+      <tr><td>Tanggal verifikasi / Tim penilai wajib</td><td>Kolom kosong</td><td>Isi tanggal &amp; penilai</td></tr>
+      <tr><td>KRIS: maksimal 4 TT per ruangan (kapasitas)</td><td>Kapasitas melebihi aturan KRIS</td><td>Sesuaikan kapasitas</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ================================================================ ICU -->
+  <section class="menu">
+    <h2 id="m-icu">ICU / HCU</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Flowsheet perawatan intensif 24 jam: observasi per jam (TTV, neurologis, hemodinamik, ventilator), balans cairan, infus kontinu &amp; titrasi, skor SOFA/APACHE II/qSOFA, dan tren.</dd>
+      <dt>Siapa</dt><dd>Dokter, Perawat / Bidan, Kepala Instalasi / Ruangan, Admin RS, Super Admin. Menulis flowsheet butuh izin ICU (perawat/dokter).</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Pelayanan › ICU / HCU</span>, atau tombol <span class="ui">Flowsheet ICU</span> di RME pasien yang dirawat di ICU/HCU/NICU/PICU/ICCU.</dd>
+    </dl>
+    <figure class="lebar"><img src="img/pelayanan/icu-01-daftar.jpg" alt=""><figcaption>Daftar pasien intensif (1, 2).</figcaption></figure>
+    <h3>Membuka flowsheet</h3>
+    <p>Klik pasien. Di atas tampil diagnosis utama, berat badan, observasi terakhir (NEWS2), skor terakhir, dan balans kumulatif. Pilih tanggal flowsheet, jam mulai (bawaan 07.00), dan IWL. Tombol: <span class="ui">Rekam medis</span>, <span class="ui">Cetak flowsheet</span>, <span class="ui">Cairan</span>, <span class="ui">Mulai infus</span>, <span class="ui">Observasi</span>.</p>
+    <figure class="lebar"><img src="img/pelayanan/icu-02-flowsheet-kosong.jpg" alt=""><figcaption>Tombol Observasi (1), Cairan (2), Mulai infus (3), dan tab flowsheet (4).</figcaption></figure>
+    <h3>Mencatat observasi (NEWS2)</h3>
+    <ol class="langkah">
+      <li>Klik <span class="ui">Observasi</span>. Isi yang diukur saja:</li>
+      <li><span class="no">1</span><b>Tanda vital</b>: sistolik, diastolik, nadi, respirasi, suhu, SpO₂, GDS. <span class="no">2</span><b>Neurologis &amp; nyeri</b>: AVPU, GCS E/V/M, RASS, NRS/CPOT, pupil &amp; refleks cahaya.</li>
+      <li><span class="no">3</span><b>Hemodinamik</b>: MAP invasif, CVP, irama EKG. <span class="no">4</span><b>Respirasi &amp; ventilator</b>: dukungan napas, aliran O₂, FiO₂, EtCO₂ (mode/PEEP/Vt bila ventilator).</li>
+      <li><span class="no">5</span>Klik <span class="ui">Simpan</span> → "<i>Observasi tersimpan (TTV &amp; NEWS2 ikut tercatat di RME)</i>".</li>
+    </ol>
+    <figure><img src="img/pelayanan/icu-04-observasi-form.jpg" alt=""><figcaption>Formulir observasi intensif.</figcaption></figure>
+    <figure class="lebar"><img src="img/pelayanan/icu-06-flowsheet.jpg" alt=""><figcaption>Flowsheet 24 jam: nilai per jam, sel merah untuk MAP &lt; 65, SpO₂ &lt; 92%, urin &lt; 0,5 mL/kg/jam, NEWS2 ≥ 7.</figcaption></figure>
+    <h3>Mencatat cairan &amp; infus (balans)</h3>
+    <ol class="langkah">
+      <li>Klik <span class="ui">Cairan</span>. <span class="no">1</span>Pilih <b>Arah</b>: Masuk (intake) atau Keluar (output). <span class="no">2</span>Pilih <b>Jenis</b> (masuk: oral, enteral, parenteral, transfusi, obat IV; keluar: urin, drain, NGT, muntah, dll.). <span class="no">3</span>Isi <b>Volume</b> (mL), waktu, keterangan. <span class="no">4</span>Simpan → "<i>Cairan tercatat</i>".</li>
+      <li>Klik <span class="ui">Mulai infus</span> untuk infus kontinu (vasopresor, inotropik, sedasi, insulin, dll.): obat*, kategori, sediaan, konsentrasi, satuan dosis (µg/kg/menit butuh berat badan), dosis awal, laju pompa (dihitung otomatis dari dosis bila dikosongkan). Volume infus masuk balans otomatis; gunakan <span class="ui">Titrasi</span> untuk mengubah laju.</li>
+    </ol>
+    <div class="kolom2">
+      <figure><img src="img/pelayanan/icu-05-cairan.jpg" alt=""><figcaption>Catat cairan masuk/keluar.</figcaption></figure>
+      <figure><img src="img/pelayanan/icu-09-infus.jpg" alt=""><figcaption>Mulai infus kontinu.</figcaption></figure>
+    </div>
+    <figure class="lebar"><img src="img/pelayanan/icu-07-balans.jpg" alt=""><figcaption>Tab Cairan &amp; infus: infus kontinu (1) dan catatan cairan (2). Catatan salah dapat dihapus dengan alasan.</figcaption></figure>
+    <h3>Tab Skor SOFA / APACHE II</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Pilih jenis skor (SOFA, APACHE II, qSOFA). <span class="no">2</span>Klik <span class="ui">Isi dari data</span> untuk mengambil data 24 jam terakhir (GCS, MAP, vasopresor, lab), lalu lengkapi yang kosong.</li>
+      <li><span class="no">3</span>Klik <span class="ui">Simpan skor</span> → "<i>Skor SOFA tersimpan</i>". Riwayat menampilkan perubahan; kenaikan SOFA ≥ 2 menandakan disfungsi organ baru.</li>
+    </ol>
+    <figure class="lebar"><img src="img/pelayanan/icu-08-skor.jpg" alt=""><figcaption>Kalkulator skor SOFA.</figcaption></figure>
+    <p><b>Tab Tren</b> menampilkan grafik parameter utama (TD, nadi, SpO₂, balans) lintas hari.</p>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Isi minimal satu parameter observasi selain AVPU</td><td>Observasi kosong</td><td>Isi minimal satu nilai</td></tr>
+      <tr><td>Jenis wajib / Volume wajib</td><td>Catatan cairan belum lengkap</td><td>Pilih jenis dan isi volume</td></tr>
+      <tr><td>Berat badan dosis wajib</td><td>Satuan dosis per kg tanpa berat badan</td><td>Isi berat badan</td></tr>
+      <tr><td>Belum ada data terekam 24 jam terakhir untuk skor ini — isi manual</td><td>Data pendukung skor belum ada</td><td>Isi komponen manual</td></tr>
+    </tbody></table>
+    <figure class="kecil"><img src="img/pelayanan/icu-03-observasi-galat.jpg" alt=""><figcaption>Galat observasi kosong.</figcaption></figure>
+  </section>
+
+  <!-- ================================================================ KONSUL -->
+  <section class="menu">
+    <h2 id="m-konsul">Konsultasi Dokter</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Kotak masuk/keluar konsultasi antar dokter, rawat bersama, dan alih rawat. Dokter tujuan menerima notifikasi seketika.</dd>
+      <dt>Siapa</dt><dd>Dokter, Perawat / Bidan, Admin RS, Super Admin. Menjawab konsul hanya dokter tujuan.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Pelayanan › Konsultasi Dokter</span>; permintaan dibuat dari tab <b>Konsultasi</b> di RME.</dd>
+    </dl>
+    <h3>Meminta konsultasi (dokter peminta)</h3>
+    <ol class="langkah">
+      <li>Di RME pasien, tab <span class="ui">Konsultasi</span> → <span class="ui">Minta konsultasi</span>.</li>
+      <li><span class="no">1</span>Pilih <i>Ke dokter tertentu</i> atau <i>Ke poli/unit</i>. <span class="no">2</span>Pilih dokter tujuan (atau poli/unit).</li>
+      <li><span class="no">3</span>Jenis: Konsultasi / Rawat bersama / Alih rawat. <span class="no">4</span>Urgensi: Biasa (≤ 24 jam) / CITO — segera.</li>
+      <li><span class="no">5</span>Tulis pertanyaan/alasan konsul (wajib) dan ringkasan klinis. <span class="no">6</span>Klik <span class="ui">Kirim konsul</span> → "<i>Konsul KSL-… terkirim</i>".</li>
+    </ol>
+    <figure><img src="img/pelayanan/konsul-01-minta.jpg" alt=""><figcaption>Minta konsultasi (dr.siti → dr. Steven Halim, Sp.An).</figcaption></figure>
+    <h3>Menjawab konsultasi (dokter tujuan)</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Buka <span class="ui">Pelayanan › Konsultasi Dokter</span>. <span class="no">2</span>Tab <b>Masuk</b> (konsul untuk Anda) atau <b>Terkirim</b>; saring status Belum dijawab/Dijawab/Batal.</li>
+      <li><span class="no">3</span>Klik konsul untuk membaca pertanyaan &amp; ringkasan klinis. <span class="no">4</span>Klik <span class="ui">Jawab</span>.</li>
+      <li>Isi <b>Temuan / hasil pemeriksaan</b>* dan <b>Saran / rekomendasi terapi</b>*, pilih <b>Tindak lanjut</b> (tidak ada / rawat bersama / alih rawat (DPJP pindah) / konsul lanjutan) → <span class="ui">Kirim jawaban</span> → "<i>Jawaban konsul terkirim ke dokter peminta</i>".</li>
+    </ol>
+    <figure class="lebar"><img src="img/pelayanan/konsul-03-masuk.jpg" alt=""><figcaption>Kotak konsultasi dr.steven.</figcaption></figure>
+    <div class="kolom2">
+      <figure><img src="img/pelayanan/konsul-04-jawab-galat.jpg" alt=""><figcaption>Kolom jawaban wajib.</figcaption></figure>
+      <figure><img src="img/pelayanan/konsul-05-jawab.jpg" alt=""><figcaption>Jawaban konsul.</figcaption></figure>
+    </div>
+    <p>Peminta dapat <span class="ui">Batalkan</span> konsul yang belum dijawab; konsul dapat dicetak (<span class="ui">Cetak</span>).</p>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Pilih dokter tujuan / Pilih poli/unit tujuan</td><td>Tujuan kosong</td><td>Pilih tujuan</td></tr>
+      <tr><td>Tuliskan pertanyaan / alasan konsul</td><td>Pertanyaan kosong</td><td>Isi pertanyaan</td></tr>
+      <tr><td>Pilih dokter peminta</td><td>Akun belum ditautkan ke data tenaga kesehatan</td><td>Pilih dokter peminta, atau minta admin menautkan akun</td></tr>
+      <tr><td>Wajib diisi (temuan / saran)</td><td>Jawaban belum lengkap</td><td>Isi kedua kolom</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ================================================================ MPP -->
+  <section class="menu">
+    <h2 id="m-mpp">Manajer Pelayanan Pasien</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Kerja Manajer Pelayanan Pasien (case manager): skrining, asesmen, perencanaan, implementasi &amp; monitoring (Formulir A/B MPP), perencanaan pulang, dan terminasi kasus pasien rawat inap.</dd>
+      <dt>Siapa</dt><dd>Dokter, Perawat / Bidan, Kepala Instalasi / Ruangan, Komite Mutu &amp; PPI, Admin RS, Manajemen, MPP, Super Admin. Mengisi formulir: MPP dan Kepala Ruangan.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Pelayanan › Manajer Pelayanan Pasien</span></dd>
+    </dl>
+    <figure class="lebar"><img src="img/pelayanan/mpp-01-menu.jpg" alt=""><figcaption>Daftar pasien rawat inap per tahap MPP (mpp.yanti).</figcaption></figure>
+    <ol class="langkah">
+      <li>Saring dengan tab tahap (Belum skrining, Skrining, Asesmen, Perencanaan, Implementasi &amp; monitoring, Tidak perlu MPP, Terminasi), ruang, atau <b>Kasus saya</b>. Klik pasien.</li>
+      <li><b>Skrining</b>: centang kriteria kebutuhan MPP (sistem menampilkan saran dari data, mis. lansia, rawat ulang, LOS panjang), isi catatan → simpan → "<i>Skrining tersimpan — pasien memerlukan MPP (n kriteria)</i>" atau "<i>… tidak memerlukan MPP</i>".</li>
+      <li>Klik <span class="ui">Ambil kasus</span> untuk menjadi MPP penanggung jawab.</li>
+      <li><b>Asesmen</b>: aspek fisik/fungsional, riwayat kesehatan, psiko-sosio-spiritual, dukungan keluarga, finansial, health literacy, aspek legal, dan identifikasi masalah–risiko–kesempatan → "<i>Asesmen MPP tersimpan</i>".</li>
+      <li><b>Perencanaan</b>: rencana manajemen pelayanan, kebutuhan pasca rawat (discharge planning), estimasi pulang.</li>
+      <li><b>Catatan (Formulir B)</b>: catatan implementasi &amp; monitoring. Akhiri dengan <span class="ui">Terminasi</span> (alasan wajib). <span class="ui">Cetak</span> formulir MPP.</li>
+    </ol>
+    <div class="kolom2">
+      <figure><img src="img/pelayanan/mpp-03-skrining.jpg" alt=""><figcaption>Skrining kebutuhan MPP.</figcaption></figure>
+      <figure><img src="img/pelayanan/mpp-04-sesudah.jpg" alt=""><figcaption>Kasus lanjut ke tahap Asesmen.</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ================================================================ eMAR -->
+  <section class="menu">
+    <h2 id="m-emar">Pemberian Obat (eMAR)</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Catatan pemberian obat elektronik pasien rawat inap/IGD dengan verifikasi <b>6 benar</b> (pasien, obat, dosis, waktu, rute, dokumentasi), pindai gelang pasien dan kemasan obat, serta rekonsiliasi obat.</dd>
+      <dt>Siapa</dt><dd>Dokter, Perawat / Bidan, Apoteker / TTK, Admin RS, Kepala Instalasi Farmasi, Super Admin. Mencatat pemberian: perawat (izin beri obat).</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Pelayanan › Pemberian Obat (eMAR)</span> (daftar per ruangan) dan tab <b>Pemberian Obat</b> di RME.</dd>
+      <dt>Sebelum mulai</dt><dd>Resep rawat inap/IGD sudah <b>Diserahkan</b> farmasi depo rawat inap.</dd>
+    </dl>
+    <h3>Daftar kerja per ruangan</h3>
+    <p>Pilih ruangan → tampil pasien dengan jumlah dosis terlambat, jatuh tempo, diberikan hari ini, sisa, dan jam berikutnya. Klik pasien untuk membuka panel eMAR-nya.</p>
+    <figure class="lebar"><img src="img/pelayanan/emar-11-ruangan.jpg" alt=""><figcaption>eMAR Ruang Melati: pilih ruangan (1), pasien (2).</figcaption></figure>
+    <h3>Membuat jadwal dari resep</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Di RME, tab <span class="ui">Pemberian Obat</span>. <span class="no">2</span>Klik <span class="ui">Jadwalkan dari resep</span>.</li>
+      <li><span class="no">1</span>Atur <b>Mulai dari</b>. <span class="no">2</span>Centang obat (atau biarkan semua). <span class="no">3</span>Klik <span class="ui">Jadwalkan semua</span> → "<i>n dosis dijadwalkan</i>". Jam dosis diturunkan dari signa (mis. 3x1 → 06, 14, 22).</li>
+    </ol>
+    <div class="kolom2">
+      <figure><img src="img/pelayanan/emar-01-tab-kosong.jpg" alt=""><figcaption>Tab Pemberian Obat sebelum dijadwalkan.</figcaption></figure>
+      <figure><img src="img/pelayanan/emar-02-jadwalkan.jpg" alt=""><figcaption>Jadwalkan pemberian dari resep.</figcaption></figure>
+    </div>
+    <h3>Memberikan obat (6 benar)</h3>
+    <ol class="langkah">
+      <li>Klik jam dosis (chip). Warna: putih = terjadwal, kuning = jatuh tempo ±60 menit, merah = terlambat, hijau = diberikan.</li>
+      <li><span class="no">1</span>Pilih <b>Hasil</b>: Diberikan / Ditunda / Ditolak pasien / Tidak diberikan (tiga terakhir wajib alasan).</li>
+      <li><span class="no">2</span><b>1 · Benar pasien</b>: arahkan kursor ke kolom <b>Pindai gelang pasien</b>, lalu pindai barcode gelang dengan scanner USB (atau tombol <span class="ui">Kamera</span>). Centang hijau = cocok; "<i>Gelang tidak cocok</i>" = pasien salah.</li>
+      <li><span class="no">3</span><b>2 · Benar obat</b> (opsional): pindai barcode kemasan (GS1/EAN) atau ketik kode obat; obat kedaluwarsa ditolak.</li>
+      <li><span class="no">4</span><b>3–5</b>: periksa waktu pemberian, dosis, rute. Di luar ±60 menit wajib alasan; dosis/rute berbeda wajib catatan; obat HIGH-ALERT wajib petugas kedua (double-check).</li>
+      <li><span class="no">5</span>Klik <span class="ui">Konfirmasi diberikan</span> → "<i>Paracetamol 500 mg tercatat diberikan</i>". <b>6 · Dokumentasi</b> (petugas &amp; waktu) tercatat otomatis.</li>
+    </ol>
+    <figure><img src="img/pelayanan/emar-04-beri.jpg" alt=""><figcaption>Dialog Pemberian obat (pesan "Gelang tidak cocok" berasal dari pindaian salah sebelumnya dan hilang setelah dosis tersimpan).</figcaption></figure>
+    <div class="kolom2">
+      <figure><img src="img/pelayanan/emar-05-gelang-salah.jpg" alt=""><figcaption>Pindaian gelang pasien lain ditolak.</figcaption></figure>
+      <figure><img src="img/pelayanan/emar-06-diberikan.jpg" alt=""><figcaption>Dosis hijau "✓ 21:29" dan panel Rekonsiliasi obat.</figcaption></figure>
+    </div>
+    <div class="catatan info-biasa"><b>Bila tidak bisa memindai</b>Klik <span class="ui">Tidak bisa memindai?</span>, isi <b>Alasan identifikasi manual</b> (minimal 5 karakter, mis. "gelang rusak") dan centang konfirmasi <b>2 identitas</b> (nama dan tanggal lahir) langsung kepada pasien/keluarga. Dalam buku ini pemindaian dicontohkan dengan mengetik No. RM gelang ke kolom pindai — persis seperti yang dilakukan scanner USB.</div>
+    <p>Tombol lain: <span class="ui">Pemberian PRN</span> (obat bila perlu), <span class="ui">Jadwal manual</span>, <span class="ui">Hentikan</span> (hentikan semua dosis terjadwal suatu obat, alasan wajib), <span class="ui">Cetak MAR</span>. Panel <b>Rekonsiliasi obat</b> membandingkan obat dari rumah dengan terapi RS saat admisi, transfer, dan pulang.</p>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Gelang tidak cocok</td><td>Gelang yang dipindai milik pasien lain</td><td><b>Hentikan</b> — periksa ulang pasien</td></tr>
+      <tr><td>Pindai gelang, atau isi alasan identifikasi manual &amp; konfirmasi 2 identitas</td><td>Identitas belum diverifikasi</td><td>Pindai gelang atau isi alasan manual</td></tr>
+      <tr><td>Di luar ±60 menit — isi alasan</td><td>Diberikan jauh dari jadwal</td><td>Tulis alasan</td></tr>
+      <tr><td>Dosis/rute berbeda dari jadwal — jelaskan</td><td>Dosis/rute diubah</td><td>Isi catatan</td></tr>
+      <tr><td>Obat HIGH-ALERT wajib double-check petugas kedua</td><td>Obat berisiko tinggi</td><td>Pilih petugas pemeriksa kedua</td></tr>
+      <tr><td>Dosis ini sudah berstatus … dan tidak dapat diubah</td><td>Dosis sudah dicatat</td><td>Muat ulang halaman</td></tr>
+      <tr><td>Belum ada obat yang diserahkan</td><td>Resep belum diserahkan farmasi</td><td>Koordinasi dengan depo farmasi</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ================================================================ RRT -->
+  <section class="menu">
+    <h2 id="m-rrt">RRT / Code Blue</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Mengaktifkan tim reaksi cepat (RRT) untuk pasien yang memburuk atau Code Blue untuk henti jantung/napas, memantau respons tim, dan mencatat luaran. Aktivasi juga dapat dipicu otomatis oleh NEWS2 ≥ 7.</dd>
+      <dt>Siapa</dt><dd>Dokter, Perawat / Bidan, Kepala Instalasi / Ruangan, Komite Mutu &amp; PPI, Admin RS, Manajemen, Super Admin. Menerima/merespons: anggota tim (dokter).</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Pelayanan › RRT / Code Blue</span>; tombol <span class="ui">Panggil RRT</span> di RME.</dd>
+    </dl>
+    <h3>Mengaktifkan RRT</h3>
+    <ol class="langkah">
+      <li>Di RME klik <span class="ui">Panggil RRT</span> (pasien terpilih otomatis), atau di menu RRT klik <span class="ui">Aktifkan RRT / Code Blue</span> (pilih pasien, atau lokasi untuk pengunjung/karyawan).</li>
+      <li><span class="no">1</span>Pilih <b>RRT</b> (pasien memburuk) atau <span class="no">2</span><b>Code Blue</b> (henti jantung/napas). <span class="no">3</span>Tulis keterangan singkat.</li>
+      <li><span class="no">4</span>Klik <span class="ui">Aktifkan RRT</span> → "<i>RRT RRT-… diaktifkan — tim dipanggil</i>". Semua anggota tim menerima notifikasi.</li>
+    </ol>
+    <figure><img src="img/pelayanan/rrt-01-aktivasi.jpg" alt=""><figcaption>Dialog Aktifkan Tim Reaksi Cepat.</figcaption></figure>
+    <h3>Merespons aktivasi (tim)</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Buka menu <span class="ui">RRT / Code Blue</span>. <span class="no">2</span>Tab <b>Papan aktivasi</b> (diperbarui otomatis; Code Blue paling atas). <span class="no">3</span>Kartu aktivasi menampilkan lokasi, pasien, keterangan, dan lama sejak aktivasi.</li>
+      <li><span class="no">4</span><span class="ui">Terima</span> → "<i>Panggilan diterima — segera menuju lokasi</i>".</li>
+      <li><span class="ui">Tiba di lokasi</span> → catat waktu tim tiba.</li>
+      <li><span class="ui">Selesaikan</span> → pilih <b>Luaran</b>* (stabil tetap di ruangan, pindah ICU/HCU, ke kamar operasi, ROSC, meninggal, DNR, alarm palsu, lainnya), tindakan, dan <b>Anggota tim</b> (tekan <kbd>Enter</kbd> per nama; wajib kecuali alarm palsu) → "<i>Aktivasi … selesai</i>".</li>
+      <li><span class="ui">Code Blue</span> pada kartu RRT mengeskalasi menjadi Code Blue; <span class="ui">Batalkan</span> untuk aktivasi keliru (alasan wajib).</li>
+    </ol>
+    <figure class="lebar"><img src="img/pelayanan/rrt-02-papan.jpg" alt=""><figcaption>Papan aktivasi RRT (dr.andi).</figcaption></figure>
+    <figure><img src="img/pelayanan/rrt-03-selesai.jpg" alt=""><figcaption>Menyelesaikan aktivasi.</figcaption></figure>
+    <p>Tab <b>Log aktivasi</b> (saring jenis, status, tanggal; ekspor) dan <b>Laporan respons</b> (waktu respons, luaran) untuk Komite Mutu.</p>
+    <figure class="lebar"><img src="img/pelayanan/rrt-05-laporan.jpg" alt=""><figcaption>Laporan respons.</figcaption></figure>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Pilih pasien / Lokasi kejadian wajib bila unit tidak dipilih</td><td>Lokasi aktivasi tidak jelas</td><td>Pilih pasien atau isi unit/lokasi</td></tr>
+      <tr><td>Luaran wajib dipilih</td><td>Menyelesaikan tanpa luaran</td><td>Pilih luaran</td></tr>
+      <tr><td>Catat minimal satu anggota tim yang merespons</td><td>Anggota tim kosong</td><td>Ketik nama lalu <kbd>Enter</kbd></td></tr>
+    </tbody></table>
+    <div class="catatan bahaya"><b>Keselamatan pasien</b>Jangan menunda tindakan bantuan hidup dasar untuk mengisi sistem. Aktifkan Code Blue sesuai prosedur RS (telepon/bel) — catatan sistem dilengkapi setelah pasien stabil.</div>
+  </section>
+
+  <!-- ================================================================ SERAH TERIMA -->
+  <section class="menu">
+    <h2 id="m-serah-terima">Serah Terima Dinas</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Serah terima pasien antar shift perawat dengan format <b>SBAR</b> (SKP 2 — komunikasi efektif): disusun otomatis dari data RME, diserahkan, lalu diterima perawat shift berikutnya dengan verifikasi akun.</dd>
+      <dt>Siapa</dt><dd>Dokter, Perawat / Bidan, Kepala Instalasi / Ruangan, Komite Mutu &amp; PPI, Staf SDM, Admin RS, Manajemen, MPP, Super Admin. Menulis/menerima: perawat dan kepala ruangan.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Pelayanan › Serah Terima Dinas</span></dd>
+    </dl>
+    <figure class="lebar"><img src="img/pelayanan/st-01-daftar.jpg" alt=""><figcaption>Serah terima: menu (1), ruangan (2), tanggal dinas (3), pasien (5).</figcaption></figure>
+    <h3>Menyerahkan pasien (perawat shift berjalan)</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Buka menu. <span class="no">2</span>Pilih ruangan, <span class="no">3</span>tanggal dinas, dan shift (Pagi 07–14, Siang 14–21, Malam 21–07). Kartu menampilkan jumlah pasien, belum/draf, menunggu penerima, diterima.</li>
+      <li><span class="no">5</span>Klik nama pasien → laci SBAR terbuka dengan ringkasan otomatis (TTV/NEWS2, obat jatuh tempo, order tertunda).</li>
+      <li>Klik <span class="ui">Isi dari draf otomatis</span>, lalu lengkapi <b>S — Situation</b>, <b>B — Background</b>, <b>A — Assessment</b>, <b>R — Recommendation</b>, dan catatan tambahan.</li>
+      <li>Klik <span class="ui">Simpan draf</span> atau <span class="ui">Serahkan</span> → "<i>Serah terima diserahkan — menunggu penerima</i>". <span class="ui">Serahkan semua</span> menyerahkan seluruh pasien ruangan sekaligus (bagian kosong diisi draf otomatis).</li>
+    </ol>
+    <figure><img src="img/pelayanan/st-02-sbar.jpg" alt=""><figcaption>Laci SBAR pasien.</figcaption></figure>
+    <h3>Menerima serah terima (perawat shift berikutnya)</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Pasien berstatus <b>Menunggu penerima</b>. <span class="no">2</span>Klik <span class="ui">Terima (n)</span>.</li>
+      <li>Perawat penerima mengetik <b>Username</b> dan <b>Kata sandi</b>-nya sendiri (tanda tangan elektronik di perangkat yang sama) dan catatan → konfirmasi → "<i>1 serah terima diterima oleh Ratna Sari Siregar</i>".</li>
+      <li>Penerima dapat mengembalikan SBAR yang kurang lengkap (dengan alasan); penyerah dapat <span class="ui">Tarik kembali</span> sebelum diterima. Setelah diterima, tambahan hanya lewat <b>adendum</b>.</li>
+    </ol>
+    <div class="kolom2">
+      <figure><img src="img/pelayanan/st-03-menunggu.jpg" alt=""><figcaption>Menunggu penerima (1), tombol Terima (2).</figcaption></figure>
+      <figure><img src="img/pelayanan/st-04-terima.jpg" alt=""><figcaption>Verifikasi akun penerima.</figcaption></figure>
+    </div>
+    <p>Tab <b>Ketergantungan &amp; kebutuhan perawat</b>: nilai klasifikasi ketergantungan tiap pasien (Douglas: minimal/parsial/total) per shift untuk menghitung kebutuhan perawat. <span class="ui">Cetak lembar ruang</span> mencetak serah terima seluruh ruangan.</p>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Username penerima wajib diisi / Kata sandi penerima wajib diisi</td><td>Penerima belum mengisi akun</td><td>Penerima mengetik akunnya sendiri</td></tr>
+      <tr><td>n diserahkan, n dilewati</td><td>Sebagian pasien tidak dapat diserahkan (mis. sudah diserahkan)</td><td>Baca rincian pesan</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ================================================================ VISITE -->
+  <section class="menu">
+    <h2 id="m-visite">Visite &amp; Kehadiran Dokter</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Mencatat visite DPJP di ruang rawat, status kehadiran praktik dokter, dan indikator mutu nasional INM 7 (kepatuhan waktu visite dokter).</dd>
+      <dt>Siapa</dt><dd>Dokter, Perawat / Bidan, Kepala Instalasi / Ruangan, Nutrisionis / Gizi, Petugas Pendaftaran, Admin RS, Rekam Medis, MPP, Fisioterapis / Terapis Rehab Medik, Super Admin.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Pelayanan › Visite &amp; Kehadiran Dokter</span></dd>
+    </dl>
+    <figure class="lebar"><img src="img/pelayanan/vis-03-ruangan.jpg" alt=""><figcaption>Tab Visite ruangan: pasien Ruang Melati dengan status visite hari ini.</figcaption></figure>
+    <h3>Mencatat visite</h3>
+    <ol class="langkah">
+      <li>Tab <b>Visite ruangan</b>: pilih ruangan dan tanggal. Daftar menampilkan pasien, DPJP, jam visite, dan status (Tepat waktu/Terlambat/Belum).</li>
+      <li>Klik pasien. Isi <b>Dokter</b>*, <b>Peran</b> (DPJP utama, DPJP tambahan, Konsulen, Dokter jaga), <b>Waktu visite</b>, dan catatan singkat (instruksi lengkap ditulis di CPPT).</li>
+      <li><span class="no">1</span>Klik <span class="ui">Catat visite</span> → "<i>Visite dicatat</i>". <span class="ui">Cetak lembar visite</span> untuk berkas.</li>
+    </ol>
+    <figure><img src="img/pelayanan/vis-02-catat.jpg" alt=""><figcaption>Mencatat visite.</figcaption></figure>
+    <h3>Tab Kehadiran dokter &amp; INM 7</h3>
+    <p><b>Kehadiran dokter</b>: jadwal praktik per tanggal dengan status (Hadir, Terlambat, Cuti, Tidak praktik, Dinas luar); klik <span class="ui">Ubah status</span> untuk memperbarui (informasi juga tampil di layar antrean). <b>INM 7</b>: rekap kepatuhan visite sebelum pukul 14.00 per dokter dan ruang.</p>
+    <div class="kolom2">
+      <figure><img src="img/pelayanan/vis-04-kehadiran.jpg" alt=""><figcaption>Kehadiran dokter.</figcaption></figure>
+      <figure><img src="img/pelayanan/vis-05-inm.jpg" alt=""><figcaption>INM 7.</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ================================================================ KEBUTUHAN PERAWAT -->
+  <section class="menu">
+    <h2 id="m-serah-terima-kebutuhan-perawat">Kebutuhan Tenaga Perawat</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Rekap kebutuhan perawat per shift menurut klasifikasi ketergantungan pasien (metode Douglas) dibandingkan perawat terjadwal pada jadwal dinas SDM — dasar penyesuaian jadwal dan usulan tenaga.</dd>
+      <dt>Siapa</dt><dd>Kepala Instalasi / Ruangan, Staf SDM &amp; Kepegawaian, Manajemen, Super Admin.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Pelayanan › Kebutuhan Tenaga Perawat</span></dd>
+      <dt>Sebelum mulai</dt><dd>Perawat menilai ketergantungan pasien di tab <b>Ketergantungan</b> menu <a href="#m-serah-terima">Serah Terima Dinas</a>; jadwal dinas dibuat di modul SDM.</dd>
+    </dl>
+    <figure class="lebar"><img src="img/pelayanan/kp-02-rekap.jpg" alt=""><figcaption>Rekap kebutuhan perawat Ruang Melati.</figcaption></figure>
+    <ol class="langkah">
+      <li><span class="no">1</span>Pilih ruang rawat dan periode (maksimal 62 hari).</li>
+      <li>Baca kartu: shift dianalisis, shift kekurangan/kelebihan perawat, penilaian pasien yang belum ada. Grafik per shift (P/S/M) membandingkan kebutuhan dan perawat terjadwal.</li>
+      <li>Tabel per tanggal-shift: pasien (minimal/parsial/total), kebutuhan, terjadwal, selisih, status (Sesuai/Kurang/Belum lengkap). Klik <span class="ui">Ekspor Excel</span>.</li>
+    </ol>
+  </section>
+
+  <!-- ================================================================ VERIFIKASI CPPT -->
+  <section class="menu">
+    <h2 id="m-verifikasi-cppt">Verifikasi CPPT</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>DPJP membaca dan memverifikasi (menandatangani) CPPT profesi lain dan instruksi lisan/telepon (TBaK) untuk pasien yang ditanganinya — sesuai SKP 2 komunikasi efektif.</dd>
+      <dt>Siapa</dt><dd>Dokter, Kepala Instalasi / Ruangan, Admin RS, Super Admin.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Pelayanan › Verifikasi CPPT</span></dd>
+    </dl>
+    <figure class="lebar"><img src="img/pelayanan/vc-01-menu.jpg" alt=""><figcaption>Daftar CPPT yang menunggu verifikasi DPJP.</figcaption></figure>
+    <ol class="langkah">
+      <li>Saring ruangan (dan DPJP bagi kepala ruangan/admin). CPPT dikelompokkan per pasien dengan isi S-O-A-P lengkap.</li>
+      <li><span class="no">1</span>Centang CPPT yang sudah dibaca (atau <span class="ui">Pilih semua</span>). Tautan <span class="ui">Buka RME</span> untuk melihat konteks.</li>
+      <li>Klik <span class="ui">Verifikasi terpilih</span> → "<i>n catatan CPPT terverifikasi</i>". CPPT di RME menampilkan tanda terverifikasi beserta nama DPJP.</li>
+    </ol>
+    <figure><img src="img/pelayanan/vc-02-pilih.jpg" alt=""><figcaption>Memilih CPPT perawat untuk diverifikasi.</figcaption></figure>
+    <div class="catatan tips"><b>Tips</b>Kartu <b>CPPT verifikasi</b> di <a href="#m-pasien-saya">Pasien Saya</a> menunjukkan jumlah yang menunggu. Verifikasi juga dapat dilakukan langsung di tab CPPT RME.</div>
+  </section>
+
+  <!-- ================================================================ CLINICAL PATHWAY -->
+  <section class="menu">
+    <h2 id="m-clinical-pathway">Clinical Pathway</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Alur pelayanan terstandar per diagnosis dengan checklist aktivitas harian, pencatatan varian, dan laporan kepatuhan (INM 10 — kepatuhan clinical pathway).</dd>
+      <dt>Siapa</dt><dd>Melihat: Dokter, Petugas Radiologi, Perawat / Bidan, Kepala Instalasi / Ruangan, Apoteker / TTK, Petugas Laboratorium, Nutrisionis / Gizi, Koder &amp; Klaim JKN, Komite Mutu &amp; PPI, Admin RS, Rekam Medis, Kepala Instalasi Farmasi, MPP, Tim PPRA, Terapis, Super Admin. Membuat/mengubah pathway: akun berizin kelola pathway (mis. Admin RS).</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Pelayanan › Clinical Pathway</span>; tab <b>Pathway</b> di RME rawat inap.</dd>
+    </dl>
+    <figure class="lebar"><img src="img/pelayanan/cp-01-daftar.jpg" alt=""><figcaption>Daftar pathway: menu (1), cari (2), Pathway baru (3), tab Kepatuhan (4).</figcaption></figure>
+    <h3>Membuat pathway</h3>
+    <ol class="langkah">
+      <li>Klik <span class="ui">Pathway baru</span>.</li>
+      <li><span class="no">1</span><b>Kode</b>* (2–30 karakter huruf/angka/_ . -) dan <b>Nama</b>*. <span class="no">2</span><b>Target LOS</b>* (1–60 hari). <span class="no">3</span><b>Diagnosis ICD-10</b> — pathway disarankan otomatis untuk pasien dengan diagnosis ini. Saklar <b>Aktif</b>.</li>
+      <li><span class="no">4</span>Per hari, klik <span class="ui">Aktivitas</span>: pilih kategori (Asesmen, Penunjang, Tindakan, Obat, Diet, Edukasi, Mobilisasi, Outcome, Lainnya), uraian, hari, dan centang <b>Wajib</b>.</li>
+      <li><span class="no">5</span>Klik <span class="ui">Simpan pathway</span> → "<i>Clinical pathway tersimpan</i>". Mengubah pathway yang sudah dipakai pasien membuat <b>versi baru</b>.</li>
+    </ol>
+    <figure><img src="img/pelayanan/cp-02-form.jpg" alt=""><figcaption>Formulir Pathway baru (CP Pneumonia Komunitas).</figcaption></figure>
+    <h3>Menerapkan pathway pada pasien (tab Pathway di RME)</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Di RME rawat inap, tab <span class="ui">Pathway</span>. <span class="no">2</span>Klik pathway yang disarankan sesuai diagnosis, atau pilih manual lalu <span class="ui">Terapkan</span> → "<i>Clinical pathway diterapkan</i>".</li>
+    </ol>
+    <figure class="lebar"><img src="img/pelayanan/cp-03-terapkan.jpg" alt=""><figcaption>Saran pathway berdasarkan diagnosis J18.9.</figcaption></figure>
+    <ol class="langkah">
+      <li><span class="no">1</span>Pilih hari (H1, H2, …; hijau = lengkap, kuning = sudah lewat belum lengkap).</li>
+      <li><span class="no">2</span>Untuk setiap aktivitas klik <b>Ya</b>, <b>Tidak</b>, atau <b>NA</b>. Memilih <b>Tidak</b> membuka dialog <b>Catat varian</b> — alasan wajib. <span class="no">3</span>Varian tampil di bawah aktivitas.</li>
+      <li>Persentase kepatuhan s.d. hari ini tampil di kanan atas. <span class="no">4</span>Akhiri dengan <span class="ui">Selesai</span> atau <span class="ui">Keluar</span> (pasien keluar dari pathway).</li>
+    </ol>
+    <figure class="lebar"><img src="img/pelayanan/cp-04-checklist.jpg" alt=""><figcaption>Checklist pathway hari ke-1 dengan satu varian.</figcaption></figure>
+    <figure class="kecil"><img src="img/pelayanan/cp-05-varian.jpg" alt=""><figcaption>Dialog Catat varian.</figcaption></figure>
+    <h3>Tab Kepatuhan (INM 10)</h3>
+    <p>Pilih periode → kepatuhan keseluruhan (target INM ≥ 80%), jumlah pasien dengan pathway, jumlah varian, kepatuhan &amp; LOS rata-rata per pathway, dan varian terbanyak. <span class="ui">Ekspor Excel</span>.</p>
+    <figure class="lebar"><img src="img/pelayanan/cp-02-kepatuhan.jpg" alt=""><figcaption>Laporan kepatuhan clinical pathway.</figcaption></figure>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>2–30 karakter: huruf, angka, _ . -</td><td>Kode tidak sesuai format</td><td>Perbaiki kode, mis. CP-PNEU</td></tr>
+      <tr><td>Wajib diisi (Nama) / Bilangan bulat 1–60 hari</td><td>Nama kosong / target LOS salah</td><td>Lengkapi</td></tr>
+      <tr><td>Minimal satu aktivitas — nonaktifkan pathway bila tidak dipakai lagi</td><td>Semua aktivitas dihapus</td><td>Sisakan aktivitas atau nonaktifkan pathway</td></tr>
+      <tr><td>Hari aktivitas maksimal H60</td><td>Hari aktivitas terlalu besar</td><td>Perbaiki hari</td></tr>
+      <tr><td>Alasan varian wajib diisi</td><td>Memilih "Tidak" tanpa alasan</td><td>Tulis alasan varian</td></tr>
+      <tr><td>Belum ada pathway yang cocok dengan diagnosis pasien</td><td>Diagnosis belum diisi / tidak ada pathway</td><td>Isi diagnosis ICD-10 atau pilih manual</td></tr>
+    </tbody></table>
+  </section>
+</section>

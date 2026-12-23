@@ -1,0 +1,262 @@
+<section class="bab" id="bab-memulai">
+  <h1 id="bab-memulai-judul">Memulai</h1>
+  <p class="pengantar">Bab ini menjelaskan hal-hal yang dilakukan <b>setiap</b> pengguna, apa pun perannya: masuk (login) ke SIMRS,
+    mengamankan akun dengan verifikasi 2 langkah, mengganti password, mengenali bagian-bagian layar, membaca pemberitahuan
+    penting, dan keluar dengan benar. Baca bab ini sebelum membuka bab menu yang sesuai dengan tugas Anda.</p>
+
+  <div class="catatan info-biasa"><b>Alur singkat hari kerja Anda</b>
+    Buka peramban → buka alamat SIMRS → <span class="ui">Masuk</span> dengan akun Anda (dan kode 2FA bila aktif) →
+    pilih menu tugas Anda di sidebar → kerjakan → kunci layar setiap meninggalkan meja → <span class="ui">Keluar</span> di akhir tugas.</div>
+
+  <!-- ================================================================== -->
+  <h2 id="memulai-login">Masuk ke SIMRS (login)</h2>
+  <dl class="info">
+    <dt>Untuk apa</dt><dd>Membuktikan identitas Anda sebelum membuka data pasien. Setiap akses tercatat atas nama akun Anda.</dd>
+    <dt>Siapa</dt><dd>Semua petugas yang sudah dibuatkan akun oleh Admin RS.</dd>
+    <dt>Letak</dt><dd>Halaman pertama saat alamat SIMRS dibuka, mis. <code>http://simrs.rs-anda.id/login</code>.</dd>
+    <dt>Sebelum mulai</dt><dd>Siapkan <b>username</b> dan <b>password</b> dari Admin RS. Bila 2FA aktif, siapkan juga HP berisi aplikasi authenticator.</dd>
+  </dl>
+
+  <h3>Langkah masuk</h3>
+  <ol class="langkah">
+    <li><span class="no">1</span>Ketik <b>Username</b> Anda, mis. <span class="akun">ns.dewi</span>. Huruf besar/kecil tidak dibedakan untuk username, tetapi <b>dibedakan untuk password</b>.</li>
+    <li><span class="no">2</span>Ketik <b>Password</b>. Bila muncul tulisan kuning <span class="ui">Caps Lock aktif</span>, matikan tombol <kbd>Caps Lock</kbd> terlebih dahulu.</li>
+    <li><span class="no">3</span>(Opsional) Klik ikon mata untuk melihat password yang Anda ketik — pastikan tidak ada orang lain yang melihat layar.</li>
+    <li><span class="no">4</span>(Opsional) Centang <span class="ui">Ingat username di perangkat ini</span> bila komputer ini hanya dipakai di unit Anda. Password <b>tidak pernah</b> disimpan.</li>
+    <li><span class="no">5</span>Klik <span class="ui">Masuk</span> atau tekan <kbd>Enter</kbd>.</li>
+  </ol>
+  <figure class="lebar"><img src="img/memulai/login-01-halaman.jpg" alt="Halaman login SIMRS"><figcaption>Halaman login: kolom username (1), password (2), tombol lihat password (3), ingat username (4), dan tombol Masuk (5).</figcaption></figure>
+  <p><b>Hasil:</b> Anda masuk ke <span class="ui">Dashboard</span>. Bila sebelumnya Anda membuka tautan halaman tertentu (mis. dari pesan rekan kerja)
+    lalu diminta login, SIMRS langsung membawa Anda kembali ke halaman tersebut.</p>
+
+  <table class="isian"><thead><tr><th>Kolom</th><th>Wajib</th><th>Format / contoh</th><th>Keterangan</th></tr></thead><tbody>
+    <tr><td>Username</td><td class="wajib">Ya</td><td><code>budi.santoso</code>, <code>kasir.lina</code></td><td>Diberikan Admin RS. Satu orang satu akun; jangan memakai akun rekan.</td></tr>
+    <tr><td>Password</td><td class="wajib">Ya</td><td>Minimal 8 karakter, berisi huruf &amp; angka</td><td>Panjang minimal dapat dinaikkan oleh kebijakan keamanan RS.</td></tr>
+    <tr><td>Ingat username di perangkat ini</td><td class="opsional">Tidak</td><td>Centang</td><td>Hanya username yang diingat di peramban ini. Jangan dicentang di komputer umum.</td></tr>
+  </tbody></table>
+
+  <h3>Bila login gagal</h3>
+  <p>Kolom yang kosong ditandai merah dengan pesan di bawahnya. Pesan dari server tampil dalam kotak merah di atas form, dan form “bergetar” sesaat.</p>
+  <div class="kolom2">
+    <figure><img src="img/memulai/login-02-wajib.jpg" alt=""><figcaption>Username (1) dan password (2) belum diisi.</figcaption></figure>
+    <figure><img src="img/memulai/login-03-salah.jpg" alt=""><figcaption>Username atau password salah.</figcaption></figure>
+    <figure><img src="img/memulai/login-04-terkunci.jpg" alt=""><figcaption>Akun terkunci sementara setelah salah password berulang kali.</figcaption></figure>
+    <figure><img src="img/memulai/login-05-nonaktif.jpg" alt=""><figcaption>Akun sudah dinonaktifkan oleh admin.</figcaption></figure>
+  </div>
+  <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+    <tr><td>Username wajib diisi / Password wajib diisi</td><td>Kolom masih kosong.</td><td>Isi kedua kolom lalu klik <span class="ui">Masuk</span>.</td></tr>
+    <tr><td>Username atau password salah</td><td>Salah ketik, <kbd>Caps Lock</kbd> menyala, atau username tidak terdaftar. Demi keamanan SIMRS tidak memberi tahu mana yang salah.</td><td>Periksa <kbd>Caps Lock</kbd> dan tata letak keyboard, ketik ulang dengan hati-hati. Setelah beberapa kali gagal, berhenti dan hubungi Admin RS — jangan menebak terus.</td></tr>
+    <tr><td>Akun terkunci sementara karena terlalu banyak salah password. Coba lagi dalam N menit.</td><td>Password salah berturut-turut melewati batas (bawaan: 5 kali → terkunci 15 menit; diatur Super Admin).</td><td>Tunggu sampai waktu habis, atau minta Admin RS mengatur ulang password Anda. Bila Anda <b>tidak</b> merasa salah memasukkan password, laporkan ke IT — mungkin ada yang mencoba masuk memakai akun Anda.</td></tr>
+    <tr><td>Akun dinonaktifkan. Hubungi admin.</td><td>Akun dinonaktifkan (mis. pindah unit, cuti panjang, kontrak berakhir).</td><td>Hubungi Admin RS / bagian SDM.</td></tr>
+    <tr><td>Terlalu banyak percobaan login. Coba lagi 15 menit lagi.</td><td>Dari komputer yang sama terjadi lebih dari 10 kali login gagal dalam 15 menit.</td><td>Tunggu 15 menit. Bila sering terjadi di komputer bersama, laporkan ke IT.</td></tr>
+    <tr><td>Tidak dapat terhubung ke server. Periksa jaringan Anda.</td><td>Jaringan/LAN terputus atau server SIMRS sedang mati.</td><td>Periksa kabel/Wi-Fi, coba buka ulang. Bila semua komputer mengalami hal yang sama, ikuti prosedur downtime unit Anda dan hubungi IT.</td></tr>
+  </tbody></table>
+  <div class="catatan tips"><b>Tips</b>Lupa password? Tidak ada tombol “lupa password” — hubungi Admin RS/unit IT. Admin akan memberi password sementara yang
+    <b>wajib segera Anda ganti</b> (lihat <a href="#memulai-password">Mengganti password</a>).</div>
+
+  <!-- ================================================================== -->
+  <h2 id="memulai-2fa">Verifikasi 2 langkah (2FA) &amp; kode pemulihan</h2>
+  <dl class="info">
+    <dt>Untuk apa</dt><dd>Lapisan pengaman kedua: selain password, login memerlukan kode 6 digit yang berganti setiap 30 detik di HP Anda. Password yang bocor saja tidak cukup untuk membobol akun.</dd>
+    <dt>Siapa</dt><dd>Semua pengguna boleh mengaktifkan. Kebijakan RS dapat <b>mewajibkan</b> 2FA untuk peran tertentu (mis. Super Admin, Admin RS, Keuangan).</dd>
+    <dt>Letak menu</dt><dd><span class="jalur">Menu profil (pojok kanan atas) › Profil saya › Keamanan Akun</span></dd>
+    <dt>Sebelum mulai</dt><dd>Pasang aplikasi gratis <b>Google Authenticator</b>, <b>Microsoft Authenticator</b>, atau <b>Authy</b> di HP Anda. Pastikan jam HP otomatis (sinkron jaringan).</dd>
+  </dl>
+
+  <h3>Mengaktifkan 2FA</h3>
+  <ol class="langkah">
+    <li><span class="no">1</span>Buka <span class="jalur">Profil saya › Keamanan Akun</span>, lalu klik <span class="ui">Aktifkan verifikasi 2 langkah</span>.</li>
+    <li>Di HP, buka aplikasi authenticator → tambah akun → pindai kode QR yang tampil. Bila tidak bisa memindai, ketik <b>kunci manual</b> yang tertera di samping QR.</li>
+    <li><span class="no">2</span>Ketik kode 6 digit yang muncul di aplikasi ke kolom <span class="ui">Kode 6 digit</span>.</li>
+    <li><span class="no">3</span>Klik <span class="ui">Konfirmasi &amp; aktifkan</span>.</li>
+    <li>Muncul dialog <span class="ui">Simpan kode pemulihan Anda</span> berisi 10 kode. Salin/catat kode itu, simpan di tempat aman (bukan di HP yang sama), lalu klik <span class="ui">Sudah saya simpan</span>. Kode ini <b>hanya ditampilkan sekali</b>.</li>
+  </ol>
+  <div class="kolom2">
+    <figure><img src="img/memulai/akun-02-keamanan.jpg" alt=""><figcaption>Halaman Keamanan Akun: tombol aktifkan 2FA (1) dan daftar perangkat yang sedang login (2).</figcaption></figure>
+    <figure><img src="img/memulai/akun-03-2fa-qr.jpg" alt=""><figcaption>Pindai QR (1), ketik kode dari HP (2), lalu konfirmasi (3).</figcaption></figure>
+  </div>
+  <p><b>Hasil:</b> status berubah menjadi <span class="lencana">Aktif</span> beserta tanggal aktif dan sisa kode pemulihan (mis. “sisa kode pemulihan 10 dari 10”).
+    Tersedia tombol <span class="ui">Buat ulang kode pemulihan</span> (memerlukan password) dan <span class="ui">Nonaktifkan</span> (memerlukan password + kode; tidak tersedia bila 2FA diwajibkan kebijakan RS).</p>
+  <div class="catatan penting"><b>Penting — 2FA wajib</b>Bila kebijakan RS mewajibkan 2FA untuk peran Anda dan Anda belum mengaktifkannya, setelah login Anda langsung dibawa ke
+    halaman Keamanan Akun dengan pesan “Verifikasi 2 langkah diperlukan”. Menu lain baru bisa dibuka setelah 2FA aktif.</div>
+
+  <h3>Login dengan 2FA</h3>
+  <ol class="langkah">
+    <li>Masuk seperti biasa dengan username &amp; password. Layar berganti menjadi <span class="ui">Verifikasi 2 langkah</span>.</li>
+    <li><span class="no">1</span>Buka aplikasi authenticator, ketik kode 6 digit untuk akun SIMRS.</li>
+    <li><span class="no">2</span>Klik <span class="ui">Verifikasi &amp; masuk</span>.</li>
+    <li><span class="no">3</span>HP tertinggal/hilang? Klik <span class="ui">HP tidak tersedia? Pakai kode pemulihan</span>, lalu ketik salah satu kode pemulihan (format <code>ABCD-EFGH</code>). Setiap kode hanya berlaku sekali.</li>
+  </ol>
+  <div class="kolom2">
+    <figure><img src="img/memulai/login-06-2fa.jpg" alt=""><figcaption>Langkah kedua login: kode dari aplikasi authenticator.</figcaption></figure>
+    <figure><img src="img/memulai/login-07-pemulihan.jpg" alt=""><figcaption>Masuk memakai kode pemulihan (1).</figcaption></figure>
+  </div>
+  <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+    <tr><td>Kode verifikasi salah. Sisa N percobaan.</td><td>Kode salah ketik atau sudah berganti.</td><td>Tunggu kode baru muncul di aplikasi lalu ketik ulang.</td></tr>
+    <tr><td>Terlalu banyak kode salah. Silakan login ulang.</td><td>Kode salah berulang kali.</td><td>Layar kembali ke langkah password; ulangi login.</td></tr>
+    <tr><td>Waktu verifikasi habis. Silakan login ulang.</td><td>Terlalu lama di langkah kode.</td><td>Ulangi login dari awal.</td></tr>
+    <tr><td>Akun terkunci sementara karena terlalu banyak kode/password salah. Silakan login ulang nanti.</td><td>Gabungan password/kode salah melewati batas.</td><td>Tunggu masa kunci habis atau hubungi Admin RS.</td></tr>
+    <tr><td>Kode tidak cocok. Pastikan jam HP sudah benar lalu coba lagi.</td><td>Saat <i>mengaktifkan</i> 2FA, kode tidak cocok — biasanya jam HP tidak tepat.</td><td>Aktifkan “waktu otomatis” di pengaturan HP, lalu ketik kode terbaru.</td></tr>
+  </tbody></table>
+  <div class="catatan bahaya"><b>Kehilangan HP dan kode pemulihan?</b>Anda tidak dapat masuk sendiri. Hubungi Admin RS untuk mengatur ulang 2FA akun Anda
+    setelah identitas Anda diverifikasi. Segera laporkan HP yang hilang agar sesi di perangkat itu dicabut.</div>
+
+  <h3>Perangkat yang sedang login</h3>
+  <p>Bagian <span class="ui">Perangkat yang sedang login</span> di halaman Keamanan Akun mencantumkan setiap peramban yang masih memakai akun Anda
+    (jenis peramban, alamat IP, waktu login, aktivitas terakhir). Perangkat yang Anda pakai sekarang bertanda <span class="lencana">Perangkat ini</span>.
+    Klik <span class="ui">Keluarkan</span> pada perangkat yang tidak Anda kenal, atau <span class="ui">Keluar dari perangkat lain</span> untuk
+    mencabut semuanya kecuali perangkat ini — lalu segera ganti password.</p>
+
+  <!-- ================================================================== -->
+  <h2 id="memulai-password">Mengganti password</h2>
+  <dl class="info">
+    <dt>Untuk apa</dt><dd>Mengganti password sementara dari admin, atau password yang Anda curigai diketahui orang lain.</dd>
+    <dt>Siapa</dt><dd>Semua pengguna.</dd>
+    <dt>Letak menu</dt><dd><span class="jalur">Menu profil (pojok kanan atas) › Ganti password</span></dd>
+  </dl>
+  <ol class="langkah">
+    <li>Klik nama Anda di pojok kanan atas, pilih <span class="ui">Ganti password</span>.</li>
+    <li><span class="no">1</span>Isi <span class="ui">Password lama</span>.</li>
+    <li><span class="no">2</span>Isi <span class="ui">Password baru</span>. Indikator di bawahnya menunjukkan kekuatan password (Sangat lemah → Kuat).</li>
+    <li><span class="no">3</span>Ketik ulang di <span class="ui">Ulangi password baru</span>.</li>
+    <li><span class="no">4</span>Klik <span class="ui">Ganti password</span>.</li>
+  </ol>
+  <div class="kolom2">
+    <figure><img src="img/memulai/password-01-form.jpg" alt=""><figcaption>Form Ganti Password.</figcaption></figure>
+    <figure><img src="img/memulai/password-02-galat.jpg" alt=""><figcaption>Contoh pesan galat per kolom.</figcaption></figure>
+  </div>
+  <table class="isian"><thead><tr><th>Kolom</th><th>Wajib</th><th>Format / contoh</th><th>Keterangan</th></tr></thead><tbody>
+    <tr><td>Password lama</td><td class="wajib">Ya</td><td>Password yang dipakai sekarang</td><td>Untuk membuktikan bahwa Anda pemilik akun.</td></tr>
+    <tr><td>Password baru</td><td class="wajib">Ya</td><td>8–100 karakter, berisi huruf <b>dan</b> angka, mis. <code>Mawar#Biru2026</code></td><td>Harus berbeda dari password lama. Batas minimal bisa lebih panjang sesuai kebijakan RS (tertulis di bawah kolom).</td></tr>
+    <tr><td>Ulangi password baru</td><td class="wajib">Ya</td><td>Sama persis dengan password baru</td><td>Mencegah salah ketik.</td></tr>
+  </tbody></table>
+  <p><b>Hasil:</b> muncul pesan “Password diganti. Silakan login dengan password baru.” Anda otomatis <b>keluar dari semua perangkat</b> dan diarahkan ke halaman login.</p>
+  <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+    <tr><td>Password lama wajib diisi</td><td>Kolom password lama kosong.</td><td>Isi password yang sekarang.</td></tr>
+    <tr><td>Password lama salah</td><td>Password lama tidak cocok.</td><td>Ketik ulang dengan teliti; bila lupa, minta Admin RS mengatur ulang.</td></tr>
+    <tr><td>Minimal 8 karakter / Minimal N karakter (kebijakan keamanan RS)</td><td>Password baru terlalu pendek.</td><td>Perpanjang password, mis. gabungan 3–4 kata + angka.</td></tr>
+    <tr><td>Harus mengandung huruf / Harus mengandung angka</td><td>Password hanya angka atau hanya huruf.</td><td>Tambahkan huruf dan angka.</td></tr>
+    <tr><td>Password baru harus berbeda</td><td>Password baru sama dengan yang lama.</td><td>Pilih password lain.</td></tr>
+    <tr><td>Konfirmasi tidak sama</td><td>Ketikan ulang berbeda.</td><td>Ketik ulang kedua kolom; gunakan <span class="ui">Tampilkan password</span> untuk memeriksa.</td></tr>
+  </tbody></table>
+  <div class="catatan tips"><b>Password yang baik</b>Mudah Anda ingat tetapi sulit ditebak orang lain: jangan memakai tanggal lahir, nama anak, NIP, nama RS,
+    atau <code>12345678</code>. Jangan memakai password yang sama dengan email atau media sosial. Jangan menuliskannya di kertas yang ditempel di monitor.</div>
+
+  <!-- ================================================================== -->
+  <h2 id="memulai-tampilan">Mengenal tampilan utama</h2>
+  <p>Setelah login, layar terbagi menjadi tiga bagian: <b>sidebar</b> (daftar menu) di kiri, <b>bilah atas</b> di bagian atas, dan <b>area kerja</b> di tengah.</p>
+  <figure class="lebar"><img src="img/memulai/tampilan-01-utama.jpg" alt=""><figcaption>Bagian-bagian layar utama (contoh: akun Perawat).</figcaption></figure>
+  <ol class="langkah">
+    <li><span class="no">1</span><b>Kelompok menu</b> — menu dikelompokkan (Utama, Pendaftaran, Pelayanan, Penunjang, dst.). Klik judul kelompok untuk melipat/membuka isinya. Kelompok yang berisi halaman yang sedang dibuka selalu terbuka.</li>
+    <li><span class="no">2</span><b>Menu</b> — klik untuk membuka halaman. Menu yang aktif disorot. Anda hanya melihat menu yang sesuai peran Anda (lihat <a href="#bab-peran-judul">Peran Pengguna &amp; Akun</a>).</li>
+    <li><span class="no">3</span><span class="ui">Ciutkan</span> — memperkecil sidebar menjadi ikon saja agar area kerja lebih lebar. Klik lagi (<span class="ui">Lebarkan menu</span>) untuk mengembalikan. Pilihan ini diingat di komputer tersebut.</li>
+    <li><span class="no">4</span><b>Pencarian cepat</b> — klik atau tekan <kbd>Ctrl</kbd>+<kbd>K</kbd> untuk mencari menu atau pasien.</li>
+    <li><span class="no">5</span><b>Jam &amp; tanggal</b> — waktu server-lokal; tampil pada layar lebar.</li>
+    <li><span class="no">6</span><b>Pemindai</b> — memindai QR/barcode (gelang pasien, kartu berobat, kode booking) memakai kamera; pintasan <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>.</li>
+    <li><span class="no">7</span><b>Tema</b> — pilih <span class="ui">Terang</span>, <span class="ui">Gelap</span>, atau <span class="ui">Ikuti sistem</span>.</li>
+    <li><span class="no">8</span><b>Menu profil</b> — nama &amp; peran Anda; berisi <span class="ui">Profil saya</span>, <span class="ui">Ganti password</span>, dan <span class="ui">Keluar</span>.</li>
+  </ol>
+
+  <h3>Dashboard</h3>
+  <p><span class="ui">Dashboard</span> adalah halaman pertama setelah login. Isinya menyesuaikan izin Anda: sapaan, tombol pintas
+    (mis. <span class="ui">Daftarkan pasien</span>, <span class="ui">Antrean</span>, <span class="ui">Rawat jalan</span>, <span class="ui">Kasir</span>),
+    kartu ringkasan hari ini (kunjungan, pasien menunggu, pasien rawat inap, penerimaan kas), grafik tren kunjungan 14 hari,
+    keterisian tempat tidur, diagnosis terbanyak, dan penjamin hari ini. Klik <span class="ui">Lihat sebagai tabel</span> di bawah grafik untuk melihat angkanya.</p>
+
+  <h3>Menciutkan sidebar</h3>
+  <figure><img src="img/memulai/tampilan-02-ciut.jpg" alt=""><figcaption>Sidebar diciutkan menjadi ikon; tombol (1) mengembalikannya.</figcaption></figure>
+  <p>Saat diciutkan, arahkan kursor ke ikon untuk melihat nama menunya.</p>
+
+  <h3>Pencarian cepat (<kbd>Ctrl</kbd>+<kbd>K</kbd>)</h3>
+  <ol class="langkah">
+    <li>Tekan <kbd>Ctrl</kbd>+<kbd>K</kbd> (di Mac: <kbd>⌘</kbd>+<kbd>K</kbd>) atau klik kotak <span class="ui">Cari menu atau pasien...</span>.</li>
+    <li><span class="no">1</span>Ketik nama menu (mis. “serah”, “kasir”, “stok”) atau <b>No. RM / NIK / nama pasien</b>.</li>
+    <li>Pilih hasil dengan tombol panah <kbd>↑</kbd> <kbd>↓</kbd> lalu <kbd>Enter</kbd>, atau klik. Tekan <kbd>Esc</kbd> untuk menutup.</li>
+  </ol>
+  <figure><img src="img/memulai/tampilan-03-cari.jpg" alt=""><figcaption>Pencarian cepat: hasil dikelompokkan menjadi Pasien dan Menu, lengkap dengan nama kelompok menunya.</figcaption></figure>
+  <div class="catatan tips"><b>Tips</b>Pencarian juga mengenali istilah lama, mis. “amprahan” (→ Permintaan Barang Unit), “hutang” (→ Utang Usaha),
+    “komplain” (→ Survei Kepuasan &amp; Pengaduan), “hemodialisa” (→ Hemodialisis). Hasil pasien hanya muncul bila peran Anda boleh melihat data pasien.</div>
+
+  <h3>Tema terang/gelap &amp; menu profil</h3>
+  <div class="kolom2">
+    <figure class="kecil"><img src="img/memulai/tampilan-04-tema.jpg" alt=""><figcaption>Pilihan tema.</figcaption></figure>
+    <figure class="kecil"><img src="img/memulai/tampilan-05-profil.jpg" alt=""><figcaption>Menu profil: Profil saya (1), Ganti password (2), Keluar (3).</figcaption></figure>
+  </div>
+  <p>Tema <b>Gelap</b> nyaman untuk ruang yang redup (mis. ICU atau jaga malam). Pilihan tema tersimpan di peramban masing-masing.</p>
+  <figure><img src="img/memulai/tampilan-06-gelap.jpg" alt=""><figcaption>Tampilan dengan tema Gelap.</figcaption></figure>
+  <p><span class="ui">Profil saya</span> berisi foto profil (klik <span class="ui">Ganti foto</span>), <b>Data Kontak</b> (Nama lengkap — wajib, Email untuk notifikasi &amp; slip gaji, No. HP),
+    serta ringkasan <b>Akun &amp; Akses</b> (peran, atasan langsung, tenaga kesehatan tertaut, login terakhir, terdaftar sejak). Data akses hanya dapat diubah Admin RS. Dari halaman ini tersedia tombol ke <span class="ui">Keamanan</span> dan <span class="ui">Ganti password</span>.</p>
+  <figure><img src="img/memulai/akun-01-profil.jpg" alt=""><figcaption>Halaman Profil Saya dengan tombol Keamanan (1) dan Ganti password (2).</figcaption></figure>
+
+  <!-- ================================================================== -->
+  <h2 id="memulai-pemberitahuan">Pemberitahuan &amp; pengumuman</h2>
+  <p>SIMRS menampilkan beberapa jenis pemberitahuan di bawah bilah atas atau di pojok layar:</p>
+  <table><thead><tr><th>Jenis</th><th>Tampilan</th><th>Arti &amp; tindakan</th></tr></thead><tbody>
+    <tr><td>Pengumuman RS</td><td>Pita berwarna dengan ikon pengeras suara di bawah bilah atas</td><td>Pesan dari Admin RS untuk semua petugas (mis. jadwal pemeliharaan, rapat). Pita hilang sendiri bila admin menghapus pengumuman.</td></tr>
+    <tr><td>Notifikasi singkat (toast)</td><td>Kotak kecil di pojok kanan bawah, hijau (berhasil), merah (gagal), kuning (peringatan)</td><td>Hasil tindakan Anda, mis. “Data tersimpan”. Pesan merah biasanya disertai alasan; baca sebelum menutup.</td></tr>
+    <tr><td>Alarm RRT / Code Blue</td><td>Toast merah dengan ikon sirene, tombol <span class="ui">Buka</span>, tampil 60 detik</td><td>Hanya untuk anggota tim RRT. Menunjukkan nomor aktivasi, lokasi, dan skor NEWS2. Klik <span class="ui">Buka</span> untuk ke menu <a href="#m-rrt">RRT / Code Blue</a>.</td></tr>
+    <tr><td>Peringatan sistem</td><td>Toast kuning/merah dengan tombol <span class="ui">Lihat</span></td><td>Hanya untuk Super Admin: antrean integrasi macet, pekerja latar gagal. Tindak lanjut di <a href="#m-sistem">Konsol Super Admin</a>.</td></tr>
+    <tr><td>Banner downtime</td><td>Pita merah di bawah bilah atas</td><td>Lihat penjelasan berikut.</td></tr>
+  </tbody></table>
+
+  <h3>Banner downtime &amp; mode input susulan</h3>
+  <p>Bila SIMRS (atau sebagian layanannya) sedang <b>downtime</b> — gangguan yang dicatat petugas IT di menu <a href="#m-downtime">Mode Downtime</a> — semua
+    petugas melihat pita merah <span class="ui">Downtime berlangsung …</span>. Selama itu, layani pasien memakai <b>formulir kertas &amp; snapshot luring</b>
+    sesuai prosedur unit Anda.</p>
+  <figure class="lebar"><img src="img/memulai/downtime-01-banner.jpg" alt=""><figcaption>Banner downtime (1) dan tombol untuk memulai input susulan (2).</figcaption></figure>
+  <p>Setelah sistem pulih (sampai 7 hari setelah kejadian ditutup), data dari formulir kertas dimasukkan sebagai <b>input susulan</b>:</p>
+  <ol class="langkah">
+    <li><span class="no">2</span>Klik <span class="ui">Mulai input susulan</span>.</li>
+    <li>Pilih <span class="ui">Kejadian downtime</span>, isi <span class="ui">Waktu pelayanan asli</span> sesuai formulir kertas (boleh kosong bila tidak diketahui; tidak boleh di masa depan), dan <span class="ui">Alasan / keterangan</span> (minimal 5 karakter).</li>
+    <li>Klik <span class="ui">Mulai</span>. Muncul pita kuning <span class="ui">Mode input susulan aktif</span>: setiap data yang Anda simpan dari tab ini ditandai sebagai susulan beserta waktu aslinya.</li>
+    <li>Ganti waktu pelayanan asli setiap berpindah formulir dengan tombol <span class="ui">Ubah</span>. Setelah selesai, klik <span class="ui">Akhiri</span>.</li>
+  </ol>
+  <figure><img src="img/memulai/downtime-02-susulan.jpg" alt=""><figcaption>Dialog Mode input susulan.</figcaption></figure>
+  <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+    <tr><td>Pilih kejadian downtime</td><td>Belum memilih kejadian.</td><td>Pilih nomor kejadian yang sesuai.</td></tr>
+    <tr><td>Waktu pelayanan asli tidak boleh di masa depan</td><td>Tanggal/jam melewati waktu sekarang.</td><td>Periksa kembali tanggal di formulir kertas.</td></tr>
+    <tr><td>Alasan minimal 5 karakter</td><td>Keterangan terlalu pendek/kosong.</td><td>Tulis alasan, mis. “Input ulang formulir RJ saat server mati”.</td></tr>
+  </tbody></table>
+  <div class="catatan penting"><b>Penting</b>Mode input susulan hanya berlaku di <b>tab</b> tempat Anda mengaktifkannya. Jangan lupa mengakhirinya agar data pelayanan
+    yang baru tidak ikut tertandai susulan.</div>
+
+  <!-- ================================================================== -->
+  <h2 id="memulai-sesi">Sesi berakhir &amp; keluar otomatis</h2>
+  <p>Untuk melindungi data pasien, SIMRS mengeluarkan Anda secara otomatis bila:</p>
+  <ul>
+    <li><b>Komputer ditinggal tanpa aktivitas</b> (tidak ada gerakan tetikus, ketikan, sentuhan, atau gulir) selama batas waktu yang diatur Super Admin
+      (mis. 30 menit; diatur di Konsol Super Admin › Keamanan). Aktivitas di tab lain dihitung — Anda tidak akan dikeluarkan selama masih bekerja di salah satu tab.</li>
+    <li><b>Sesi login habis</b> atau dicabut (mis. Anda mengganti password, admin menonaktifkan akun, atau Anda mengeluarkan perangkat dari halaman Keamanan Akun).</li>
+    <li>Anda <b>keluar di tab lain</b> — semua tab SIMRS di peramban yang sama ikut keluar. Bila orang lain login di peramban yang sama, tab lain dimuat ulang dengan identitas baru.</li>
+  </ul>
+  <figure><img src="img/memulai/sesi-01-berakhir.jpg" alt=""><figcaption>Pesan setelah sesi berakhir (1). Masuk kembali; Anda dibawa ke halaman terakhir.</figcaption></figure>
+  <div class="catatan tips"><b>Draf formulir tidak hilang</b>Formulir klinis panjang (asesmen, CPPT, dsb.) menyimpan draf otomatis di peramban. Bila sesi berakhir
+    di tengah pengisian, login kembali dengan akun yang sama di komputer yang sama lalu buka formulir itu — draf dipulihkan. Keluar otomatis tidak menghapus draf.</div>
+
+  <!-- ================================================================== -->
+  <h2 id="memulai-keluar">Keluar (logout)</h2>
+  <ol class="langkah">
+    <li>Klik nama Anda di pojok kanan atas.</li>
+    <li><span class="no">3</span>Klik <span class="ui">Keluar</span> (lihat Gambar menu profil di atas).</li>
+    <li>Bila masih ada draf formulir klinis yang belum disimpan ke server, muncul dialog <span class="ui">Keluar dan hapus draf?</span>.
+      Pilih <span class="ui">Batal</span> untuk kembali dan menyimpan dulu, atau <span class="ui">Keluar &amp; hapus draf</span> bila draf memang tidak diperlukan.</li>
+  </ol>
+  <p><b>Hasil:</b> Anda kembali ke halaman login, dan semua tab SIMRS di peramban itu ikut keluar.</p>
+  <div class="catatan bahaya"><b>Selalu keluar di komputer bersama</b>Menutup tab atau peramban <b>tidak sama</b> dengan keluar. Petugas berikutnya dapat
+    membuka SIMRS atas nama Anda, dan semua tindakannya tercatat sebagai tindakan Anda. Klik <span class="ui">Keluar</span> setiap selesai tugas atau berganti dinas.</div>
+
+  <!-- ================================================================== -->
+  <h2 id="memulai-hp">Memakai SIMRS di HP atau tablet</h2>
+  <p>SIMRS dapat dibuka di peramban HP/tablet (mis. untuk visite, serah terima di samping tempat tidur, atau melihat jadwal). Tampilan menyesuaikan lebar layar:</p>
+  <ul>
+    <li>Sidebar disembunyikan. Ketuk ikon <b>☰</b> (<span class="ui">Buka menu</span>) di kiri atas untuk membukanya; ketuk area gelap di luar menu untuk menutup.</li>
+    <li>Kartu dan tabel tersusun satu kolom; geser tabel lebar ke samping.</li>
+    <li>Tombol pemindai di bilah atas memakai kamera HP untuk memindai gelang/kartu pasien.</li>
+  </ul>
+  <div class="kolom2">
+    <figure><img src="img/memulai/hp-02-dashboard.jpg" alt=""><figcaption>Dashboard di HP; tombol menu (1).</figcaption></figure>
+    <figure><img src="img/memulai/hp-03-menu.jpg" alt=""><figcaption>Sidebar terbuka setelah tombol menu diketuk.</figcaption></figure>
+  </div>
+  <div class="catatan penting"><b>Penting</b>Gunakan HP milik pribadi yang terkunci PIN/sidik jari. Jangan menyimpan tangkapan layar data pasien di galeri HP
+    dan jangan meneruskannya lewat aplikasi pesan. Keluar dari SIMRS setelah selesai.</div>
+</section>

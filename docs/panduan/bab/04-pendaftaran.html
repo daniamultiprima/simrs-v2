@@ -1,0 +1,496 @@
+<section class="bab" id="bab-pendaftaran">
+  <h1 id="bab-pendaftaran-judul">Pendaftaran</h1>
+  <p class="pengantar">Bab ini menjelaskan kelompok menu <b>Pendaftaran</b>: pintu masuk setiap pasien ke rumah sakit. Di sini petugas
+    memanggil antrean loket, mencari atau mendaftarkan pasien baru (satu pasien = satu No. Rekam Medis seumur hidup), membuat
+    kunjungan rawat jalan atau gawat darurat, mencetak bukti, kartu, dan gelang, serta mengelola layanan mandiri pasien
+    (anjungan SEP, portal pasien, dan WhatsApp).</p>
+  <p>Pemakai utama bab ini adalah <b>Petugas Pendaftaran</b> (<span class="akun">daftar.yusuf</span>). Petugas <b>Rekam Medis</b>
+    memakai menu <span class="ui">Gabung Pasien Ganda</span>; <b>Admin RS</b> dan <b>Super Admin</b> dapat membuka semua menu.</p>
+  <h2 id="pendaftaran-alur">Alur kerja di loket pendaftaran</h2>
+  <ol class="langkah">
+    <li><span class="no">1</span>Pasien mengambil nomor antrean (anjungan atau <span class="ui">Nomor Manual</span>). Petugas memanggil nomor di menu <a href="#m-antrean">Antrean</a>.</li>
+    <li><span class="no">2</span>Petugas mencari pasien lama (No. RM, NIK, No. BPJS, nama, atau tanggal lahir). Bila tidak ada, daftarkan sebagai pasien baru di <a href="#m-pasien">Data Pasien</a>.</li>
+    <li><span class="no">3</span>Petugas membuat kunjungan di <a href="#m-pendaftaran">Pendaftaran Kunjungan</a>: pilih rawat jalan (poli &amp; dokter) atau gawat darurat, pilih penjamin, lalu simpan.</li>
+    <li><span class="no">4</span>Sistem membuat No. registrasi dan nomor antrean poli. Petugas mencetak bukti pendaftaran, kartu/label, dan gelang bila perlu.</li>
+    <li><span class="no">5</span>Pasien JKN: SEP diterbitkan (dari layar hasil pendaftaran atau menu SEP) setelah bridging BPJS aktif.</li>
+  </ol>
+  <div class="catatan info-biasa"><b>Rawat inap tidak didaftarkan di sini</b>Pendaftaran rawat inap memerlukan pemilihan kamar &amp; tempat tidur, sehingga dilakukan dari menu <span class="jalur">Pelayanan › Rawat Inap</span>. Estimasi biaya juga tidak berada di kelompok menu ini.</div>
+
+  <!-- ===================================================== ANTREAN -->
+  <section class="menu">
+    <h2 id="m-antrean">Antrean</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Konsol loket untuk memanggil, melayani, melewati, dan menyelesaikan nomor antrean. Panggilan tampil di layar TV ruang tunggu dan diumumkan dengan suara, sehingga pasien tidak perlu berdesakan di loket.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Admin RS, Petugas Pendaftaran, Dokter, Perawat / Bidan, Kepala Instalasi / Ruangan, Apoteker / TTK, Kepala Instalasi Farmasi, Kasir. Tombol <span class="ui">Nomor Manual</span> hanya untuk pengguna dengan izin kelola antrean.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Pendaftaran › Antrean</span></dd>
+      <dt>Sebelum mulai</dt><dd>Untuk antrean poli, farmasi, atau kasir, unit tujuan harus sudah ada di data master unit. Antrean pendaftaran (admisi) tidak memerlukan unit.</dd>
+    </dl>
+    <figure><img src="img/pendaftaran/antrean-01-menu.jpg" alt=""><figcaption>Konsol antrean: menu (1), jenis layanan (2), nama loket (3), tombol panggil (4), nomor manual (5), layar TV (6).</figcaption></figure>
+
+    <h3>Menyiapkan loket</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Klik menu <span class="ui">Antrean</span>.</li>
+      <li><span class="no">2</span>Pilih <span class="ui">Jenis layanan</span>: <i>Pendaftaran</i>, <i>Poliklinik</i>, <i>Farmasi</i>, atau <i>Kasir</i>. Untuk Poliklinik/Farmasi/Kasir, pilih juga <span class="ui">Unit / ruang</span>.</li>
+      <li><span class="no">3</span>Isi <span class="ui">Nama loket / ruang</span>, mis. <i>Loket 1</i> (maks. 20 karakter). Nama ini diumumkan dan tampil di layar TV.</li>
+    </ol>
+    <p>Pengaturan loket disimpan di peramban komputer Anda, sehingga tidak perlu diisi ulang setiap hari.</p>
+
+    <h3>Membuat nomor antrean manual</h3>
+    <p>Bila pasien tidak mengambil nomor di anjungan (mis. lansia), klik <span class="no">5</span> <span class="ui">Nomor Manual</span>. Sistem
+      membuat nomor berikutnya (mis. <b>A-002</b>), menampilkan pesan <i>"Nomor A-002 dibuat"</i>, dan membuka tiket untuk dicetak.</p>
+    <figure class="kecil"><img src="img/pendaftaran/antrean-02-tiket.jpg" alt=""><figcaption>Tiket antrean yang siap dicetak.</figcaption></figure>
+
+    <h3>Memanggil, memanggil ulang, melewati, dan menyelesaikan</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Klik <span class="ui">Panggil Berikutnya</span> (atau tekan <kbd>Spasi</kbd> / <kbd>F2</kbd>) untuk memanggil nomor menunggu paling awal. Untuk memanggil nomor tertentu, klik <span class="ui">Panggil</span> pada barisnya. Nomor tampil besar di panel kiri.</li>
+      <li><span class="no">2</span><span class="ui">Panggil Ulang</span> (atau <kbd>F3</kbd>) bila pasien belum datang. Jumlah panggilan tercatat (mis. "dipanggil 2×").</li>
+      <li><span class="no">3</span><span class="ui">Lewati</span> bila pasien tetap tidak datang. Nomor pindah ke tab <span class="ui">Dipanggil / Lewat</span> dan dapat dipanggil lagi kapan saja.</li>
+      <li><span class="no">4</span>Loket pendaftaran: klik <span class="ui">Daftarkan Pasien</span>. Wizard pendaftaran terbuka dan tiket otomatis ditautkan ke kunjungan. Loket lain: klik <span class="ui">Layani</span>.</li>
+      <li><span class="no">5</span>Klik <span class="ui">Selesai</span> setelah pasien selesai dilayani.</li>
+    </ol>
+    <figure><img src="img/pendaftaran/antrean-03-dipanggil.jpg" alt=""><figcaption>Nomor yang sedang dipanggil (1) beserta tombol Panggil Ulang (2), Lewati (3), Daftarkan Pasien (4), Selesai (5).</figcaption></figure>
+    <figure><img src="img/pendaftaran/antrean-04-lewat.jpg" alt=""><figcaption>Tab Dipanggil / Lewat (1) berisi nomor yang dilewati (2).</figcaption></figure>
+    <figure><img src="img/pendaftaran/antrean-05-daftar-dari-tiket.jpg" alt=""><figcaption>Wizard pendaftaran dari tiket: keterangan tiket ditautkan (1), pilih pasien (2).</figcaption></figure>
+    <figure><img src="img/pendaftaran/antrean-06-panggil-lagi.jpg" alt=""><figcaption>Nomor yang dilewati dipanggil kembali; klik Selesai (2) setelah dilayani.</figcaption></figure>
+    <p><b>Hasil:</b> setelah pendaftaran dari tiket disimpan, tiket admisi otomatis berstatus <i>Selesai</i>. Daftar dibagi tiga tab:
+      <span class="ui">Menunggu</span>, <span class="ui">Dipanggil / Lewat</span>, dan <span class="ui">Selesai</span>. Ikon printer mencetak ulang tiket; ikon
+      <b>×</b> membatalkan nomor (dengan konfirmasi).</p>
+    <figure><img src="img/pendaftaran/antrean-07-selesai.jpg" alt=""><figcaption>Tab Selesai (1) berisi nomor yang sudah dilayani (2).</figcaption></figure>
+
+    <h3>Menampilkan layar TV ruang tunggu</h3>
+    <p>Klik <span class="ui">Buka Layar TV</span>. Halaman layar penuh terbuka di tab baru; pindahkan ke monitor/TV ruang tunggu. Sentuh layar sekali agar suara panggilan aktif.</p>
+    <figure><img src="img/pendaftaran/antrean-08-layar-tv.jpg" alt=""><figcaption>Layar TV: nomor yang dipanggil, loket tujuan, panggilan sebelumnya, dan nomor berikutnya.</figcaption></figure>
+
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Isi nama loket terlebih dahulu</td><td>Kolom Nama loket / ruang kosong saat memanggil.</td><td>Isi nama loket, mis. "Loket 1".</td></tr>
+      <tr><td>Pilih unit terlebih dahulu</td><td>Jenis layanan Poliklinik/Farmasi/Kasir tanpa unit.</td><td>Pilih unit yang Anda layani.</td></tr>
+      <tr><td>Tidak ada antrean yang menunggu</td><td>Semua nomor sudah dipanggil.</td><td>Tunggu pasien berikutnya.</td></tr>
+      <tr><td>Antrean berstatus … tidak bisa di-…</td><td>Aksi tidak sesuai status (mis. melewati nomor yang sudah selesai), atau loket lain sudah memprosesnya.</td><td>Muat ulang halaman; lanjutkan dari status terbaru.</td></tr>
+      <tr><td>Nomor antrean ini milik kunjungan … yang masih aktif. Batalkan kunjungan di menu Pendaftaran.</td><td>Membatalkan nomor poli yang sudah terhubung ke kunjungan.</td><td>Batalkan kunjungannya lebih dulu di <a href="#m-pendaftaran">Pendaftaran Kunjungan</a>.</td></tr>
+      <tr><td>Kuota dokter hari ini sudah penuh (… pasien)</td><td>Nomor poli melebihi kuota jadwal dokter.</td><td>Pilih dokter lain atau daftarkan "Di luar jadwal / kuota".</td></tr>
+    </tbody></table>
+    <div class="catatan tips"><b>Tips</b>Biarkan kursor di luar kolom isian agar tombol <kbd>Spasi</kbd> memanggil nomor berikutnya; saat mengetik di kolom isian, Spasi tidak memicu panggilan.</div>
+  </section>
+
+  <!-- ===================================================== PENDAFTARAN KUNJUNGAN -->
+  <section class="menu">
+    <h2 id="m-pendaftaran">Pendaftaran Kunjungan</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Mencatat setiap kedatangan pasien (rawat jalan dan gawat darurat), menerbitkan No. registrasi &amp; nomor antrean poli, serta menjadi dasar rekam medis, tagihan, dan klaim.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Admin RS, Petugas Pendaftaran.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Pendaftaran › Pendaftaran Kunjungan</span></dd>
+      <dt>Sebelum mulai</dt><dd>Data master poli, dokter, jadwal praktik, dan penjamin sudah diisi. Pasien sudah terdaftar di <a href="#m-pasien">Data Pasien</a> (atau didaftarkan langsung dari wizard).</dd>
+    </dl>
+    <figure><img src="img/pendaftaran/kunjungan-01-menu.jpg" alt=""><figcaption>Daftar kunjungan hari ini: menu (1), tombol Daftar Kunjungan (2), ringkasan per jenis (3), pencarian (4).</figcaption></figure>
+
+    <h3>Langkah 1 — Memilih pasien (mencari pasien lama)</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Klik <span class="ui">Daftar Kunjungan</span>, lalu ketik No. RM, NIK, No. BPJS, nama, atau tanggal lahir (dd-mm-yyyy) di kotak pencarian. Tanpa kata kunci, tampil pasien terbaru.</li>
+      <li><span class="no">2</span>Klik baris pasien yang benar. Periksa nama, umur, tanggal lahir, dan alamat agar tidak tertukar.</li>
+      <li><span class="no">3</span>Pasien belum terdaftar? Klik <span class="ui">Pasien Baru</span> — formulir pasien baru terbuka (lihat <a href="#m-pasien">Data Pasien</a>); setelah disimpan pasien langsung terpilih.</li>
+      <li><span class="no">4</span>Pasien gawat darurat tanpa identitas? Klik <span class="ui">Tanpa Identitas (IGD)</span> (lihat bagian IGD di bawah).</li>
+    </ol>
+    <figure><img src="img/pendaftaran/kunjungan-02-cari-pasien.jpg" alt=""><figcaption>Mencari pasien lama (1–2), atau tombol Pasien Baru (3) dan Tanpa Identitas (4).</figcaption></figure>
+    <figure><img src="img/pendaftaran/kunjungan-03-pasien-terpilih.jpg" alt=""><figcaption>Pasien terpilih: tombol Ganti pasien (1), peringatan alergi (2), tombol Lanjut (3).</figcaption></figure>
+    <div class="catatan bahaya"><b>Keselamatan pasien</b>Kotak merah <b>Riwayat alergi</b> tampil di setiap langkah. Sampaikan kepada perawat/dokter, dan pastikan gelang alergi dicetak.</div>
+
+    <h3>Langkah 2 — Kunjungan rawat jalan: poli, dokter, penjamin</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Pilih <span class="ui">Rawat Jalan</span> (bawaan). <span class="ui">Gawat Darurat</span> <span class="no">2</span> untuk IGD. Kartu <span class="ui">Rawat Inap</span> hanya mengarahkan ke menu Rawat Inap.</li>
+      <li><span class="no">5</span>Klik kartu dokter pada poli tujuan. Setiap kartu menampilkan jam praktik dan <b>sisa kuota</b> (hijau = longgar, kuning = ≤ 5, merah "Penuh" = tidak bisa dipilih).</li>
+      <li><span class="no">4</span>Dokter tidak praktik hari ini atau kuota penuh? Centang <span class="ui">Di luar jadwal / kuota</span>, lalu pilih <b>Poli</b> dan <b>Dokter</b> secara bebas. Keputusan ini tercatat.</li>
+    </ol>
+    <figure><img src="img/pendaftaran/kunjungan-04-jenis.jpg" alt=""><figcaption>Jenis layanan Rawat Jalan (1) / Gawat Darurat (2) dan pilihan di luar jadwal (4).</figcaption></figure>
+    <figure><img src="img/pendaftaran/kunjungan-04b-dokter.jpg" alt=""><figcaption>Memilih dokter pada jadwal hari ini (5).</figcaption></figure>
+    <figure class="kecil"><img src="img/pendaftaran/kunjungan-04c-luar-jadwal.jpg" alt=""><figcaption>Mode "Di luar jadwal / kuota": poli dan dokter dipilih bebas.</figcaption></figure>
+    <p>Lanjutkan ke kartu <b>Penjamin &amp; rujukan</b>:</p>
+    <figure><img src="img/pendaftaran/kunjungan-05-penjamin.jpg" alt=""><figcaption>Penjamin (1), cara masuk (2), keluhan utama (3), pasien prioritas (4).</figcaption></figure>
+    <table class="isian"><thead><tr><th>Kolom</th><th>Wajib</th><th>Format / contoh</th><th>Keterangan</th></tr></thead><tbody>
+      <tr><td>Penjamin / cara bayar</td><td class="wajib">Ya</td><td>Umum / Pribadi, BPJS Kesehatan, asuransi, perusahaan</td><td>Terisi otomatis dari penjamin bawaan pasien; ubah bila pasien membawa jaminan lain.</td></tr>
+      <tr><td>Cara masuk</td><td class="opsional">Tidak</td><td>Datang Sendiri (bawaan), Rujukan FKTP / Puskesmas, Rujukan FKRTL, Kontrol, …</td><td>Pilihan "Rujukan…" menampilkan kolom perujuk &amp; No. rujukan.</td></tr>
+      <tr><td>No. kartu BPJS</td><td class="wajib">Ya, bila BPJS</td><td>13 digit, mis. 0001234567891</td><td>Tampil bila penjamin BPJS. Boleh kosong hanya jika data pasien sudah memuat No. BPJS (dipakai otomatis).</td></tr>
+      <tr><td>Faskes / dokter perujuk</td><td class="opsional">Tidak</td><td>mis. Puskesmas Bogor Barat</td><td>Tampil untuk BPJS atau cara masuk rujukan. Terisi otomatis bila memilih rujukan dari VClaim.</td></tr>
+      <tr><td>No. rujukan</td><td class="opsional">Tidak</td><td>Huruf besar otomatis</td><td>Nomor surat rujukan / surat kontrol.</td></tr>
+      <tr><td>Keluhan utama</td><td class="opsional">Tidak</td><td>mis. Batuk dan demam sejak 3 hari</td><td>Membantu perawat triase/poli.</td></tr>
+      <tr><td>Pasien prioritas</td><td class="opsional">Tidak</td><td>Centang</td><td>Lansia, disabilitas, ibu hamil — didahulukan di antrean poli.</td></tr>
+    </tbody></table>
+
+    <h3>Pasien BPJS (JKN): syarat No. kartu &amp; cek kepesertaan</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Pilih penjamin <span class="ui">BPJS Kesehatan</span>. Kolom <b>No. kartu BPJS</b> muncul. Bila kosong dan data pasien tidak memuat No. BPJS, muncul pesan <i>"No. kartu BPJS wajib diisi untuk penjamin BPJS"</i> dan tombol <span class="ui">Lanjut</span> tidak aktif.</li>
+      <li><span class="no">2</span><span class="no">3</span>Klik <span class="ui">Cek Kepesertaan BPJS</span> untuk memeriksa status aktif, jenis peserta, hak kelas, dan faskes tingkat 1 lewat VClaim. Tombol <span class="ui">Pilih rujukan</span> dan <span class="ui">Pilih surat kontrol</span> mengisi No. rujukan, perujuk, dan cara masuk secara otomatis.</li>
+    </ol>
+    <figure><img src="img/pendaftaran/kunjungan-06-bpjs-wajib-kartu.jpg" alt=""><figcaption>Penjamin BPJS tanpa No. kartu (1); bridging belum aktif (2); tombol Cek Kepesertaan (3).</figcaption></figure>
+    <figure><img src="img/pendaftaran/kunjungan-13-bpjs.jpg" alt=""><figcaption>Pasien BPJS dengan No. kartu dari data pasien: penjamin (1), cek kepesertaan (3), perujuk (4).</figcaption></figure>
+    <div class="catatan penting"><b>Bridging BPJS</b>Cek kepesertaan, pilih rujukan/surat kontrol, dan penerbitan SEP memerlukan bridging VClaim yang dikonfigurasi Super Admin (menu Integrasi). Di lingkungan contoh buku ini bridging belum diaktifkan, sehingga muncul pesan <i>"Bridging BPJS belum diaktifkan. Lanjutkan pendaftaran secara manual."</i> Pendaftaran tetap bisa disimpan; SEP diterbitkan setelah bridging aktif.</div>
+
+    <h3>Langkah 3 — Konfirmasi &amp; simpan</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Periksa ringkasan: pasien, jenis kunjungan, poli, dokter, penjamin, No. kartu, perujuk, keluhan, prioritas.</li>
+      <li><span class="no">2</span>Klik <span class="ui">Simpan Pendaftaran</span>. Bila ada yang salah, klik <span class="ui">Kembali</span> atau klik langkah di bagian atas.</li>
+    </ol>
+    <figure><img src="img/pendaftaran/kunjungan-07-konfirmasi.jpg" alt=""><figcaption>Layar konfirmasi (1) dan tombol Simpan Pendaftaran (2).</figcaption></figure>
+    <p><b>Hasil:</b> pesan <i>"Terdaftar — RJ-20261118-0022"</i>. Layar hasil menampilkan <span class="no">1</span> No. registrasi
+      (format <code>RJ-yyyymmdd-urut</code>, IGD: <code>IGD-…</code>) dan <span class="no">2</span> nomor antrean poli (mis. <b>C-007</b>).
+      Kunjungan baru tampil di daftar dengan status <i>Menunggu</i>; pasien yang baru pertama kali datang diberi tanda <b>Baru</b>.</p>
+    <figure class="kecil"><img src="img/pendaftaran/kunjungan-08-berhasil.jpg" alt=""><figcaption>Pendaftaran berhasil: No. registrasi (1), nomor antrean poli (2), tombol cetak Bukti (3), Kartu / label (4), Gelang (5).</figcaption></figure>
+
+    <h3>Mencetak bukti pendaftaran, kartu/label, dan gelang</h3>
+    <p>Dari layar hasil (atau menu aksi <b>⋯</b> di daftar kunjungan), klik <span class="ui">Bukti</span>, <span class="ui">Kartu / label</span>, atau <span class="ui">Gelang</span>.
+      Halaman cetak terbuka di tab baru; klik <span class="ui">Cetak</span> lalu pilih printer (struk thermal untuk bukti, printer kartu/label untuk kartu, printer gelang untuk gelang).</p>
+    <div class="kolom2">
+      <figure><img src="img/pendaftaran/kunjungan-09-bukti.jpg" alt=""><figcaption>Bukti pendaftaran berisi nomor antrean poli, data pasien, dokter, dan barcode registrasi.</figcaption></figure>
+      <figure><img src="img/pendaftaran/kunjungan-11-kartu.jpg" alt=""><figcaption>Kartu berobat: No. RM, barcode, dan kode QR.</figcaption></figure>
+    </div>
+    <figure><img src="img/pendaftaran/kunjungan-10-gelang.jpg" alt=""><figcaption>Gelang pasien; pita merah "ALERGI" otomatis tercetak bila pasien memiliki riwayat alergi.</figcaption></figure>
+
+    <h3>Mendaftarkan pasien gawat darurat (IGD)</h3>
+    <p>Untuk pasien yang dikenal, pilih pasien seperti biasa lalu pilih <span class="ui">Gawat Darurat</span> di langkah 2. Unit IGD terisi otomatis; dokter jaga boleh dikosongkan. Triase dilakukan petugas IGD setelah pendaftaran.</p>
+    <p>Untuk pasien <b>tanpa identitas</b> (tidak sadar, korban kecelakaan):</p>
+    <ol class="langkah">
+      <li><span class="no">1</span>Di langkah 1 klik <span class="ui">Tanpa Identitas (IGD)</span>. Isi <b>Nama / sebutan</b>, mis. <i>"Mr. X laki-laki"</i> (hanya huruf, spasi, titik, koma, apostrof, tanda hubung — jangan memakai angka).</li>
+      <li><span class="no">2</span>Pilih <b>Jenis kelamin</b>.</li>
+      <li><span class="no">3</span>Pilih <b>Perkiraan umur</b> (0–5, 6–11, 12–17, 18–40, 41–65, &gt; 65 tahun). Tanggal lahir diperkirakan otomatis.</li>
+      <li><span class="no">4</span>Isi <b>Lokasi</b> dan <b>Waktu ditemukan</b>.</li>
+      <li><span class="no">5</span>Isi <b>Nama pengantar / penanggung jawab</b> dan No. HP-nya (wajib dicatat bila ada, KMK 1423/2022).</li>
+    </ol>
+    <figure><img src="img/pendaftaran/kunjungan-16-mrx.jpg" alt=""><figcaption>Formulir pasien tanpa identitas (1–5).</figcaption></figure>
+    <figure class="kecil"><img src="img/pendaftaran/kunjungan-15-mrx-galat.jpg" alt=""><figcaption>No. HP pengantar tidak valid ditandai langsung (1).</figcaption></figure>
+    <figure><img src="img/pendaftaran/kunjungan-17-igd.jpg" alt=""><figcaption>Pasien tanpa identitas selalu masuk Gawat Darurat (1); unit IGD terisi otomatis (2).</figcaption></figure>
+    <p><b>Hasil:</b> pasien baru dengan No. RM dibuat bersama kunjungan IGD; layar hasil menampilkan <i>"Langsung ke triase IGD"</i> (IGD tidak memakai nomor antrean poli). Lengkapi identitas di <a href="#m-pasien">Data Pasien</a> setelah diketahui.</p>
+    <figure class="kecil"><img src="img/pendaftaran/kunjungan-18-igd-berhasil.jpg" alt=""><figcaption>Hasil pendaftaran IGD (1).</figcaption></figure>
+
+    <h3>Mencari &amp; menyaring daftar kunjungan</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Klik chip <span class="ui">Semua</span> / <span class="ui">Rawat Jalan</span> / <span class="ui">IGD</span> / <span class="ui">Rawat Inap</span>; angka di chip = jumlah kunjungan pada tanggal itu.</li>
+      <li><span class="no">2</span>Ganti <b>tanggal</b> untuk melihat hari sebelumnya (tidak bisa tanggal mendatang).</li>
+      <li><span class="no">3</span><span class="no">4</span>Saring per <b>unit</b>, <b>status</b> (Menunggu, Dilayani, Selesai, Batal), dan <b>penjamin</b>; atau ketik nama, No. RM, NIK, No. registrasi.</li>
+      <li><span class="no">5</span>Klik <b>⋯</b> pada baris untuk aksi lanjutan. Daftar diperbarui otomatis tiap 30 detik; <span class="ui">Ekspor</span> mengunduh daftar ke Excel/CSV.</li>
+    </ol>
+    <figure><img src="img/pendaftaran/kunjungan-19-daftar.jpg" alt=""><figcaption>Penyaring daftar kunjungan (1–4) dan tombol aksi (5).</figcaption></figure>
+    <figure class="kecil"><img src="img/pendaftaran/kunjungan-20-menu-aksi.jpg" alt=""><figcaption>Menu aksi: ubah data kunjungan, ubah penjamin / SEP, cetak bukti / kartu / gelang, batalkan kunjungan.</figcaption></figure>
+
+    <h3>Mengubah data kunjungan</h3>
+    <p>Pilih <span class="ui">Ubah data kunjungan</span> untuk memperbaiki salah poli, dokter, cara masuk, atau keluhan. Pindah poli otomatis
+      membatalkan nomor antrean poli lama dan menerbitkan nomor baru di poli tujuan (<i>"Data kunjungan diperbarui — nomor antrean poli tujuan diterbitkan"</i>).
+      Poli tidak dapat dipindah bila pasien sudah dilayani (gunakan konsultasi / rujuk internal). Menu ini tidak tampil untuk kunjungan berstatus Selesai atau Batal.</p>
+    <figure class="kecil"><img src="img/pendaftaran/kunjungan-21-ubah.jpg" alt=""><figcaption>Dialog Ubah data kunjungan.</figcaption></figure>
+    <p>Pilih <span class="ui">Ubah penjamin / SEP</span> bila pasien ternyata membawa kartu BPJS atau asuransi. Isi penjamin baru, No. kartu/polis, No. rujukan, perujuk, dan <b>Alasan perubahan</b> (wajib, min. 5 karakter; tercatat di riwayat penjamin &amp; jejak audit). Tagihan yang masih terbuka dihitung ulang otomatis.</p>
+    <figure class="kecil"><img src="img/pendaftaran/kunjungan-22-ubah-penjamin.jpg" alt=""><figcaption>Dialog Ubah penjamin / SEP beserta pilihan multi-penjamin dan peserta JKN nonaktif sementara.</figcaption></figure>
+
+    <h3>Membatalkan kunjungan</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Klik <b>⋯</b> › <span class="ui">Batalkan kunjungan</span>, lalu isi <b>Alasan pembatalan</b> (min. 3 karakter), mis. "Salah pilih poli — pasien seharusnya ke Poli Gigi".</li>
+      <li><span class="no">2</span>Klik <span class="ui">Batalkan kunjungan</span>.</li>
+    </ol>
+    <figure class="kecil"><img src="img/pendaftaran/kunjungan-23-batal.jpg" alt=""><figcaption>Konfirmasi pembatalan: alasan (1) dan tombol (2).</figcaption></figure>
+    <p><b>Hasil:</b> pesan <i>"Kunjungan dibatalkan"</i>; baris menjadi redup berstatus <i>Batal</i>, biaya administrasi dihapus dari tagihan, dan kunjungan tidak dihitung di laporan. Menu batal hanya muncul untuk status Terdaftar/Menunggu/Triase dan bagi pengguna berizin batal.</p>
+    <figure><img src="img/pendaftaran/kunjungan-24-dibatalkan.jpg" alt=""><figcaption>Kunjungan berstatus Batal (2).</figcaption></figure>
+
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Pasien sudah terdaftar di Poli … hari ini (No. RJ-…)</td><td>Pasien masih punya kunjungan aktif di poli yang sama hari ini.</td><td>Gunakan kunjungan yang ada, atau batalkan dulu bila salah.</td></tr>
+      <tr><td>Pasien masih tercatat aktif di IGD (No. IGD-…)</td><td>Kunjungan IGD sebelumnya belum selesai/pulang.</td><td>Minta IGD menyelesaikan kunjungan lama.</td></tr>
+      <tr><td>No. kartu BPJS wajib diisi untuk penjamin BPJS</td><td>Penjamin BPJS tanpa No. kartu dan data pasien tidak memuat No. BPJS.</td><td>Isi 13 digit No. kartu, atau lengkapi No. BPJS di data pasien.</td></tr>
+      <tr><td>No. kartu BPJS harus 13 digit</td><td>Jumlah digit salah.</td><td>Periksa kartu JKN / KIS.</td></tr>
+      <tr><td>Bridging BPJS belum diaktifkan. Lanjutkan pendaftaran secara manual.</td><td>Integrasi VClaim belum dikonfigurasi.</td><td>Lanjutkan pendaftaran; hubungi Super Admin untuk aktivasi.</td></tr>
+      <tr><td>Pasien tercatat sudah meninggal dunia</td><td>Data pasien bertanda meninggal.</td><td>Periksa identitas; mungkin pasien lain dengan nama sama.</td></tr>
+      <tr><td>Unit tujuan rawat jalan harus poliklinik / Unit tujuan harus Instalasi Gawat Darurat</td><td>Unit tidak sesuai jenis kunjungan.</td><td>Pilih unit yang benar.</td></tr>
+      <tr><td>Dokter tidak memiliki jadwal praktik di poli ini hari ini / Dokter berstatus cuti hari ini …</td><td>Jadwal dokter tidak ada atau dokter berhalangan.</td><td>Pilih dokter lain atau centang "Di luar jadwal / kuota".</td></tr>
+      <tr><td>Kuota dokter hari ini sudah penuh (… pasien)</td><td>Jumlah pasien mencapai kuota jadwal.</td><td>Pilih dokter lain atau "Di luar jadwal / kuota" (atas persetujuan dokter).</td></tr>
+      <tr><td>Tiket antrean sudah dipakai untuk kunjungan lain / bukan untuk hari ini / sudah dibatalkan</td><td>Tiket antrean yang ditautkan tidak berlaku.</td><td>Daftarkan tanpa tiket (buka Daftar Kunjungan biasa).</td></tr>
+      <tr><td>Pendaftaran rawat inap dilakukan melalui menu Rawat Inap …</td><td>Mencoba mendaftarkan RI dari sini.</td><td>Gunakan menu Rawat Inap.</td></tr>
+      <tr><td>Kunjungan yang sudah dilayani / selesai tidak bisa dibatalkan</td><td>Pasien sudah dilayani.</td><td>Hubungi unit pelayanan / gunakan koreksi data.</td></tr>
+      <tr><td>Kunjungan sudah memiliki tindakan / resep / order penunjang …</td><td>Sudah ada pelayanan tercatat.</td><td>Batalkan data pelayanan tersebut lebih dulu.</td></tr>
+      <tr><td>Tagihan kunjungan sudah ada pembayaran. Batalkan pembayaran di kasir terlebih dahulu.</td><td>Pasien sudah membayar.</td><td>Minta kasir membatalkan pembayaran.</td></tr>
+      <tr><td>Alasan minimal 3 karakter</td><td>Alasan pembatalan terlalu pendek.</td><td>Tulis alasan yang jelas.</td></tr>
+    </tbody></table>
+    <figure class="kecil"><img src="img/pendaftaran/kunjungan-12-ganda.jpg" alt=""><figcaption>Contoh pesan pendaftaran ganda (1).</figcaption></figure>
+    <div class="catatan tips"><b>Tips</b>Pasien JKN: setelah pendaftaran tersimpan, panel <b>Pasien JKN</b> menampilkan tombol <span class="ui">Terbitkan SEP</span> agar SEP dibuat tanpa pindah menu (berfungsi setelah bridging aktif).</div>
+    <figure class="kecil"><img src="img/pendaftaran/kunjungan-14-bpjs-berhasil.jpg" alt=""><figcaption>Hasil pendaftaran pasien BPJS dengan panel Terbitkan SEP.</figcaption></figure>
+  </section>
+
+  <!-- ===================================================== DATA PASIEN -->
+  <section class="menu">
+    <h2 id="m-pasien">Data Pasien</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Master Pasien Index: satu pasien satu No. Rekam Medis seumur hidup. Identitas yang benar mencegah salah pasien, mempercepat klaim, dan wajib untuk SATUSEHAT.</dd>
+      <dt>Siapa</dt><dd>Melihat: Super Admin, Admin RS, Petugas Pendaftaran, Rekam Medis, Dokter, Perawat / Bidan, Kepala Instalasi / Ruangan, Apoteker / TTK, Kepala Instalasi Farmasi, Petugas Laboratorium, Petugas Radiologi, Nutrisionis, Kasir, Koder &amp; Klaim JKN, MPP, Tim PPRA, Fisioterapis, Petugas Pemulasaraan Jenazah. Menambah/mengubah: pengguna berizin pasien (umumnya Pendaftaran, Rekam Medis, Admin RS).</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Pendaftaran › Data Pasien</span></dd>
+      <dt>Sebelum mulai</dt><dd>Siapkan KTP / KK / akta lahir / paspor pasien. Cari dulu agar tidak membuat No. RM ganda.</dd>
+    </dl>
+    <figure><img src="img/pendaftaran/pasien-01-menu.jpg" alt=""><figcaption>Menu Data Pasien (1), pencarian (2), tombol Pasien Baru (3).</figcaption></figure>
+
+    <h3>Mencari pasien lama</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Ketik No. RM, NIK, No. BPJS, nama, atau tanggal lahir (dd-mm-yyyy) di kotak pencarian. Saring jenis kelamin bila hasil terlalu banyak.</li>
+      <li><span class="no">2</span>Klik baris pasien untuk membuka detailnya. NIK dan No. HP ditampilkan tersamar untuk melindungi data pribadi.</li>
+    </ol>
+    <figure><img src="img/pendaftaran/pasien-12-cari.jpg" alt=""><figcaption>Hasil pencarian "siti aminah" (1–2). Ikon segitiga merah = pasien memiliki alergi.</figcaption></figure>
+
+    <h3>Mendaftarkan pasien baru</h3>
+    <p>Klik <span class="ui">Pasien Baru</span>. Panel formulir terbuka di sisi kanan, terbagi atas <b>Identitas Pasien</b>, <b>Alamat</b>, <b>Data Sosial</b> (dilipat), dan <b>Keluarga / Penanggung Jawab</b> (dilipat). Isian bertanda <b>*</b> wajib; sisanya boleh dilengkapi belakangan. No. RM dibuat otomatis.</p>
+    <ol class="langkah">
+      <li><span class="no">1</span>Pilih <b>WNI</b> atau <b>WNA</b>. WNA menampilkan kolom Negara asal, Jenis identitas (Paspor/KITAS/KITAP), dan No. paspor/KITAS.</li>
+      <li><span class="no">2</span>Ketik <b>NIK</b> 16 digit (terformat otomatis per 4 digit). Sistem langsung membaca provinsi, tanggal lahir, dan jenis kelamin dari NIK.</li>
+      <li><span class="no">3</span>Isi <b>No. kartu BPJS</b> (13 digit) bila ada. Tombol <span class="ui">Cek peserta BPJS</span> dapat mengisi otomatis nama, NIK, tanggal lahir, dan JK dari VClaim (setelah bridging aktif).</li>
+      <li><span class="no">4</span>Isi <b>Nama lengkap</b> sesuai identitas (huruf besar otomatis).</li>
+      <li><span class="no">5</span>Pilih <b>Jenis kelamin</b>, isi tempat lahir.</li>
+      <li><span class="no">6</span>Ketik <b>Tanggal lahir</b> (HH/BB/TTTT). Umur tampil di bawahnya.</li>
+    </ol>
+    <figure><img src="img/pendaftaran/pasien-02-form-kosong.jpg" alt=""><figcaption>Formulir pasien baru, bagian identitas (1–6).</figcaption></figure>
+
+    <h4>Validasi NIK, tanggal lahir, dan isian lain</h4>
+    <p>Bila tombol <span class="ui">Simpan</span> diklik dengan isian wajib kosong, setiap kolom yang bermasalah ditandai merah beserta pesannya, dan muncul pesan ringkas <i>"Periksa kembali isian: …"</i>.</p>
+    <div class="kolom2">
+      <figure><img src="img/pendaftaran/pasien-03-galat-kosong.jpg" alt=""><figcaption>Isian wajib kosong: nama (1), jenis kelamin (2), tanggal lahir (3).</figcaption></figure>
+      <figure><img src="img/pendaftaran/pasien-04-galat-format.jpg" alt=""><figcaption>Format salah: nomor urut NIK 0000 (1), No. HP terlalu pendek (2).</figcaption></figure>
+    </div>
+    <p>NIK yang strukturnya benar tetapi <b>tidak cocok</b> dengan tanggal lahir/jenis kelamin yang diketik menghasilkan <b>peringatan kuning</b> (tidak memblokir simpan). Periksa ulang KTP/KK pasien sebelum melanjutkan.</p>
+    <figure class="kecil"><img src="img/pendaftaran/pasien-05-peringatan-nik.jpg" alt=""><figcaption>Peringatan: tanggal lahir tidak sesuai NIK (1).</figcaption></figure>
+    <p>Lengkapi <b>No. HP</b> (untuk pengingat kontrol &amp; hasil), <b>Penjamin default</b> (dipakai otomatis saat mendaftar kunjungan), dan <b>Riwayat alergi</b> (pisahkan dengan koma).</p>
+    <figure class="kecil"><img src="img/pendaftaran/pasien-06-identitas-terisi.jpg" alt=""><figcaption>Identitas terisi: NIK cocok (1), alergi (2).</figcaption></figure>
+
+    <h4>Alamat (wilayah)</h4>
+    <ol class="langkah">
+      <li><span class="no">1</span>Isi jalan, nomor rumah, dusun.</li>
+      <li><span class="no">2</span>Isi RT, RW (1–3 digit, otomatis menjadi 3 digit mis. 003) dan kode pos (5 digit).</li>
+      <li><span class="no">3</span>Ketik di <b>Cari cepat alamat</b> nama kelurahan diikuti kecamatan/kota, mis. "menteng jakarta pusat", lalu pilih hasilnya.</li>
+      <li><span class="no">4</span>Provinsi, kabupaten/kota, kecamatan, dan kelurahan terisi otomatis (dapat juga dipilih satu per satu).</li>
+      <li><span class="no">5</span>Hapus centang <b>Alamat domisili sama dengan alamat identitas</b> bila pasien tinggal di alamat lain; isi alamat domisili yang muncul.</li>
+    </ol>
+    <figure><img src="img/pendaftaran/pasien-07-alamat.jpg" alt=""><figcaption>Bagian alamat sesuai identitas (1–5).</figcaption></figure>
+
+    <h4>Data sosial &amp; keluarga / penanggung jawab</h4>
+    <p>Klik judul <b>Data Sosial</b> untuk membuka: agama, pendidikan, pekerjaan, status pernikahan, suku, bahasa (kode BCP 47 otomatis), golongan darah &amp; rhesus, nama ibu kandung, telepon rumah, email. Lencana "7/9 terisi" menunjukkan kelengkapannya.</p>
+    <figure class="kecil"><img src="img/pendaftaran/pasien-08-sosial.jpg" alt=""><figcaption>Bagian Data Sosial (1).</figcaption></figure>
+    <ol class="langkah">
+      <li><span class="no">4</span>Buka <b>Keluarga / Penanggung Jawab</b>, klik <span class="ui">Tambah keluarga</span> (maks. 5 orang).</li>
+      <li><span class="no">1</span><span class="no">2</span>Isi <b>Nama</b> dan pilih <b>Hubungan</b> (keduanya wajib), serta No. HP.</li>
+      <li><span class="no">3</span>Centang <b>Penanggung</b> untuk penanggung jawab biaya/keputusan. Ikon tempat sampah menghapus baris.</li>
+      <li><span class="no">5</span>Klik <span class="ui">Simpan</span>, atau <span class="ui">Simpan &amp; Daftarkan Kunjungan</span> untuk langsung ke wizard pendaftaran.</li>
+    </ol>
+    <div class="kolom2">
+      <figure><img src="img/pendaftaran/pasien-09-keluarga-galat.jpg" alt=""><figcaption>Baris keluarga kosong: nama (1) dan hubungan (2) wajib.</figcaption></figure>
+      <figure><img src="img/pendaftaran/pasien-10-keluarga.jpg" alt=""><figcaption>Keluarga terisi (1–3), tambah keluarga (4), Simpan (5).</figcaption></figure>
+    </div>
+    <table class="isian"><thead><tr><th>Kolom</th><th>Wajib</th><th>Format / contoh</th><th>Keterangan</th></tr></thead><tbody>
+      <tr><td>Kewarganegaraan</td><td class="wajib">Ya</td><td>WNI / WNA</td><td>WNA: pilih negara asal (ISO 3166-1).</td></tr>
+      <tr><td>NIK</td><td class="wajib">Ya (WNI ≥ 1 th)</td><td>16 digit, mis. 3171065203850012</td><td>Dicek: 16 digit, kode provinsi dikenal, kode kab/kec bukan 00, bulan &amp; tanggal lahir valid (perempuan +40), 4 digit urut bukan 0000, bukan angka berulang. Bayi &lt; 1 tahun boleh kosong. Tidak boleh sama dengan pasien lain.</td></tr>
+      <tr><td>Jenis identitas &amp; No. paspor/KITAS</td><td class="wajib">Ya (WNA tanpa NIK)</td><td>4–30 huruf/angka</td><td>Hanya untuk WNA.</td></tr>
+      <tr><td>No. kartu BPJS</td><td class="opsional">Tidak</td><td>13 digit</td><td>Tidak boleh sama dengan pasien lain.</td></tr>
+      <tr><td>Nama lengkap</td><td class="wajib">Ya</td><td>SITI AMINAH</td><td>Min. 2 huruf; hanya huruf, spasi, titik, koma, apostrof, tanda hubung.</td></tr>
+      <tr><td>Jenis kelamin</td><td class="wajib">Ya</td><td>Laki-laki / Perempuan</td><td>—</td></tr>
+      <tr><td>Tempat lahir</td><td class="opsional">Tidak</td><td>Jakarta</td><td>—</td></tr>
+      <tr><td>Tanggal lahir</td><td class="wajib">Ya</td><td>12/03/1985</td><td>Tidak boleh di masa depan atau lebih dari 150 tahun lalu.</td></tr>
+      <tr><td>Nama ibu kandung</td><td class="wajib">Ya (bayi &lt; 1 th tanpa NIK)</td><td>FATIMAH</td><td>Identifikasi bayi (KMK 1423/2022); untuk pasien lain ada di Data Sosial.</td></tr>
+      <tr><td>No. HP / Telepon rumah</td><td class="opsional">Tidak</td><td>0812-3456-7801 / 021-5551234</td><td>HP 10–13 digit diawali 08/62/+62; disimpan dalam format internasional (+62).</td></tr>
+      <tr><td>Penjamin default</td><td class="opsional">Tidak</td><td>Umum / BPJS / Asuransi</td><td>Diusulkan otomatis saat pendaftaran kunjungan.</td></tr>
+      <tr><td>Riwayat alergi</td><td class="opsional">Tidak</td><td>Amoxicillin, seafood</td><td>Dicatat sebagai alergi <i>belum terverifikasi</i>; lengkapi di tab Alergi / RME.</td></tr>
+      <tr><td>Alamat, RT/RW, kode pos, wilayah</td><td class="opsional">Tidak</td><td>RT/RW 1–3 digit; kode pos 5 digit</td><td>Wilayah sesuai kode Kemendagri.</td></tr>
+      <tr><td>Email</td><td class="opsional">Tidak</td><td>nama@domain.com</td><td>—</td></tr>
+      <tr><td>Keluarga: Nama &amp; Hubungan</td><td class="wajib">Ya (per baris)</td><td>Ahmad Fauzi — Suami</td><td>Maks. 5 orang.</td></tr>
+    </tbody></table>
+    <p><b>Hasil:</b> pesan <i>"Pasien terdaftar — No. RM 00000033"</i>, lalu halaman detail pasien terbuka. Bila ada ketidakcocokan NIK (tanggal lahir/JK/wilayah), muncul pesan kuning <i>"Periksa kembali: …"</i>.</p>
+    <figure><img src="img/pendaftaran/pasien-11-detail.jpg" alt=""><figcaption>Detail pasien setelah disimpan: pesan berhasil (1), Daftarkan Kunjungan (2), Kartu / Label (3).</figcaption></figure>
+
+    <h3>Detail pasien: tab &amp; tombol</h3>
+    <p>Bagian atas memuat nama, No. RM, umur, lencana BPJS, dan pita merah alergi (klik untuk rincian). Tombol: <span class="ui">Kartu / Label</span> dan
+      <span class="ui">Stiker RM (A4)</span> untuk mencetak; <span class="ui">Cari Data Ganda</span> (Rekam Medis/Admin); <span class="ui">Ubah</span>; <span class="ui">Daftarkan Kunjungan</span>.</p>
+    <figure><img src="img/pendaftaran/pasien-13-tab.jpg" alt=""><figcaption>Tab Profil (1), Alergi (2), Riwayat Kunjungan (3), Keluarga (4), Dokumen (5), dan tombol Ubah (6).</figcaption></figure>
+    <ul>
+      <li><b>Tab Profil</b> — seluruh identitas, status SATUSEHAT (IHS Number), tombol <span class="ui">Cek status peserta</span> BPJS, dan tombol <span class="ui">Hapus pasien (salah input)</span> bagi pengguna berizin.</li>
+      <li><b>Tab Alergi</b> — alergi terstruktur: verifikasi, ubah, atau sangkal alergi.</li>
+      <li><b>Tab Riwayat Kunjungan</b> — semua kunjungan pasien.</li>
+      <li><b>Tab Keluarga</b> — keluarga / penanggung jawab.</li>
+      <li><b>Tab Dokumen</b> — pindaian KTP, kartu BPJS, surat rujukan, dsb.</li>
+      <li><b>Tab Akses RM</b> — hanya untuk pemegang izin keamanan: log siapa saja yang membuka rekam medis.</li>
+    </ul>
+
+    <h3>Mengubah data pasien</h3>
+    <p>Klik <span class="ui">Ubah</span>. Formulir yang sama terbuka berjudul <i>"Ubah Data Pasien — 00000033"</i> dengan bagian Data Sosial sudah terbuka. Ubah isian lalu klik <span class="ui">Simpan</span> → pesan <i>"Data pasien diperbarui"</i>. Teks alergi di sini hanya <b>menambah</b> alergi; untuk mengubah atau menyangkal gunakan tab Alergi.</p>
+    <figure class="kecil"><img src="img/pendaftaran/pasien-14-ubah.jpg" alt=""><figcaption>Formulir ubah data pasien (1).</figcaption></figure>
+
+    <h3>Mencetak kartu &amp; stiker</h3>
+    <p><span class="ui">Kartu / Label</span> membuka kartu berobat (No. RM, barcode, QR). <span class="ui">Stiker RM (A4)</span> mencetak 30 label per lembar A4 untuk map berkas rekam medis dan tabung sampel.</p>
+    <figure class="kecil"><img src="img/pendaftaran/kunjungan-11-kartu.jpg" alt=""><figcaption>Kartu berobat pasien.</figcaption></figure>
+
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Nama wajib diisi / Nama minimal 2 huruf</td><td>Nama kosong atau terlalu pendek.</td><td>Isi nama sesuai identitas.</td></tr>
+      <tr><td>Nama hanya boleh huruf, spasi, titik, koma, apostrof, dan tanda hubung</td><td>Ada angka/simbol.</td><td>Hapus angka/simbol.</td></tr>
+      <tr><td>Pilih jenis kelamin</td><td>Belum dipilih.</td><td>Klik Laki-laki/Perempuan.</td></tr>
+      <tr><td>Tanggal lahir wajib diisi / tidak valid / tidak boleh di masa depan</td><td>Tanggal kosong atau salah.</td><td>Ketik tanggal HH/BB/TTTT.</td></tr>
+      <tr><td>NIK harus 16 digit angka</td><td>Jumlah digit kurang/lebih.</td><td>Salin ulang dari KTP/KK.</td></tr>
+      <tr><td>Kode provinsi NIK (..) tidak dikenal / Kode kabupaten/kota (kecamatan) pada NIK tidak valid (00)</td><td>Dua/enam digit awal salah.</td><td>Periksa NIK.</td></tr>
+      <tr><td>Bulan lahir pada NIK (digit 9–10) tidak valid / Tanggal lahir pada NIK (digit 7–8) tidak valid</td><td>Bagian tanggal lahir pada NIK tidak mungkin.</td><td>Periksa NIK.</td></tr>
+      <tr><td>Nomor urut NIK (4 digit terakhir) tidak boleh 0000</td><td>Empat digit akhir 0000.</td><td>Periksa NIK.</td></tr>
+      <tr><td>NIK tidak diketahui? Kosongkan saja (jangan diisi 16 angka 9)</td><td>NIK diisi 9999….</td><td>Kosongkan NIK (hanya bayi &lt; 1 th) atau minta identitas.</td></tr>
+      <tr><td>NIK wajib diisi untuk WNI berusia ≥ 1 tahun (sesuai pengaturan RS)</td><td>NIK kosong untuk pasien ≥ 1 tahun.</td><td>Isi NIK; pasien darurat tanpa identitas didaftarkan lewat "Tanpa Identitas (IGD)".</td></tr>
+      <tr><td>NIK sudah terdaftar atas nama … (No. RM …)</td><td>Pasien sudah punya No. RM.</td><td>Batalkan formulir; gunakan pasien lama.</td></tr>
+      <tr><td>No. BPJS sudah terdaftar atas nama … / No. paspor / KITAS sudah terdaftar …</td><td>Nomor dipakai pasien lain.</td><td>Periksa apakah pasien yang sama (gabungkan bila ganda).</td></tr>
+      <tr><td>No. kartu BPJS harus 13 digit angka</td><td>Digit salah.</td><td>Periksa kartu JKN.</td></tr>
+      <tr><td>Wajib untuk WNA (paspor / KITAS) / Pilih jenis identitas</td><td>WNA tanpa nomor identitas.</td><td>Isi jenis &amp; nomor paspor/KITAS.</td></tr>
+      <tr><td>Wajib untuk bayi tanpa NIK</td><td>Bayi &lt; 1 th tanpa NIK dan tanpa nama ibu.</td><td>Isi nama ibu kandung.</td></tr>
+      <tr><td>Nomor HP harus 10–13 digit (contoh 0812-3456-7890) / Nomor harus diawali 0, 8, 62, atau +kode negara</td><td>Format nomor salah.</td><td>Ketik nomor lengkap.</td></tr>
+      <tr><td>1–3 digit angka / Kode pos 5 digit / Email tidak valid</td><td>Format RT/RW, kode pos, atau email salah.</td><td>Perbaiki isian.</td></tr>
+      <tr><td>Tanggal lahir tidak sesuai NIK … — periksa kembali KTP/KK (kuning)</td><td>Peringatan, bukan galat.</td><td>Cocokkan dengan KTP/KK; simpan bila memang benar.</td></tr>
+      <tr><td>Pasien sudah memiliki riwayat kunjungan sehingga rekam medisnya tidak boleh dihapus</td><td>Menghapus pasien yang sudah berobat.</td><td>Gunakan Gabung Pasien Ganda bila data ganda.</td></tr>
+    </tbody></table>
+    <figure class="kecil"><img src="img/pendaftaran/pasien-15-nik-ganda.jpg" alt=""><figcaption>NIK sudah terdaftar — pesan tampil di kolom NIK (1) dan di pojok kanan atas.</figcaption></figure>
+    <div class="catatan penting"><b>Hindari No. RM ganda</b>Selalu cari pasien (NIK, tanggal lahir, nama) sebelum klik Pasien Baru. Data ganda menyebabkan riwayat terpecah dan klaim bermasalah; bila terlanjur, laporkan ke Rekam Medis untuk <a href="#m-pasien-gabung">digabungkan</a>.</div>
+  </section>
+
+  <!-- ===================================================== GABUNG PASIEN -->
+  <section class="menu">
+    <h2 id="m-pasien-gabung">Gabung Pasien Ganda</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Menyatukan rekam medis pasien yang terdaftar lebih dari sekali (No. RM ganda). Semua kunjungan, resep, tagihan, dokumen, dan riwayat dipindah ke No. RM yang dipertahankan.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Admin RS, Rekam Medis.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Pendaftaran › Gabung Pasien Ganda</span> (juga lewat tombol <span class="ui">Cari Data Ganda</span> di detail pasien)</dd>
+      <dt>Sebelum mulai</dt><dd>Verifikasi dengan identitas asli (KTP/KK) bahwa kedua data benar-benar orang yang sama.</dd>
+    </dl>
+    <figure><img src="img/pendaftaran/gabung-01-menu.jpg" alt=""><figcaption>Menu (1), tab Kandidat Ganda (2), pasangan kandidat (3), tombol Bandingkan (4).</figcaption></figure>
+
+    <h3>Tab Kandidat Ganda</h3>
+    <p>Sistem mencari pasangan pasien dengan identitas atau nama + tanggal lahir yang mirip dan memberi <b>skor kemiripan</b> beserta alasannya (mis. "Nama mirip (98%) &amp; tanggal lahir sama &amp; JK sama, No. HP sama"). Klik ikon orang-silang bila pasangan <b>bukan</b> orang yang sama — pasangan itu tidak akan ditampilkan lagi.</p>
+
+    <h3>Membandingkan &amp; menggabungkan</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Klik <span class="ui">Bandingkan</span>. Dialog menampilkan skor, kedua pasien (jumlah kunjungan, kunjungan aktif, data terkait), dan No. RM yang disarankan untuk <b>DIPERTAHANKAN</b> (klik kartu lain untuk menukar).</li>
+      <li><span class="no">2</span>Centang setiap pernyataan di <b>Konfirmasi diperlukan</b> (mis. "NIK kedua pasien berbeda — pastikan benar orang yang sama").</li>
+      <li><span class="no">3</span>Pada tabel perbandingan, pilih nilai yang dipakai untuk setiap data yang <b>berbeda</b> (NIK, nama, golongan darah, dsb.).</li>
+      <li><span class="no">4</span>Isi <b>Alasan penggabungan</b> (min. 10 karakter), lalu klik <span class="ui">Gabungkan</span>.</li>
+      <li><span class="no">5</span>Konfirmasi terakhir: <i>"Data RM … akan dipindah ke RM … lalu dinonaktifkan. Tindakan ini tidak dapat dibatalkan dan tercatat di log."</i> Klik <span class="ui">Gabungkan</span> untuk melanjutkan, atau <span class="ui">Batal</span>.</li>
+    </ol>
+    <figure><img src="img/pendaftaran/gabung-02-banding.jpg" alt=""><figcaption>Dialog Bandingkan &amp; Gabungkan: skor kemiripan dan alasannya (1).</figcaption></figure>
+    <figure><img src="img/pendaftaran/gabung-03-pilih-data.jpg" alt=""><figcaption>Konfirmasi wajib (1) dan tabel pemilihan data yang dipertahankan (2).</figcaption></figure>
+    <div class="kolom2">
+      <figure><img src="img/pendaftaran/gabung-04-alasan.jpg" alt=""><figcaption>Alasan penggabungan (3) dan tombol Gabungkan (4).</figcaption></figure>
+      <figure><img src="img/pendaftaran/gabung-05-konfirmasi.jpg" alt=""><figcaption>Konfirmasi terakhir; pada contoh buku ini dipilih Batal (1).</figcaption></figure>
+    </div>
+    <p><b>Hasil (bila Gabungkan):</b> pesan <i>"RM 00000043 digabung ke RM 00000033 (n data dipindah)"</i>. No. RM duplikat dinonaktifkan; membukanya akan menampilkan <i>"Data pasien No. RM … sudah digabung ke No. RM …"</i>.</p>
+    <div class="catatan bahaya"><b>Tidak dapat dibatalkan</b>Penggabungan bersifat permanen. Pastikan identitas sudah diverifikasi. Pasien yang keduanya sedang memiliki kunjungan aktif tidak bisa digabung sampai salah satu kunjungan selesai/dibatalkan.</div>
+
+    <h3>Tab Pilih Manual &amp; Riwayat Penggabungan</h3>
+    <p><b>Pilih Manual</b>: cari <i>Pasien pertama</i> dan <i>Pasien kedua</i> (nama/No. RM/NIK, min. 2 huruf) bila pasangan tidak muncul sebagai kandidat, lalu klik <span class="ui">Bandingkan</span>. <b>Riwayat Penggabungan</b>: daftar penggabungan yang pernah dilakukan; klik baris untuk melihat <i>snapshot</i> data sebelum digabung.</p>
+    <figure><img src="img/pendaftaran/gabung-06-manual.jpg" alt=""><figcaption>Tab Pilih Manual (1).</figcaption></figure>
+    <figure><img src="img/pendaftaran/gabung-07-riwayat.jpg" alt=""><figcaption>Tab Riwayat Penggabungan (1).</figcaption></figure>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Kedua pasien sedang memiliki kunjungan aktif (… &amp; …). Selesaikan/batalkan salah satu kunjungan terlebih dahulu.</td><td>Keduanya punya kunjungan berjalan.</td><td>Selesaikan atau batalkan salah satu kunjungan.</td></tr>
+      <tr><td>Konfirmasi diperlukan: …</td><td>Ada pernyataan yang belum dicentang.</td><td>Centang semua konfirmasi.</td></tr>
+      <tr><td>Isi alasan (min. 10 karakter)</td><td>Alasan terlalu pendek (tombol Gabungkan tidak aktif).</td><td>Tulis alasan lengkap.</td></tr>
+      <tr><td>Pilih pasien yang berbeda / Pilih dua pasien yang berbeda</td><td>Pasien pertama = kedua.</td><td>Pilih pasien lain.</td></tr>
+      <tr><td>Pasien No. RM … sudah dihapus / sudah digabung</td><td>Data sudah tidak aktif.</td><td>Muat ulang daftar kandidat.</td></tr>
+      <tr><td>NIK sudah dipakai pasien lain (No. RM …)</td><td>NIK yang dipilih bentrok dengan pasien ketiga.</td><td>Periksa data ketiga terlebih dahulu.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ===================================================== APM -->
+  <section class="menu">
+    <h2 id="m-apm">Anjungan SEP Mandiri</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Mengelola perangkat anjungan (APM) tempat pasien JKN menerbitkan SEP sendiri: pindai rujukan/surat kontrol → verifikasi biometrik → SEP terbit → nomor antrean poli. Mengurangi antrean di loket.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Admin RS, Petugas Pendaftaran, Manajemen. Mendaftarkan perangkat, mengganti token, dan menyalakan/mematikan hanya untuk pemegang izin kelola APM (Admin RS / Super Admin).</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Pendaftaran › Anjungan SEP Mandiri</span></dd>
+      <dt>Sebelum mulai</dt><dd>Bridging VClaim BPJS dan verifikasi biometrik (sidik jari/wajah) sudah dikonfigurasi Super Admin.</dd>
+    </dl>
+    <figure><img src="img/pendaftaran/apm-01-menu.jpg" alt=""><figcaption>Menu (1), tab Perangkat (2), tab Transaksi (3), tombol daftarkan perangkat (4).</figcaption></figure>
+    <h3>Tab Perangkat — mendaftarkan anjungan</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Klik tombol tambah perangkat. Isi <b>Kode</b> (huruf/angka, mis. APM-LOBI-1).</li>
+      <li><span class="no">2</span>Isi <b>Nama</b> perangkat.</li>
+      <li><span class="no">3</span>Isi <b>Lokasi</b> (opsional).</li>
+      <li><span class="no">4</span>Centang <b>Aktifkan layanan SEP mandiri</b>, lalu klik <span class="ui">Simpan &amp; tampilkan token</span>.</li>
+    </ol>
+    <div class="kolom2">
+      <figure><img src="img/pendaftaran/apm-02-form.jpg" alt=""><figcaption>Formulir perangkat anjungan (1–4).</figcaption></figure>
+      <figure><img src="img/pendaftaran/apm-03-token.jpg" alt=""><figcaption>Token perangkat — tampil sekali saja.</figcaption></figure>
+    </div>
+    <p><b>Hasil:</b> token perangkat tampil <b>satu kali</b>. Salin, lalu di komputer anjungan buka alamat <code>/kiosk?pasang-apm=1</code> dan tempelkan token. Bila token hilang, klik <span class="ui">Ganti token</span> (token lama langsung tidak berlaku). Sakelar di tabel menyalakan/mematikan layanan SEP mandiri dan perangkat.</p>
+    <figure><img src="img/pendaftaran/apm-04-daftar.jpg" alt=""><figcaption>Daftar perangkat terdaftar: token, terakhir aktif, jumlah SEP hari ini, sakelar.</figcaption></figure>
+    <figure class="kecil"><img src="img/pendaftaran/apm-06-pasang.jpg" alt=""><figcaption>Halaman pemasangan token di komputer anjungan.</figcaption></figure>
+    <h3>Tab Transaksi</h3>
+    <p>Jejak setiap sesi SEP mandiri: jumlah transaksi, SEP terbit, dan gagal (pasien diarahkan ke loket). Saring per tanggal dan status
+      (<i>Dicek (tidak dilanjutkan)</i>, <i>Biometrik OK (tidak dilanjutkan)</i>, <i>SEP terbit</i>, <i>Gagal</i>). Pesan kegagalan dari BPJS tampil di bawah status.</p>
+    <figure><img src="img/pendaftaran/apm-05-transaksi.jpg" alt=""><figcaption>Tab Transaksi.</figcaption></figure>
+    <div class="catatan penting"><b>Bergantung bridging</b>Layanan SEP mandiri hanya berjalan setelah bridging VClaim dan biometrik aktif. Selama belum aktif, anjungan tetap bisa dipakai untuk mengambil nomor antrean biasa.</div>
+  </section>
+
+  <!-- ===================================================== PORTAL PASIEN -->
+  <section class="menu">
+    <h2 id="m-portal-pasien">Portal Pasien &amp; Booking</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Memantau booking online pasien non-JKN dari portal pasien, melakukan check-in di loket, dan merilis hasil pemeriksaan serta surat ke portal agar pasien dapat melihatnya sendiri.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Admin RS, Petugas Pendaftaran.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Pendaftaran › Portal Pasien &amp; Booking</span></dd>
+      <dt>Sebelum mulai</dt><dd>Pasien masuk portal dengan No. RM/NIK + tanggal lahir + kode OTP yang dikirim ke WhatsApp/email terdaftar — gateway WhatsApp/email harus aktif.</dd>
+    </dl>
+    <figure><img src="img/pendaftaran/portal-01-menu.jpg" alt=""><figcaption>Menu (1), tab Booking Online (2), tanggal (3), tab Rilis Hasil &amp; Surat (4), tautan Buka portal (5).</figcaption></figure>
+    <h3>Tab Booking Online — check-in pasien</h3>
+    <ol class="langkah">
+      <li>Pilih tanggal; saring status (<i>Dipesan</i>, <i>Sudah check-in</i>, <i>Batal</i>, <i>Tidak datang</i>) atau cari kode booking, No. RM, atau nama.</li>
+      <li>Saat pasien datang, cocokkan identitas lalu klik <span class="ui">Check-in</span> pada barisnya (hanya untuk booking hari ini berstatus Dipesan).</li>
+    </ol>
+    <p><b>Hasil:</b> pesan <i>"Check-in berhasil · RJ-… · antrean …"</i>; kunjungan rawat jalan dan nomor antrean poli terbentuk otomatis, status booking menjadi <i>Sudah check-in</i>. Kartu ringkas di atas menghitung total, belum check-in, dan sudah check-in.</p>
+    <h3>Tab Rilis Hasil &amp; Surat</h3>
+    <p>Pilih jenis <i>Hasil lab &amp; radiologi</i> atau <i>Surat keterangan</i>. Nyalakan sakelar <b>Di portal</b> untuk merilis dokumen ke portal pasien (<i>"Dirilis ke portal pasien"</i>), matikan untuk menarik kembali (<i>"Ditarik dari portal"</i>).</p>
+    <figure><img src="img/pendaftaran/portal-02-rilis.jpg" alt=""><figcaption>Tab Rilis Hasil &amp; Surat (1) dan pilihan jenis dokumen (2).</figcaption></figure>
+    <div class="catatan info-biasa"><b>Catatan lingkungan contoh</b>Di lingkungan contoh buku ini gateway WhatsApp/email belum aktif, sehingga pasien belum bisa menerima OTP untuk masuk portal dan daftar booking masih kosong.</div>
+  </section>
+
+  <!-- ===================================================== EDUKASI -->
+  <section class="menu">
+    <h2 id="m-portal-pasien-edukasi">Edukasi &amp; Akses Keluarga Portal</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Menerbitkan materi edukasi kesehatan untuk pasien di portal, serta memberi dan mengawasi akses keluarga/wali ke data pasien (mis. orang tua untuk anak).</dd>
+      <dt>Siapa</dt><dd>Super Admin, Admin RS, Petugas Pendaftaran. Menambah/mengubah materi hanya untuk pemegang izin kelola edukasi (mis. Admin RS); petugas lain hanya melihat.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Pendaftaran › Edukasi &amp; Akses Keluarga Portal</span></dd>
+    </dl>
+    <figure><img src="img/pendaftaran/edukasi-01-menu.jpg" alt=""><figcaption>Menu (1), tab Materi edukasi (2), tombol tambah Materi (3), tab Akses keluarga (4).</figcaption></figure>
+    <h3>Tab Materi edukasi — menambah materi</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Klik <span class="ui">Materi</span>, isi <b>Judul</b>.</li>
+      <li><span class="no">2</span>Isi <b>Kategori</b> (mis. Penyakit Dalam), urutan, dan ringkasan.</li>
+      <li><span class="no">3</span>Isi <b>Isi materi</b> (teks biasa, min. 20 karakter; pisahkan paragraf dengan baris kosong; HTML tidak diterima). Tambahkan tautan video (https) dan sumber bila ada.</li>
+      <li><span class="no">4</span>Nyalakan <b>Terbitkan di portal pasien</b>, lalu klik <span class="ui">Simpan</span> → pesan <i>"Materi disimpan"</i>.</li>
+    </ol>
+    <div class="kolom2">
+      <figure><img src="img/pendaftaran/edukasi-02-galat.jpg" alt=""><figcaption>Galat bila judul &amp; isi kosong.</figcaption></figure>
+      <figure><img src="img/pendaftaran/edukasi-03-form.jpg" alt=""><figcaption>Formulir materi terisi (1–4).</figcaption></figure>
+    </div>
+    <figure><img src="img/pendaftaran/edukasi-04-daftar.jpg" alt=""><figcaption>Materi berstatus Terbit (1). Klik baris untuk mengubah atau menghapus.</figcaption></figure>
+    <h3>Tab Akses keluarga — memberi akses wali sah</h3>
+    <p>Daftar akses keluarga yang diminta pasien (persetujuan pasien) maupun yang diberikan petugas. Untuk wali anak / pasien tidak cakap, klik <span class="ui">Beri akses wali</span>:</p>
+    <table class="isian"><thead><tr><th>Kolom</th><th>Wajib</th><th>Format / contoh</th><th>Keterangan</th></tr></thead><tbody>
+      <tr><td>Pasien (pemilik data)</td><td class="wajib">Ya</td><td>Cari nama / No. RM</td><td>Pasien yang datanya akan diakses.</td></tr>
+      <tr><td>Keluarga / wali</td><td class="wajib">Ya</td><td>Cari nama / No. RM</td><td>Wali harus terdaftar sebagai pasien (punya No. RM) agar bisa masuk portal.</td></tr>
+      <tr><td>Hubungan</td><td class="wajib">Ya</td><td>Orang tua, suami/istri, …</td><td>—</td></tr>
+      <tr><td>Berlaku sampai</td><td class="opsional">Tidak</td><td>Tanggal</td><td>Kosong = tanpa batas.</td></tr>
+      <tr><td>Hak</td><td class="wajib">Ya</td><td>Antrean, Booking, Hasil, Tagihan, Surat, Riwayat, Resep ulang, Pengingat obat, Pengaduan</td><td>Berikan seperlunya.</td></tr>
+      <tr><td>Dasar pemberian akses</td><td class="wajib">Ya</td><td>Min. 10 karakter</td><td>mis. nomor formulir persetujuan / penetapan wali / akta kelahiran anak.</td></tr>
+    </tbody></table>
+    <figure class="kecil"><img src="img/pendaftaran/edukasi-05-akses-wali.jpg" alt=""><figcaption>Formulir Beri akses wali sah beserta pesan galat bila kosong.</figcaption></figure>
+    <p><b>Hasil:</b> pesan <i>"Akses keluarga diberikan"</i>; akses langsung aktif dan tercatat atas nama petugas. Klik ikon cabut pada baris untuk mencabut akses (wajib alasan) → <i>"Akses dicabut"</i>.</p>
+    <div class="catatan penting"><b>Pelindungan data pribadi</b>Beri akses hanya dengan dasar hukum yang jelas (persetujuan pasien, penetapan wali, akta kelahiran) dan batasi hak sesuai kebutuhan.</div>
+  </section>
+
+  <!-- ===================================================== WA INBOX -->
+  <section class="menu">
+    <h2 id="m-notifikasi-inbox">Kotak Masuk WhatsApp</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Menangani percakapan pasien yang meminta bantuan petugas melalui chatbot WhatsApp RS (mis. pertanyaan jadwal, booking, hasil).</dd>
+      <dt>Siapa</dt><dd>Super Admin, Admin RS, Petugas Pendaftaran. Membalas hanya untuk pengguna berizin balas WhatsApp.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Pendaftaran › Kotak Masuk WhatsApp</span></dd>
+      <dt>Sebelum mulai</dt><dd>Gateway WhatsApp dan chatbot sudah dikonfigurasi Super Admin (menu Integrasi / Notifikasi).</dd>
+    </dl>
+    <figure><img src="img/pendaftaran/wa-01-menu.jpg" alt=""><figcaption>Menu (1), saringan status (2), pencarian (3); panel kanan menampilkan percakapan terpilih.</figcaption></figure>
+    <h3>Menangani percakapan</h3>
+    <ol class="langkah">
+      <li>Pilih saringan <i>Perlu ditangani</i> (bawaan), <i>Menunggu petugas</i>, <i>Dilayani</i>, atau <i>Chatbot</i>. Cari dengan nama, No. RM, atau 4 digit akhir nomor WhatsApp.</li>
+      <li>Klik percakapan di kiri. Riwayat pesan tampil di kanan.</li>
+      <li>Klik <span class="ui">Ambil alih</span> → pesan <i>"Percakapan diambil alih"</i>; status menjadi <i>Dilayani · nama Anda</i>.</li>
+      <li>Ketik balasan (maks. 4.000 karakter) lalu kirim. <b>Jangan</b> mengirim data medis rinci lewat WhatsApp.</li>
+      <li>Klik <span class="ui">Selesai</span> untuk mengembalikan percakapan ke chatbot → <i>"Dikembalikan ke chatbot"</i>.</li>
+    </ol>
+    <div class="catatan info-biasa"><b>Catatan lingkungan contoh</b>Gateway WhatsApp belum aktif di lingkungan contoh buku ini sehingga belum ada percakapan masuk; layar akan terisi otomatis setelah gateway aktif.</div>
+  </section>
+</section>

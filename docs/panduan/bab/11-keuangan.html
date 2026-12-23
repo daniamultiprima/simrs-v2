@@ -1,0 +1,617 @@
+<section class="bab" id="bab-keuangan">
+  <h1 id="bab-keuangan-judul">Keuangan &amp; Dokumen</h1>
+  <p class="pengantar">Bab ini menjelaskan menu kelompok <span class="jalur">Keuangan &amp; Dokumen</span>: loket <b>Kasir</b> (tagihan, diskon, pembayaran, kuitansi, pembatalan), <b>Deposit Pasien</b> (uang muka), <b>Estimasi Biaya</b>, <b>Pembayaran Online</b> (QRIS/payment gateway), <b>e-Meterai</b>, <b>Cicilan Piutang Pasien</b>, <b>Terminal EDC</b>, <b>Surat Keterangan</b>, <b>Laporan</b>, dan <b>Pusat Ekspor Data</b>. Pemakai utamanya adalah Kasir dan Staf Keuangan &amp; Akuntansi; sebagian menu juga dipakai dokter, petugas pendaftaran, rekam medis, dan manajemen.</p>
+  <p>Alur besar di loket kasir:</p>
+  <ol class="urut">
+    <li><b>Tagihan terbentuk otomatis</b> saat pasien didaftarkan (biaya administrasi) dan bertambah setiap kali ada pelayanan (tindakan, laboratorium, obat, kamar). Statusnya <b>Terbuka</b>.</li>
+    <li>Saat pasien akan membayar/pulang, kasir <b>memeriksa rincian</b>, menambah item yang terlewat, dan memberi <b>diskon</b> bila berhak.</li>
+    <li>Kasir <b>memfinalkan</b> tagihan, sehingga item terkunci (status <b>Belum lunas</b>, tampil di tab <i>Siap dibayar</i>).</li>
+    <li>Kasir <b>menerima pembayaran</b> (tunai, debit, kredit, transfer, QRIS, deposit, atau pembayaran online), lalu <b>kuitansi</b> bernomor <code>KW-…</code> tercetak otomatis.</li>
+    <li>Bila ada kesalahan, pembayaran <b>dibatalkan</b> oleh petugas yang berhak, dengan alasan tercatat.</li>
+  </ol>
+  <div class="catatan info-biasa"><b>Data contoh di bab ini</b>Gambar memakai pasien contoh <b>Dedi Kurniawan</b> (RM 00000044), <b>Lestari Handayani</b> (RM 00000045), <b>Agung Prasetyo</b> (RM 00000046), dan <b>Siti Nurjanah</b> (RM 00000047), semuanya pasien Umum di Poli Umum / Poli Penyakit Dalam pada 18 November 2026.</div>
+
+  <!-- ===================================================== KASIR ===================================================== -->
+  <section class="menu">
+    <h2 id="m-kasir">Kasir</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Memeriksa tagihan pasien, menambah item yang belum tercatat, memberi diskon, memfinalkan, menerima pembayaran, dan mencetak kuitansi. Setiap pembayaran otomatis tercatat di jurnal akuntansi dan rekap kasir.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Kasir, Staf Keuangan &amp; Akuntansi, Admin RS. Staf Keuangan hanya dapat <i>melihat</i> tagihan. Tombol Finalkan, Bayar, dan Tambah item hanya muncul bagi Kasir, Admin RS, dan Super Admin. Pembatalan pembayaran hanya untuk pemegang izin <code>kasir.batal</code> (bawaan: Super Admin).</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Keuangan &amp; Dokumen › Kasir</span></dd>
+      <dt>Sebelum mulai</dt><dd>Pasien sudah didaftarkan (kunjungan aktif). Master tarif layanan sudah diisi untuk setiap kelas. Untuk penjamin asuransi/perusahaan, kontrak penjamin sudah disiapkan (lihat <a href="#m-kontrak-penjamin">Kontrak Penjamin</a>).</dd>
+    </dl>
+    <figure><img src="img/keuangan/kasir-01-menu.jpg" alt=""><figcaption>Halaman Kasir: (1) menu Kasir, (2) tab status tagihan, (3) kotak pencarian, (4) Deposit, (5) Rekap / Tutup Shift.</figcaption></figure>
+    <ol class="langkah">
+      <li><span class="no">1</span>Klik <span class="ui">Kasir</span> di kelompok <span class="jalur">Keuangan &amp; Dokumen</span>.</li>
+      <li><span class="no">2</span>Pilih tab sesuai pekerjaan: <span class="ui">Siap dibayar</span>, <span class="ui">Masih terbuka</span>, atau <span class="ui">Lunas</span>.</li>
+      <li><span class="no">3</span>Ketik No. tagihan, No. RM, atau nama pasien untuk mencari. Tekan <kbd>/</kbd> untuk langsung ke kotak cari.</li>
+      <li><span class="no">4</span><span class="ui">Deposit</span> membuka menu <a href="#m-kasir-deposit">Deposit Pasien</a>.</li>
+      <li><span class="no">5</span><span class="ui">Rekap / Tutup Shift</span> membuka rekap penerimaan harian per metode bayar (lihat bagian <i>Rekap / Tutup Shift</i> di bawah).</li>
+    </ol>
+    <p>Di atas tabel juga ada <span class="ui">Ekspor semua</span> (seluruh tagihan sesuai filter, diproses server) dan <span class="ui">Excel</span> (hanya halaman yang tampil). Kolom <b>Total sisa</b> di kanan menjumlahkan sisa seluruh tagihan yang tersaring.</p>
+
+    <h3>Tab Siap dibayar, Masih terbuka, dan Lunas</h3>
+    <table class="isian"><thead><tr><th>Tab</th><th>Isi</th><th>Kapan dipakai</th></tr></thead><tbody>
+      <tr><td>Siap dibayar</td><td>Tagihan berstatus FINAL (label <i>Belum lunas</i>) yang masih punya sisa. Tampil tanpa batas tanggal, sehingga piutang lama tetap terlihat.</td><td>Pasien datang ke loket untuk membayar.</td></tr>
+      <tr><td>Masih terbuka</td><td>Tagihan yang masih menerima item dari pelayanan (status <i>Terbuka</i>).</td><td>Memeriksa rincian, menambah item, memberi diskon, lalu memfinalkan.</td></tr>
+      <tr><td>Lunas</td><td>Tagihan yang sudah lunas. Bawaan menampilkan hari ini; ubah tanggal untuk periode lain.</td><td>Mencetak ulang kuitansi, menelusuri pembayaran.</td></tr>
+    </tbody></table>
+    <p>Saring juga menurut layanan (<i>Rawat Jalan, IGD, Rawat Inap, Resep bebas</i>) dan rentang tanggal. Daftar diperbarui otomatis bila tagihan diubah di loket lain.</p>
+    <figure class="kecil"><img src="img/keuangan/kasir-02-cari.jpg" alt=""><figcaption>Mencari tagihan terbuka: (1) tab Masih terbuka, (2) kata kunci "dedi", (3) baris tagihan yang dibuka.</figcaption></figure>
+
+    <h3>Membuka dan memeriksa tagihan</h3>
+    <ol class="langkah">
+      <li>Klik baris tagihan. Panel tagihan terbuka di sisi kanan, berisi status, penjamin, nomor registrasi, rincian item per kelompok (Administrasi, Tindakan &amp; Konsultasi, Laboratorium, Obat, Kamar, dst.), dan ringkasan total.</li>
+      <li><span class="no">1</span>Perhatikan pesan biru <i>"Tagihan masih terbuka — item bertambah otomatis dari pelayanan"</i>. Selama masih terbuka, item baru dari dokter, laboratorium, atau farmasi tetap masuk.</li>
+      <li><span class="no">2</span><span class="ui">Tambah item</span> menambah biaya yang belum tercatat.</li>
+      <li><span class="no">3</span><span class="ui">Finalkan</span> mengunci tagihan agar bisa dibayar.</li>
+      <li><span class="no">4</span><span class="ui">Rincian</span> mencetak rincian tagihan per item (untuk diperlihatkan kepada pasien atau penjamin).</li>
+    </ol>
+    <figure><img src="img/keuangan/kasir-03-drawer-terbuka.jpg" alt=""><figcaption>Panel tagihan berstatus Terbuka.</figcaption></figure>
+    <p>Di bawah ringkasan terdapat (sesuai keadaan): panel <b>Kontrak penjamin</b> (diskon, eksklusi, plafon untuk asuransi/perusahaan), <b>Multi-penjamin</b> (porsi tiap penjamin), <b>Pembanding estimasi</b> (bila kunjungan ditautkan ke <a href="#m-estimasi-biaya">Estimasi Biaya</a>), status <b>TPA</b>, kotak <b>Penyesuaian</b> (diskon dan nilai ditanggung), <b>Saldo deposit</b>, dan <b>Riwayat pembayaran</b>.</p>
+
+    <h3>Menambah item tagihan secara manual</h3>
+    <p>Pakai fitur ini hanya untuk biaya yang memang belum tercatat oleh unit pelayanan, misalnya konsultasi yang lupa diinput atau biaya administrasi tambahan. Harga <b>tidak dapat diketik</b>; tarif diambil dari master tarif sesuai kelas kunjungan.</p>
+    <ol class="langkah">
+      <li>Pada tagihan berstatus Terbuka, klik <span class="ui">Tambah item</span>.</li>
+      <li><span class="no">1</span>Pilih <b>Kategori</b> untuk mempersempit daftar (boleh dibiarkan "Semua kategori").</li>
+      <li><span class="no">2</span>Isi <b>Jumlah (qty)</b>.</li>
+      <li><span class="no">3</span>Cari dan pilih <b>Layanan / tarif</b> (ketik kode atau nama). Tarif tampil di sisi kanan setiap pilihan.</li>
+      <li><span class="no">4</span>Tulis <b>Alasan penambahan</b>.</li>
+      <li><span class="no">5</span>Periksa subtotal, lalu klik <span class="ui">Tambahkan</span>.</li>
+    </ol>
+    <figure class="kecil"><img src="img/keuangan/kasir-05-item-isi.jpg" alt=""><figcaption>Dialog Tambah Item Tagihan yang sudah diisi.</figcaption></figure>
+    <table class="isian"><thead><tr><th>Kolom</th><th>Wajib</th><th>Format / contoh</th><th>Keterangan</th></tr></thead><tbody>
+      <tr><td>Kategori</td><td class="opsional">Tidak</td><td>Administrasi, Konsultasi, Tindakan, Laboratorium, Radiologi, Kamar, Visite, Gizi, Lainnya</td><td>Hanya penyaring daftar layanan.</td></tr>
+      <tr><td>Jumlah (qty)</td><td class="wajib">Ya</td><td>1 sampai 1.000</td><td>Boleh desimal untuk satuan tertentu.</td></tr>
+      <tr><td>Layanan / tarif</td><td class="wajib">Ya</td><td>mis. KONS-UM — Konsultasi Dokter Umum (Rp 40.000)</td><td>Hanya layanan aktif yang tarifnya sudah diatur untuk kelas kunjungan.</td></tr>
+      <tr><td>Alasan penambahan</td><td class="wajib">Ya</td><td>min. 3, maks. 255 karakter</td><td>Tercatat di jejak audit dan tampil di rincian (label <span class="lencana">MANUAL KASIR</span>).</td></tr>
+    </tbody></table>
+    <figure class="kecil"><img src="img/keuangan/kasir-04-item-galat.jpg" alt=""><figcaption>Pesan galat bila Tambahkan diklik tanpa isian: (1) layanan belum dipilih, (2) alasan kosong.</figcaption></figure>
+    <p><b>Hasil:</b> muncul pesan <i>Item "…" ditambahkan</i>, item tampil di rincian dengan label <span class="lencana">MANUAL KASIR</span>, dan total tagihan bertambah. Item manual dapat dihapus lewat ikon tempat sampah (merah) di barisnya selama tagihan masih Terbuka; alasan penghapusan wajib diisi. Item yang berasal dari pelayanan tidak bisa dihapus di kasir dan harus dibatalkan di modul asalnya.</p>
+    <div class="catatan penting"><b>Pesan galat tetap tampil</b>Bila Anda pernah menekan Tambahkan dengan kolom kosong, pesan merah di bawah kolom tetap terlihat walau kolom sudah diisi. Pesan itu hilang setelah Tambahkan ditekan lagi, jadi abaikan saja.</div>
+
+    <h3>Memberi diskon</h3>
+    <p>Diskon diberikan dalam rupiah pada kotak <b>Penyesuaian</b>. Batas maksimalnya adalah total tagihan dikurangi bagian yang ditanggung penjamin, dan nilai batas itu tertulis di bawah kolom (<i>Maks. Rp …</i>).</p>
+    <ol class="langkah">
+      <li><span class="no">1</span>Ketik nominal di kolom <b>Diskon</b>, lalu klik <span class="ui">Terapkan</span>. Bila melebihi batas, muncul pesan <i>"Diskon maksimal Rp …"</i> <span class="no">2</span> dan diskon tidak disimpan.</li>
+    </ol>
+    <figure><img src="img/keuangan/kasir-06-diskon-galat.jpg" alt=""><figcaption>Diskon Rp 200.000 ditolak karena melebihi batas Rp 115.000.</figcaption></figure>
+    <ol class="langkah">
+      <li>Setelah nominal benar, klik <span class="ui">Terapkan</span>. Dialog <i>"Terapkan diskon Rp …?"</i> meminta alasan. Tombol <span class="ui">Ya, lanjutkan</span> tetap nonaktif sampai alasan diisi minimal 3 karakter.</li>
+      <li><span class="no">1</span>Tulis <b>Alasan diskon</b> (mis. kebijakan direksi, keringanan sosial).</li>
+      <li><span class="no">2</span>Klik <span class="ui">Ya, lanjutkan</span>.</li>
+    </ol>
+    <div class="kolom2">
+      <figure><img src="img/keuangan/kasir-08-diskon-alasan.jpg" alt=""><figcaption>Alasan diskon wajib diisi.</figcaption></figure>
+      <figure><img src="img/keuangan/kasir-09-ringkasan-diskon.jpg" alt=""><figcaption>Hasil: (1) baris Diskon muncul di ringkasan, sisa tagihan berkurang.</figcaption></figure>
+    </div>
+    <p><b>Hasil:</b> pesan <i>Diskon diperbarui</i>; nilai dan alasan diskon tercatat di jejak audit. Untuk pasien berpenjamin non-umum, kotak Penyesuaian juga memuat kolom <b>Ditanggung &lt;nama penjamin&gt;</b> (mis. tarif INA-CBG atau plafon asuransi) dengan tombol <span class="ui">Simpan</span> dan tautan <i>Tanggung penuh</i>. Pada penjamin berkontrak, nilai manual akan dikonfirmasi saat finalisasi (pilih <i>Terapkan kontrak</i> atau <i>Pertahankan manual</i> beserta alasan).</p>
+    <div class="catatan penting"><b>Aturan diskon</b>Berikan diskon hanya sesuai kebijakan RS yang berlaku. Diskon tidak bisa membuat tagihan lebih kecil dari yang sudah dibayar; batalkan pembayaran terlebih dahulu bila perlu.</div>
+
+    <h3>Memfinalkan tagihan</h3>
+    <ol class="langkah">
+      <li>Klik <span class="ui">Finalkan</span> di bagian bawah panel.</li>
+      <li><span class="no">1</span>Baca pesan konfirmasi (<i>"Item tagihan akan dikunci. Tindakan/obat baru tidak bisa ditambahkan sampai tagihan dibuka kembali."</i>), lalu klik <span class="ui">Ya, lanjutkan</span>.</li>
+    </ol>
+    <figure class="kecil"><img src="img/keuangan/kasir-10-finalkan.jpg" alt=""><figcaption>Konfirmasi finalisasi.</figcaption></figure>
+    <p><b>Hasil:</b> status berubah menjadi <b>Belum lunas</b> (FINAL) <span class="no">1</span> dan tagihan pindah ke tab <i>Siap dibayar</i>. Di bagian bawah muncul tombol <span class="no">2</span> <span class="ui">Buka kembali</span>, <span class="no">3</span> <span class="ui">Bayar online / QRIS</span>, dan <span class="no">4</span> <span class="ui">Bayar Rp …</span>.</p>
+    <figure><img src="img/keuangan/kasir-11-final.jpg" alt=""><figcaption>Tagihan FINAL siap dibayar.</figcaption></figure>
+    <ul>
+      <li><b>Buka kembali</b>: hanya bisa selama belum ada pembayaran. Alasan wajib diisi. Pakai bila ternyata masih ada pelayanan yang harus ditagihkan.</li>
+      <li><b>Peserta JKN tertunda</b>: bila kepesertaan JKN pasien sedang nonaktif sementara, muncul dialog <i>"Peserta JKN tertunda — tetap finalkan?"</i>. Tagihan hanya bisa difinalkan dengan alasan minimal 5 karakter (lihat <a href="#m-kontrak-penjamin-jkn-tertunda">JKN Tertunda</a>).</li>
+      <li><b>Lunaskan (ditanggung)</b>: tampil bila sisa Rp 0 karena seluruh biaya ditanggung penjamin. Klik untuk menutup tagihan tanpa uang masuk dari pasien.</li>
+    </ul>
+
+    <h3>Menerima pembayaran tunai</h3>
+    <ol class="langkah">
+      <li>Klik <span class="ui">Bayar Rp …</span>. Dialog <b>Terima Pembayaran</b> terbuka dengan nominal awal sebesar sisa tagihan.</li>
+      <li><span class="no">1</span>Pilih metode <span class="ui">Tunai</span> (bawaan).</li>
+      <li><span class="no">2</span>Periksa <b>Jumlah dibayar</b>. Nominal boleh lebih kecil dari sisa untuk pembayaran bertahap.</li>
+      <li><span class="no">3</span>Isi <b>Uang diterima</b>, atau klik tombol cepat <span class="ui">Uang pas</span> / pecahan (Rp 200.000, Rp 500.000, …).</li>
+      <li><span class="no">4</span>Periksa <b>Kembalian</b>. Kotak berwarna merah bertuliskan <i>Uang kurang</i> bila uang diterima kurang.</li>
+      <li><span class="no">5</span>Klik <span class="ui">Simpan Pembayaran</span> atau tekan <kbd>Enter</kbd>.</li>
+    </ol>
+    <figure class="kecil"><img src="img/keuangan/kasir-12-bayar-tunai.jpg" alt=""><figcaption>Pembayaran tunai Rp 100.000 dengan uang diterima Rp 150.000, kembalian Rp 50.000.</figcaption></figure>
+    <p><b>Hasil:</b> muncul pesan <i>"Pembayaran diterima — KW-…"</i>, kuitansi terbuka di tab baru untuk dicetak, dan riwayat pembayaran bertambah. Bila sisa menjadi Rp 0, status tagihan berubah menjadi <b>Lunas</b>.</p>
+    <div class="catatan tips"><b>Aman dari klik ganda</b>Setiap dialog bayar memakai kunci unik. Bila tombol tertekan dua kali atau jaringan putus lalu dikirim ulang, pembayaran tidak tercatat dua kali.</div>
+
+    <h3>Membayar dengan transfer, debit, kredit, atau QRIS</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Di dialog Terima Pembayaran, pilih <span class="ui">Transfer Bank</span>, <span class="ui">Debit</span>, <span class="ui">Kredit</span>, atau <span class="ui">QRIS</span>.</li>
+      <li><span class="no">2</span>Isi <b>Jumlah dibayar</b> (contoh: Rp 100.000 dari sisa Rp 185.000 sebagai pembayaran pertama).</li>
+      <li><span class="no">3</span>Isi <b>No. referensi / approval</b>: nomor approval di struk EDC, ID transaksi QRIS, atau nomor bukti transfer. Kolom ini <b>wajib</b>; tombol simpan nonaktif selama masih kosong.</li>
+      <li><span class="no">4</span>Klik <span class="ui">Simpan Pembayaran</span>.</li>
+    </ol>
+    <figure class="kecil"><img src="img/keuangan/kasir-13-bayar-transfer.jpg" alt=""><figcaption>Pembayaran sebagian lewat transfer bank dengan No. referensi.</figcaption></figure>
+    <div class="kolom2">
+      <figure><img src="img/keuangan/kasir-14-bayar-debit.jpg" alt=""><figcaption>Metode Debit: tombol simpan nonaktif selama No. referensi kosong.</figcaption></figure>
+      <figure><img src="img/keuangan/kasir-18-bayar-lebih.jpg" alt=""><figcaption>(1) Pesan bila jumlah melebihi sisa tagihan.</figcaption></figure>
+    </div>
+    <p>Bila RS sudah memasang terminal EDC (menu <a href="#m-kasir-edc">Terminal EDC</a>), metode Debit, Kredit, dan QRIS menampilkan kotak <b>Terminal EDC</b> dengan tombol <span class="ui">Kirim Rp … ke EDC</span>. Nominal dikirim ke mesin, pasien menempel/menggesek kartu, dan kode approval terisi otomatis. Bila terminal tidak terhubung, isi nomor approval secara manual.</p>
+    <p>Bila pasien punya saldo deposit, muncul metode tambahan <span class="ui">Deposit</span> (lihat <a href="#m-kasir-deposit">Deposit Pasien</a>).</p>
+    <figure class="kecil"><img src="img/keuangan/kasir-24-bayar-qris.jpg" alt=""><figcaption>Pelunasan dengan QRIS: (1) metode QRIS, (2) ID transaksi QRIS dari aplikasi bank/merchant.</figcaption></figure>
+
+    <h3>Pembayaran online / QRIS dinamis</h3>
+    <p>Tombol <span class="ui">Bayar online / QRIS</span> membuat kode QR atau tautan pembayaran lewat penyedia (Midtrans, Xendit, Stripe, bank SNAP BI). Saat pasien membayar, tagihan lunas otomatis dan kuitansi tercetak. Di lingkungan ini fitur tersebut belum diaktifkan, sehingga dialog menampilkan peringatan <span class="no">1</span>. Super Admin mengaktifkannya di <span class="jalur">Konsol Sistem › Integrasi</span>. Pantau transaksinya di <a href="#m-kasir-pembayaran-online">Pembayaran Online</a>.</p>
+    <figure class="kecil"><img src="img/keuangan/kasir-17-bayar-online.jpg" alt=""><figcaption>Pembayaran online belum aktif.</figcaption></figure>
+
+    <h3>Mencetak kuitansi</h3>
+    <p>Kuitansi terbuka otomatis setelah pembayaran disimpan. Untuk mencetak ulang, klik ikon printer pada baris di <b>Riwayat pembayaran</b> <span class="no">1</span>, lalu klik <span class="ui">Cetak / PDF</span>.</p>
+    <figure class="kecil"><img src="img/keuangan/kasir-16-riwayat.jpg" alt=""><figcaption>Riwayat pembayaran di panel tagihan.</figcaption></figure>
+    <p>Kuitansi (ukuran A5) memuat nomor <code>KW-…</code>, identitas RS, nama pasien, No. RM / registrasi, metode dan No. referensi, rincian per kelompok biaya, diskon, sisa setelah pembayaran, <span class="no">1</span> nominal <b>terbilang</b>, tanda tangan kasir, dan <span class="no">2</span> <b>QR verifikasi</b>. Siapa pun dapat memindai QR tersebut untuk memastikan kuitansi asli. Kuitansi di atas Rp 5.000.000 ditandai wajib meterai (lihat <a href="#m-kasir-e-meterai">e-Meterai</a>).</p>
+    <figure class="kecil"><img src="img/keuangan/kasir-15-kuitansi.jpg" alt=""><figcaption>Contoh kuitansi tunai Rp 100.000 ("Seratus Ribu Rupiah").</figcaption></figure>
+    <figure><img src="img/keuangan/kasir-19-riwayat-sebagian.jpg" alt=""><figcaption>Setelah pembayaran sebagian: ringkasan menampilkan "Sudah dibayar", dan tombol Bayar menunjukkan sisa Rp 85.000.</figcaption></figure>
+
+    <h3>Membatalkan pembayaran</h3>
+    <p>Pembatalan dilakukan bila terjadi salah input nominal, salah metode, atau transfer ternyata belum masuk. Ikon pembatalan (lingkaran bergaris, merah) <b>hanya muncul untuk pemegang izin pembatalan kasir</b> (bawaan: Super Admin). Kasir biasa hanya melihat ikon printer, jadi mintalah atasan yang berwenang.</p>
+    <ol class="langkah">
+      <li><span class="no">1</span>Pada Riwayat pembayaran, klik ikon <b>Batalkan pembayaran</b> di baris yang salah.</li>
+    </ol>
+    <figure class="kecil"><img src="img/keuangan/kasir-20-batal-tombol.jpg" alt=""><figcaption>Ikon batal (1) di samping ikon printer, terlihat oleh Super Admin.</figcaption></figure>
+    <ol class="langkah">
+      <li><span class="no">1</span>Tulis <b>Alasan pembatalan</b> (minimal 3 karakter). Tombol tetap nonaktif selama alasan kosong.</li>
+      <li><span class="no">2</span>Klik <span class="ui">Batalkan</span>.</li>
+    </ol>
+    <div class="kolom2">
+      <figure><img src="img/keuangan/kasir-22-batal-alasan.jpg" alt=""><figcaption>Dialog pembatalan dengan alasan.</figcaption></figure>
+      <figure><img src="img/keuangan/kasir-23-batal-hasil.jpg" alt=""><figcaption>Hasil: (1) baris dicoret dan alasan dicatat.</figcaption></figure>
+    </div>
+    <p><b>Hasil:</b> pesan <i>Pembayaran dibatalkan</i>, nominalnya kembali menjadi sisa tagihan, jurnal akuntansi dibalik otomatis, dan kuitansi yang dicetak ulang diberi cap <b>DIBATALKAN — &lt;alasan&gt;</b>.</p>
+    <div class="catatan bahaya"><b>Pembatalan tidak bisa diurungkan</b>Pembayaran yang sudah dibatalkan tidak dapat dipulihkan; catat ulang sebagai pembayaran baru bila perlu. Pembayaran <b>hari sebelumnya</b> hanya bisa dibatalkan oleh Super Admin. Pemakaian deposit dibatalkan dengan cara yang sama, dan saldonya kembali ke deposit pasien.</div>
+    <figure class="kecil"><img src="img/keuangan/kasir-25-lunas-drawer.jpg" alt=""><figcaption>Tagihan Lestari setelah pembayaran transfer dibatalkan, lalu dilunasi dengan deposit dan QRIS.</figcaption></figure>
+    <figure class="kecil"><img src="img/keuangan/kasir-26-tab-lunas.jpg" alt=""><figcaption>(1) Tab Lunas menampilkan tagihan yang sudah dibayar hari ini.</figcaption></figure>
+
+    <h3>Rekap / Tutup Shift</h3>
+    <p>Klik <span class="ui">Rekap / Tutup Shift</span> di halaman Kasir. Pilih tanggal dan <i>Semua kasir</i> atau <i>Transaksi saya</i>. Halaman menampilkan kartu <b>Penerimaan tagihan</b>, <b>Deposit diterima</b> (dan dikembalikan), <b>Dibayar dari deposit</b> (bukan uang masuk), <b>Penggantian obat JKN</b> (kas keluar), <b>Penerimaan bersih</b>, serta total per metode bayar dan daftar transaksi, termasuk yang dibatalkan. Klik <span class="ui">Cetak</span> untuk serah terima uang antar-shift, atau unduh Excel.</p>
+    <div class="catatan tips"><b>Cocokkan sebelum tutup shift</b>Hitung uang di laci dan cocokkan dengan total metode <i>Tunai</i>; cocokkan juga struk EDC dengan total Debit/Kredit/QRIS. Selisih harus dilaporkan sebelum shift berikutnya mulai.</div>
+
+    <h3>Pesan galat di Kasir</h3>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Pilih layanan / tarif · Jumlah harus lebih dari 0 · Jumlah maksimal 1.000 · Alasan minimal 3 karakter</td><td>Isian Tambah item belum lengkap atau salah.</td><td>Lengkapi kolom yang ditandai.</td></tr>
+      <tr><td>Tarif "…" belum diatur di master tarif</td><td>Layanan belum punya tarif untuk kelas kunjungan ini.</td><td>Minta Admin mengisi master tarif.</td></tr>
+      <tr><td>Tagihan berstatus FINAL — buka kembali tagihan untuk menambah item.</td><td>Item hanya bisa ditambah saat tagihan Terbuka.</td><td>Klik Buka kembali (dengan alasan), tambah item, lalu finalkan lagi.</td></tr>
+      <tr><td>Hanya item yang ditambahkan manual oleh kasir yang bisa dihapus di sini…</td><td>Mencoba menghapus item dari pelayanan.</td><td>Batalkan item di modul asalnya (RME, laboratorium, farmasi).</td></tr>
+      <tr><td>Diskon maksimal Rp …</td><td>Diskon melebihi total dikurangi bagian ditanggung.</td><td>Kecilkan nominal diskon.</td></tr>
+      <tr><td>Diskon membuat tagihan lebih kecil dari yang sudah dibayar…</td><td>Tagihan sudah dibayar sebagian.</td><td>Batalkan pembayaran terlebih dahulu (oleh yang berwenang).</td></tr>
+      <tr><td>Diskon + tanggungan melebihi total tagihan. Periksa kembali.</td><td>Kombinasi diskon dan ditanggung terlalu besar.</td><td>Kurangi salah satunya.</td></tr>
+      <tr><td>Kunjungan ini memakai multi-penjamin…</td><td>Nilai ditanggung dihitung otomatis per penjamin.</td><td>Atur urutan/plafon di Ubah Penjamin › Multi-penjamin, lalu Hitung ulang porsi.</td></tr>
+      <tr><td>Finalkan tagihan terlebih dahulu sebelum menerima pembayaran</td><td>Tagihan masih Terbuka.</td><td>Klik Finalkan.</td></tr>
+      <tr><td>Melebihi sisa tagihan (Rp …) · Jumlah melebihi sisa tagihan</td><td>Jumlah dibayar lebih besar dari sisa.</td><td>Isi sesuai sisa; kelebihan uang tunai dicatat di Uang diterima (menjadi kembalian).</td></tr>
+      <tr><td>Uang diterima kurang dari jumlah pembayaran</td><td>Uang diterima &lt; jumlah dibayar.</td><td>Perbaiki Uang diterima atau kecilkan jumlah dibayar.</td></tr>
+      <tr><td>No. referensi / approval wajib diisi untuk pembayaran non-tunai</td><td>Kolom referensi kosong.</td><td>Isi nomor approval EDC / ID QRIS / no. bukti transfer.</td></tr>
+      <tr><td>Masih ada pembayaran online/QRIS yang menunggu (…)</td><td>QR/tautan online untuk tagihan ini masih aktif.</td><td>Batalkan di Bayar online / QRIS atau tunggu kedaluwarsa, agar pasien tidak membayar dua kali.</td></tr>
+      <tr><td>Bagian penjamin tagihan ini sudah ditagihkan pada invoice …</td><td>Tagihan sudah masuk invoice penjamin.</td><td>Batalkan invoice di <a href="#m-kontrak-penjamin-invoice">Tagihan ke Penjamin</a> terlebih dahulu.</td></tr>
+      <tr><td>Tagihan sudah memiliki pembayaran. Batalkan pembayaran terlebih dahulu.</td><td>Membuka kembali tagihan yang sudah dibayar.</td><td>Batalkan pembayarannya dulu.</td></tr>
+      <tr><td>Pembayaran hari sebelumnya hanya bisa dibatalkan oleh Super Admin</td><td>Pembatalan lintas hari.</td><td>Hubungi Super Admin.</td></tr>
+      <tr><td>Pembayaran sudah dibatalkan</td><td>Baris sudah dibatalkan sebelumnya.</td><td>Tidak perlu tindakan.</td></tr>
+      <tr><td>Alasan tetap memfinalkan tagihan peserta JKN tertunda wajib diisi (min. 5 karakter)</td><td>Peserta JKN nonaktif sementara.</td><td>Isi alasan, mis. "pasien memilih membayar umum".</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ===================================================== DEPOSIT ===================================================== -->
+  <section class="menu">
+    <h2 id="m-kasir-deposit">Deposit Pasien</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Mencatat uang muka pasien (terutama rawat inap atau tindakan besar), memakainya saat membayar tagihan, dan mengembalikan sisanya dengan persetujuan petugas lain.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Kasir, Staf Keuangan &amp; Akuntansi, Admin RS. Kasir dan Admin RS menerima deposit serta mengajukan pengembalian. Staf Keuangan menyetujui atau menolak pengembalian.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Keuangan &amp; Dokumen › Deposit Pasien</span> (atau tombol <span class="ui">Deposit</span> di halaman Kasir)</dd>
+      <dt>Sebelum mulai</dt><dd>Pasien sudah terdaftar di Data Pasien.</dd>
+    </dl>
+    <figure><img src="img/keuangan/deposit-01-menu.jpg" alt=""><figcaption>Deposit Pasien: (1) menu, (2) pencarian pasien, (3) tab Transaksi dan Menunggu persetujuan.</figcaption></figure>
+
+    <h3>Menerima deposit</h3>
+    <ol class="langkah">
+      <li>Ketik minimal 2 huruf nama atau No. RM di kolom <b>Pasien</b>, lalu pilih pasien.</li>
+      <li>Kotak saldo pasien tampil <span class="no">1</span>. Klik <span class="ui">Terima deposit</span> <span class="no">2</span>. Tombol yang sama juga ada di panel tagihan kasir.</li>
+    </ol>
+    <figure class="kecil"><img src="img/keuangan/deposit-02-pasien.jpg" alt=""><figcaption>Saldo deposit pasien terpilih.</figcaption></figure>
+    <ol class="langkah">
+      <li><span class="no">1</span>Pilih metode: <span class="ui">Tunai</span>, <span class="ui">Transfer</span>, atau <span class="ui">QRIS</span>.</li>
+      <li><span class="no">2</span>Isi <b>Jumlah deposit</b>.</li>
+      <li><span class="no">3</span>Isi <b>Keterangan</b> (mis. "Uang muka rawat inap").</li>
+      <li><span class="no">4</span>Klik <span class="ui">Simpan &amp; Cetak Bukti</span>.</li>
+    </ol>
+    <figure class="kecil"><img src="img/keuangan/deposit-04-terima.jpg" alt=""><figcaption>Form Terima Deposit / Uang Muka.</figcaption></figure>
+    <table class="isian"><thead><tr><th>Kolom</th><th>Wajib</th><th>Format / contoh</th><th>Keterangan</th></tr></thead><tbody>
+      <tr><td>Metode</td><td class="wajib">Ya</td><td>Tunai / Transfer / QRIS</td><td>Bawaan Tunai.</td></tr>
+      <tr><td>Jumlah deposit</td><td class="wajib">Ya</td><td>Rp 150.000</td><td>Harus lebih dari 0.</td></tr>
+      <tr><td>No. referensi</td><td class="wajib">Ya, untuk Transfer/QRIS</td><td>No. bukti transfer / ID QRIS, maks. 60 karakter</td><td>Kolom hanya muncul untuk metode non-tunai; tombol simpan nonaktif bila kosong.</td></tr>
+      <tr><td>Keterangan</td><td class="opsional">Tidak</td><td>maks. 255 karakter</td><td>Tercetak di bukti.</td></tr>
+    </tbody></table>
+    <figure class="kecil"><img src="img/keuangan/deposit-03-transfer-tanpa-ref.jpg" alt=""><figcaption>Metode Transfer: (1) No. referensi wajib; (2) tombol simpan nonaktif selama kosong.</figcaption></figure>
+    <p><b>Hasil:</b> pesan <i>"Deposit diterima — DP-…"</i>, bukti deposit terbuka untuk dicetak (dua tanda tangan: penyetor dan kasir, beserta nominal terbilang), dan saldo pasien bertambah.</p>
+    <div class="kolom2">
+      <figure><img src="img/keuangan/deposit-05-bukti.jpg" alt=""><figcaption>Bukti Deposit / Uang Muka DP-20261118-0001 dengan (1) terbilang.</figcaption></figure>
+      <figure><img src="img/keuangan/deposit-06-saldo.jpg" alt=""><figcaption>(1) Saldo Rp 150.000; (2) tombol Ajukan pengembalian.</figcaption></figure>
+    </div>
+
+    <h3>Memakai deposit untuk membayar tagihan</h3>
+    <ol class="langkah">
+      <li>Buka tagihan pasien di <a href="#m-kasir">Kasir</a> (status FINAL), lalu klik <span class="ui">Bayar Rp …</span>.</li>
+      <li><span class="no">1</span>Pilih metode <span class="ui">Deposit</span>. Metode ini hanya muncul bila saldo pasien lebih dari 0, dan jumlahnya otomatis diisi sebesar yang bisa ditutup saldo.</li>
+      <li><span class="no">2</span>Sesuaikan <b>Jumlah dibayar</b> (tidak boleh melebihi saldo).</li>
+      <li><span class="no">3</span>Klik <span class="ui">Simpan Pembayaran</span>. Tidak ada uang masuk; saldo deposit dipotong dan transaksi <code>DPP-…</code> (Dipakai bayar) tercatat.</li>
+    </ol>
+    <figure class="kecil"><img src="img/keuangan/deposit-07-pakai.jpg" alt=""><figcaption>Membayar Rp 100.000 dari deposit.</figcaption></figure>
+
+    <h3>Mengajukan pengembalian sisa deposit</h3>
+    <ol class="langkah">
+      <li>Pilih pasien, lalu klik <span class="ui">Ajukan pengembalian</span>.</li>
+      <li><span class="no">1</span>Pilih metode pengembalian: <span class="ui">Tunai</span> atau <span class="ui">Transfer</span>.</li>
+      <li><span class="no">2</span>Isi <b>Jumlah dikembalikan</b> (bawaan seluruh saldo).</li>
+      <li><span class="no">3</span>Isi <b>Rekening tujuan / no. referensi</b> (boleh diisi saat persetujuan).</li>
+      <li><span class="no">4</span>Isi <b>Alasan</b> (minimal 3 karakter).</li>
+      <li><span class="no">5</span>Klik tombol ajukan.</li>
+    </ol>
+    <figure class="kecil"><img src="img/keuangan/deposit-09-refund.jpg" alt=""><figcaption>Form Ajukan Pengembalian Deposit.</figcaption></figure>
+    <div class="kolom2">
+      <figure><img src="img/keuangan/deposit-08-refund-galat.jpg" alt=""><figcaption>(1) Pesan "Melebihi saldo deposit (Rp 50.000)".</figcaption></figure>
+      <figure><img src="img/keuangan/deposit-10-menunggu-saldo.jpg" alt=""><figcaption>(1) Pengembalian menunggu persetujuan.</figcaption></figure>
+    </div>
+    <p><b>Hasil:</b> transaksi <code>DPR-…</code> berstatus <b>Menunggu persetujuan</b>. Uang <b>belum boleh</b> dibayarkan kepada pasien sampai disetujui.</p>
+
+    <h3>Tab Menunggu persetujuan: menyetujui atau menolak pengembalian</h3>
+    <p>Dikerjakan oleh Staf Keuangan &amp; Akuntansi (izin persetujuan deposit), yang harus orang <b>berbeda</b> dari pengaju.</p>
+    <ol class="langkah">
+      <li><span class="no">1</span>Buka tab <span class="ui">Menunggu persetujuan (n)</span>.</li>
+      <li><span class="no">2</span>Klik <span class="ui">Setujui</span>, periksa ringkasan di dialog konfirmasi, lalu klik <span class="ui">Setujui</span> lagi. Bukti pengembalian terbuka untuk dicetak dan ditandatangani pasien.</li>
+      <li><span class="no">3</span>Atau klik <span class="ui">Tolak</span> dan isi alasan penolakan.</li>
+    </ol>
+    <figure><img src="img/keuangan/deposit-11-persetujuan.jpg" alt=""><figcaption>Pengembalian yang menunggu persetujuan, dilihat oleh Staf Keuangan.</figcaption></figure>
+    <figure class="kecil"><img src="img/keuangan/deposit-12-setujui.jpg" alt=""><figcaption>Konfirmasi persetujuan pengembalian.</figcaption></figure>
+
+    <h3>Tab Transaksi</h3>
+    <p>Daftar semua transaksi deposit pada tanggal terpilih: <b>Deposit masuk</b> (<code>DP-…</code>), <b>Dipakai bayar</b> (<code>DPP-…</code>), dan <b>Pengembalian</b> (<code>DPR-…</code>), lengkap dengan petugas, status (<i>Sah, Menunggu persetujuan, Ditolak, Batal</i>), dan ikon cetak bukti. Klik baris untuk menampilkan saldo pasiennya. Pemegang izin pembatalan dapat membatalkan deposit masuk hari ini (alasan wajib) selama saldonya belum terpakai.</p>
+    <figure><img src="img/keuangan/deposit-13-transaksi.jpg" alt=""><figcaption>Alur lengkap: terima Rp 150.000, dipakai Rp 100.000, dikembalikan Rp 50.000.</figcaption></figure>
+
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>No. referensi wajib diisi untuk deposit non-tunai</td><td>Transfer/QRIS tanpa nomor bukti.</td><td>Isi No. referensi.</td></tr>
+      <tr><td>Jumlah harus lebih dari 0</td><td>Nominal kosong atau 0.</td><td>Isi nominal.</td></tr>
+      <tr><td>Melebihi saldo deposit (Rp …) · Jumlah pengembalian melebihi saldo deposit</td><td>Pengembalian &gt; saldo.</td><td>Kecilkan jumlah.</td></tr>
+      <tr><td>Saldo deposit tidak cukup (Rp …)</td><td>Bayar dengan deposit melebihi saldo.</td><td>Bayar sisanya dengan metode lain.</td></tr>
+      <tr><td>Pengembalian deposit harus disetujui petugas lain (bukan pengaju)</td><td>Pengaju mencoba menyetujui sendiri.</td><td>Minta Staf Keuangan lain menyetujui.</td></tr>
+      <tr><td>No. referensi transfer wajib diisi sebelum menyetujui</td><td>Pengembalian via transfer tanpa nomor bukti.</td><td>Isi referensi saat pengajuan atau persetujuan.</td></tr>
+      <tr><td>Deposit sudah terpakai/dicadangkan (saldo Rp …). Batalkan pemakaian/pengembalian terlebih dahulu.</td><td>Membatalkan deposit masuk yang saldonya sudah dipakai.</td><td>Batalkan pembayaran yang memakai deposit di Kasir terlebih dahulu.</td></tr>
+      <tr><td>Pembatalan penerimaan deposit memerlukan izin pembatalan kasir (kasir.batal)</td><td>Peran tidak berhak membatalkan.</td><td>Minta Super Admin.</td></tr>
+      <tr><td>Deposit hari sebelumnya hanya bisa dibatalkan oleh Super Admin</td><td>Pembatalan lintas hari.</td><td>Hubungi Super Admin.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ===================================================== ESTIMASI ===================================================== -->
+  <section class="menu">
+    <h2 id="m-estimasi-biaya">Estimasi Biaya</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Menyusun perkiraan biaya <b>sebelum</b> layanan (rawat inap, operasi, tindakan, paket, rawat jalan) dari tarif dan kontrak penjamin yang berlaku, menerbitkannya kepada pasien, dan mencatat persetujuan pasien/wali. Hak pasien atas informasi biaya terpenuhi dan risiko keluhan biaya berkurang.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Dokter, Perawat / Bidan, Kepala Instalasi / Ruangan, Kasir, Petugas Pendaftaran, Staf Keuangan &amp; Akuntansi, Admin RS, Manajemen, MPP. Yang dapat <i>membuat</i> dan <i>membatalkan</i>: Kasir, Petugas Pendaftaran, Admin RS, MPP, dan Super Admin; peran lain hanya melihat.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Keuangan &amp; Dokumen › Estimasi Biaya</span></dd>
+      <dt>Sebelum mulai</dt><dd>Pasien sudah terdaftar. Master tarif per kelas dan (bila ada) kontrak penjamin sudah diisi.</dd>
+    </dl>
+    <figure><img src="img/keuangan/estimasi-01-menu.jpg" alt=""><figcaption>(1) Menu Estimasi Biaya; (2) tombol Estimasi baru.</figcaption></figure>
+    <p>Daftar estimasi dapat disaring menurut status (<i>Draf, Diterbitkan, Disetujui pasien, Kedaluwarsa, Batal</i>) dan jenis layanan.</p>
+
+    <h3>Membuat estimasi baru</h3>
+    <ol class="langkah">
+      <li>Klik <span class="ui">Estimasi baru</span>.</li>
+      <li><span class="no">1</span>Pilih <b>Pasien</b> (ketik minimal 2 huruf nama, No. RM, atau No. kartu). Bila pasien sudah punya kunjungan, tautkan di <b>Kunjungan (opsional)</b>; pembanding biaya berjalan nanti tampil di kasir.</li>
+      <li><span class="no">2</span>Pilih <b>Penjamin</b>.</li>
+      <li><span class="no">3</span>Pilih <b>Jenis layanan</b>.</li>
+      <li><span class="no">4</span>Pilih <b>Kelas kamar / tarif</b> (wajib untuk rawat inap).</li>
+      <li><span class="no">5</span>Isi <b>Lama rawat min</b> dan <b>maks</b> (hari). Biaya kamar dihitung otomatis dari kelas × lama rawat.</li>
+      <li>Lengkapi Rencana tanggal layanan, DPJP / operator, Diagnosis kerja, dan Rencana tindakan.</li>
+    </ol>
+    <figure><img src="img/keuangan/estimasi-03-isi.jpg" alt=""><figcaption>Bagian Pasien &amp; rencana layanan yang sudah diisi.</figcaption></figure>
+    <ol class="langkah">
+      <li>Di kartu <b>Item biaya</b>, tambahkan: <span class="no">1</span> <span class="ui">Layanan</span> (tindakan/pemeriksaan dari master tarif), <span class="no">2</span> <span class="ui">Paket</span>, atau <span class="no">3</span> <span class="ui">Perkiraan manual</span> (uraian dengan harga min–maks).</li>
+      <li>Isi jumlah min/maks. <span class="no">4</span>Centang <i>Dikalikan lama rawat</i> untuk biaya harian (visite, asuhan). Centang <i>Tidak dijamin penjamin</i> bila item tidak ditanggung.</li>
+      <li>Klik <span class="ui">Hitung</span> untuk melihat hasil, lalu klik <span class="ui">Simpan draf</span>.</li>
+    </ol>
+    <figure><img src="img/keuangan/estimasi-04-item.jpg" alt=""><figcaption>Item biaya: visite per hari dan pemeriksaan darah rutin.</figcaption></figure>
+    <table class="isian"><thead><tr><th>Kolom</th><th>Wajib</th><th>Format / contoh</th><th>Keterangan</th></tr></thead><tbody>
+      <tr><td>Pasien</td><td class="wajib">Ya</td><td>DEDI KURNIAWAN — RM 00000044</td><td>Tidak dapat diubah setelah disimpan.</td></tr>
+      <tr><td>Kunjungan</td><td class="opsional">Tidak</td><td>kunjungan aktif pasien</td><td>Untuk pembanding di kasir.</td></tr>
+      <tr><td>Penjamin</td><td class="wajib">Ya</td><td>Umum / BPJS / asuransi / perusahaan</td><td>Untuk peserta JKN muncul bagian <i>Peserta JKN</i> (hak kelas, naik kelas, perkiraan tarif INA-CBG).</td></tr>
+      <tr><td>Jenis layanan</td><td class="wajib">Ya</td><td>Rawat inap, Operasi, Tindakan, Paket layanan, Rawat jalan</td><td></td></tr>
+      <tr><td>Kelas kamar / tarif</td><td class="wajib">Ya, bila ada lama rawat</td><td>Kelas II — Rp 300.000/hari</td><td>Tarif layanan mengikuti kelas ini.</td></tr>
+      <tr><td>Lama rawat min / maks</td><td class="wajib">Ya, untuk rawat inap</td><td>3 / 5 hari (1–365)</td><td>Maks tidak boleh lebih kecil dari min.</td></tr>
+      <tr><td>Rencana tanggal layanan</td><td class="opsional">Tidak</td><td>tidak boleh sebelum hari ini</td><td>Dasar tarif &amp; kontrak; kosong = hari ini.</td></tr>
+      <tr><td>Item: Layanan / Paket / Uraian</td><td class="wajib">Ya (minimal satu item bila tanpa lama rawat)</td><td>maks. 100 item</td><td>Jumlah 1–1.000; harga manual ≥ 0.</td></tr>
+    </tbody></table>
+    <figure><img src="img/keuangan/estimasi-02-galat.jpg" alt=""><figcaption>Galat saat Simpan draf tanpa isian: (1) Pilih pasien, (2) Pilih penjamin, (3) Tambahkan minimal satu item. Untuk rawat inap muncul juga "Isi perkiraan lama rawat".</figcaption></figure>
+    <figure><img src="img/keuangan/estimasi-05-hasil.jpg" alt=""><figcaption>Hasil perhitungan: perkiraan total, diskon dan tanggungan penjamin, serta perkiraan dibayar pasien (rentang min–maks), dengan status jaminan tiap item.</figcaption></figure>
+
+    <h3>Menerbitkan dan mencatat persetujuan</h3>
+    <ol class="langkah">
+      <li>Setelah draf tersimpan (nomor <code>EST-…</code>), periksa ringkasan. Pada status Draf tersedia <span class="no">1</span> <span class="ui">Ubah</span>, <span class="no">2</span> <span class="ui">Terbitkan</span>, dan <span class="no">3</span> <span class="ui">Batalkan</span>.</li>
+    </ol>
+    <figure><img src="img/keuangan/estimasi-06-draf.jpg" alt=""><figcaption>Estimasi berstatus Draf.</figcaption></figure>
+    <ol class="langkah">
+      <li>Klik <span class="ui">Terbitkan</span>. <span class="no">1</span>Isi <b>Masa berlaku (hari)</b> (1–90, bawaan 14), lalu <span class="no">2</span> klik <span class="ui">Terbitkan</span>. Tarif dikunci per tanggal terbit.</li>
+      <li>Jelaskan estimasi kepada pasien, lalu klik <span class="ui">Catat persetujuan</span>. <span class="no">1</span>Isi <b>Nama penanda tangan</b>, <span class="no">2</span> pilih <b>Hubungan dengan pasien</b>, <span class="no">3</span> klik <span class="ui">Simpan</span>.</li>
+    </ol>
+    <div class="kolom2">
+      <figure><img src="img/keuangan/estimasi-07-terbitkan.jpg" alt=""><figcaption>Dialog Terbitkan estimasi.</figcaption></figure>
+      <figure><img src="img/keuangan/estimasi-08-persetujuan.jpg" alt=""><figcaption>Dialog Catat persetujuan pasien / wali.</figcaption></figure>
+    </div>
+    <p><b>Hasil:</b> status <b>Disetujui pasien</b> <span class="no">1</span>. Tersedia <span class="no">2</span> <span class="ui">Cetak</span> (lembar estimasi untuk ditandatangani), <span class="no">3</span> <span class="ui">Tautkan kunjungan</span>, dan <span class="no">4</span> <span class="ui">Revisi</span> (membuat draf baru dengan tarif terkini; estimasi lama tetap tersimpan).</p>
+    <figure><img src="img/keuangan/estimasi-09-disetujui.jpg" alt=""><figcaption>Estimasi yang sudah disetujui pasien.</figcaption></figure>
+    <figure class="kecil"><img src="img/keuangan/estimasi-10-cetak.jpg" alt=""><figcaption>Lembar cetak estimasi biaya.</figcaption></figure>
+    <div class="catatan penting"><b>Estimasi bukan tagihan</b>Angka estimasi adalah perkiraan. Biaya sebenarnya mengikuti pelayanan yang diberikan. Estimasi yang melewati masa berlaku berstatus <i>Kedaluwarsa</i> dan harus direvisi sebelum disetujui.</div>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Pilih pasien · Pilih penjamin · Tambahkan minimal satu item</td><td>Isian belum lengkap.</td><td>Lengkapi kolom.</td></tr>
+      <tr><td>Isi perkiraan lama rawat · Minimal 1 hari · Tidak boleh lebih kecil dari minimum · Pilih kelas kamar</td><td>Rawat inap tanpa lama rawat/kelas yang benar.</td><td>Isi lama rawat min/maks dan kelas.</td></tr>
+      <tr><td>Tidak boleh sebelum hari ini</td><td>Rencana tanggal di masa lalu.</td><td>Kosongkan atau isi tanggal mendatang.</td></tr>
+      <tr><td>Isi lama rawat untuk item per hari</td><td>Item "dikalikan lama rawat" tanpa lama rawat.</td><td>Isi lama rawat atau hapus centang.</td></tr>
+      <tr><td>Hanya estimasi berstatus DRAF yang dapat diubah…</td><td>Mengubah estimasi terbit.</td><td>Klik Revisi.</td></tr>
+      <tr><td>Masa berlaku estimasi sudah lewat — buat revisi…</td><td>Persetujuan setelah kedaluwarsa.</td><td>Revisi lalu terbitkan ulang.</td></tr>
+      <tr><td>Alasan minimal 5 karakter</td><td>Membatalkan tanpa alasan cukup.</td><td>Tulis alasan pembatalan.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ===================================================== PEMBAYARAN ONLINE ===================================================== -->
+  <section class="menu">
+    <h2 id="m-kasir-pembayaran-online">Pembayaran Online</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Memantau transaksi QRIS dinamis, virtual account, dan payment gateway (Midtrans, Xendit, Stripe, bank SNAP BI) yang dibuat dari kasir atau portal pasien. Transaksi yang lunas otomatis tercatat sebagai pembayaran kasir metode "Pembayaran Online", lengkap dengan kuitansi dan jurnal.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Kasir, Staf Keuangan &amp; Akuntansi, Admin RS.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Keuangan &amp; Dokumen › Pembayaran Online</span></dd>
+      <dt>Sebelum mulai</dt><dd>Super Admin mengisi kredensial penyedia di <span class="jalur">Konsol Sistem › Integrasi</span> dan mengaktifkan minimal satu metode. Di lingkungan contoh ini belum aktif, sehingga daftar masih kosong.</dd>
+    </dl>
+    <figure><img src="img/keuangan/online-01-menu.jpg" alt=""><figcaption>(1) Menu Pembayaran Online, (2) saring status, (3) saring penyedia, (4) kolom daftar transaksi.</figcaption></figure>
+    <h3>Membuat pembayaran online</h3>
+    <ol class="langkah">
+      <li>Di <a href="#m-kasir">Kasir</a>, buka tagihan FINAL, lalu klik <span class="ui">Bayar online / QRIS</span>.</li>
+      <li>Pilih penyedia dan metode (QRIS, virtual account, kartu), lalu klik <span class="ui">Buat pembayaran Rp …</span>.</li>
+      <li>Tunjukkan QR kepada pasien atau kirim tautannya. Dialog memeriksa status secara berkala; klik <span class="ui">Cek status</span> untuk memeriksa segera.</li>
+      <li>Setelah pasien membayar, muncul <i>"Pembayaran online diterima — KW-…"</i> dan kuitansi tercetak otomatis. Klik <span class="ui">Batalkan</span> bila pasien beralih ke metode lain.</li>
+    </ol>
+    <h3>Memantau transaksi</h3>
+    <p>Saring menurut status (<i>Menunggu pembayaran, Lunas, Kedaluwarsa, Dibatalkan, Gagal, Perlu ditinjau</i>), penyedia, dan tanggal. Tanpa tanggal, daftar menampilkan 31 hari terakhir (maks. 200 baris). Aksi per baris: ikon printer (kuitansi), <b>Cek status ke penyedia</b>, dan <b>Batalkan</b> (QR/tautan tidak bisa dipakai lagi; bila sudah terlanjur dibayar, pembayaran tetap tercatat).</p>
+    <div class="catatan penting"><b>Transaksi "Perlu ditinjau"</b>Bila muncul peringatan merah "n transaksi perlu ditinjau", ada pembayaran yang diterima penyedia tetapi tidak bisa dicatat otomatis, misalnya karena tagihan sudah lunas dengan cara lain. Cocokkan dengan laporan penyedia dan lakukan pengembalian dana bila pasien membayar dua kali.</div>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Pembayaran online belum aktif</td><td>Kredensial penyedia belum diisi atau belum diaktifkan.</td><td>Hubungi Super Admin (Konsol Sistem › Integrasi).</td></tr>
+      <tr><td>Masih ada pembayaran online aktif untuk tagihan ini</td><td>QR sebelumnya belum dibayar atau dibatalkan.</td><td>Gunakan QR yang ada atau batalkan dulu.</td></tr>
+      <tr><td>Masih ada pembayaran online/QRIS yang menunggu (…)</td><td>Mencoba bayar tunai/transfer saat QR masih aktif.</td><td>Batalkan transaksi online terlebih dahulu.</td></tr>
+    </tbody></table>
+  </section>
+
+
+  <!-- ===================================================== E-METERAI ===================================================== -->
+  <section class="menu">
+    <h2 id="m-kasir-e-meterai">e-Meterai</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Mendaftar kuitansi dan invoice penjamin yang wajib bea meterai (nominal di atas ambang, bawaan Rp 5.000.000, sesuai UU 10/2020), lalu mencatat pembubuhan meterai elektronik beserta biayanya.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Kasir, Staf Keuangan &amp; Akuntansi, Admin RS, Manajemen (Manajemen hanya melihat). Tombol <span class="ui">Pengaturan</span> hanya untuk pemegang izin master akuntansi (Staf Keuangan).</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Keuangan &amp; Dokumen › e-Meterai</span></dd>
+      <dt>Sebelum mulai</dt><dd>Dokumen ditandai otomatis: kuitansi saat pembayaran disimpan, invoice penjamin saat dikirim.</dd>
+    </dl>
+    <figure><img src="img/keuangan/meterai-01-menu.jpg" alt=""><figcaption>(1) Menu e-Meterai, (2) peringatan integrasi distributor belum aktif, (3) penyaring status, (4) kuitansi Rp 5.260.000 yang perlu meterai.</figcaption></figure>
+    <p>Penyaring status: <i>Belum bermeterai</i> (bawaan: perlu meterai dan gagal), <i>Perlu meterai, Diproses, Bermeterai, Gagal — ulangi, Dibatalkan, Semua</i>. Penyaring jenis: kuitansi atau invoice penjamin.</p>
+
+    <h3>Mencatat meterai yang dibubuhkan di luar SIMRS</h3>
+    <p>Selama integrasi distributor belum aktif, bubuhkan meterai lewat portal distributor resmi (Peruri), lalu catat di sini.</p>
+    <ol class="langkah">
+      <li><span class="no">1</span>Klik ikon <b>Unduh PDF asli</b> untuk mengunduh dokumen yang akan dibubuhi meterai.</li>
+      <li>Bubuhkan meterai di portal distributor, lalu simpan PDF hasilnya.</li>
+      <li><span class="no">2</span>Klik <span class="ui">Catat manual</span>.</li>
+      <li><span class="no">3</span>Ikon <b>Tandai tidak perlu</b> dipakai bila meterai tidak dibubuhkan pada dokumen ini (mis. sudah dibubuhkan di dokumen lain). Alasan wajib, minimal 3 karakter.</li>
+    </ol>
+    <figure><img src="img/keuangan/meterai-02-aksi.jpg" alt=""><figcaption>Tombol aksi pada dokumen berstatus Perlu meterai.</figcaption></figure>
+    <ol class="langkah">
+      <li><span class="no">1</span>Isi <b>Nomor seri meterai</b> yang tertera pada meterai elektronik.</li>
+      <li><span class="no">2</span>Unggah <b>PDF bermeterai</b> (opsional, hanya PDF).</li>
+      <li><span class="no">3</span>Isi <b>Catatan</b> bila perlu.</li>
+      <li><span class="no">4</span>Klik <span class="ui">Simpan</span>.</li>
+    </ol>
+    <div class="kolom2">
+      <figure><img src="img/keuangan/meterai-04-isi.jpg" alt=""><figcaption>Form Catat meterai.</figcaption></figure>
+      <figure><img src="img/keuangan/meterai-03-galat.jpg" alt=""><figcaption>(1) Galat bila nomor seri kosong atau salah format.</figcaption></figure>
+    </div>
+    <table class="isian"><thead><tr><th>Kolom</th><th>Wajib</th><th>Format / contoh</th><th>Keterangan</th></tr></thead><tbody>
+      <tr><td>Nomor seri meterai</td><td class="wajib">Ya</td><td>6–40 karakter huruf, angka, <code>. _ - /</code>; mis. 6A1F3C9B2E7D40581234</td><td>Dapat dicari di kotak pencarian.</td></tr>
+      <tr><td>PDF bermeterai</td><td class="opsional">Tidak</td><td>Berkas .pdf</td><td>Disimpan sebagai arsip dan bisa diunduh kembali.</td></tr>
+      <tr><td>Catatan</td><td class="opsional">Tidak</td><td>maks. 255 karakter</td><td></td></tr>
+    </tbody></table>
+    <p><b>Hasil:</b> pesan <i>"Meterai dicatat &amp; biaya dibukukan"</i>. Status menjadi <b>Bermeterai</b> dengan nomor seri <span class="no">1</span>, dan biaya Rp 10.000 dibukukan otomatis ke jurnal <span class="no">2</span>.</p>
+    <figure><img src="img/keuangan/meterai-05-hasil.jpg" alt=""><figcaption>Dokumen bermeterai beserta biaya dan nomor jurnal.</figcaption></figure>
+    <p>Bila integrasi distributor e-Meterai sudah diaktifkan Super Admin (<span class="jalur">Konsol Sistem › Integrasi › e-Meterai</span>), muncul tombol <span class="ui">Bubuhkan</span>: meterai dibubuhkan otomatis, lalu muncul pesan <i>"Meterai terbubuh — seri …"</i>.</p>
+
+    <h3>Pengaturan e-Meterai</h3>
+    <p>Staf Keuangan dapat membuka <span class="ui">Pengaturan</span> untuk melihat ambang nominal (bawaan lebih dari Rp 5.000.000), tarif bea meterai (Rp 10.000), jenis dokumen yang ditandai (kuitansi kasir, invoice penjamin), dan pembukuan biaya meterai sebagai beban RS. Ini pengaturan global; ubah hanya bila regulasi berubah.</p>
+    <figure class="kecil"><img src="img/keuangan/meterai-06-pengaturan.jpg" alt=""><figcaption>Dialog Pengaturan e-Meterai.</figcaption></figure>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Nomor seri 6–40 karakter (huruf, angka, . _ - /)</td><td>Nomor seri kosong atau mengandung karakter lain.</td><td>Salin nomor seri persis dari meterai.</td></tr>
+      <tr><td>Berkas harus PDF</td><td>Mengunggah gambar/Word.</td><td>Unggah PDF hasil portal distributor.</td></tr>
+      <tr><td>Minimal 3 karakter</td><td>Alasan tandai tidak perlu terlalu pendek.</td><td>Tulis alasan yang jelas.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ===================================================== CICILAN ===================================================== -->
+  <section class="menu">
+    <h2 id="m-kasir-cicilan">Cicilan Piutang Pasien</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Membuat jadwal angsuran (janji bayar) atas sisa tagihan pasien yang belum mampu melunasi, memantau jatuh tempo, mengirim pengingat, dan melihat umur piutang pasien.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Kasir, Staf Keuangan &amp; Akuntansi, Admin RS, Manajemen. Kasir dan Admin RS mengajukan rencana. Staf Keuangan menyetujui atau menolak, dan harus orang berbeda dari pengaju. Manajemen hanya melihat.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Keuangan &amp; Dokumen › Cicilan Piutang Pasien</span></dd>
+      <dt>Sebelum mulai</dt><dd>Tagihan sudah <b>FINAL</b> dan masih bersisa. Pembayaran angsuran tetap dilakukan di <a href="#m-kasir">Kasir</a> seperti pembayaran biasa (kuitansi dan jurnal otomatis).</dd>
+    </dl>
+    <figure><img src="img/keuangan/cicilan-01-menu.jpg" alt=""><figcaption>(1) Menu Cicilan Piutang Pasien, (2) Ajukan cicilan, (3) tab Rencana cicilan dan Umur piutang pasien.</figcaption></figure>
+
+    <h3>Mengajukan rencana cicilan</h3>
+    <ol class="langkah">
+      <li>Klik <span class="ui">Ajukan cicilan</span>.</li>
+      <li><span class="no">1</span>Cari <b>Tagihan</b> (no. tagihan, nama, atau No. RM). Sisa yang akan dijadwalkan tampil di bawahnya.</li>
+      <li><span class="no">2</span>Isi <b>Alasan mengangsur</b>.</li>
+      <li><span class="no">3</span>Isi <b>Jumlah angsuran</b> (1–36).</li>
+      <li><span class="no">4</span>Isi tanggal <b>Mulai (angsuran ke-1)</b> dan pilih <b>Interval</b> (Bulanan, Dua mingguan, Mingguan).</li>
+      <li><span class="no">5</span>Periksa jadwal yang tersusun otomatis. Untuk nominal dan tanggal bebas, aktifkan <i>Susun jadwal manual</i>; jumlah semua baris harus sama dengan sisa tagihan.</li>
+      <li><span class="no">6</span>Pilih <b>Jaminan</b> (Tanpa jaminan, KTP, Kartu Keluarga, BPKB, Sertifikat, Surat pernyataan, Lainnya). Bila ada jaminan, <b>Keterangan jaminan</b> wajib diisi. Lengkapi juga data penanggung.</li>
+      <li><span class="no">7</span>Klik <span class="ui">Ajukan</span>.</li>
+    </ol>
+    <figure><img src="img/keuangan/cicilan-03-isi.jpg" alt=""><figcaption>Rencana cicilan 3 kali bulanan atas sisa Rp 3.895.000.</figcaption></figure>
+    <table class="isian"><thead><tr><th>Kolom</th><th>Wajib</th><th>Format / contoh</th><th>Keterangan</th></tr></thead><tbody>
+      <tr><td>Tagihan</td><td class="wajib">Ya</td><td>INV-20261118-0048 — SITI NURJANAH</td><td>Hanya tagihan FINAL dengan sisa &gt; 0 dan tanpa rencana berjalan.</td></tr>
+      <tr><td>Alasan mengangsur</td><td class="wajib">Ya</td><td>maks. 255 karakter</td><td></td></tr>
+      <tr><td>Jumlah angsuran</td><td class="wajib">Ya (mode otomatis)</td><td>1–36</td><td>Nominal dibagi rata; selisih pembulatan masuk angsuran pertama.</td></tr>
+      <tr><td>Mulai (angsuran ke-1)</td><td class="opsional">Tidak</td><td>tanggal, tidak boleh sebelum hari ini</td><td>Bawaan hari ini.</td></tr>
+      <tr><td>Interval</td><td class="opsional">Tidak</td><td>Bulanan / Dua mingguan / Mingguan</td><td></td></tr>
+      <tr><td>Jadwal manual</td><td class="opsional">Tidak</td><td>baris tanggal + nominal</td><td>Jumlah harus sama dengan sisa tagihan.</td></tr>
+      <tr><td>Jaminan / Keterangan jaminan</td><td class="opsional">Keterangan wajib bila ada jaminan</td><td>KTP — "Fotokopi KTP pasien &amp; penanggung"</td><td></td></tr>
+      <tr><td>Nama penanggung, Hubungan</td><td class="opsional">Tidak</td><td>Ahmad Fauzi, Suami</td><td>Tercetak di surat pernyataan.</td></tr>
+      <tr><td>No. HP penanggung</td><td class="opsional">Tidak</td><td>8–15 digit</td><td>Lihat catatan di bawah.</td></tr>
+    </tbody></table>
+    <figure class="kecil"><img src="img/keuangan/cicilan-02-galat.jpg" alt=""><figcaption>Galat bila Ajukan diklik tanpa isian: (1) Pilih tagihan, (2) Wajib diisi.</figcaption></figure>
+    <div class="catatan penting"><b>No. HP penanggung ditolak</b>Saat ini kolom <b>No. HP penanggung</b> otomatis dirapikan menjadi format <code>0812-2733-4455</code>, padahal server hanya menerima angka. Akibatnya muncul <i>"Data yang diisi belum benar — Nomor HP 8–15 digit"</i> walau nomornya benar (gambar di bawah). Sementara ini kosongkan kolom No. HP, lalu tulis nomor penanggung di kolom <b>Keterangan jaminan</b>. Kendala ini sudah dilaporkan ke tim pengembang.</div>
+    <figure class="kecil"><img src="img/keuangan/cicilan-07-galat-hp.jpg" alt=""><figcaption>(1) Pesan galat dan (2) kolom No. HP yang terformat dengan tanda hubung.</figcaption></figure>
+    <p><b>Hasil:</b> pesan <i>"Rencana CCL-… diajukan — menunggu persetujuan keuangan"</i>; status <b>Menunggu persetujuan</b>.</p>
+
+    <h3>Menyetujui atau menolak rencana</h3>
+    <ol class="langkah">
+      <li>Staf Keuangan membuka menu yang sama dan mengklik baris rencana.</li>
+      <li>Periksa jaminan dan identitas penanggung. <span class="no">1</span>Isi <b>Catatan</b> (wajib bila ditolak).</li>
+      <li><span class="no">2</span>Klik <span class="ui">Setujui</span>, atau <span class="no">3</span><span class="ui">Tolak</span>. Kedua tombol nonaktif bila Anda sendiri pengajunya.</li>
+    </ol>
+    <figure><img src="img/keuangan/cicilan-04-keputusan.jpg" alt=""><figcaption>Panel rencana cicilan yang menunggu keputusan.</figcaption></figure>
+    <p><b>Hasil:</b> status <b>Berjalan</b> <span class="no">1</span>, jadwal angsuran <span class="no">2</span> mulai dipantau (angsuran lewat jatuh tempo tampil merah), dan <span class="no">3</span> <span class="ui">Cetak surat pernyataan &amp; jadwal</span> mencetak surat untuk ditandatangani pasien/penanggung. Angsuran berstatus <i>Lunas</i> otomatis setelah pembayaran diterima di Kasir. Rencana dapat dibatalkan dengan mengisi <b>Alasan pembatalan rencana</b> (min. 3 karakter) lalu mengklik <span class="ui">Batalkan rencana</span>.</p>
+    <figure><img src="img/keuangan/cicilan-05-berjalan.jpg" alt=""><figcaption>Rencana cicilan berjalan.</figcaption></figure>
+
+    <h3>Tab Umur piutang pasien</h3>
+    <p>Menampilkan piutang per pasien menurut kelompok jatuh tempo: <i>Belum jatuh tempo, Lewat 1–30, 31–60, 61–90, &gt; 90 hari</i>, per tanggal yang dipilih. Isinya angsuran dari rencana aktif ditambah piutang pasien lain yang belum dicicil. Tombol <span class="ui">Kirim pengingat</span> mengantrekan pesan pengingat jatuh tempo kepada pasien.</p>
+    <figure><img src="img/keuangan/cicilan-06-umur.jpg" alt=""><figcaption>Umur piutang per pasien.</figcaption></figure>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Pilih tagihan · Wajib diisi · 1–36</td><td>Isian belum lengkap.</td><td>Lengkapi kolom yang ditandai.</td></tr>
+      <tr><td>Jumlah angsuran harus sama dengan sisa Rp …</td><td>Jadwal manual tidak sama dengan sisa.</td><td>Sesuaikan nominal baris.</td></tr>
+      <tr><td>Wajib diisi untuk jaminan</td><td>Jaminan dipilih tanpa keterangan.</td><td>Isi Keterangan jaminan.</td></tr>
+      <tr><td>Nomor HP 8–15 digit</td><td>Lihat catatan di atas.</td><td>Kosongkan No. HP penanggung.</td></tr>
+      <tr><td>Hanya tagihan berstatus FINAL yang dapat dicicil (finalkan tagihan dulu)</td><td>Tagihan masih Terbuka.</td><td>Finalkan di Kasir.</td></tr>
+      <tr><td>Tagihan ini sudah memiliki rencana cicilan berjalan (CCL-…)</td><td>Rencana ganda.</td><td>Buka rencana yang ada.</td></tr>
+      <tr><td>Masih ada pembayaran online yang menunggu (…)</td><td>QRIS/tautan online aktif.</td><td>Selesaikan/batalkan dulu.</td></tr>
+      <tr><td>Persetujuan harus oleh petugas lain (bukan pengaju) — pemisahan tugas</td><td>Pengaju menyetujui sendiri.</td><td>Minta Staf Keuangan lain.</td></tr>
+      <tr><td>Isi alasan penolakan</td><td>Tolak tanpa catatan.</td><td>Isi Catatan.</td></tr>
+    </tbody></table>
+  </section>
+  <!-- ===================================================== EDC ===================================================== -->
+  <section class="menu">
+    <h2 id="m-kasir-edc">Terminal EDC</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Menghubungkan mesin EDC/ECR bank di loket kasir dengan SIMRS. Nominal dikirim langsung ke terminal, kode approval diterima otomatis, dan pembayaran tercatat tanpa salah ketik.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Kasir, Staf Keuangan &amp; Akuntansi, Admin RS. Tombol <span class="ui">Tambah terminal</span> hanya untuk pemegang izin kelola EDC (bawaan: Staf Keuangan).</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Keuangan &amp; Dokumen › Terminal EDC</span></dd>
+      <dt>Sebelum mulai</dt><dd>Bank penyedia EDC sudah memasang jembatan ECR di jaringan lokal RS dan memberikan alamat IP, port, Merchant ID, dan TID.</dd>
+    </dl>
+    <figure><img src="img/keuangan/edc-01-menu.jpg" alt=""><figcaption>(1) Menu Terminal EDC, (2) Tambah terminal, (3) saring status transaksi EDC.</figcaption></figure>
+    <h3>Menambah terminal EDC</h3>
+    <ol class="langkah">
+      <li>Klik <span class="ui">Tambah terminal</span>.</li>
+      <li><span class="no">1</span>Isi <b>Kode</b> dan Nama (mis. "EDC Kasir Rawat Jalan 1"), serta Bank.</li>
+      <li><span class="no">2</span>Pilih <b>Protokol</b>: <i>HTTP JSON (jembatan ECR)</i> atau <i>TCP JSON per baris</i>.</li>
+      <li><span class="no">3</span>Isi <b>Host / IP</b> terminal di jaringan lokal. <span class="no">4</span>Isi <b>Port</b>.</li>
+      <li><span class="no">5</span>Atur <b>Batas tunggu</b> (waktu pasien menempel/menggesek kartu). Lengkapi Merchant ID, TID, dan token (bila diminta bank).</li>
+      <li>Klik <span class="ui">Simpan</span>, lalu gunakan tombol uji koneksi di baris terminal.</li>
+    </ol>
+    <figure><img src="img/keuangan/edc-03-isi.jpg" alt=""><figcaption>Form Terminal EDC baru (contoh; di lingkungan ini tidak disimpan).</figcaption></figure>
+    <table class="isian"><thead><tr><th>Kolom</th><th>Wajib</th><th>Format / contoh</th><th>Keterangan</th></tr></thead><tbody>
+      <tr><td>Kode</td><td class="wajib">Ya</td><td>2–20 huruf besar/angka/<code>- _</code>; EDC-RJ1</td><td>Unik.</td></tr>
+      <tr><td>Nama</td><td class="wajib">Ya</td><td>EDC Kasir RJ 1</td><td></td></tr>
+      <tr><td>Bank</td><td class="opsional">Tidak</td><td>Bank BRI</td><td></td></tr>
+      <tr><td>Protokol</td><td class="wajib">Ya</td><td>HTTP JSON / TCP JSON</td><td>Sesuai petunjuk bank.</td></tr>
+      <tr><td>Host / IP</td><td class="wajib">Ya</td><td>192.168.10.50</td><td>Hanya alamat jaringan lokal; alamat publik ditolak.</td></tr>
+      <tr><td>Port</td><td class="wajib">Ya</td><td>1–65535</td><td></td></tr>
+      <tr><td>Path HTTP</td><td class="opsional">Tidak</td><td>/ecr (diawali "/")</td><td>Khusus HTTP JSON.</td></tr>
+      <tr><td>Batas tunggu (detik)</td><td class="opsional">Tidak</td><td>10–300, bawaan 120</td><td></td></tr>
+      <tr><td>Merchant ID, Terminal ID, Token</td><td class="opsional">Tidak</td><td>dari bank</td><td>Token disimpan terenkripsi.</td></tr>
+    </tbody></table>
+    <figure class="kecil"><img src="img/keuangan/edc-02-galat.jpg" alt=""><figcaption>Galat bila Simpan diklik tanpa isian wajib.</figcaption></figure>
+    <h3>Memakai EDC saat membayar</h3>
+    <p>Di dialog <b>Terima Pembayaran</b> (Kasir), pilih Debit, Kredit, atau QRIS, lalu pilih terminal dan klik <span class="ui">Kirim Rp … ke EDC</span>. Tombol berubah menjadi <i>"Menunggu pasien tap/gesek kartu…"</i>. Bila disetujui, muncul <i>"Disetujui EDC (approval …) — KW-…"</i> dan kuitansi tercetak.</p>
+    <h3>Daftar transaksi EDC</h3>
+    <p>Bagian bawah halaman menampilkan transaksi per tanggal dengan status <i>Menunggu terminal, Disetujui, Ditolak, Gagal terhubung, Tidak pasti — cek struk, Perlu ditinjau (void), Dibatalkan</i>. Untuk status <b>Tidak pasti</b>, klik <span class="ui">Tindak lanjut</span>, periksa struk EDC, lalu masukkan kode approval (2–12 huruf/angka) bila transaksi disetujui. Bila tidak ada transaksi di terminal, batalkan.</p>
+    <div class="catatan bahaya"><b>Hindari tagihan ganda</b>Status <i>Perlu ditinjau</i> berarti terminal sudah menyetujui, tetapi pembayaran gagal dicatat. Lakukan VOID di mesin EDC agar kartu pasien tidak terdebit tanpa catatan.</div>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>2–20 huruf/angka · Wajib diisi · 1–65535 · 10–300 detik</td><td>Isian terminal salah.</td><td>Perbaiki kolom yang ditandai.</td></tr>
+      <tr><td>Kode … sudah dipakai</td><td>Kode terminal ganda.</td><td>Gunakan kode lain.</td></tr>
+      <tr><td>Terminal EDC tidak aktif</td><td>Terminal dinonaktifkan.</td><td>Aktifkan di Ubah terminal.</td></tr>
+      <tr><td>Finalkan tagihan terlebih dahulu · Tagihan sudah lunas · Melebihi sisa tagihan</td><td>Keadaan tagihan tidak sesuai.</td><td>Periksa tagihan di Kasir.</td></tr>
+      <tr><td>Kode approval 2–12 huruf/angka</td><td>Konfirmasi manual salah format.</td><td>Salin kode approval dari struk.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ===================================================== SURAT ===================================================== -->
+  <section class="menu">
+    <h2 id="m-surat">Surat Keterangan</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Membuat surat keterangan resmi bernomor otomatis: sakit/istirahat, sehat, lahir, kematian, visum et repertum, bebas narkoba, rujukan, rawat inap, dan kontrol. Setiap surat dilengkapi QR verifikasi.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Dokter, Admin RS, Rekam Medis.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Keuangan &amp; Dokumen › Surat Keterangan</span></dd>
+      <dt>Sebelum mulai</dt><dd>Pasien sudah terdaftar; dokter penanda tangan terdaftar di master tenaga kesehatan.</dd>
+    </dl>
+    <figure><img src="img/keuangan/surat-01-menu.jpg" alt=""><figcaption>(1) Menu Surat Keterangan, (2) Buat Surat, (3) saring jenis surat.</figcaption></figure>
+    <p>Daftar menampilkan surat 30 hari terakhir (nomor, jenis, pasien, dokter, tanggal). Saring menurut jenis dan rentang tanggal, cari nama/No. RM, klik ikon cetak untuk mencetak ulang, atau <span class="ui">Ekspor</span> ke Excel.</p>
+    <h3>Membuat surat keterangan sakit</h3>
+    <ol class="langkah">
+      <li>Klik <span class="ui">Buat Surat</span>, lalu pilih jenis surat (mis. <i>Surat Keterangan Sakit / Istirahat</i>).</li>
+    </ol>
+    <figure class="kecil"><img src="img/keuangan/surat-02-jenis.jpg" alt=""><figcaption>Pilihan jenis surat beserta kode penomorannya.</figcaption></figure>
+    <ol class="langkah">
+      <li><span class="no">1</span>Cari dan pilih <b>Pasien</b> (No. RM / NIK / nama). Untuk surat keterangan lahir, pilih data <b>ibu</b>.</li>
+      <li><span class="no">2</span>Pilih <b>Kunjungan terkait</b> bila ada (opsional).</li>
+      <li><span class="no">3</span>Pilih <b>Dokter penanda tangan</b>.</li>
+      <li><span class="no">4</span>Periksa <b>Tanggal surat</b>.</li>
+      <li><span class="no">5</span>Isi <b>Mulai istirahat</b> dan <span class="no">6</span> <b>Jumlah hari</b> (1–90). Tanggal akhir istirahat dihitung otomatis. Diagnosis bersifat opsional (atas persetujuan pasien), begitu juga Keperluan. Jenis surat lain menampilkan isian khususnya sendiri.</li>
+      <li><span class="no">7</span>Klik <span class="ui">Simpan &amp; Cetak</span>.</li>
+    </ol>
+    <figure><img src="img/keuangan/surat-04-isi.jpg" alt=""><figcaption>Isian surat keterangan sakit 2 hari. Pesan merah yang tersisa berasal dari percobaan simpan sebelumnya dan hilang setelah disimpan ulang.</figcaption></figure>
+    <figure class="kecil"><img src="img/keuangan/surat-03-galat.jpg" alt=""><figcaption>Galat bila disimpan tanpa isian: Pilih pasien, Pilih dokter penanda tangan, "&lt;kolom&gt; wajib diisi".</figcaption></figure>
+    <p><b>Hasil:</b> pesan <i>"Surat dibuat — &lt;nomor&gt;"</i>; nomor surat (mis. <code>002/SKS/RS/XI/2026</code>) terbentuk otomatis, dan lembar cetak terbuka di tab baru.</p>
+    <figure class="kecil"><img src="img/keuangan/surat-05-cetak.jpg" alt=""><figcaption>Cetakan Surat Keterangan Sakit.</figcaption></figure>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Pilih pasien · Pilih dokter penanda tangan</td><td>Belum dipilih.</td><td>Pilih pasien dan dokter.</td></tr>
+      <tr><td>&lt;Kolom&gt; wajib diisi · Minimal … · Maksimal …</td><td>Data khusus jenis surat belum lengkap atau di luar batas (mis. jumlah hari 1–90).</td><td>Perbaiki kolom yang ditandai.</td></tr>
+      <tr><td>Untuk surat keterangan lahir, pilih data IBU sebagai pasien</td><td>Pasien terpilih bukan perempuan.</td><td>Pilih data ibu.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ===================================================== LAPORAN ===================================================== -->
+  <section class="menu">
+    <h2 id="m-laporan">Laporan</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Menampilkan laporan operasional, keuangan, dan klinis per periode (kunjungan, 10 besar penyakit, indikator rawat inap, pendapatan, penerimaan kasir, pemakaian obat, waktu tunggu, dll.), lalu mencetak atau mengekspornya.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Kepala Instalasi / Ruangan, Apoteker / TTK, Kasir, Koder &amp; Klaim JKN, Staf Keuangan &amp; Akuntansi, Staf Logistik &amp; Pengadaan, Komite Mutu &amp; PPI, Staf SDM &amp; Kepegawaian, Admin RS, Rekam Medis, Manajemen, Kepala Instalasi Farmasi, Tim PPRA. Kartu laporan yang tampil mengikuti izin peran (mis. Kasir hanya melihat <i>Penerimaan Kasir</i>).</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Keuangan &amp; Dokumen › Laporan</span></dd>
+    </dl>
+    <figure><img src="img/keuangan/laporan-01-menu.jpg" alt=""><figcaption>(1) Menu Laporan; kartu dikelompokkan per kategori. (2) Laporan Penerimaan Kasir.</figcaption></figure>
+    <h3>Menampilkan dan mengekspor laporan</h3>
+    <ol class="langkah">
+      <li>Klik kartu laporan, mis. <span class="ui">Penerimaan Kasir</span>.</li>
+      <li><span class="no">1</span>Atur periode <b>Dari</b>–<b>Sampai</b>, atau klik <span class="ui">Hari ini</span> / <span class="ui">Bulan ini</span> / <span class="ui">Tahun ini</span>.</li>
+      <li><span class="no">2</span>Pilih pengelompokan (mis. per metode bayar, per kasir, per tanggal) dan penyaring lain bila ada (unit, jenis kunjungan).</li>
+      <li>Hasil tampil sebagai angka ringkasan, grafik batang, dan tabel.</li>
+      <li><span class="no">3</span><span class="ui">Cetak</span> untuk mencetak, atau <span class="no">4</span> <span class="ui">Ekspor CSV</span> / <span class="ui">Excel</span> untuk mengolah di lembar kerja.</li>
+    </ol>
+    <figure><img src="img/keuangan/laporan-02-kasir.jpg" alt=""><figcaption>Laporan Penerimaan Kasir per metode bayar, termasuk jumlah pembayaran yang dibatalkan dan pengembalian deposit (nilai negatif).</figcaption></figure>
+    <div class="catatan tips"><b>Rekonsiliasi harian</b>Bandingkan laporan Penerimaan Kasir per metode dengan Rekap / Tutup Shift dan mutasi rekening bank. Kolom <i>Dibatalkan</i> membantu menelusuri koreksi.</div>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Tidak ada laporan untuk peran Anda</td><td>Peran tidak punya izin laporan.</td><td>Hubungi Admin.</td></tr>
+      <tr><td>Tidak ada data pada periode ini</td><td>Periode tanpa transaksi.</td><td>Perluas periode.</td></tr>
+      <tr><td>Rentang tanggal maksimal … hari · Tanggal akhir tidak boleh sebelum tanggal awal</td><td>Periode tidak valid.</td><td>Perbaiki periode.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ===================================================== EKSPOR ===================================================== -->
+  <section class="menu">
+    <h2 id="m-ekspor">Pusat Ekspor Data</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Mengunduh data lengkap (bukan hanya halaman yang tampil) sesuai filter ke Excel (.xlsx) atau CSV. Data diproses bertahap di server, sehingga aman untuk ratusan ribu baris.</dd>
+      <dt>Siapa</dt><dd>Hampir semua peran. Dataset yang tampil mengikuti izin masing-masing (mis. Kasir: Data Pasien, Tagihan Pasien, Pembayaran Kasir).</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Keuangan &amp; Dokumen › Pusat Ekspor Data</span></dd>
+    </dl>
+    <figure><img src="img/keuangan/ekspor-01-menu.jpg" alt=""><figcaption>(1) Menu Pusat Ekspor Data, (2) dataset Pembayaran Kasir, (3) unduh Excel, (4) unduh CSV.</figcaption></figure>
+    <h3>Mengunduh data</h3>
+    <ol class="langkah">
+      <li><span class="no">2</span>Cari atau pilih dataset di sisi kiri. Dataset bertanda <i>Data pribadi</i> menampilkan peringatan PDP.</li>
+      <li>Isi filter yang tersedia (kata kunci, rentang tanggal, metode bayar, unit, penjamin, dokter, dll.).</li>
+      <li>Klik <span class="no">3</span> <span class="ui">Excel</span> atau <span class="no">4</span> <span class="ui">CSV</span>. Berkas (mis. <code>pembayaran-2026-11-18.xlsx</code>, maks. 200.000 baris) terunduh, lalu muncul pesan <i>"Berkas … diunduh"</i>.</li>
+    </ol>
+    <div class="catatan penting"><b>Perlindungan data pribadi</b>Setiap ekspor tercatat di jejak audit (pengguna, dataset, filter, jumlah baris). NIK, nomor HP, dan alamat disamarkan bila Anda tidak berhak melihat data lengkap. Simpan berkas di tempat aman dan hapus bila tidak diperlukan lagi (UU 27/2022).</div>
+  </section>
+</section>

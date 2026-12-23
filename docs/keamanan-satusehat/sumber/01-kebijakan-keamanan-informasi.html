@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Kebijakan Keamanan Informasi — PT Dania Multi Prima</title>
+<link rel="stylesheet" href="gaya.css">
+<meta name="dok:nomor" content="DMP/SMKI/KB-01">
+<meta name="dok:jenis" content="Kebijakan">
+<meta name="dok:judul" content="Kebijakan Keamanan Informasi">
+<meta name="dok:sub" content="Pengelolaan keamanan informasi untuk pengembangan, implementasi, pengoperasian, dan dukungan SIMRS DMP, termasuk integrasi dengan SATUSEHAT">
+<meta name="dok:pendek" content="Kebijakan Keamanan Informasi">
+<meta name="dok:klasifikasi" content="Internal">
+<meta name="dok:pemilik" content="PIC Keamanan Informasi">
+<meta name="dok:berkas" content="01-Kebijakan-Keamanan-Informasi.pdf">
+</head>
+<body>
+
+<section class="bab">
+<h1 id="pendahuluan">1. Pendahuluan</h1>
+<h2 id="latar">1.1 Latar Belakang</h2>
+<p>PT Dania Multi Prima (selanjutnya disebut <strong>"Perusahaan"</strong> atau <strong>"DMP"</strong>) mengembangkan, mengimplementasikan, dan memelihara
+Sistem Informasi Manajemen Rumah Sakit <strong>SIMRS DMP</strong>, yang memuat rekam medis elektronik (RME) dan terhubung dengan sistem pemerintah dan penjamin,
+antara lain SATUSEHAT Kementerian Kesehatan dan BPJS Kesehatan. Informasi yang diproses mencakup data kesehatan pasien yang tergolong data pribadi yang
+bersifat spesifik. Kebocoran, perubahan tanpa hak, atau tidak tersedianya informasi tersebut dapat membahayakan keselamatan pasien, merugikan rumah sakit, dan
+melanggar peraturan perundang-undangan.</p>
+<p>Kebijakan ini menetapkan arah, prinsip, dan kewajiban keamanan informasi yang berlaku di seluruh lingkungan Perusahaan.</p>
+
+<h2 id="tujuan">1.2 Tujuan</h2>
+<ol>
+<li>Melindungi <strong>kerahasiaan, integritas, dan ketersediaan</strong> informasi yang dikelola Perusahaan dan informasi milik rumah sakit klien yang diproses melalui SIMRS DMP.</li>
+<li>Menetapkan kontrol minimum untuk autentikasi, manajemen akses, pengelolaan insiden, tingkat layanan (SLA), pengembangan perangkat lunak, kerentanan, <em>secret</em>, logging, dan pencadangan.</li>
+<li>Memenuhi persyaratan peraturan perundang-undangan serta persyaratan keamanan integrasi SATUSEHAT.</li>
+<li>Menetapkan peran dan tanggung jawab yang jelas bagi seluruh personel.</li>
+</ol>
+
+<h2 id="acuan">1.3 Dasar dan Acuan</h2>
+<ol>
+<li>Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi.</li>
+<li>Undang-Undang Nomor 17 Tahun 2023 tentang Kesehatan.</li>
+<li>Undang-Undang Nomor 11 Tahun 2008 tentang Informasi dan Transaksi Elektronik beserta perubahannya.</li>
+<li>Peraturan Pemerintah Nomor 71 Tahun 2019 tentang Penyelenggaraan Sistem dan Transaksi Elektronik.</li>
+<li>Peraturan Presiden Nomor 82 Tahun 2022 tentang Pelindungan Infrastruktur Informasi Vital.</li>
+<li>Peraturan Menteri Kesehatan Nomor 24 Tahun 2022 tentang Rekam Medis.</li>
+<li>Persyaratan <em>Security Self-Assessment</em> SATUSEHAT bagi vendor sistem RME.</li>
+<li>Standar acuan: ISO/IEC 27001:2022, OWASP Top 10, dan OWASP Application Security Verification Standard (ASVS).</li>
+</ol>
+
+<h2 id="definisi">1.4 Definisi</h2>
+<table>
+<thead><tr><th style="width:28%">Istilah</th><th>Pengertian</th></tr></thead>
+<tbody>
+<tr><td>Aset informasi</td><td>Data, dokumen, kode sumber, perangkat lunak, perangkat keras, layanan, dan kredensial yang memiliki nilai bagi Perusahaan atau klien.</td></tr>
+<tr><td>Data pribadi spesifik</td><td>Data pribadi sebagaimana dimaksud dalam UU 27/2022, termasuk data dan informasi kesehatan.</td></tr>
+<tr><td>Akun istimewa (privileged)</td><td>Akun dengan hak administratif, antara lain Super Admin/Admin RS di SIMRS, akun administrator server, basis data, repositori kode, konsol cloud, dan DNS.</td></tr>
+<tr><td><em>Secret</em></td><td>Kata sandi, kunci API, <em>client secret</em>, kunci enkripsi, token, sertifikat privat, dan kredensial lain.</td></tr>
+<tr><td>Insiden keamanan informasi</td><td>Kejadian yang mengancam atau telah mengganggu kerahasiaan, integritas, atau ketersediaan aset informasi.</td></tr>
+<tr><td>Kegagalan pelindungan data pribadi</td><td>Insiden yang mengakibatkan data pribadi terungkap, berubah, rusak, atau hilang secara tidak sah, sebagaimana dimaksud UU 27/2022.</td></tr>
+<tr><td>Lingkungan (<em>environment</em>)</td><td>Development, staging, dan production sebagaimana diatur dalam SOP DMP/SMKI/SOP-05.</td></tr>
+<tr><td>Personel</td><td>Direksi, karyawan tetap/kontrak, tenaga magang, dan kontraktor yang bekerja untuk Perusahaan.</td></tr>
+</tbody>
+</table>
+</section>
+
+<section class="bab">
+<h1 id="ruang-lingkup">2. Ruang Lingkup</h1>
+<p>Kebijakan ini berlaku untuk:</p>
+<ol>
+<li><strong>Sistem</strong>: aplikasi SIMRS DMP (frontend, backend API, basis data, pekerja latar, modul integrasi termasuk SATUSEHAT, BPJS Kesehatan, dan Dukcapil),
+kode sumber dan repositorinya, pipeline CI, situs produk, serta infrastruktur yang dikelola Perusahaan (server, layanan cloud, DNS, email).</li>
+<li><strong>Lingkungan</strong>: development, staging, production, dan lingkungan demonstrasi; baik instalasi di server milik rumah sakit (<em>on-premises</em>) maupun
+instalasi yang di-host dan dikelola Perusahaan.</li>
+<li><strong>Informasi</strong>: seluruh informasi milik Perusahaan dan informasi milik rumah sakit klien yang diakses atau diproses personel Perusahaan.</li>
+<li><strong>Personel dan pihak ketiga</strong> yang memperoleh akses ke aset informasi di atas.</li>
+</ol>
+<div class="kotak"><p>Pada instalasi <em>on-premises</em>, infrastruktur fisik, jaringan, dan perangkat pengguna berada dalam kendali rumah sakit. Pembagian tanggung jawab
+antara Perusahaan dan rumah sakit ditetapkan dalam perjanjian kerja sama; kewajiban Perusahaan dalam kebijakan ini berlaku untuk bagian yang berada dalam kendalinya.</p></div>
+</section>
+
+<section class="bab">
+<h1 id="pernyataan">3. Pernyataan Kebijakan dan Komitmen Manajemen</h1>
+<ol>
+<li>Direksi menetapkan keamanan informasi dan pelindungan data pribadi sebagai bagian yang tidak terpisahkan dari mutu produk dan layanan Perusahaan.</li>
+<li>Perusahaan menerapkan kontrol keamanan berbasis risiko yang mengacu pada ISO/IEC 27001:2022 dan OWASP, serta memenuhi peraturan perundang-undangan yang berlaku.</li>
+<li>Direksi menyediakan sumber daya yang memadai, menunjuk PIC Keamanan Informasi dan PIC Pelindungan Data Pribadi, serta meninjau efektivitas kebijakan ini secara berkala.</li>
+<li>Setiap personel wajib mematuhi kebijakan ini dan melaporkan setiap dugaan insiden atau kelemahan keamanan.</li>
+<li>Pelanggaran terhadap kebijakan ini dikenai sanksi sesuai <a href="#kepatuhan">Bab 17</a>.</li>
+</ol>
+</section>
+
+<section class="bab">
+<h1 id="peran">4. Peran dan Tanggung Jawab</h1>
+<table>
+<thead><tr><th style="width:26%">Peran</th><th>Tanggung jawab utama</th></tr></thead>
+<tbody>
+<tr><td><strong>Direktur</strong></td><td>Mengesahkan kebijakan; menunjuk PIC; menyediakan sumber daya; menerima laporan insiden tingkat Tinggi/Kritis; memutuskan penerimaan risiko.</td></tr>
+<tr><td><strong>PIC Keamanan Informasi</strong></td><td>Memelihara kebijakan dan prosedur keamanan; memantau peristiwa keamanan; mengoordinasikan penanganan dan pelaporan insiden, termasuk kepada rumah sakit, SATUSEHAT/Kementerian Kesehatan, dan BSSN bila diperlukan; mengelola hak akses istimewa; menindaklanjuti hasil pentest dan kerentanan; menyelenggarakan pelatihan kesadaran keamanan.</td></tr>
+<tr><td><strong>PIC Pelindungan Data Pribadi</strong></td><td>Memastikan kepatuhan terhadap UU 27/2022; menangani permintaan subjek data; mengoordinasikan penilaian dan pemberitahuan kegagalan pelindungan data pribadi; memelihara catatan pemrosesan.</td></tr>
+<tr><td><strong>Tim Pengembang</strong></td><td>Menerapkan praktik pengembangan aman; menjalankan review kode dan pengujian; menjaga agar <em>secret</em> tidak masuk ke kode/repositori; memperbaiki kerentanan sesuai tenggat.</td></tr>
+<tr><td><strong>Tim Implementasi &amp; Dukungan</strong></td><td>Memasang dan mengonfigurasi SIMRS sesuai daftar periksa keamanan; mengakses sistem rumah sakit hanya atas permintaan/persetujuan rumah sakit; mencatat setiap akses dukungan.</td></tr>
+<tr><td><strong>Seluruh personel</strong></td><td>Menandatangani perjanjian kerahasiaan (NDA) sebelum memperoleh akses; menjaga kredensial; mematuhi kebijakan; melaporkan insiden.</td></tr>
+<tr><td><strong>Pihak ketiga</strong></td><td>Mematuhi ketentuan keamanan dan kerahasiaan yang dituangkan dalam kontrak.</td></tr>
+</tbody>
+</table>
+<p>Penunjukan PIC ditetapkan dengan Surat Keputusan Direktur (DMP/SMKI/SK-04).</p>
+</section>
+
+<section class="bab">
+<h1 id="klasifikasi">5. Klasifikasi dan Penanganan Informasi</h1>
+<table>
+<thead><tr><th style="width:18%">Kelas</th><th style="width:34%">Contoh</th><th>Ketentuan penanganan minimum</th></tr></thead>
+<tbody>
+<tr><td><strong>Rahasia Spesifik</strong></td><td>Data pasien dan rekam medis, data kesehatan, NIK, data pribadi spesifik lainnya.</td><td>Hanya diakses berdasarkan kebutuhan tugas dan atas perintah rumah sakit; tidak boleh disalin ke perangkat pribadi atau lingkungan non-produksi; dienkripsi saat transit dan saat disimpan; setiap akses tercatat.</td></tr>
+<tr><td><strong>Rahasia</strong></td><td><em>Secret</em> dan kredensial, kunci enkripsi, kode sumber, konfigurasi produksi, laporan pentest, kontrak.</td><td>Akses terbatas pada personel yang berwenang; disimpan di penyimpanan yang aman; tidak dikirim melalui saluran tanpa enkripsi.</td></tr>
+<tr><td><strong>Internal</strong></td><td>Prosedur internal, dokumentasi teknis, notulen.</td><td>Hanya untuk personel; dapat dibagikan kepada pihak luar dengan persetujuan atasan.</td></tr>
+<tr><td><strong>Publik</strong></td><td>Materi pemasaran, isi situs web, kebijakan privasi.</td><td>Boleh dipublikasikan setelah disetujui.</td></tr>
+</tbody>
+</table>
+<p>Pemilik informasi menetapkan kelas informasi. Bila ragu, informasi diperlakukan sebagai kelas yang lebih tinggi.</p>
+</section>
+
+<section class="bab">
+<h1 id="akses">6. Kontrol Autentikasi dan Manajemen Akses</h1>
+<h2 id="akses-prinsip">6.1 Prinsip</h2>
+<ol>
+<li><strong>Kontrol akses berbasis peran (RBAC)</strong>: hak akses diberikan melalui peran sesuai tugas, bukan per individu secara ad hoc.</li>
+<li><strong>Hak minimum (<em>least privilege</em>) dan kebutuhan untuk mengetahui</strong>: pengguna hanya memperoleh akses yang diperlukan untuk tugasnya.</li>
+<li><strong>Pemisahan tugas</strong>: fungsi pemberi akses, pengembang, dan penyetuju perubahan produksi dipisahkan sejauh memungkinkan.</li>
+<li><strong>Akuntabilitas</strong>: setiap akun bersifat pribadi; penggunaan akun bersama dilarang.</li>
+</ol>
+
+<h2 id="akses-akun">6.2 Pengelolaan Akun</h2>
+<ol>
+<li>Pembuatan, perubahan, dan penghapusan akun dilakukan berdasarkan permintaan yang disetujui atasan/pemilik sistem dan tercatat.</li>
+<li>Akun dan kata sandi bawaan wajib diganti sebelum sistem digunakan di lingkungan production.</li>
+<li>Akun layanan (aplikasi, basis data, backup) memakai hak minimum dan terpisah per fungsi.</li>
+<li>Akun yang tidak digunakan lebih dari 90 hari dinonaktifkan.</li>
+</ol>
+
+<h2 id="akses-sandi">6.3 Kata Sandi dan Penguncian Akun</h2>
+<ol>
+<li>Kata sandi pengguna SIMRS di lingkungan production paling sedikit <strong>12 karakter</strong>; panjang minimum dikonfigurasi melalui pengaturan kebijakan keamanan aplikasi.</li>
+<li>Akun dikunci sementara setelah paling banyak <strong>5 kali</strong> kegagalan autentikasi berturut-turut, selama paling sedikit <strong>15 menit</strong>.</li>
+<li>Sesi berakhir otomatis setelah paling lama <strong>30 menit</strong> tidak aktif.</li>
+<li>Kata sandi disimpan hanya dalam bentuk <em>hash</em> satu arah dengan algoritma kuat ber-<em>salt</em> (bcrypt, Argon2, atau scrypt); penyimpanan kata sandi dalam bentuk teks asli atau enkripsi yang dapat dikembalikan dilarang.</li>
+<li>Kata sandi tidak boleh dibagikan, ditulis di tempat terbuka, atau dikirim melalui pesan tanpa enkripsi.</li>
+</ol>
+
+<h2 id="akses-mfa">6.4 Autentikasi Multi-Faktor (MFA)</h2>
+<ol>
+<li>MFA <strong>wajib</strong> untuk seluruh akun istimewa, yaitu:
+  <ol class="alfa">
+  <li>akun SIMRS dengan hak administratif (Admin RS dan Super Admin), melalui verifikasi dua langkah TOTP yang tersedia di aplikasi dan kebijakan wajib 2FA per level peran;</li>
+  <li>akun repositori kode, konsol cloud/hosting, panel domain/DNS, dan email perusahaan;</li>
+  <li>akses administratif ke server bila infrastruktur mendukung; bila tidak, digunakan autentikasi kunci SSH dengan kata sandi frasa dan pembatasan alamat IP.</li>
+  </ol></li>
+<li>Pengaturan ulang MFA (mis. perangkat hilang) hanya dilakukan oleh admin yang berwenang setelah verifikasi identitas, dan tercatat dalam jejak audit.</li>
+</ol>
+
+<h2 id="akses-istimewa">6.5 Akses Istimewa dan Akses ke Sistem Rumah Sakit</h2>
+<ol>
+<li>Akses istimewa diberikan kepada personel yang ditunjuk secara tertulis, untuk jangka waktu dan keperluan tertentu.</li>
+<li>Akses personel Perusahaan ke SIMRS atau server milik rumah sakit hanya dilakukan atas permintaan atau persetujuan rumah sakit, menggunakan akun pribadi, dan tercatat.</li>
+<li>Antarmuka manajemen (server, basis data, konsol, endpoint integrasi) tidak dibuka untuk seluruh internet; akses dibatasi melalui jaringan internal, VPN, atau daftar alamat IP yang diizinkan (<em>allowlist</em>).</li>
+<li>Basis data diakses aplikasi menggunakan akun khusus berhak minimal; perubahan skema dilakukan dengan akun terpisah.</li>
+</ol>
+
+<h2 id="akses-tinjau">6.6 Peninjauan Hak Akses</h2>
+<ol>
+<li>Hak akses istimewa ditinjau <strong>setiap 3 bulan</strong>; seluruh hak akses ditinjau <strong>setiap 6 bulan</strong>.</li>
+<li>Hasil peninjauan (akun yang dipertahankan, diubah, dicabut) didokumentasikan dan disetujui PIC Keamanan Informasi.</li>
+</ol>
+
+<h2 id="akses-cabut">6.7 Pencabutan Akses</h2>
+<ol>
+<li>Saat personel berhenti, seluruh akses dicabut <strong>paling lambat pada hari kerja terakhir</strong>; saat mutasi, akses disesuaikan paling lambat 1 hari kerja.</li>
+<li><em>Secret</em> bersama yang pernah diketahui personel tersebut dirotasi.</li>
+<li>Perangkat, dokumen, dan media milik Perusahaan dikembalikan; informasi Perusahaan di perangkat pribadi dihapus.</li>
+<li>Pencabutan dicatat dalam formulir/daftar periksa keluar (<em>offboarding</em>).</li>
+</ol>
+</section>
+
+<section class="bab">
+<h1 id="insiden">7. Pengelolaan Insiden Keamanan Informasi</h1>
+<h2 id="insiden-tingkat">7.1 Klasifikasi Tingkat Insiden</h2>
+<table>
+<thead><tr><th style="width:14%">Tingkat</th><th style="width:46%">Kriteria / contoh</th><th style="width:20%">Mulai penanganan</th><th>Pelaporan internal</th></tr></thead>
+<tbody>
+<tr><td><strong>Kritis</strong></td><td>Kebocoran atau dugaan kebocoran data pasien; kompromi server production; ransomware; kebocoran <em>client secret</em> SATUSEHAT/BPJS; layanan production tidak tersedia seluruhnya.</td><td>Segera, paling lambat 30 menit</td><td>PIC Keamanan &amp; Direktur segera</td></tr>
+<tr><td><strong>Tinggi</strong></td><td>Akun istimewa diduga diambil alih; kerentanan tingkat tinggi yang dapat dieksploitasi; integrasi SATUSEHAT/BPJS terganggu karena faktor keamanan.</td><td>Paling lambat 1 jam</td><td>PIC Keamanan &amp; Direktur ≤ 4 jam</td></tr>
+<tr><td><strong>Sedang</strong></td><td>Upaya serangan yang berhasil ditahan berulang; malware pada perangkat personel; pelanggaran kebijakan tanpa dampak data.</td><td>Paling lambat 1 hari kerja</td><td>PIC Keamanan</td></tr>
+<tr><td><strong>Rendah</strong></td><td>Kejadian tanpa dampak (mis. email phishing yang tidak diklik); kelemahan prosedural.</td><td>Paling lambat 3 hari kerja</td><td>Dicatat dalam register insiden</td></tr>
+</tbody>
+</table>
+
+<h2 id="insiden-alur">7.2 Alur Penanganan</h2>
+<div class="alur">
+<div class="langkah"><b>1. Deteksi</b>Alert, log keamanan, verifikasi integritas audit, laporan pengguna/klien.</div>
+<div class="langkah"><b>2. Pelaporan</b>Pelapor menghubungi PIC Keamanan; insiden dicatat dan diberi nomor.</div>
+<div class="langkah"><b>3. Triase</b>Penetapan tingkat, lingkup, dan dampak awal.</div>
+<div class="langkah"><b>4. Penahanan</b>Cabut sesi/akun, isolasi server, rotasi kredensial; amankan bukti.</div>
+<div class="langkah"><b>5. Pemulihan</b>Perbaikan akar masalah, pemulihan dari backup terverifikasi, pemantauan.</div>
+<div class="langkah"><b>6. Pasca-insiden</b>Laporan dan pelajaran, paling lambat 14 hari.</div>
+</div>
+<ol>
+<li><strong>Deteksi.</strong> Sumber deteksi meliputi log peristiwa keamanan aplikasi, verifikasi rantai <em>hash</em> jejak audit, peninjauan akses darurat (<em>break-the-glass</em>), alert sistem, SIEM bila digunakan, serta laporan pengguna atau rumah sakit. Waktu kejadian dan nomor permintaan (<code>X-Request-Id</code>) dicatat.</li>
+<li><strong>Penahanan.</strong> Untuk insiden Kritis/Tinggi, langkah penahanan awal dilakukan paling lambat 1 jam sejak insiden dikonfirmasi, antara lain: mencabut seluruh sesi dan menonaktifkan akun yang dicurigai, mengganti kredensial integrasi yang bocor di portal pihak terkait dan di aplikasi, memutus server yang terkompromi dari jaringan tanpa mematikannya sebelum bukti diamankan.</li>
+<li><strong>Pengamanan bukti.</strong> Log dan jejak audit yang relevan diekspor ke media terpisah dan dicatat nilai <em>hash</em> SHA-256-nya.</li>
+<li><strong>Analisis.</strong> Menentukan lingkup data dan jumlah subjek data terdampak, termasuk melalui log akses rekam medis.</li>
+<li><strong>Pemulihan.</strong> Pemulihan dilakukan ke lingkungan uji terlebih dahulu, diverifikasi, kemudian dialihkan ke production. Bila server bocor, kunci aplikasi dan token diganti.</li>
+<li><strong>Pasca-insiden.</strong> Laporan pasca-insiden memuat kronologi, akar masalah, dampak, tindakan perbaikan, dan pencegahan; disampaikan kepada Direktur dan, bila relevan, kepada rumah sakit.</li>
+</ol>
+
+<h2 id="insiden-notifikasi">7.3 Notifikasi kepada Pihak Eksternal</h2>
+<table>
+<thead><tr><th style="width:28%">Penerima</th><th style="width:34%">Kondisi</th><th>Ketentuan</th></tr></thead>
+<tbody>
+<tr><td>Rumah sakit klien</td><td>Insiden yang memengaruhi data, sistem, atau layanan rumah sakit.</td><td>Tanpa penundaan yang tidak semestinya, dan paling lambat <strong>24 jam</strong> sejak insiden dikonfirmasi, agar rumah sakit selaku pengendali data dapat memenuhi kewajibannya.</td></tr>
+<tr><td>Subjek data dan lembaga pelindungan data pribadi</td><td>Kegagalan pelindungan data pribadi.</td><td>Pemberitahuan tertulis <strong>paling lambat 3 × 24 jam</strong> sesuai UU 27/2022. Untuk data pasien, pemberitahuan dilakukan oleh rumah sakit selaku pengendali dengan dukungan Perusahaan; untuk data yang dikendalikan Perusahaan, dilakukan oleh Perusahaan melalui PIC PDP.</td></tr>
+<tr><td>SATUSEHAT / Kementerian Kesehatan</td><td>Insiden yang memengaruhi integrasi SATUSEHAT, antara lain kebocoran kredensial integrasi atau pengiriman data yang tidak sah.</td><td>Dilaporkan melalui kanal resmi SATUSEHAT oleh rumah sakit/Perusahaan sesuai ketentuan yang berlaku; kredensial yang bocor segera diganti.</td></tr>
+<tr><td>BSSN</td><td>Insiden siber berdampak signifikan.</td><td>Dilaporkan sesuai ketentuan pelaporan insiden siber yang berlaku.</td></tr>
+<tr><td>Aparat penegak hukum</td><td>Dugaan tindak pidana.</td><td>Atas keputusan Direktur, dengan memperhatikan kewajiban kerahasiaan.</td></tr>
+</tbody>
+</table>
+<p>Seluruh insiden, termasuk tingkat Rendah, dicatat dalam <strong>register insiden</strong> yang dipelihara PIC Keamanan Informasi.</p>
+</section>
+
+<section class="bab">
+<h1 id="sla">8. Pengaturan Tingkat Layanan (SLA)</h1>
+<p>Target berikut merupakan <strong>target bawaan</strong> Perusahaan. Nilai yang mengikat untuk setiap rumah sakit ditetapkan dalam perjanjian kerja sama dan dapat berbeda sesuai paket layanan.</p>
+<table>
+<thead><tr><th style="width:12%">Prioritas</th><th style="width:38%">Definisi</th><th style="width:16%">Waktu respons</th><th style="width:18%">Target pemulihan / solusi sementara</th><th>Jam layanan</th></tr></thead>
+<tbody>
+<tr><td><strong>P1 – Kritis</strong></td><td>SIMRS tidak dapat digunakan di seluruh rumah sakit, kehilangan/kerusakan data, atau insiden keamanan Kritis.</td><td>30 menit</td><td>4 jam</td><td>24 × 7</td></tr>
+<tr><td><strong>P2 – Tinggi</strong></td><td>Modul utama (pendaftaran, RME, farmasi, kasir, bridging BPJS/SATUSEHAT) terganggu dan belum ada jalan keluar memadai.</td><td>1 jam</td><td>8 jam</td><td>24 × 7</td></tr>
+<tr><td><strong>P3 – Sedang</strong></td><td>Fungsi tertentu terganggu dengan jalan keluar tersedia; dampak terbatas.</td><td>4 jam kerja</td><td>3 hari kerja</td><td>Hari kerja</td></tr>
+<tr><td><strong>P4 – Rendah</strong></td><td>Pertanyaan, permintaan informasi, perbaikan kosmetik, permintaan perubahan.</td><td>1 hari kerja</td><td>Sesuai jadwal rilis yang disepakati</td><td>Hari kerja</td></tr>
+</tbody>
+</table>
+<ol>
+<li>Kanal dukungan: email <strong>daniamultiprima@gmail.com</strong> dan telepon/WhatsApp <strong>0813-8050-510</strong>, atau kanal lain yang ditetapkan dalam perjanjian.</li>
+<li>Waktu respons dihitung sejak laporan diterima melalui kanal resmi. Prioritas ditetapkan bersama pelapor dan dapat dinaikkan.</li>
+<li>Untuk layanan yang di-host Perusahaan, target ketersediaan bulanan adalah <strong>99,5%</strong> di luar pemeliharaan terjadwal yang diberitahukan paling lambat 3 hari kerja sebelumnya.</li>
+<li>Eskalasi: bila target respons terlampaui, laporan dieskalasi ke PIC Keamanan Informasi/koordinator dukungan, lalu ke Direktur.</li>
+<li>Pencapaian SLA dilaporkan kepada rumah sakit secara berkala sesuai perjanjian.</li>
+</ol>
+</section>
+
+<section class="bab">
+<h1 id="pengembangan">9. Keamanan Pengembangan Perangkat Lunak</h1>
+<ol>
+<li>Pengembangan mengikuti praktik pengkodean aman yang mengacu pada <strong>OWASP Top 10</strong> dan <strong>OWASP ASVS</strong>, antara lain validasi masukan berbasis skema, kueri basis data berparameter, pemeriksaan otorisasi di sisi server, penyamaran data pribadi pada daftar, serta header keamanan HTTP.</li>
+<li>Setiap perubahan kode ditinjau (<em>code review</em>) sebelum digabungkan ke cabang rilis. Perubahan yang menyangkut autentikasi, otorisasi, kriptografi, atau data pribadi ditinjau secara khusus.</li>
+<li>Setiap perubahan melewati pemeriksaan otomatis (lint, pemeriksaan tipe, dan pengujian otomatis) pada pipeline CI.</li>
+<li>Lingkungan development, staging, dan production <strong>dipisahkan</strong>; ketentuan rinci diatur dalam SOP DMP/SMKI/SOP-05.</li>
+<li><strong>Data production dilarang digunakan</strong> di lingkungan development atau pengujian. Pengujian menggunakan data uji/demo buatan; bila data nyata mutlak diperlukan, data tersebut wajib dianonimkan atau disamarkan dengan persetujuan tertulis rumah sakit dan PIC PDP.</li>
+<li><em>Secret</em> tidak boleh dimasukkan ke kode sumber atau repositori (lihat <a href="#secret">Bab 11</a>).</li>
+<li>Rilis ke production dilakukan oleh personel yang berwenang, didahului pencadangan, dan dapat dikembalikan (<em>rollback</em>).</li>
+</ol>
+</section>
+
+<section class="bab">
+<h1 id="kerentanan">10. Manajemen Kerentanan dan Patching</h1>
+<h2 id="kerentanan-sbom">10.1 Inventaris Komponen (SBOM)</h2>
+<ol>
+<li>Perusahaan memelihara <strong>Software Bill of Materials (SBOM)</strong> untuk seluruh komponen aplikasi yang terhubung dengan SATUSEHAT, memuat nama dan versi setiap pustaka pihak ketiga.</li>
+<li>SBOM diperbarui setiap rilis dan disimpan bersama artefak rilis.</li>
+</ol>
+<h2 id="kerentanan-pantau">10.2 Pemantauan dan Pembaruan</h2>
+<ol>
+<li>Pemindaian kerentanan dependensi (mis. <code>npm audit</code> atau alat SCA setara) dijalankan pada setiap rilis dan paling sedikit <strong>sekali sebulan</strong>.</li>
+<li>Sistem operasi, basis data, runtime Node.js, dan komponen infrastruktur yang dikelola Perusahaan diperbarui secara berkala, paling sedikit sebulan sekali untuk pembaruan keamanan.</li>
+</ol>
+<h2 id="kerentanan-pentest">10.3 Uji Penetrasi</h2>
+<ol>
+<li>Uji penetrasi dilakukan oleh pihak independen atau pihak internal yang kompeten: <strong>sebelum go-live</strong> atau sebelum integrasi SATUSEHAT, <strong>paling sedikit satu kali dalam 12 bulan</strong>, dan setelah perubahan arsitektur yang signifikan.</li>
+<li>Cakupan minimum: OWASP Top 10 (aplikasi web), keamanan API, dan keamanan jaringan pada komponen yang terekspos.</li>
+<li>Laporan pentest dan bukti perbaikan diperlakukan sebagai informasi <strong>Rahasia</strong>.</li>
+</ol>
+<h2 id="kerentanan-tenggat">10.4 Tenggat Perbaikan</h2>
+<table>
+<thead><tr><th style="width:50%">Tingkat temuan</th><th>Tenggat perbaikan</th></tr></thead>
+<tbody>
+<tr><td>Kritis</td><td>7 hari kalender</td></tr>
+<tr><td>Tinggi</td><td>30 hari kalender</td></tr>
+<tr><td>Sedang</td><td>90 hari kalender</td></tr>
+<tr><td>Rendah</td><td>180 hari kalender</td></tr>
+</tbody>
+</table>
+<p>Tenggat dihitung sejak temuan dilaporkan. Mitigasi sementara diterapkan bila perbaikan permanen belum tersedia. Pengecualian hanya dengan persetujuan tertulis Direktur dan dicatat sebagai risiko yang diterima.</p>
+<div class="kotak perhatian"><p><strong>Ketentuan khusus integrasi SATUSEHAT:</strong> sebelum go-live atau sebelum integrasi SATUSEHAT dilanjutkan, <strong>seluruh</strong> temuan pentest
+pada tingkat Kritis, Tinggi, Sedang, maupun Rendah wajib telah diperbaiki dan diverifikasi ulang.</p></div>
+</section>
+
+<section class="bab">
+<h1 id="secret">11. Manajemen <em>Secret</em> dan Kriptografi</h1>
+<h2 id="secret-simpan">11.1 Penyimpanan <em>Secret</em></h2>
+<ol>
+<li><em>Secret</em> <strong>dilarang</strong> disimpan di kode sumber, berkas konfigurasi yang ikut ke repositori, atau repositori (termasuk repositori privat), dan dilarang dibagikan melalui kanal obrolan tanpa enkripsi.</li>
+<li><em>Secret</em> tingkat infrastruktur (kunci aplikasi, kunci JWT, kunci backup, kredensial basis data) disimpan sebagai variabel lingkungan atau berkas rahasia di server yang hanya dapat dibaca akun layanan dan administrator, atau di <em>secret manager</em>/<em>vault</em> bila tersedia.</li>
+<li>Kredensial integrasi (antara lain <em>client secret</em> SATUSEHAT dan kredensial BPJS) dimasukkan melalui menu konfigurasi integrasi di aplikasi dan disimpan <strong>terenkripsi</strong> (AES-256-GCM) di basis data; nilainya tidak ditampilkan kembali secara utuh.</li>
+<li>Setiap instalasi memakai kunci yang unik dan dibangkitkan secara acak; kunci tidak boleh dipakai ulang antar-instalasi atau antar-lingkungan.</li>
+<li>Repositori dipindai secara berkala untuk mendeteksi <em>secret</em> yang tidak sengaja ter-commit; <em>secret</em> yang terdeteksi dianggap bocor dan wajib dirotasi.</li>
+</ol>
+<h2 id="secret-rotasi">11.2 Rotasi</h2>
+<ol>
+<li><em>Secret</em> dirotasi segera bila diduga bocor, saat personel yang mengetahuinya berhenti, dan paling sedikit setiap <strong>12 bulan</strong> untuk kredensial yang memungkinkan.</li>
+<li>Rotasi kunci enkripsi aplikasi memerlukan prosedur khusus karena kredensial integrasi yang terenkripsi harus dimasukkan ulang; rotasi direncanakan dan dicatat.</li>
+</ol>
+<h2 id="kripto">11.3 Kriptografi</h2>
+<ol>
+<li>Seluruh komunikasi melalui jaringan publik wajib menggunakan <strong>TLS 1.2 atau lebih tinggi</strong>; HSTS dan cookie aman diaktifkan setelah HTTPS berjalan.</li>
+<li>Data pada penyimpanan (basis data, berkas unggahan, dan backup) yang memuat data Rahasia Spesifik wajib <strong>dienkripsi saat disimpan</strong>, melalui enkripsi basis data, enkripsi disk/volume, atau enkripsi tingkat aplikasi. Backup SIMRS dienkripsi AES-256-GCM.</li>
+<li>Kunci enkripsi backup disimpan terpisah dari backup dan memiliki salinan cadangan di tempat aman.</li>
+<li>Algoritma usang (MD5, SHA-1 untuk keperluan keamanan, DES/3DES, RC4) tidak boleh digunakan untuk perlindungan baru.</li>
+</ol>
+</section>
+
+<section class="bab">
+<h1 id="logging">12. Logging dan Pemantauan</h1>
+<ol>
+<li>Sistem mencatat paling sedikit: login berhasil dan gagal, perubahan data penting, akses terhadap rekam medis, akses darurat, perubahan hak akses dan pengaturan, serta transaksi API dengan sistem eksternal (waktu, endpoint, identitas klien/integrasi, status respons).</li>
+<li>Jejak audit bersifat <strong>append-only</strong> dan dilindungi rantai <em>hash</em> sehingga perubahan atau penghapusan dapat terdeteksi.</li>
+<li>Log <strong>tidak boleh</strong> memuat kata sandi, token, <em>secret</em>, atau isi data kesehatan; identitas seperti NIK disamarkan.</li>
+<li>Masa simpan log keamanan dan log transaksi API paling singkat <strong>90 hari</strong> dalam bentuk yang dapat ditelusuri; jejak audit rekam medis disimpan mengikuti ketentuan rekam medis dan kebijakan rumah sakit.</li>
+<li>Log peristiwa keamanan dapat diteruskan ke sistem logging terpusat/SIEM (syslog atau webhook) untuk pemantauan.</li>
+<li>Pemantauan rutin: harian (status backup, akses darurat baru), mingguan (login gagal, sesi tidak wajar), bulanan (verifikasi integritas jejak audit, peninjauan pengguna nonaktif/mutasi).</li>
+<li>Akses terhadap data sensitif dipantau untuk mendeteksi anomali, antara lain akses dalam jumlah tidak wajar oleh satu akun; anomali ditindaklanjuti sesuai <a href="#insiden">Bab 7</a>.</li>
+<li>Jam seluruh server disinkronkan dengan sumber waktu tepercaya (NTP).</li>
+</ol>
+</section>
+
+<section class="bab">
+<h1 id="backup">13. Pencadangan dan Pemulihan</h1>
+<ol>
+<li>Basis data dan berkas unggahan dicadangkan paling sedikit <strong>setiap hari</strong>; untuk layanan yang memerlukan kehilangan data minimal, backup inkremental <em>binlog</em> dijalankan setiap 15 menit.</li>
+<li>Backup <strong>terenkripsi</strong> dan diverifikasi integritasnya saat pemulihan; berkas yang rusak atau dimanipulasi ditolak.</li>
+<li>Backup disimpan mengikuti prinsip 3-2-1 (tiga salinan, dua media berbeda, satu di luar lokasi/luring) dan tidak dapat diakses publik. Akses ke backup dibatasi pada personel yang berwenang.</li>
+<li>Rotasi bawaan: 14 backup harian, 8 mingguan, dan 12 bulanan.</li>
+<li>Uji pemulihan dilakukan paling sedikit <strong>sebulan sekali</strong> ke basis data uji; uji pemulihan bencana (DR) dilakukan paling sedikit <strong>sekali dalam 12 bulan</strong> sesuai dokumen DMP/SMKI/DRP-06.</li>
+</ol>
+</section>
+
+<section class="bab">
+<h1 id="jaringan">14. Keamanan Infrastruktur dan Jaringan</h1>
+<ol>
+<li>Hanya port, protokol, dan layanan yang diperlukan yang dibuka. Pengguna mengakses aplikasi melalui HTTPS (443); port basis data dan port internal aplikasi tidak dibuka ke internet atau jaringan tamu.</li>
+<li>Lalu lintas dibatasi dengan firewall/security group/ACL berdasarkan prinsip hak minimum, dan aturan firewall didokumentasikan.</li>
+<li>Antarmuka manajemen dan integrasi dibatasi dengan <em>allowlist</em> alamat IP bila memungkinkan.</li>
+<li>Server dikeraskan (<em>hardening</em>): layanan yang tidak perlu dimatikan, akun bawaan dinonaktifkan, pembaruan keamanan diterapkan, dan perlindungan malware digunakan sesuai platform.</li>
+<li>Dokumentasi arsitektur jaringan, port, dan protokol dipelihara dan diperbarui setiap terjadi perubahan.</li>
+</ol>
+</section>
+
+<section class="bab">
+<h1 id="pihak-ketiga">15. Keamanan Pihak Ketiga</h1>
+<ol>
+<li>Pihak ketiga yang memproses informasi Perusahaan atau data klien (mis. penyedia hosting/cloud, email, gateway pesan, atau pentester) dipilih dengan mempertimbangkan kemampuan keamanannya.</li>
+<li>Kontrak dengan pihak ketiga memuat klausul kerahasiaan, pelindungan data pribadi, kewajiban pemberitahuan insiden, dan pengembalian/pemusnahan data.</li>
+<li>Akses pihak ketiga diberikan seminimal mungkin, berjangka waktu, dan dicabut saat tidak diperlukan.</li>
+<li>Daftar pihak ketiga yang memproses data dipelihara oleh PIC PDP.</li>
+</ol>
+</section>
+
+<section class="bab">
+<h1 id="kesadaran">16. Kesadaran dan Pelatihan Keamanan</h1>
+<ol>
+<li>Setiap personel baru menerima orientasi keamanan informasi dan pelindungan data pribadi serta menandatangani NDA <strong>sebelum</strong> memperoleh akses.</li>
+<li>Pelatihan penyegaran diselenggarakan paling sedikit <strong>sekali setahun</strong>, termasuk pengenalan phishing dan rekayasa sosial.</li>
+<li>Pengembang mendapat pelatihan pengkodean aman secara berkala.</li>
+<li>Kehadiran pelatihan didokumentasikan.</li>
+</ol>
+</section>
+
+<section class="bab">
+<h1 id="kepatuhan">17. Kepatuhan, Pengecualian, dan Sanksi</h1>
+<ol>
+<li>Kepatuhan terhadap kebijakan ini dievaluasi melalui asesmen mandiri keamanan, audit internal, dan uji penetrasi.</li>
+<li>Pengecualian terhadap kebijakan harus diajukan tertulis beserta alasan dan kontrol pengganti, disetujui Direktur, berjangka waktu, dan dicatat dalam register risiko.</li>
+<li>Pelanggaran dikenai sanksi sesuai peraturan perusahaan dan perjanjian kerja, mulai dari teguran sampai pemutusan hubungan kerja, tanpa mengurangi tuntutan sesuai peraturan perundang-undangan.</li>
+</ol>
+</section>
+
+<section class="bab">
+<h1 id="tinjau">18. Peninjauan Kebijakan</h1>
+<p>Kebijakan ini ditinjau paling sedikit <strong>sekali dalam 12 bulan</strong>, serta setiap terjadi insiden signifikan, perubahan peraturan, atau perubahan
+arsitektur yang berarti. Hasil peninjauan dicatat pada Riwayat Revisi.</p>
+</section>
+
+<section class="bab baru">
+<h1 id="lampiran-a">Lampiran A. Pemetaan terhadap Kontrol <em>Security Self-Assessment</em> SATUSEHAT</h1>
+<p class="kecil">Nomor kontrol mengikuti template SATUSEHAT untuk <strong>Vendor On-Premises</strong> (OP) dan <strong>Vendor SaaS</strong> (SaaS).</p>
+<table class="kecil">
+<thead><tr><th style="width:8%">OP</th><th style="width:8%">SaaS</th><th style="width:44%">Kontrol</th><th>Rujukan dokumen</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>1</td><td>Kebijakan keamanan informasi (insiden, SLA, autentikasi &amp; akses)</td><td>Dokumen ini, khususnya Bab 6, 7, 8</td></tr>
+<tr><td>2</td><td>2</td><td>Kebijakan pelindungan data pribadi</td><td>DMP/SMKI/KB-02</td></tr>
+<tr><td>3</td><td>3</td><td>NDA personel</td><td>DMP/SMKI/KT-03; Bab 16</td></tr>
+<tr><td>4</td><td>4</td><td>Pembatasan akses berbasis IP</td><td>Bab 6.5, 14</td></tr>
+<tr><td>5</td><td>5</td><td>Least privilege komunikasi jaringan</td><td>Bab 14</td></tr>
+<tr><td>6</td><td>6</td><td>Pemisahan environment</td><td>Bab 9; DMP/SMKI/SOP-05</td></tr>
+<tr><td>7</td><td>7</td><td>Logging akses</td><td>Bab 12</td></tr>
+<tr><td>–</td><td>8</td><td>Keamanan backup</td><td>Bab 13; DMP/SMKI/DRP-06</td></tr>
+<tr><td>8</td><td>9</td><td>Pentest</td><td>Bab 10.3, 10.4</td></tr>
+<tr><td>9</td><td>10</td><td>Hash kata sandi</td><td>Bab 6.3</td></tr>
+<tr><td>10, 12, 13</td><td>11, 13, 14</td><td>Secret tidak di kode; secure storage</td><td>Bab 11</td></tr>
+<tr><td>11</td><td>12</td><td>SBOM &amp; patching</td><td>Bab 10.1, 10.2</td></tr>
+<tr><td>14</td><td>15</td><td>Logging transaksi API</td><td>Bab 12</td></tr>
+<tr><td>15</td><td>16</td><td>Enkripsi saat disimpan &amp; backup</td><td>Bab 11.3, 13</td></tr>
+<tr><td>16</td><td>17</td><td>Audit trail</td><td>Bab 12</td></tr>
+<tr><td>17</td><td>18</td><td>MFA akun istimewa</td><td>Bab 6.4</td></tr>
+<tr><td>18</td><td>19</td><td>Larangan data production di dev/test</td><td>Bab 9; DMP/SMKI/SOP-05</td></tr>
+<tr><td>19</td><td>20</td><td>Penanggung jawab PDP</td><td>DMP/SMKI/SK-04; DMP/SMKI/KB-02</td></tr>
+<tr><td>20</td><td>21</td><td>Logging terpusat (retensi ≥ 90 hari)</td><td>Bab 12</td></tr>
+<tr><td>21</td><td>22</td><td>Monitoring akses data sensitif</td><td>Bab 12</td></tr>
+<tr><td>–</td><td>23</td><td>Uji Disaster Recovery</td><td>DMP/SMKI/DRP-06</td></tr>
+<tr><td>22</td><td>24</td><td>PIC keamanan informasi</td><td>DMP/SMKI/SK-04; Bab 4</td></tr>
+</tbody>
+</table>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,15 @@
+node_modules
+npm-debug.log*
+.env
+.env.*
+!.env.example
+uploads
+backups
+tests
+coverage
+*.log
+_*.mjs
+scripts/etl-report-*.json
+scripts/_tmp_*
+Dockerfile
+.dockerignore

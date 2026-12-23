@@ -1,0 +1,38 @@
+# Konfigurasi pemindaian rahasia (gitleaks ≥ 8.25) — CI & pemeriksaan lokal.
+#   gitleaks dir . -c .gitleaks.toml --redact
+# Aturan bawaan gitleaks dipakai penuh. Pengecualian di bawah SEMPIT & beralasan; jangan menambah
+# pengecualian untuk kode produksi tanpa tinjauan PIC Keamanan Informasi.
+title = "SIMRS v2"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Artefak pihak ketiga / hasil build / cadangan (bukan kode sumber)"
+paths = [
+  '''(^|/|\\)node_modules(/|\\)''',
+  '''(^|/|\\)\.next(/|\\)''',
+  '''(^|/|\\)backups?(/|\\)''',
+  '''package-lock\.json$''',
+  '''(^|/|\\)sbom(/|\\)[^/\\]+\.cdx\.json$''',
+]
+
+[[allowlists]]
+description = "Vektor uji & server tiruan: kunci dummy/vektor RFC (Web Push RFC 8291, dekripsi BPJS, E-Klaim tiruan), password uji"
+paths = [
+  '''(^|/|\\)backend(/|\\)tests(/|\\)''',
+  '''(^|/|\\)backend(/|\\)scripts(/|\\)mock-integrasi(/|\\)''',
+]
+
+[[allowlists]]
+description = "Nama field snake_case di skema formulir/kolom (mis. key: 'mati_l_kurang48', key: \"pph21_terutang\")"
+regexTarget = "line"
+regexes = [
+  '''\bkey:\s*["'][a-z][a-z0-9]*(?:_[a-z0-9]+)+["']''',
+  '''["'](?:retensi|batas|biaya)_[a-z0-9_]+["']\s*,''',
+]
+
+[[allowlists]]
+description = "Kalimat panduan berbahasa Indonesia ('… reset password, menonaktifkan/menghapus akun')"
+regexTarget = "match"
+regexes = ['''^password,\s+menonaktifkan''']

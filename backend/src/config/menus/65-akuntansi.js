@@ -1,0 +1,22 @@
+/** Menu Akuntansi & Keuangan (SAK EP). */
+export default [
+  { kode: 'grp.akuntansi', label: 'Akuntansi & Keuangan', urutan: 65 },
+  { kode: 'akuntansi', induk: 'grp.akuntansi', label: 'Ringkasan Keuangan', ikon: 'landmark', href: '/akuntansi', izin: ['akuntansi.lihat', 'akuntansi.laporan'], urutan: 10, kata_kunci: 'dasbor keuangan akuntansi' },
+  { kode: 'akuntansi-jurnal', induk: 'grp.akuntansi', label: 'Jurnal', ikon: 'notebook-pen', href: '/akuntansi/jurnal', izin: ['akuntansi.lihat', 'akuntansi.jurnal'], urutan: 20, kata_kunci: 'jurnal umum memorial penyesuaian' },
+  { kode: 'akuntansi-jurnal-berulang', induk: 'grp.akuntansi', label: 'Jurnal Berulang', ikon: 'repeat', href: '/akuntansi/jurnal-berulang', izin: ['akuntansi.jurnal', 'akuntansi.setujui'], urutan: 22, kata_kunci: 'jurnal berulang rutin otomatis template sewa amortisasi akrual balik' },
+  { kode: 'akuntansi-persetujuan', induk: 'grp.akuntansi', label: 'Persetujuan Jurnal', ikon: 'badge-check', href: '/akuntansi/persetujuan', izin: ['akuntansi.setujui'], urutan: 25 },
+  { kode: 'akuntansi-buku-besar', induk: 'grp.akuntansi', label: 'Buku Besar', ikon: 'book-open', href: '/akuntansi/buku-besar', izin: ['akuntansi.lihat', 'akuntansi.laporan'], urutan: 30, kata_kunci: 'ledger saldo akun' },
+  { kode: 'akuntansi-piutang', induk: 'grp.akuntansi', label: 'Piutang', ikon: 'hand-coins', href: '/akuntansi/piutang', izin: ['piutang.lihat'], urutan: 40, kata_kunci: 'piutang bpjs klaim asuransi umur ckpn' },
+  { kode: 'akuntansi-penerimaan-klaim', induk: 'grp.akuntansi', label: 'Penerimaan Klaim BPJS', ikon: 'file-down', href: '/akuntansi/penerimaan-klaim', izin: ['piutang.lihat'], urutan: 45, kata_kunci: 'penerimaan klaim bpjs jkn cicilan pelunasan uang muka umk denda keterlambatan transfer sp2d' },
+  { kode: 'akuntansi-hutang', induk: 'grp.akuntansi', label: 'Utang Usaha', ikon: 'receipt-text', href: '/akuntansi/hutang', izin: ['hutang.lihat'], urutan: 50, kata_kunci: 'utang hutang pemasok supplier faktur kolektif uang muka dp' },
+  { kode: 'akuntansi-faktur-pemasok', induk: 'grp.akuntansi', label: 'Verifikasi Faktur Pemasok', ikon: 'file-check-2', href: '/akuntansi/faktur-pemasok', izin: ['hutang.lihat', 'hutang.kelola', 'akuntansi.lihat'], urutan: 52, kata_kunci: 'faktur pemasok tagihan supplier 3 way match pencocokan tiga arah ppn masukan faktur pajak nsfp' },
+  { kode: 'akuntansi-giro', induk: 'grp.akuntansi', label: 'Giro & Cek', ikon: 'file-signature', href: '/akuntansi/giro', izin: ['hutang.lihat', 'piutang.lihat'], urutan: 55, kata_kunci: 'giro cek bilyet warkat kliring cair tolak mundur' },
+  { kode: 'akuntansi-kas', induk: 'grp.akuntansi', label: 'Kas & Bank', ikon: 'wallet', href: '/akuntansi/kas-bank', izin: ['kasbank.lihat'], urutan: 60, kata_kunci: 'kas bank rekonsiliasi mutasi' },
+  { kode: 'akuntansi-kas-kecil', induk: 'grp.akuntansi', label: 'Kas Kecil', ikon: 'piggy-bank', href: '/akuntansi/kas-kecil', izin: ['kaskecil.lihat', 'kasbank.lihat'], urutan: 62, kata_kunci: 'kas kecil imprest petty cash bon pengisian kembali opname' },
+  { kode: 'akuntansi-aset', induk: 'grp.akuntansi', label: 'Aset Tetap', ikon: 'building', href: '/akuntansi/aset', izin: ['aset.lihat'], urutan: 70, kata_kunci: 'aset penyusutan inventaris' },
+  { kode: 'akuntansi-laporan', induk: 'grp.akuntansi', label: 'Laporan Keuangan', ikon: 'file-spreadsheet', href: '/akuntansi/laporan', izin: ['akuntansi.laporan'], urutan: 80, kata_kunci: 'neraca laba rugi arus kas posisi keuangan kemenkes' },
+  { kode: 'akuntansi-unit-cost', induk: 'grp.akuntansi', label: 'Unit Cost & Tarif', ikon: 'calculator', href: '/akuntansi/unit-cost', izin: ['akuntansi.laporan'], urutan: 85, kata_kunci: 'biaya satuan tarif' },
+  { kode: 'akuntansi-tutup-buku', induk: 'grp.akuntansi', label: 'Tutup Buku & Posting', ikon: 'lock', href: '/akuntansi/tutup-buku', izin: ['akuntansi.tutup_buku', 'akuntansi.jurnal'], urutan: 90, kata_kunci: 'periode posting ulang' },
+  { kode: 'akuntansi-accurate', induk: 'grp.akuntansi', label: 'Integrasi Accurate', ikon: 'link-2', href: '/akuntansi/accurate', izin: ['akuntansi.jurnal', 'akuntansi.master'], urutan: 93, kata_kunci: 'accurate online ekspor impor jurnal harian excel csv integrasi software akuntansi' },
+  { kode: 'akuntansi-master', induk: 'grp.akuntansi', label: 'Master Akuntansi', ikon: 'list-tree', href: '/akuntansi/master', izin: ['akuntansi.master', 'akuntansi.lihat'], urutan: 95, kata_kunci: 'coa bagan akun pemetaan rekening' },
+];

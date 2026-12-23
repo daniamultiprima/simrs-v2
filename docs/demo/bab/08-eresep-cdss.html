@@ -1,0 +1,113 @@
+<section class="bab" id="t6">
+  <h1 id="t6-judul">Tahap 6 — E-Resep dengan CDSS</h1>
+  <p class="pengantar">Ini puncak demo. dr. Siti menulis resep untuk Pak Tigor: obat untuk luka kecil di kakinya yang meradang dan
+    pereda nyeri kepala. Ia sempat memilih Amoxicillin — padahal perawat sudah mencatat Pak Tigor alergi Amoxicillin. Ia juga salah
+    menulis dosis Paracetamol. Kedua resep itu <b>ditahan oleh server</b>. Bukan sekadar pop-up yang bisa diklik lewat, melainkan
+    resep yang benar-benar tidak masuk ke farmasi sampai dokter memperbaikinya atau memberi konfirmasi dan alasan yang tercatat.</p>
+  <dl class="info">
+    <dt>Login sebagai</dt><dd>Dokter <span class="akun">dr.siti</span>; untuk aturan CDSS: Apoteker <span class="akun">apt.fajar</span> (atau <span class="akun">admin.rs</span>)</dd>
+    <dt>Menu</dt><dd>RME › tab <span class="ui">Resep</span>; <span class="jalur">Pengaturan RS › Aturan Keamanan Obat (CDSS)</span></dd>
+    <dt>Waktu demo</dt><dd>± 7 menit — <b>jangan dipotong</b>, juga di versi singkat</dd>
+    <dt>Paling menarik untuk</dt><dd>Semua peserta: Direksi (risiko hukum &amp; akreditasi), Klinis, Farmasi, IT (pengamanan di server)</dd>
+  </dl>
+  <div class="kutipan">"Banyak sistem memberi peringatan. Peringatan bisa diklik 'OK' tanpa dibaca. SIMRS DMP menahan resepnya di server — resep itu tidak sampai ke farmasi sampai dokter memperbaikinya, atau mengambil tanggung jawab dengan alasan yang tercatat."</div>
+
+  <h2 id="t6-langkah">Langkah demo</h2>
+  <h3>A. Buka tab Resep</h3>
+  <ol class="langkah">
+    <li><span class="no">1</span>Di RME Pak Tigor, klik tab <span class="ui">Resep</span>. Kotak oranye <b>Riwayat alergi pasien: Amoxicillin</b> tampil di atas form — data dari perawat di Tahap 3.</li>
+    <li><span class="no">2</span>Tunjukkan bagian form: pilih obat, jumlah, aturan pakai dengan tombol cepat (3x1, 2x1, … k/p), rute, <span class="ui">Tambah obat</span>, <span class="ui">Tambah racikan</span>, dan <span class="ui">CITO</span>.</li>
+  </ol>
+
+  <h3>B. Skenario 1 — obat yang membuat pasien alergi</h3>
+  <ol class="langkah">
+    <li><span class="no">1</span>Pilih <b>Amoxicillin</b>. Peringatan merah langsung muncul pada baris obat.</li>
+    <li><span class="no">2</span>Klik <span class="ui">Periksa keamanan</span>. Hasil: <b>Kontraindikasi · Alergi</b>. Pemeriksaan ini tidak mengirim resep.</li>
+    <li><span class="no">3</span>Klik <span class="ui">Kirim Resep</span> seolah-olah dokter mengabaikan peringatan. Server menolak dan muncul dialog <b>Peringatan alergi obat</b>.</li>
+    <li><span class="no">4</span>Klik <span class="ui">Batal</span>, hapus Amoxicillin, lalu jelaskan: dokter mengganti antibiotik dari golongan lain.</li>
+  </ol>
+  <figure><img src="img/pelayanan/rme-33-resep-alergi.jpg" alt=""><figcaption>Amoxicillin pada pasien alergi Amoxicillin: peringatan merah (1), baris obat (2), Periksa keamanan (3), hasil Kontraindikasi · Alergi (4).</figcaption></figure>
+  <figure class="kecil"><img src="img/pelayanan/rme-34-resep-alergi-dialog.jpg" alt=""><figcaption>Dialog peringatan alergi obat: Saya yakin, tetap kirim (1) atau Batal (2).</figcaption></figure>
+  <div class="catatan info-biasa"><b>Bila dokter yakin obat aman</b>Dokter dapat mengklik <span class="ui">Saya yakin, tetap kirim</span>. Tombol ini harus diklik dengan sengaja. Resep lalu ditandai <i>"ALERGI DIKONFIRMASI DOKTER"</i> agar terbaca apoteker saat telaah, dan kejadiannya tercatat di <b>Log override CDSS</b>.</div>
+
+  <h3>C. Skenario 2 — dosis melebihi batas maksimum</h3>
+  <ol class="langkah">
+    <li><span class="no">1</span>Tambahkan <b>Paracetamol 500 mg</b>, tulis dosis sekali minum 1.500 mg, empat kali sehari (seolah salah ketik). Klik <span class="ui">Kirim Resep</span>.</li>
+    <li><span class="no">2</span>Dialog <b>Dosis melebihi batas maksimum</b> muncul dengan rincian: <i>"Dosis sekali Paracetamol 1.500 mg melebihi maksimum 1.000 mg"</i> dan <i>"Dosis harian Paracetamol 6.000 mg melebihi maksimum 4.000 mg/hari"</i>, lengkap dengan saran.</li>
+    <li><span class="no">3</span>Ketik alasan pendek "nyeri" lalu klik <span class="ui">Tetap kirim</span>. Ditolak: <i>"Alasan klinis minimal 10 karakter (sekarang 5)"</i>. Kebijakan Komite Farmasi dan Terapi berlaku di server, bukan hanya di layar.</li>
+    <li><span class="no">4</span>Klik <span class="ui">Perbaiki resep</span> — langkah yang dianjurkan.</li>
+  </ol>
+  <figure><img src="img/pelayanan/rme-35-resep-dosis-dialog.jpg" alt=""><figcaption>Dialog dosis melebihi maksimum: rincian peringatan (1), kolom alasan klinis (2), pesan alasan terlalu pendek (3), tombol Perbaiki resep (4).</figcaption></figure>
+
+  <h3>D. Resep aman, terkirim ke farmasi</h3>
+  <ol class="langkah">
+    <li><span class="no">1</span>Ubah aturan pakai Paracetamol menjadi "3x1 tab bila nyeri/demam" dengan tombol cepat.</li>
+    <li><span class="no">2</span>Klik <span class="ui">Tambah obat</span> untuk obat lain (di demo langsung, tambahkan obat yang tersedia di formularium RS Demo).</li>
+    <li><span class="no">3</span>Klik <span class="ui">Periksa keamanan</span>: <i>"tidak ada masalah alergi, interaksi, duplikasi, dosis, formularium, atau LASA"</i>.</li>
+    <li><span class="no">4</span>Klik <span class="ui">Kirim Resep</span> → <i>"Resep RSP-… terkirim ke farmasi"</i>. Resep tampil di <b>Resep Kunjungan Ini</b> beserta statusnya di farmasi.</li>
+  </ol>
+  <figure><img src="img/pelayanan/rme-36-resep-siap.jpg" alt=""><figcaption>Resep diperbaiki: signa (1), Tambah obat (2), hasil pemeriksaan aman (3), Kirim Resep (4).</figcaption></figure>
+
+  <h3>E. Bonus — resep favorit, tetap diperiksa</h3>
+  <ol class="langkah">
+    <li><span class="no">1</span>Klik <span class="ui">Favorit / resep ulang</span>, pilih favorit, lalu klik <span class="ui">Pakai</span>. Form resep terisi dalam satu klik.</li>
+    <li><span class="no">2</span>Tekankan: resep dari favorit tetap melewati pemeriksaan keamanan obat yang sama. Cepat, tetapi tidak melewati pengaman.</li>
+  </ol>
+  <figure class="kecil"><img src="img/pelayanan-khusus/dokcepat-12-resep-favorit-pakai.jpg" alt=""><figcaption>Klik Pakai untuk mengisi form resep dari favorit.</figcaption></figure>
+
+  <h3>F. Di balik layar — aturan milik Komite Farmasi</h3>
+  <ol class="langkah">
+    <li><span class="no">1</span>Pindah ke profil Farmasi (<span class="akun">apt.fajar</span>), buka <span class="jalur">Pengaturan RS › Aturan Keamanan Obat (CDSS)</span>.</li>
+    <li><span class="no">2</span>Tunjukkan empat tab: <span class="ui">Interaksi</span> (pasangan zat aktif dan levelnya), <span class="ui">Dosis maksimum</span> (sekali, harian, dosis anak mg/kg/hari), <span class="ui">Atribut obat</span> (kelas terapi untuk deteksi duplikasi, penanda high-alert), dan <span class="ui">Log override</span>.</li>
+    <li><span class="no">3</span>Buka <span class="ui">Log override</span>: setiap peringatan berat yang tetap dilanjutkan dokter tercatat dengan waktu, dokter, pasien, obat, peringatan, dan alasannya. Log ini ditinjau berkala di rapat Komite Farmasi dan Terapi.</li>
+  </ol>
+  <figure><img src="img/pengaturan/cdss-01-menu.jpg" alt=""><figcaption>Menu CDSS (1), empat tab (2), dan tombol Tambah aturan (3).</figcaption></figure>
+  <figure><img src="img/pengaturan/cdss-05-log.jpg" alt=""><figcaption>Log override: kolom waktu, dokter, pasien, obat, peringatan, dan alasan (di gambar masih kosong; setelah override di demo, barisnya muncul di sini).</figcaption></figure>
+
+  <h3>Bagaimana CDSS menyikapi setiap peringatan</h3>
+  <table>
+    <thead><tr><th>Peringatan</th><th>Sikap server</th><th>Agar resep bisa dikirim</th><th>Jejak</th></tr></thead>
+    <tbody>
+      <tr><td>Alergi (kontraindikasi)</td><td><b>Ditahan</b></td><td>Ganti obat, atau konfirmasi sadar "Saya yakin, tetap kirim"</td><td>Catatan pada resep untuk apoteker + Log override</td></tr>
+      <tr><td>Dosis sekali / harian melebihi maksimum</td><td><b>Ditahan</b> (kebijakan KFT)</td><td>Perbaiki dosis, atau alasan klinis minimal 10 karakter</td><td>Log override</td></tr>
+      <tr><td>Kontraindikasi lain / pelanggaran formularium RS</td><td><b>Ditahan</b></td><td>Ubah resep, atau tulis alasan klinis</td><td>Log override</td></tr>
+      <tr><td>Antibiotik <i>Reserve</i></td><td><b>Ditahan</b></td><td>Persetujuan Tim PPRA</td><td>Permintaan &amp; persetujuan PPRA</td></tr>
+      <tr><td>Interaksi mayor, duplikasi terapi</td><td>Tidak ditahan</td><td>Dialog peringatan wajib dilihat dokter sebelum resep terkirim</td><td>Tercatat dan ditelaah apoteker</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="t6-katakan">Yang ditunjukkan &amp; dikatakan</h2>
+  <div class="catatan tips"><b>Kalimat kunci — ditahan di server, bukan sekadar peringatan</b>"Perhatikan: ini bukan pesan yang bisa ditutup lalu resep tetap jalan. Pemeriksaannya terjadi di server. Dari layar mana pun resep dikirim, resep yang membahayakan pasien tidak akan masuk farmasi."</div>
+  <div class="catatan tips"><b>Kalimat kunci — boleh override, tapi tidak diam-diam</b>"Dokter tetap pemegang keputusan klinis. Kalau memang perlu, ia bisa melanjutkan — tetapi harus dengan sengaja dan dengan alasan. Semuanya masuk log yang dibaca Komite Farmasi dan Terapi."</div>
+  <div class="catatan tips"><b>Kalimat kunci — aturannya milik rumah sakit</b>"Batas dosis, interaksi, dan obat high-alert dikelola sendiri oleh apoteker dan Komite Farmasi lewat menu ini. Tidak perlu menunggu programmer."</div>
+  <h3>Antisipasi pertanyaan</h3>
+  <table>
+    <thead><tr><th>Pertanyaan peserta</th><th>Jawaban</th></tr></thead>
+    <tbody>
+      <tr><td>"Apakah ini memperlambat dokter?"</td><td>Pemeriksaan berjalan otomatis dan hanya menghentikan resep yang bermasalah. Resep favorit dan tombol cepat justru mempercepat penulisan.</td></tr>
+      <tr><td>"Bagaimana kalau dokter yakin obatnya aman?"</td><td>Override tersedia: konfirmasi sadar untuk alergi, alasan klinis untuk dosis. Keputusan tetap di tangan dokter, dan tercatat.</td></tr>
+      <tr><td>"Dari mana isi aturannya?"</td><td>Tersedia aturan bawaan berupa ringkasan referensi umum yang <b>wajib diverifikasi</b> apoteker klinis atau Komite Farmasi dan Terapi sebelum dipakai, lalu disesuaikan RS.</td></tr>
+      <tr><td>"Apa saja yang diperiksa?"</td><td>Alergi, interaksi, duplikasi, dosis maksimum, formularium, LASA, dan antibiotik PPRA.</td></tr>
+    </tbody>
+  </table>
+  <div class="catatan bahaya"><b>Jangan berlebihan</b>CDSS adalah alat bantu keputusan, bukan pengganti penilaian klinis. Hindari klaim seperti "kesalahan obat pasti nol". Katakan: "sistem menahan kesalahan yang paling berbahaya dan membuat setiap pengecualian tercatat".</div>
+
+  <h2 id="t6-keluaran">Keluaran &amp; dokumen</h2>
+  <table>
+    <thead><tr><th>Keluaran / dokumen</th><th>Isi</th><th>Cetak / digital / terkirim ke</th></tr></thead>
+    <tbody>
+      <tr><td>Resep elektronik</td><td>Nomor <code>RSP-…</code>, obat/racikan, jumlah, aturan pakai, rute, CITO, catatan untuk apoteker</td><td>Terkirim ke depo farmasi (Tahap 7); status tampil di RME</td></tr>
+      <tr><td>Hasil pemeriksaan keamanan</td><td>Alergi, interaksi, duplikasi, dosis, formularium, LASA</td><td>Digital di form resep</td></tr>
+      <tr><td>Tanda konfirmasi alergi</td><td>"ALERGI DIKONFIRMASI DOKTER: …" pada catatan resep</td><td>Dibaca apoteker saat telaah</td></tr>
+      <tr><td>Log override CDSS</td><td>Waktu, dokter, pasien, obat, peringatan, alasan</td><td>Digital di menu CDSS; ditinjau Komite Farmasi dan Terapi</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="t6-andalan">Fitur andalan</h2>
+  <div class="kartu-grid">
+    <div class="kartu merah"><h4>Ditahan di server</h4><p>Resep untuk pasien alergi dan dosis di atas batas maksimum tidak masuk farmasi. Pengamannya di server, bukan sekadar pesan di layar.</p></div>
+    <div class="kartu kuning"><h4>Override disengaja &amp; tercatat</h4><p>Konfirmasi sadar untuk alergi, alasan klinis minimal 10 karakter untuk dosis. Semua masuk Log override.</p></div>
+    <div class="kartu"><h4>Aturan dikelola Komite Farmasi</h4><p>Interaksi, dosis maksimum, kelas terapi, dan obat high-alert diatur sendiri oleh RS lewat menu CDSS.</p></div>
+    <div class="kartu biru"><h4>Cepat tanpa mengorbankan keamanan</h4><p>Resep favorit dan tombol aturan pakai mempercepat dokter, dan tetap melewati pemeriksaan yang sama.</p></div>
+  </div>
+</section>

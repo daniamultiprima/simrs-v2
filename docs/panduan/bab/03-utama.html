@@ -1,0 +1,132 @@
+<section class="bab" id="bab-utama">
+  <h1 id="bab-utama-judul">Utama</h1>
+  <p class="pengantar">Kelompok menu <b>Utama</b> selalu berada paling atas di sidebar. Isinya halaman yang dibuka setiap hari:
+    <a href="#m-dashboard">Dashboard</a> (ringkasan pelayanan hari ini, tampil untuk hampir semua peran),
+    <a href="#m-direksi">Dashboard Direksi</a> (indikator kinerja untuk manajemen), dan
+    <a href="#m-saya">Layanan Mandiri Pegawai</a> (jadwal dinas, cuti, lembur, slip gaji milik pengguna sendiri).</p>
+
+  <!-- ===================================================== DASHBOARD -->
+  <section class="menu">
+    <h2 id="m-dashboard">Dashboard</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Halaman pertama setelah masuk. Menampilkan kondisi pelayanan hari ini (kunjungan, antrean, rawat inap, tempat tidur, penerimaan kas) agar petugas dan pimpinan unit cepat melihat beban kerja.</dd>
+      <dt>Siapa</dt><dd>Semua peran (Super Admin, Admin RS, Dokter, Perawat / Bidan, Petugas Pendaftaran, Kasir, Apoteker, dan seterusnya). Isi kartu dan tombol pintasan menyesuaikan izin masing-masing peran.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Utama › Dashboard</span></dd>
+    </dl>
+    <figure><img src="img/utama/dashboard-01-adminrs.jpg" alt=""><figcaption>Dashboard Admin RS: menu (1), tombol pintasan (2), kartu ringkas (3–6).</figcaption></figure>
+
+    <h3>Membaca dashboard</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Klik <span class="ui">Dashboard</span> (atau logo RS). Sapaan menyesuaikan jam (pagi/siang/sore/malam). Data diperbarui otomatis setiap 60 detik.</li>
+      <li><span class="no">2</span><b>Tombol pintasan</b>: <span class="ui">Daftarkan pasien</span>, <span class="ui">Antrean</span>, <span class="ui">Rawat jalan</span>, <span class="ui">Gawat darurat</span>, <span class="ui">Rawat inap</span>, <span class="ui">Kasir</span>. Hanya tombol yang sesuai izin Anda yang muncul.</li>
+      <li><span class="no">3</span><b>Kunjungan hari ini</b> — total kunjungan beserta rincian RJ · IGD · RI.</li>
+      <li><span class="no">4</span><b>Menunggu dilayani</b> — pasien yang belum dilayani, yang sedang dilayani, dan nomor yang masih di antrean.</li>
+      <li><span class="no">5</span><b>Pasien rawat inap</b> — pasien rawat inap aktif dan tempat tidur kosong dari total.</li>
+      <li><span class="no">6</span><b>Penerimaan kas hari ini</b> (hanya untuk pemegang izin keuangan) — nilai uang masuk dan jumlah transaksi. Peran lain melihat kartu <b>Pasien baru hari ini</b> sebagai gantinya.</li>
+    </ol>
+    <figure><img src="img/utama/dashboard-02-grafik.jpg" alt=""><figcaption>Grafik dan ringkasan di bagian bawah dashboard (1–5).</figcaption></figure>
+    <table class="isian"><thead><tr><th>Bagian</th><th>Isi</th><th>Kegunaan</th></tr></thead><tbody>
+      <tr><td>Tren kunjungan 14 hari</td><td>Garis kunjungan harian rawat jalan, gawat darurat, rawat inap</td><td>Melihat lonjakan/penurunan kunjungan. Klik <span class="ui">Lihat sebagai tabel</span> untuk angka per tanggal.</td></tr>
+      <tr><td>Tempat tidur</td><td>Persentase keterisian, jumlah terisi / kosong / dibersihkan</td><td>Batang berubah kuning &gt; 80% dan merah &gt; 90% — tanda perlu mengatur pasien pulang/pindah.</td></tr>
+      <tr><td>5 diagnosis terbanyak</td><td>Diagnosis utama bulan berjalan (kode ICD-10)</td><td>Pola penyakit untuk perencanaan obat &amp; tenaga.</td></tr>
+      <tr><td>Penjamin hari ini</td><td>Jumlah &amp; persentase kunjungan per cara bayar</td><td>Proporsi pasien umum, BPJS, asuransi.</td></tr>
+    </tbody></table>
+
+    <h3>Tampilan per peran</h3>
+    <p>Kerangka dashboard sama untuk semua peran, tetapi tombol pintasan dan kartu keempat berbeda:</p>
+    <figure><img src="img/utama/dashboard-03-dokter.jpg" alt=""><figcaption>Dokter (<span class="akun">dr.andi</span>): pintasan Antrean, Rawat jalan, Gawat darurat, Rawat inap; kartu keempat Pasien baru hari ini.</figcaption></figure>
+    <figure><img src="img/utama/dashboard-03-perawat.jpg" alt=""><figcaption>Perawat / Bidan (<span class="akun">ns.dewi</span>).</figcaption></figure>
+    <figure><img src="img/utama/dashboard-03-pendaftaran.jpg" alt=""><figcaption>Petugas Pendaftaran (<span class="akun">daftar.yusuf</span>): pintasan Daftarkan pasien, Antrean, Rawat inap.</figcaption></figure>
+    <figure><img src="img/utama/dashboard-03-tanpa-izin.jpg" alt=""><figcaption>Peran pendukung (mis. Petugas Kebersihan Ruang Rawat): hanya ringkasan, tanpa tombol pintasan.</figcaption></figure>
+    <div class="catatan info-biasa"><b>Akun tanpa izin dashboard</b>Bila peran Anda tidak memiliki izin melihat dashboard, halaman ini menampilkan kartu <b>Menu Anda</b> berisi pintasan ke semua menu milik Anda. Bila kosong (<i>"Belum ada menu untuk akun Anda"</i>), minta Admin mengatur peran/izin akun Anda.</div>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Kotak galat dengan tombol <i>Coba lagi</i></td><td>Server tidak dapat dihubungi / sesi kedaluwarsa.</td><td>Klik Coba lagi; bila berulang, muat ulang halaman atau masuk kembali.</td></tr>
+      <tr><td>Belum ada diagnosis bulan ini / Belum ada kunjungan hari ini</td><td>Data memang belum ada.</td><td>Normal pada awal hari/bulan.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ===================================================== DASHBOARD DIREKSI -->
+  <section class="menu">
+    <h2 id="m-direksi">Dashboard Direksi</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Indikator kinerja RS untuk pengambilan keputusan: kunjungan, pasien baru, pendapatan, margin klaim INA-CBG/iDRG, efisiensi tempat tidur (BOR, ALOS, TOI, BTO, NDR, GDR), umur piutang, dan kepatuhan regulasi.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Admin RS, Manajemen (<span class="akun">direktur.hadi</span>). Angka rupiah hanya tampil bagi pemegang izin laporan keuangan.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Utama › Dashboard Direksi</span></dd>
+      <dt>Sebelum mulai</dt><dd>Data diambil dari <i>data mart</i> harian yang dihitung otomatis tiap 15 menit.</dd>
+    </dl>
+    <figure><img src="img/utama/direksi-01-menu.jpg" alt=""><figcaption>Dashboard Direksi: menu (1), periode (2), Hitung ulang (3), unduh Excel (4).</figcaption></figure>
+    <h3>Memilih periode, menghitung ulang, dan mengunduh</h3>
+    <ol class="langkah">
+      <li><span class="no">2</span>Pilih <b>Periode</b>: <i>Bulan ini</i>, <i>Bulan lalu</i>, <i>3 bulan terakhir</i>, dsb. Rentang tanggal dan waktu data dihitung tampil di kanan.</li>
+      <li><span class="no">3</span>Klik <span class="ui">Hitung ulang</span> bila Anda baru mengoreksi data lama (mis. tagihan bulan lalu) agar angka langsung diperbarui.</li>
+      <li><span class="no">4</span>Klik <span class="ui">Excel</span> untuk mengunduh seluruh angka periode terpilih.</li>
+    </ol>
+    <h3>Kartu ringkas &amp; indikator efisiensi rawat inap</h3>
+    <p>Empat kartu atas: <b>Kunjungan</b> (RJ · IGD · admisi RI), <b>Pasien baru</b> (pertama kali terdaftar), <b>Pendapatan (bruto)</b> beserta penerimaan kas, dan <b>Margin klaim INA-CBG/iDRG</b> (selisih tarif klaim dan tarif RS, jumlah klaim, indeks CMI).</p>
+    <figure><img src="img/utama/direksi-02-efisiensi.jpg" alt=""><figcaption>Indikator efisiensi rawat inap dengan rentang ideal; label kuning "Di luar rentang ideal" menandai angka yang perlu perhatian.</figcaption></figure>
+    <table class="isian"><thead><tr><th>Indikator</th><th>Rentang ideal</th><th>Arti</th></tr></thead><tbody>
+      <tr><td>BOR</td><td>60–85%</td><td>Persentase pemakaian tempat tidur (hari perawatan ÷ TT tersedia × 100).</td></tr>
+      <tr><td>ALOS</td><td>6–9 hari</td><td>Rata-rata lama dirawat.</td></tr>
+      <tr><td>TOI</td><td>1–3 hari</td><td>Rata-rata TT kosong antara dua pasien.</td></tr>
+      <tr><td>BTO</td><td>±40–50 kali/tahun</td><td>Frekuensi pemakaian satu TT.</td></tr>
+      <tr><td>NDR / GDR</td><td>&lt; 25‰ / &lt; 45‰</td><td>Angka kematian ≥ 48 jam / seluruh kematian per 1.000 pasien keluar.</td></tr>
+    </tbody></table>
+    <p>Rumus mengikuti RL 3.1 SIRS 6.3 — sama dengan menu Pelaporan RL untuk periode yang sama. Grafik <b>Tren kunjungan harian</b>, <b>Pendapatan harian (bruto)</b>, dan <b>BOR harian</b> berada di bawahnya; setiap grafik punya tombol <span class="ui">Lihat sebagai tabel</span>.</p>
+    <figure><img src="img/utama/direksi-03-tren.jpg" alt=""><figcaption>Grafik tren kunjungan dan pendapatan harian.</figcaption></figure>
+    <h3>Rincian (drill-down) per tab</h3>
+    <p>Kartu <b>Rincian</b> memecah angka per ruang/unit, penjamin, DPJP, atau grup INA-CBG/iDRG. Pilih tab, lalu pilih <b>Rinci per</b>:</p>
+    <ul>
+      <li><b>Tab Kunjungan</b> — 10 teratas jumlah kunjungan RJ/IGD/RI.</li>
+      <li><b>Tab Rawat inap</b> — hari perawatan, pasien keluar, lama dirawat per ruang.</li>
+      <li><b>Tab Pendapatan</b> dan <b>Tab Penerimaan</b> — pendapatan bruto (akrual) dan uang masuk kas.</li>
+      <li><b>Tab Klaim &amp; CMI</b> — nilai klaim, margin, dan indeks case-mix.</li>
+      <li><b>Tab Umur piutang</b> — piutang penjamin per kelompok umur (0–30, 31–60, … hari).</li>
+      <li><b>Tab Kepatuhan regulasi</b> — status kewajiban pelaporan (SATUSEHAT, SIRS, klaim, dsb.).</li>
+    </ul>
+    <figure><img src="img/utama/direksi-04-kunjungan.jpg" alt=""><figcaption>Tab Kunjungan (1).</figcaption></figure>
+    <figure><img src="img/utama/direksi-05-pendapatan.jpg" alt=""><figcaption>Tab Pendapatan (1).</figcaption></figure>
+    <figure><img src="img/utama/direksi-06-umur.jpg" alt=""><figcaption>Tab Umur piutang (1).</figcaption></figure>
+    <figure><img src="img/utama/direksi-07-kepatuhan.jpg" alt=""><figcaption>Tab Kepatuhan regulasi (1).</figcaption></figure>
+    <div class="catatan tips"><b>Tips</b>Bandingkan "Bulan ini" dengan "Bulan lalu" setiap rapat manajemen. Angka "–" dan keterangan "Belum ada data" berarti belum ada pasien keluar pada periode itu, bukan galat.</div>
+  </section>
+
+  <!-- ===================================================== SAYA -->
+  <section class="menu">
+    <h2 id="m-saya">Layanan Mandiri Pegawai</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Pegawai melihat data kepegawaiannya sendiri, jadwal dinas, saldo cuti, masa berlaku STR/SIP, slip gaji, serta mengajukan cuti, lembur, dan tukar dinas tanpa formulir kertas.</dd>
+      <dt>Siapa</dt><dd>Semua peran (setiap akun yang ditautkan ke data pegawai).</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Utama › Layanan Mandiri Pegawai</span></dd>
+      <dt>Sebelum mulai</dt><dd>Bagian SDM harus mengisi kolom <i>Akun pengguna</i> pada data pegawai Anda. Bila belum, muncul <i>"Akun belum terhubung data pegawai"</i>.</dd>
+    </dl>
+    <figure><img src="img/utama/saya-01-menu.jpg" alt=""><figcaption>Menu (1), tab Profil (2), Jadwal saya (3), Pengajuan (4), Slip gaji (5), tombol Ajukan cuti (6).</figcaption></figure>
+    <h3>Tab Profil, Jadwal saya, Slip gaji</h3>
+    <ul>
+      <li><b>Tab Profil</b> — status kepegawaian, mulai bekerja, atasan langsung, status PTKP, BPJS, rekening gaji, kontak; kartu <b>Saldo cuti</b> dan <b>STR / SIP</b> (peringatan <i>"Kredensial perlu diperbarui"</i> bila hampir habis). Data salah? Hubungi bagian SDM.</li>
+      <li><b>Tab Jadwal saya</b> — jadwal dinas per bulan (hanya jadwal yang sudah diterbitkan).</li>
+      <li><b>Tab Slip gaji</b> — slip tampil setelah periode gaji disetujui; klik <span class="ui">Lihat / cetak</span>.</li>
+    </ul>
+    <figure><img src="img/utama/saya-02-jadwal.jpg" alt=""><figcaption>Tab Jadwal saya (1).</figcaption></figure>
+    <figure><img src="img/utama/saya-02-slip.jpg" alt=""><figcaption>Tab Slip gaji (1).</figcaption></figure>
+    <h3>Mengajukan cuti / izin</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Klik <span class="ui">Ajukan cuti</span>, pilih <b>Jenis</b> (mis. Cuti tahunan).</li>
+      <li><span class="no">2</span>Isi tanggal <b>Mulai</b>.</li>
+      <li><span class="no">3</span>Isi tanggal <b>Sampai</b> (kosong = 1 hari).</li>
+      <li><span class="no">4</span>Isi <b>Alasan</b> (min. 3 karakter). Pilih <b>Pegawai pengganti</b> bila ada, lalu klik <span class="ui">Ajukan</span>.</li>
+    </ol>
+    <div class="kolom2">
+      <figure><img src="img/utama/saya-03-cuti-galat.jpg" alt=""><figcaption>Tanggal selesai sebelum tanggal mulai ditolak.</figcaption></figure>
+      <figure><img src="img/utama/saya-04-cuti-form.jpg" alt=""><figcaption>Formulir cuti terisi (1–4).</figcaption></figure>
+    </div>
+    <p><b>Hasil:</b> pengajuan tampil di <b>Tab Pengajuan</b> berstatus <i>Menunggu persetujuan</i> sampai disetujui atasan/SDM. Selama belum diproses, klik <span class="ui">Batalkan</span> untuk menarik pengajuan. Cara yang sama berlaku untuk <span class="ui">Lembur</span> (tanggal, jam mulai–selesai, uraian pekerjaan; jam selesai lebih kecil dari jam mulai berarti melewati tengah malam) dan <span class="ui">Tukar dinas</span>.</p>
+    <figure><img src="img/utama/saya-05-pengajuan.jpg" alt=""><figcaption>Tab Pengajuan: cuti tahunan menunggu persetujuan.</figcaption></figure>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Tanggal selesai sebelum tanggal mulai</td><td>Tanggal terbalik (tombol Ajukan tidak aktif).</td><td>Perbaiki tanggal.</td></tr>
+      <tr><td>Tombol Ajukan tidak aktif</td><td>Jenis, tanggal mulai, atau alasan (min. 3 karakter) belum diisi.</td><td>Lengkapi isian.</td></tr>
+      <tr><td>Rentang cuti terlalu panjang</td><td>Melebihi batas jenis cuti.</td><td>Pecah pengajuan atau hubungi SDM.</td></tr>
+      <tr><td>Pengganti sudah memiliki shift yang sama pada tanggal tsb</td><td>Pegawai pengganti bentrok jadwal.</td><td>Pilih pengganti lain.</td></tr>
+      <tr><td>Akun belum terhubung data pegawai</td><td>Akun belum ditautkan.</td><td>Minta SDM menautkan akun pengguna ke data pegawai.</td></tr>
+    </tbody></table>
+  </section>
+</section>

@@ -1,0 +1,1587 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Naskah Demo SIMRS DMP</title>
+<link rel="stylesheet" href="gaya.css">
+<script>window.PagedConfig = { auto: true, after: () => { window.__pagedSelesai = true; } };</script>
+<script src="_paged.polyfill.js"></script></head><body>
+<section class="sampul"><div class="isi"><span class="label">Naskah Demo untuk Klien</span>
+      <div class="judul-buku" id="sampul" role="heading" aria-level="1">Demo SIMRS DMP<br>dari Pasien Datang<br>sampai Pulang</div>
+      <p class="tagline">Satu cerita pasien: antrean, BPJS, rekam medis, obat, SATUSEHAT, sampai klaim JKN</p>
+      <p class="sub">Panduan presenter langkah demi langkah: apa yang diklik, apa yang ditunjukkan, dan kalimat kunci untuk klien</p></div>
+      <div class="gambar"><img src="_img-pdf/sampul.jpg" alt=""></div>
+      <div class="kaki"><span>SIMRS DMP Versi 2</span><span>November 2026</span></div></section><nav class="toc depan"><div class="judul-toc" id="daftar-isi" role="heading" aria-level="1">Daftar Isi</div><ol><li><a href="#persiapan-judul"><span class="t">Sebelum Demo</span></a><ol><li><a href="#persiapan-tujuan"><span class="t">Tujuan demo &amp; tiga pesan utama</span></a></li><li><a href="#persiapan-acara"><span class="t">Susunan acara</span></a></li><li><a href="#persiapan-teknis"><span class="t">Persiapan teknis</span></a></li><li><a href="#persiapan-akun"><span class="t">Akun demo</span></a></li><li><a href="#persiapan-tips"><span class="t">Tips presenter</span></a></li></ol></li><li><a href="#peta-judul"><span class="t">Peta Alur Demo</span></a><ol><li><a href="#peta-cerita"><span class="t">Cerita Pak Tigor</span></a></li><li><a href="#peta-tabel"><span class="t">Peta 14 tahap</span></a></li><li><a href="#peta-diagram"><span class="t">Alur sekilas</span></a></li><li><a href="#peta-cara-pakai"><span class="t">Cara memakai bab tahap</span></a></li></ol></li><li><a href="#t1-judul"><span class="t">Tahap 1 — Datang &amp; Antrean</span></a><ol><li><a href="#t1-langkah"><span class="t">Langkah demo</span></a></li><li><a href="#t1-katakan"><span class="t">Yang ditunjukkan &amp; dikatakan</span></a></li><li><a href="#t1-keluaran"><span class="t">Keluaran &amp; dokumen</span></a></li><li><a href="#t1-andalan"><span class="t">Fitur andalan</span></a></li></ol></li><li><a href="#t2-judul"><span class="t">Tahap 2 — Pendaftaran &amp; BPJS</span></a><ol><li><a href="#t2-langkah"><span class="t">Langkah demo</span></a></li><li><a href="#t2-katakan"><span class="t">Yang ditunjukkan &amp; dikatakan</span></a></li><li><a href="#t2-keluaran"><span class="t">Keluaran &amp; dokumen</span></a></li><li><a href="#t2-andalan"><span class="t">Fitur andalan</span></a></li></ol></li><li><a href="#t3-judul"><span class="t">Tahap 3 — Perawat: Alergi, TTV &amp; Asesmen</span></a><ol><li><a href="#t3-langkah"><span class="t">Langkah demo</span></a></li><li><a href="#t3-katakan"><span class="t">Yang ditunjukkan &amp; dikatakan</span></a></li><li><a href="#t3-keluaran"><span class="t">Keluaran &amp; dokumen</span></a></li><li><a href="#t3-andalan"><span class="t">Fitur andalan</span></a></li></ol></li><li><a href="#t4-judul"><span class="t">Tahap 4 — Dokter: Rekam Medis Elektronik</span></a><ol><li><a href="#t4-langkah"><span class="t">Langkah demo</span></a></li><li><a href="#t4-katakan"><span class="t">Yang ditunjukkan &amp; dikatakan</span></a></li><li><a href="#t4-keluaran"><span class="t">Keluaran &amp; dokumen</span></a></li><li><a href="#t4-andalan"><span class="t">Fitur andalan</span></a></li></ol></li><li><a href="#t5-judul"><span class="t">Tahap 5 — Laboratorium &amp; Radiologi</span></a><ol><li><a href="#t5-langkah"><span class="t">Langkah demo</span></a></li><li><a href="#t5-katakan"><span class="t">Yang ditunjukkan &amp; dikatakan</span></a></li><li><a href="#t5-keluaran"><span class="t">Keluaran &amp; dokumen</span></a></li><li><a href="#t5-andalan"><span class="t">Fitur andalan</span></a></li></ol></li><li><a href="#t6-judul"><span class="t">Tahap 6 — E-Resep dengan CDSS</span></a><ol><li><a href="#t6-langkah"><span class="t">Langkah demo</span></a></li><li><a href="#t6-katakan"><span class="t">Yang ditunjukkan &amp; dikatakan</span></a></li><li><a href="#t6-keluaran"><span class="t">Keluaran &amp; dokumen</span></a></li><li><a href="#t6-andalan"><span class="t">Fitur andalan</span></a></li></ol></li><li><a href="#t7-judul"><span class="t">Tahap 7 — Farmasi: telaah, siapkan, serahkan</span></a><ol><li><a href="#t7-langkah"><span class="t">Langkah demo</span></a></li><li><a href="#t7-katakan"><span class="t">Yang ditunjukkan &amp; dikatakan</span></a></li><li><a href="#t7-keluaran"><span class="t">Keluaran &amp; dokumen</span></a></li><li><a href="#t7-andalan"><span class="t">Fitur andalan</span></a></li></ol></li><li><a href="#t8-judul"><span class="t">Tahap 8 — Kasir: tagihan sudah jadi sendiri</span></a><ol><li><a href="#t8-langkah"><span class="t">Langkah demo</span></a></li><li><a href="#t8-katakan"><span class="t">Yang ditunjukkan &amp; dikatakan</span></a></li><li><a href="#t8-keluaran"><span class="t">Keluaran &amp; dokumen</span></a></li><li><a href="#t8-andalan"><span class="t">Fitur andalan</span></a></li></ol></li><li><a href="#t9-judul"><span class="t">Tahap 9 — Rawat inap: bed, eMAR, NEWS2, serah terima</span></a><ol><li><a href="#t9-langkah"><span class="t">Langkah demo</span></a></li><li><a href="#t9-katakan"><span class="t">Yang ditunjukkan &amp; dikatakan</span></a></li><li><a href="#t9-keluaran"><span class="t">Keluaran &amp; dokumen</span></a></li><li><a href="#t9-andalan"><span class="t">Fitur andalan</span></a></li></ol></li><li><a href="#t10-judul"><span class="t">Tahap 10 — Pulang: resume, surat kontrol, bed dibebaskan</span></a><ol><li><a href="#t10-langkah"><span class="t">Langkah demo</span></a></li><li><a href="#t10-katakan"><span class="t">Yang ditunjukkan &amp; dikatakan</span></a></li><li><a href="#t10-keluaran"><span class="t">Keluaran &amp; dokumen</span></a></li><li><a href="#t10-andalan"><span class="t">Fitur andalan</span></a></li></ol></li><li><a href="#t11-judul"><span class="t">Tahap 11 — SATUSEHAT: terkirim otomatis</span></a><ol><li><a href="#t11-langkah"><span class="t">Langkah demo</span></a></li><li><a href="#t11-katakan"><span class="t">Yang ditunjukkan &amp; dikatakan</span></a></li><li><a href="#t11-keluaran"><span class="t">Keluaran &amp; dokumen</span></a></li><li><a href="#t11-andalan"><span class="t">Fitur andalan</span></a></li></ol></li><li><a href="#t12-judul"><span class="t">Tahap 12 — Klaim JKN: koding, audit, grouping</span></a><ol><li><a href="#t12-langkah"><span class="t">Langkah demo</span></a></li><li><a href="#t12-katakan"><span class="t">Yang ditunjukkan &amp; dikatakan</span></a></li><li><a href="#t12-keluaran"><span class="t">Keluaran &amp; dokumen</span></a></li><li><a href="#t12-andalan"><span class="t">Fitur andalan</span></a></li></ol></li><li><a href="#t13-judul"><span class="t">Tahap 13 — Portal pasien: hasil &amp; tagihan di HP</span></a><ol><li><a href="#t13-langkah"><span class="t">Langkah demo</span></a></li><li><a href="#t13-katakan"><span class="t">Yang ditunjukkan &amp; dikatakan</span></a></li><li><a href="#t13-keluaran"><span class="t">Keluaran &amp; dokumen</span></a></li><li><a href="#t13-andalan"><span class="t">Fitur andalan</span></a></li></ol></li><li><a href="#t14-judul"><span class="t">Tahap 14 — Dashboard direksi: semua data jadi angka keputusan</span></a><ol><li><a href="#t14-langkah"><span class="t">Langkah demo</span></a></li><li><a href="#t14-katakan"><span class="t">Yang ditunjukkan &amp; dikatakan</span></a></li><li><a href="#t14-keluaran"><span class="t">Keluaran &amp; dokumen</span></a></li><li><a href="#t14-andalan"><span class="t">Fitur andalan</span></a></li></ol></li><li><a href="#penutup-judul"><span class="t">Penutup — rangkuman nilai &amp; menjawab keberatan</span></a><ol><li><a href="#penutup-nilai"><span class="t">Empat nilai yang perlu diingat klien</span></a></li><li><a href="#penutup-dokumen"><span class="t">Dokumen yang dihasilkan sepanjang alur</span></a></li><li><a href="#penutup-keberatan"><span class="t">Jawaban siap pakai untuk keberatan umum</span></a></li><li><a href="#penutup-lanjut"><span class="t">Langkah lanjut setelah demo</span></a></li></ol></li><li><a href="#lampiran-judul"><span class="t">Lampiran — contekan, daftar periksa, rencana cadangan</span></a><ol><li><a href="#lampiran-contekan"><span class="t">A. Lembar contekan: urutan klik per tahap</span></a></li><li><a href="#lampiran-periksa"><span class="t">B. Daftar periksa sebelum demo</span></a></li><li><a href="#lampiran-cadangan"><span class="t">C. Rencana cadangan bila koneksi atau sistem bermasalah</span></a></li></ol></li></ol></nav>
+<section class="bab" id="persiapan">
+  <h1 id="persiapan-judul">Sebelum Demo</h1>
+  <p class="pengantar">Naskah ini memandu presenter mendemokan SIMRS DMP kepada calon klien rumah sakit. Ceritanya satu: seorang pasien
+    BPJS datang, berobat, dirawat, lalu pulang. Setiap bab tahap berisi apa yang diklik, apa yang ditunjukkan, apa yang dikatakan,
+    dokumen yang dihasilkan, dan fitur andalan. Bab ini berisi semua yang perlu disiapkan sebelum hari demo.</p>
+
+  <h2 id="persiapan-tujuan">Tujuan demo &amp; tiga pesan utama</h2>
+  <p>Tujuan demo bukan menunjukkan semua menu. Tujuannya membuat klien yakin bahwa <b>satu sistem</b> sanggup menjalankan seluruh
+    perjalanan pasien, aman untuk pasien, dan siap untuk regulasi serta klaim. Ulangi tiga pesan ini di awal, di tengah, dan di penutup.</p>
+  <div class="kartu-grid tiga">
+    <div class="kartu"><h4>1. Satu alur, tanpa ketik ulang</h4><p>Data diketik sekali di loket, lalu mengalir ke perawat, dokter, lab, farmasi, kasir, sampai klaim. Tindakan dan pemeriksaan langsung menjadi tagihan.</p></div>
+    <div class="kartu merah"><h4>2. Keselamatan pasien dijaga sistem</h4><p>Resep untuk pasien alergi dan dosis berlebih ditahan di server. Nilai kritis lab wajib dilaporkan. Obat rawat inap diverifikasi dengan pindai gelang.</p></div>
+    <div class="kartu biru"><h4>3. Siap regulasi &amp; klaim</h4><p>SEP dan cek kepesertaan dari layar pendaftaran, TaskID antrean otomatis, SATUSEHAT terkirim otomatis, audit pra-kirim klaim, dan dashboard direksi.</p></div>
+  </div>
+  <div class="kutipan">"Hari ini kita ikuti satu pasien, Pak Tigor, dari pintu depan sampai pulang. Perhatikan: datanya hanya diketik sekali, dan sistem ikut menjaga keselamatannya di setiap langkah."</div>
+
+  <h2 id="persiapan-acara">Susunan acara</h2>
+  <p>Versi lengkap berlangsung sekitar 85 menit. Bila waktu klien terbatas, pakai versi singkat 30 menit di bawahnya.</p>
+  <table>
+    <caption>Versi lengkap (± 85 menit)</caption>
+    <thead><tr><th>Menit ke-</th><th>Durasi</th><th>Bagian</th><th>Isi</th></tr></thead>
+    <tbody>
+      <tr><td>0–5</td><td>5</td><td>Pembukaan</td><td>Perkenalan tim, tanyakan masalah utama RS, sampaikan tiga pesan utama.</td></tr>
+      <tr><td>5–8</td><td>3</td><td>Peta alur</td><td>Tunjukkan peta 14 tahap (Bab 2) agar peserta tahu arah cerita.</td></tr>
+      <tr><td>8–18</td><td>10</td><td>Tahap 1–2</td><td>Booking, anjungan, antrean &amp; layar TV, pendaftaran BPJS, SEP, TaskID.</td></tr>
+      <tr><td>18–28</td><td>10</td><td>Tahap 3–4</td><td>Perawat (alergi, TTV, NEWS2, asesmen), dokter (CPPT, ICD-10, tindakan, order).</td></tr>
+      <tr><td>28–33</td><td>5</td><td>Tahap 5</td><td>Lab: nilai kritis wajib dilapor; radiologi: ekspertise divalidasi radiolog.</td></tr>
+      <tr><td>33–40</td><td>7</td><td>Tahap 6</td><td><b>Fitur andalan:</b> e-resep dengan CDSS yang menahan resep berbahaya.</td></tr>
+      <tr><td>40–48</td><td>8</td><td>Tahap 7–8</td><td>Farmasi (telaah, siapkan, serahkan) dan kasir (tagihan otomatis, QRIS/EDC/transfer).</td></tr>
+      <tr><td>48–58</td><td>10</td><td>Tahap 9–10</td><td>Rawat inap (SPRI, bed, eMAR pindai gelang, NEWS2) dan pulang (resume, surat kontrol).</td></tr>
+      <tr><td>58–66</td><td>8</td><td>Tahap 11–12</td><td>SATUSEHAT otomatis dan klaim JKN (koding, audit, grouping).</td></tr>
+      <tr><td>66–72</td><td>6</td><td>Tahap 13–14</td><td>Portal pasien (OTP, hasil, tagihan) dan dashboard direksi.</td></tr>
+      <tr><td>72–87</td><td>15</td><td>Tanya jawab &amp; penutup</td><td>Jawab pertanyaan, ulangi tiga pesan, sepakati langkah berikutnya.</td></tr>
+    </tbody>
+  </table>
+  <table>
+    <caption>Versi singkat (30 menit)</caption>
+    <thead><tr><th>Durasi</th><th>Tahap</th><th>Fokus</th></tr></thead>
+    <tbody>
+      <tr><td>2</td><td>Pembukaan</td><td>Tiga pesan utama dan peta alur sekilas.</td></tr>
+      <tr><td>5</td><td>Tahap 1–2</td><td>Panggil antrean (TV bersuara) → daftar pasien BPJS → tombol Terbitkan SEP.</td></tr>
+      <tr><td>5</td><td>Tahap 3–4</td><td>TTV + NEWS2, lalu dokter menulis CPPT dengan templat dan diagnosis ICD-10.</td></tr>
+      <tr><td>6</td><td>Tahap 6</td><td>CDSS menahan resep alergi dan dosis berlebih. Jangan dilewati.</td></tr>
+      <tr><td>3</td><td>Tahap 8</td><td>Tagihan sudah terbentuk sendiri dari pelayanan.</td></tr>
+      <tr><td>4</td><td>Tahap 11–12</td><td>Status kirim SATUSEHAT dan audit pra-kirim klaim JKN.</td></tr>
+      <tr><td>3</td><td>Tahap 14</td><td>Dashboard direksi: BOR, ALOS, pendapatan, klaim.</td></tr>
+      <tr><td>2</td><td>Penutup</td><td>Ulangi tiga pesan, tawarkan demo lanjutan per unit.</td></tr>
+    </tbody>
+  </table>
+  <div class="catatan tips"><b>Siapkan pasien cadangan</b>Sehari sebelumnya, jalankan alur sampai tahap tertentu pada satu atau dua pasien lain (mis. satu sudah sampai farmasi, satu sudah dirawat inap). Bila waktu habis atau satu langkah macet, lompat ke pasien cadangan tanpa mengulang dari awal.</div>
+
+  <h2 id="persiapan-teknis">Persiapan teknis</h2>
+  <h3>Perangkat &amp; jaringan</h3>
+  <ul>
+    <li><b>Laptop presenter</b> dengan pengisi daya, tetikus, dan adaptor HDMI/USB-C untuk proyektor.</li>
+    <li><b>Layar kedua</b> (TV atau monitor) untuk layar antrean. Bila tidak ada, buka layar TV di jendela terpisah dan tunjukkan sebentar.</li>
+    <li><b>HP presenter</b> untuk Portal Pasien (booking, login kode OTP, hasil &amp; tagihan).</li>
+    <li><b>Pengeras suara</b> agar suara panggilan antrean ("ding-dong … Nomor antrean …") terdengar peserta.</li>
+    <li><b>Internet</b> stabil, plus cadangan tethering dari HP. Uji kecepatan di ruang demo bila memungkinkan.</li>
+    <li>Printer termal/label <b>tidak wajib</b>. Cukup tunjukkan halaman cetak di layar, lalu bagikan contoh cetakan.</li>
+  </ul>
+  <h3>Peramban: satu peran, satu profil</h3>
+  <p>SIMRS memakai satu sesi per peramban. Bila Anda keluar atau login sebagai orang lain di satu tab, <b>semua tab SIMRS di peramban
+    yang sama ikut berganti identitas</b>. Karena itu, buat <b>profil peramban terpisah</b> untuk setiap peran (mis. profil Chrome
+    "Pendaftaran", "Perawat", "Dokter", dan seterusnya), lalu login sekali di masing-masing profil sebelum demo.</p>
+  <div class="catatan penting"><b>Sesi bisa berakhir sendiri</b>SIMRS mengeluarkan pengguna yang tidak aktif selama batas waktu yang diatur Super Admin (mis. 30 menit). Login ulang semua profil 10 menit sebelum demo. Draf formulir panjang (asesmen, CPPT) tidak hilang bila sesi berakhir.</div>
+  <h3>Tab yang dibuka sebelum demo</h3>
+  <table>
+    <thead><tr><th>Profil / perangkat</th><th>Akun</th><th>Tab yang dibuka</th></tr></thead>
+    <tbody>
+      <tr><td>HP presenter</td><td>— (pasien)</td><td>Portal Pasien <code>/portal</code></td></tr>
+      <tr><td>Anjungan</td><td>— (publik)</td><td>Anjungan <code>/kiosk</code></td></tr>
+      <tr><td>Layar kedua (TV)</td><td>— (publik)</td><td>Layar antrean <code>/display/antrean</code>. Sentuh/klik sekali agar suara aktif.</td></tr>
+      <tr><td>Pendaftaran</td><td><span class="akun">daftar.yusuf</span></td><td><span class="jalur">Pendaftaran › Antrean</span>, <span class="jalur">Pendaftaran › Pendaftaran Kunjungan</span>, <span class="jalur">Bridging BPJS › Antrean Online</span></td></tr>
+      <tr><td>Perawat</td><td><span class="akun">ns.dewi</span></td><td><span class="jalur">Pelayanan › Rawat Jalan</span></td></tr>
+      <tr><td>Dokter</td><td><span class="akun">dr.siti</span></td><td><span class="jalur">Pelayanan › Rawat Jalan</span></td></tr>
+      <tr><td>Laboratorium / Radiologi</td><td><span class="akun">lab.rizky</span>, <span class="akun">rad.agus</span>, <span class="akun">dr.nurul</span></td><td><span class="jalur">Penunjang › Laboratorium</span>, <span class="jalur">Penunjang › Radiologi</span></td></tr>
+      <tr><td>Farmasi</td><td><span class="akun">apt.fajar</span></td><td><span class="jalur">Penunjang › Farmasi</span>, <span class="jalur">Pengaturan RS › Aturan Keamanan Obat (CDSS)</span></td></tr>
+      <tr><td>Kasir</td><td><span class="akun">kasir.lina</span></td><td><span class="jalur">Keuangan &amp; Dokumen › Kasir</span></td></tr>
+      <tr><td>Rawat inap</td><td><span class="akun">karu.lusiana</span></td><td><span class="jalur">Pelayanan › Rawat Inap</span>, <span class="jalur">Pelayanan › Pemberian Obat (eMAR)</span></td></tr>
+      <tr><td>Klaim</td><td><span class="akun">koder.maya</span></td><td><span class="jalur">Rekam Medis &amp; Klaim › Klaim JKN</span></td></tr>
+      <tr><td>Manajemen</td><td><span class="akun">direktur.hadi</span></td><td><span class="jalur">Utama › Dashboard Direksi</span></td></tr>
+    </tbody>
+  </table>
+  <div class="catatan tips"><b>Portal pasien butuh kode OTP</b>Kode masuk portal dikirim lewat WhatsApp atau email ke kontak yang terdaftar di data pasien. Sebelum demo, isi nomor HP pasien demo dengan nomor HP presenter, lalu uji login sehari sebelumnya.</div>
+  <h3>Contoh cetakan untuk dibagikan</h3>
+  <p>Cetak satu set saat gladi, lalu bawa dalam map. Peserta senang memegang dokumen nyata.</p>
+  <ul class="kolom2">
+    <li>Tiket antrean</li>
+    <li>Bukti pendaftaran, kartu berobat, gelang (dengan pita ALERGI)</li>
+    <li>SEP (bila bridging aktif) atau tampilan form SEP</li>
+    <li>Lembar hasil laboratorium dengan kode QR keaslian</li>
+    <li>Lembar hasil radiologi</li>
+    <li>Etiket obat</li>
+    <li>Kuitansi</li>
+    <li>Resume medis dan surat kontrol</li>
+  </ul>
+
+  <h2 id="persiapan-akun">Akun demo</h2>
+  <p>Semua akun di bawah memakai password <code>demo12345</code>.</p>
+  <table>
+    <thead><tr><th>Peran</th><th>Akun</th><th>Dipakai di tahap</th></tr></thead>
+    <tbody>
+      <tr><td>Super Admin</td><td><span class="akun">admin</span></td><td>Konsol integrasi (bila ditanya)</td></tr>
+      <tr><td>Admin RS</td><td><span class="akun">admin.rs</span></td><td>Pengaturan, cadangan untuk semua menu</td></tr>
+      <tr><td>Petugas Pendaftaran</td><td><span class="akun">daftar.yusuf</span></td><td>1–2</td></tr>
+      <tr><td>Perawat / Bidan</td><td><span class="akun">ns.dewi</span></td><td>3, 9</td></tr>
+      <tr><td>Dokter (Sp.PD)</td><td><span class="akun">dr.siti</span></td><td>4, 6, 9, 10</td></tr>
+      <tr><td>Dokter (umum/IGD)</td><td><span class="akun">dr.andi</span></td><td>Variasi IGD</td></tr>
+      <tr><td>Petugas Laboratorium</td><td><span class="akun">lab.rizky</span></td><td>5</td></tr>
+      <tr><td>Petugas Radiologi (radiografer)</td><td><span class="akun">rad.agus</span></td><td>5</td></tr>
+      <tr><td>Dokter Radiolog <i>(tambahan)</i></td><td><span class="akun">dr.nurul</span></td><td>5 (validasi ekspertise)</td></tr>
+      <tr><td>Apoteker</td><td><span class="akun">apt.fajar</span></td><td>6 (aturan CDSS), 7</td></tr>
+      <tr><td>Kasir</td><td><span class="akun">kasir.lina</span></td><td>8</td></tr>
+      <tr><td>Koder &amp; Klaim JKN</td><td><span class="akun">koder.maya</span></td><td>12</td></tr>
+      <tr><td>Kepala Ruangan</td><td><span class="akun">karu.lusiana</span></td><td>9</td></tr>
+      <tr><td>Direktur / Manajemen</td><td><span class="akun">direktur.hadi</span></td><td>14</td></tr>
+    </tbody>
+  </table>
+  <div class="catatan bahaya"><b>Password ini HANYA untuk lingkungan demo</b>Jangan pernah memakai akun dan password demo di server rumah sakit. Di RS, setiap pengguna mendapat akun sendiri, wajib mengganti password sementara dari admin, dan dapat memakai verifikasi dua langkah (2FA).</div>
+  <div class="catatan info-biasa"><b>Tentang gambar di naskah ini</b>Semua tangkapan layar memakai <b>data contoh</b> dari lingkungan demo; nama rumah sakit dan pasien di gambar (mis. "RS Demo" atau "RS Sehat") hanyalah contoh. Karena itu nama pasien di gambar (mis. Agus Setiawan, Dewi Lestari) bisa berbeda dari cerita Pak Tigor, dan nomor registrasi atau tanggalnya juga berbeda. Integrasi BPJS dan SATUSEHAT di lingkungan demo belum memakai kredensial resmi, sehingga beberapa layar menampilkan status "belum aktif".</div>
+
+  <h2 id="persiapan-tips">Tips presenter</h2>
+  <h3>Kenali peserta, pilih tahap yang ditonjolkan</h3>
+  <p>Tanyakan di awal siapa saja yang hadir dan apa masalah terbesar mereka. Lalu beri waktu lebih pada tahap yang mereka pedulikan.</p>
+  <table>
+    <thead><tr><th>Peserta</th><th>Yang mereka pedulikan</th><th>Tahap yang ditonjolkan</th></tr></thead>
+    <tbody>
+      <tr><td>Direksi / pemilik</td><td>Pendapatan, klaim lancar, akreditasi, risiko hukum</td><td>6 (CDSS), 8 (tagihan otomatis), 12 (klaim JKN), 14 (dashboard)</td></tr>
+      <tr><td>Kepala IT</td><td>Integrasi, keamanan, kelangsungan layanan</td><td>2 (bridging BPJS, TaskID), 11 (SATUSEHAT &amp; kirim ulang), mode downtime, 2FA, jejak audit</td></tr>
+      <tr><td>Dokter &amp; perawat</td><td>Cepat, tidak menambah beban ketik, aman</td><td>3 (NEWS2), 4 (templat CPPT), 5 (nilai kritis), 6 (CDSS), 9 (eMAR, serah terima SBAR)</td></tr>
+      <tr><td>Keuangan &amp; klaim</td><td>Tidak ada tindakan yang lupa ditagih, klaim tidak dikembalikan</td><td>4 (tindakan masuk tagihan), 8 (kasir), 12 (audit pra-kirim, batas waktu klaim)</td></tr>
+      <tr><td>Farmasi</td><td>Kesalahan obat, telaah resep, stok</td><td>6 (CDSS &amp; log override), 7 (telaah, siapkan, serahkan)</td></tr>
+    </tbody>
+  </table>
+  <h3>Selama demo</h3>
+  <ul>
+    <li><b>Ceritakan, jangan membacakan menu.</b> Selalu kaitkan klik dengan Pak Tigor: "Sekarang Pak Tigor sampai di poli…".</li>
+    <li><b>Klik pelan dan tunjuk.</b> Arahkan tetikus ke bagian yang dibicarakan, beri jeda dua detik sebelum pindah layar.</li>
+    <li><b>Pakai kalimat kunci</b> di kotak biru setiap bab. Kalimat itu sudah disusun agar mudah diingat klien.</li>
+    <li><b>Jujur soal integrasi.</b> Bila layar menampilkan "bridging belum aktif", katakan: "Di lingkungan demo kami belum memakai kredensial resmi BPJS. Di RS Anda, fitur ini aktif setelah kredensial diisi di Konsol."</li>
+    <li><b>Bila ada galat,</b> tetap tenang, baca pesannya keras-keras (pesan SIMRS menjelaskan penyebab dan cara mengatasi), lalu lanjutkan atau pindah ke pasien cadangan.</li>
+    <li><b>Jangan menjanjikan fitur</b> yang tidak Anda lihat di sistem. Catat pertanyaannya dan janjikan jawaban tertulis.</li>
+  </ul>
+</section>
+
+<section class="bab" id="peta">
+  <h1 id="peta-judul">Peta Alur Demo</h1>
+  <p class="pengantar">Seluruh demo mengikuti satu pasien yang sama. Bab ini merangkum ceritanya dan memetakan 14 tahap: unit yang
+    bekerja, menu yang dibuka, dokumen yang dihasilkan, dan fitur andalan di setiap tahap. Tunjukkan peta ini di awal demo agar
+    peserta tahu ke mana cerita bergerak.</p>
+
+  <h2 id="peta-cerita">Cerita Pak Tigor</h2>
+  <dl class="info">
+    <dt>Pasien</dt><dd><b>Bapak Tigor Hasudungan Sitompul</b>, laki-laki, 58 tahun</dd>
+    <dt>Penjamin</dt><dd>BPJS Kesehatan (JKN), datang dengan rujukan dari FKTP</dd>
+    <dt>Keluhan</dt><dd>Gula darah tinggi (hiperglikemia): sering haus, sering buang air kecil, badan lemas</dd>
+    <dt>Tujuan</dt><dd>Poli Penyakit Dalam, DPJP dokter spesialis penyakit dalam (<span class="akun">dr.siti</span>)</dd>
+    <dt>Catatan klinis</dt><dd>Alergi Amoxicillin (dicatat perawat di Tahap 3, dipakai CDSS di Tahap 6)</dd>
+  </dl>
+  <p>Pak Tigor mengambil nomor antrean di anjungan dan dipanggil ke loket lewat layar TV. Petugas pendaftaran mencarinya dengan NIK,
+    memeriksa kepesertaan BPJS, mendaftarkannya ke Poli Penyakit Dalam, lalu menerbitkan SEP. Di poli, perawat mencatat alergi
+    Amoxicillin, mengukur tanda vital (skor NEWS2 terhitung otomatis), dan mengisi asesmen keperawatan.</p>
+  <p>Dokter menulis asesmen dan CPPT, memberi diagnosis ICD-10, mencatat tindakan, dan mengorder laboratorium. Hasil glukosa
+    sewaktu ternyata <b>kritis</b>; petugas lab wajib melaporkannya ke dokter sebelum hasil bisa divalidasi. Saat menulis e-resep,
+    <b>CDSS menahan</b> obat yang membuat Pak Tigor alergi dan dosis yang melebihi batas maksimum. Resep yang sudah aman dikirim ke
+    farmasi, ditelaah, disiapkan, dan diserahkan. Tagihan di kasir sudah terbentuk sendiri dari pelayanan.</p>
+  <p>Karena gula darahnya belum terkendali, dokter memutuskan <b>rawat inap</b>: SPRI terbit, bed dipilih, obat diberikan dengan
+    eMAR (pindai gelang), dan NEWS2 dipantau. Setelah membaik, Pak Tigor pulang dengan resume medis dan surat kontrol. Data
+    kunjungan terkirim otomatis ke SATUSEHAT, koder menyiapkan klaim JKN, Pak Tigor melihat hasil dan tagihannya di Portal Pasien,
+    dan direksi melihat dampaknya di dashboard.</p>
+
+  <h2 id="peta-tabel">Peta 14 tahap</h2>
+  <table>
+    <thead><tr><th>Tahap</th><th>Unit / peran</th><th>Menu</th><th>Keluaran / dokumen</th><th>Fitur andalan</th></tr></thead>
+    <tbody>
+      <tr><td><b><a href="#t1">1</a></b> Datang &amp; antrean</td><td>Pasien; Petugas Pendaftaran</td><td>Portal Pasien / Mobile JKN; Anjungan <code>/kiosk</code>; <span class="jalur">Pendaftaran › Antrean</span>; Layar TV</td><td>Kode booking, tiket antrean, panggilan di TV</td><td>Check-in mandiri dengan QR/kode booking; TV antrean bersuara</td></tr>
+      <tr><td><b><a href="#t2">2</a></b> Pendaftaran &amp; BPJS</td><td>Petugas Pendaftaran</td><td><span class="jalur">Pendaftaran › Pendaftaran Kunjungan</span>; <span class="jalur">Bridging BPJS › SEP</span></td><td>No. registrasi, antrean poli, bukti, kartu, gelang, SEP</td><td>Cek kepesertaan &amp; SEP dari layar pendaftaran; TaskID antrean otomatis</td></tr>
+      <tr><td><b><a href="#t3">3</a></b> Perawat</td><td>Perawat</td><td><span class="jalur">Pelayanan › Rawat Jalan</span> › RME (TTV, Asesmen, alergi)</td><td>Alergi terstruktur, TTV + NEWS2, asesmen keperawatan</td><td>NEWS2 dihitung otomatis; pita alergi di setiap layar</td></tr>
+      <tr><td><b><a href="#t4">4</a></b> Dokter / RME</td><td>Dokter (DPJP)</td><td>RME: Asesmen, CPPT, Diagnosis, Tindakan, Penunjang</td><td>CPPT SOAP, diagnosis ICD-10, tindakan, order lab/radiologi</td><td>Templat &amp; teks cepat; tindakan langsung masuk tagihan</td></tr>
+      <tr><td><b><a href="#t5">5</a></b> Lab &amp; radiologi</td><td>Petugas Lab; Radiografer; Dokter Radiolog</td><td><span class="jalur">Penunjang › Laboratorium</span>; <span class="jalur">Penunjang › Radiologi</span></td><td>Hasil lab tervalidasi (QR keaslian), ekspertise radiologi</td><td>Nilai kritis wajib dilaporkan (baca ulang) sebelum validasi</td></tr>
+      <tr><td><b><a href="#t6">6</a></b> E-resep &amp; CDSS</td><td>Dokter; Komite Farmasi &amp; Terapi</td><td>RME › Resep; <span class="jalur">Pengaturan RS › Aturan Keamanan Obat (CDSS)</span></td><td>Resep elektronik ke depo farmasi, log override</td><td><b>Resep alergi &amp; dosis berlebih ditahan di server</b></td></tr>
+      <tr><td><b><a href="#t7">7</a></b> Farmasi</td><td>Apoteker</td><td><span class="jalur">Penunjang › Farmasi</span></td><td>Telaah resep, obat disiapkan, etiket, serah obat + PIO</td><td>Telaah terstruktur; serah setelah identitas pasien dicocokkan</td></tr>
+      <tr><td><b><a href="#t8">8</a></b> Kasir</td><td>Kasir</td><td><span class="jalur">Keuangan &amp; Dokumen › Kasir</span></td><td>Tagihan, kuitansi</td><td>Tagihan terbentuk otomatis; tunai, debit, kredit, transfer, QRIS</td></tr>
+      <tr><td><b><a href="#t9">9</a></b> Rawat inap</td><td>Dokter; Perawat; Kepala Ruangan</td><td>RME › Rawat Inapkan; <span class="jalur">Bridging BPJS › Rencana Kontrol &amp; SPRI</span>; <span class="jalur">Pelayanan › Rawat Inap</span>; <span class="jalur">Pelayanan › Pemberian Obat (eMAR)</span></td><td>SPRI, bed terisi, catatan pemberian obat</td><td>eMAR 6 benar dengan pindai gelang; NEWS2 + aktivasi RRT; serah terima SBAR</td></tr>
+      <tr><td><b><a href="#t10">10</a></b> Pulang</td><td>Dokter</td><td>RME › Pulangkan; menu Cetak</td><td>Resume medis, surat kontrol</td><td>Surat kontrol BPJS terbit sekaligus saat pemulangan</td></tr>
+      <tr><td><b><a href="#t11">11</a></b> SATUSEHAT</td><td>Otomatis; dipantau admin</td><td><span class="jalur">Integrasi Nasional › SATUSEHAT</span></td><td>Data kunjungan terkirim (FHIR)</td><td>Masuk antrean kirim otomatis; kiriman gagal bisa dikirim ulang</td></tr>
+      <tr><td><b><a href="#t12">12</a></b> Klaim JKN</td><td>Koder &amp; Klaim JKN</td><td><span class="jalur">Rekam Medis &amp; Klaim › Klaim JKN</span></td><td>Koding, hasil grouping, berkas klaim elektronik</td><td>Audit pra-kirim; grouping E-Klaim; peringatan batas waktu klaim</td></tr>
+      <tr><td><b><a href="#t13">13</a></b> Portal pasien</td><td>Pasien</td><td>Portal Pasien <code>/portal</code> di HP</td><td>Hasil lab/radiologi yang dirilis, tagihan, riwayat</td><td>Login dengan kode OTP, tanpa memasang aplikasi</td></tr>
+      <tr><td><b><a href="#t14">14</a></b> Dashboard direksi</td><td>Direktur / Manajemen</td><td><span class="jalur">Utama › Dashboard Direksi</span></td><td>Indikator kinerja RS</td><td>BOR, ALOS, pendapatan, margin klaim dalam satu layar</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="peta-diagram">Alur sekilas</h2>
+  <p>Pakai daftar ini sebagai "peta jalan" yang ditunjukkan di awal dan diulang saat pindah tahap.</p>
+  <ol class="langkah">
+    <li><span class="no">1</span><b>Anjungan &amp; antrean</b> — tiket keluar, nomor dipanggil di TV.</li>
+    <li><span class="no">2</span><b>Loket pendaftaran</b> — kunjungan BPJS tercatat, SEP terbit, TaskID mulai terkirim.</li>
+    <li><span class="no">3</span><b>Perawat poli</b> — alergi, TTV + NEWS2, asesmen keperawatan.</li>
+    <li><span class="no">4</span><b>Dokter</b> — asesmen, CPPT, ICD-10, tindakan, order lab.</li>
+    <li><span class="no">5</span><b>Laboratorium &amp; radiologi</b> — hasil kritis dilaporkan, divalidasi, kembali ke RME.</li>
+    <li><span class="no">6</span><b>E-resep</b> — CDSS menahan resep berbahaya; resep aman terkirim ke depo.</li>
+    <li><span class="no">7</span><b>Farmasi</b> — telaah, siapkan, serahkan dengan PIO.</li>
+    <li><span class="no">8</span><b>Kasir</b> — tagihan sudah siap, bayar, kuitansi.</li>
+    <li><span class="no">9</span><b>Rawat inap</b> — SPRI, bed, eMAR pindai gelang, NEWS2.</li>
+    <li><span class="no">10</span><b>Pulang</b> — resume medis, surat kontrol.</li>
+    <li><span class="no">11</span><b>SATUSEHAT</b> — terkirim otomatis di latar belakang.</li>
+    <li><span class="no">12</span><b>Klaim JKN</b> — koding, audit pra-kirim, grouping.</li>
+    <li><span class="no">13</span><b>Portal pasien</b> — Pak Tigor membuka hasil dan tagihan di HP.</li>
+    <li><span class="no">14</span><b>Dashboard direksi</b> — semua aktivitas tadi menjadi angka kinerja.</li>
+  </ol>
+
+  <h2 id="peta-cara-pakai">Cara memakai bab tahap</h2>
+  <p>Setiap bab tahap (Tahap 1 sampai 14) memiliki susunan yang sama, sehingga presenter cukup membaca dari atas ke bawah:</p>
+  <table>
+    <thead><tr><th>Bagian</th><th>Isi</th></tr></thead>
+    <tbody>
+      <tr><td>Kotak info</td><td>Akun yang dipakai, menu, perkiraan waktu, dan peserta yang paling tertarik.</td></tr>
+      <tr><td>Langkah demo</td><td>Urutan klik bernomor beserta gambar layar. Angka merah di gambar cocok dengan nomor di keterangan gambar.</td></tr>
+      <tr><td>Yang ditunjukkan &amp; dikatakan</td><td>Kalimat kunci di kotak biru, siap diucapkan.</td></tr>
+      <tr><td>Keluaran &amp; dokumen</td><td>Dokumen yang dihasilkan, isinya, dan ke mana dokumen itu pergi (dicetak, digital, atau terkirim).</td></tr>
+      <tr><td>Fitur andalan</td><td>Dua sampai empat keunggulan yang perlu ditekankan.</td></tr>
+    </tbody>
+  </table>
+  <div class="catatan tips"><b>Pasien di gambar berbeda nama</b>Gambar diambil dari data contoh lingkungan demo. Saat demo langsung, pakai pasien yang Anda siapkan dengan identitas Pak Tigor agar cerita tetap utuh.</div>
+</section>
+
+<section class="bab" id="t1">
+  <h1 id="t1-judul">Tahap 1 — Datang &amp; Antrean</h1>
+  <p class="pengantar">Pukul 07.30 Pak Tigor tiba di lobi RS Demo. Ia tidak perlu berdesakan di loket: cukup sentuh layar anjungan,
+    tiket antrean tercetak, lalu duduk menunggu sampai nomornya muncul dan dipanggil dengan suara di layar TV ruang tunggu.</p>
+  <dl class="info">
+    <dt>Login sebagai</dt><dd>Anjungan, layar TV, dan Portal Pasien tanpa login petugas; loket: Petugas Pendaftaran <span class="akun">daftar.yusuf</span></dd>
+    <dt>Menu</dt><dd>Anjungan <code>/kiosk</code>; <span class="jalur">Pendaftaran › Antrean</span>; layar TV <code>/display/antrean</code>; Portal Pasien <code>/portal</code> › <span class="ui">Booking</span></dd>
+    <dt>Waktu demo</dt><dd>± 4 menit</dd>
+    <dt>Paling menarik untuk</dt><dd>Direksi (citra layanan), IT (perangkat anjungan &amp; TV)</dd>
+  </dl>
+
+  <h2 id="t1-langkah">Langkah demo</h2>
+  <h3>A. (Variasi) Booking dari HP sebelum datang</h3>
+  <p>Mulai dari HP presenter yang sudah membuka Portal Pasien. Tunjukkan bahwa pasien umum/asuransi bisa memesan jadwal dokter dari rumah.</p>
+  <ol class="langkah">
+    <li><span class="no">1</span>Ketuk <span class="ui">Booking</span> di navigasi bawah, lalu ketuk tanggal (hari ini sampai 14 hari ke depan).</li>
+    <li><span class="no">2</span>Ketuk jadwal dokter. Lencana <span class="lencana">Sisa n</span> menunjukkan kuota online yang tersisa.</li>
+    <li><span class="no">3</span>Pilih <span class="ui">Cara bayar</span>, tulis keluhan singkat, lalu ketuk <span class="ui">Pesan …</span>. Muncul <b>kode booking</b> dan nomor urut.</li>
+  </ol>
+  <figure class="kecil"><img src="_img-pdf/portal/booking-04-berhasil.jpg" alt=""><figcaption>Booking berhasil: kode booking dan nomor urut.</figcaption></figure>
+  <div class="catatan info-biasa"><b>Pak Tigor peserta JKN</b>Peserta JKN memesan antrean lewat aplikasi <b>Mobile JKN</b>, bukan Portal Pasien. Booking Mobile JKN masuk ke SIMRS lewat web service RS, dan kode bookingnya juga bisa dipakai untuk check-in di anjungan.</div>
+
+  <h3>B. Anjungan: ambil nomor atau check-in</h3>
+  <ol class="langkah">
+    <li><span class="no">1</span>Di layar anjungan, sentuh <span class="ui">Pendaftaran</span>. Tiket antrean loket pendaftaran tercetak otomatis dan layar menampilkan nomor serta jumlah antrean di depan.</li>
+    <li><span class="no">2</span>Tunjukkan juga <span class="ui">Antrean Poliklinik</span>: pilih poli &amp; dokter yang praktik hari ini (lencana <span class="lencana">Sisa n</span>, <span class="lencana">Penuh</span>, <span class="lencana">Sudah tutup</span>).</li>
+    <li><span class="no">3</span>Sentuh <span class="ui">Saya sudah booking</span>, lalu pindai QR atau ketik kode booking (dari Portal Pasien atau Mobile JKN) dan sentuh <span class="ui">Check-in</span>.</li>
+    <li>Sebutkan tombol <span class="ui">Lansia / disabilitas / ibu hamil? Sentuh di sini</span> untuk antrean prioritas.</li>
+  </ol>
+  <figure><img src="_img-pdf/portal/kiosk-01-beranda.jpg" alt=""><figcaption>Layar awal anjungan: Pendaftaran (1), Antrean Poliklinik (2), Saya sudah booking (3).</figcaption></figure>
+  <figure class="kecil"><img src="_img-pdf/portal/kiosk-03-checkin.jpg" alt=""><figcaption>Check-in booking: pindai QR (1) atau ketik kode (2), lalu Check-in (3).</figcaption></figure>
+
+  <h3>C. Loket memanggil, TV menampilkan</h3>
+  <ol class="langkah">
+    <li><span class="no">1</span>Pindah ke profil Pendaftaran (<span class="akun">daftar.yusuf</span>), buka <span class="jalur">Pendaftaran › Antrean</span>. Jenis layanan <i>Pendaftaran</i>, nama loket <i>Loket 1</i> (tersimpan di peramban, tidak perlu diisi ulang).</li>
+    <li><span class="no">2</span>Klik <span class="ui">Panggil Berikutnya</span> atau tekan <kbd>Spasi</kbd> / <kbd>F2</kbd>. Nomor Pak Tigor tampil besar di panel kiri.</li>
+    <li><span class="no">3</span>Arahkan perhatian peserta ke layar kedua: nomor dan loket tujuan muncul, disertai suara "ding-dong … Nomor antrean … silakan menuju Loket 1".</li>
+    <li><span class="no">4</span>Bila pasien belum datang, tunjukkan <span class="ui">Panggil Ulang</span> (<kbd>F3</kbd>) dan <span class="ui">Lewati</span>. Nomor yang dilewati bisa dipanggil lagi kapan saja.</li>
+    <li><span class="no">5</span>Klik <span class="ui">Daftarkan Pasien</span>. Wizard pendaftaran terbuka dan tiket otomatis tertaut ke kunjungan. Lanjut ke Tahap 2.</li>
+  </ol>
+  <figure><img src="_img-pdf/pendaftaran/antrean-03-dipanggil.jpg" alt=""><figcaption>Nomor yang sedang dipanggil (1) beserta tombol Panggil Ulang (2), Lewati (3), Daftarkan Pasien (4), Selesai (5).</figcaption></figure>
+  <figure><img src="_img-pdf/pendaftaran/antrean-08-layar-tv.jpg" alt=""><figcaption>Layar TV: nomor yang dipanggil, loket tujuan, panggilan sebelumnya, dan nomor berikutnya.</figcaption></figure>
+  <div class="catatan penting"><b>Suara TV tidak keluar?</b>Peramban mewajibkan satu sentuhan/klik sebelum suara boleh diputar. Sentuh tulisan <span class="ui">Sentuh layar untuk mengaktifkan suara</span> sampai berubah menjadi <span class="ui">Suara aktif</span>. Lakukan ini sebelum peserta masuk ruangan.</div>
+
+  <h2 id="t1-katakan">Yang ditunjukkan &amp; dikatakan</h2>
+  <div class="catatan tips"><b>Kalimat kunci — lobi tanpa antre panjang</b>"Pasien cukup sentuh layar. Tiket keluar, dan di HP-nya ia bisa memantau berapa orang lagi di depannya. Lobi lebih tertib, petugas loket fokus melayani."</div>
+  <div class="catatan tips"><b>Kalimat kunci — satu tiket, satu jejak</b>"Begitu petugas klik Daftarkan Pasien, tiket ini tertaut ke kunjungan. Waktu tiba, dipanggil, dan dilayani tercatat. Itulah dasar laporan waktu tunggu, dan untuk pasien JKN, dasar TaskID yang dikirim ke BPJS."</div>
+  <div class="catatan tips"><b>Kalimat kunci — layar TV tanpa nama pasien</b>"Layar TV hanya menampilkan nomor, bukan nama. Privasi pasien terjaga. TV yang sama bisa menampilkan jadwal dokter dan ketersediaan kamar."</div>
+
+  <h2 id="t1-keluaran">Keluaran &amp; dokumen</h2>
+  <table>
+    <thead><tr><th>Keluaran / dokumen</th><th>Isi</th><th>Cetak / digital / terkirim ke</th></tr></thead>
+    <tbody>
+      <tr><td>Kode booking</td><td>Kode, tanggal &amp; jam, nomor urut</td><td>Digital di Portal Pasien (pasien JKN: Mobile JKN)</td></tr>
+      <tr><td>Tiket antrean</td><td>Nomor antrean, tujuan, jumlah antrean di depan</td><td>Cetak di printer termal 80 mm anjungan; nomor manual dari loket juga bisa dicetak</td></tr>
+      <tr><td>Panggilan antrean</td><td>Nomor, loket tujuan, suara panggilan</td><td>Layar TV ruang tunggu (<code>/display/antrean</code>)</td></tr>
+      <tr><td>Posisi antrean pasien</td><td>"n orang di depan Anda", perkiraan dipanggil</td><td>Portal Pasien › <span class="ui">Antrean saya</span>, diperbarui tiap 15 detik</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="t1-andalan">Fitur andalan</h2>
+  <div class="kartu-grid">
+    <div class="kartu"><h4>Check-in mandiri</h4><p>Pasien memindai QR atau mengetik kode booking Portal Pasien maupun Mobile JKN, lalu nomor antrean poli tercetak tanpa ke loket.</p></div>
+    <div class="kartu biru"><h4>Layar TV bersuara</h4><p>Panggilan tampil besar dan diumumkan dengan suara. Satu TV bisa menampilkan hingga 4 panel: antrean, jadwal dokter, kamar, pengumuman.</p></div>
+    <div class="kartu kuning"><h4>Antrean prioritas</h4><p>Lansia, penyandang disabilitas, dan ibu hamil mendapat antrean prioritas langsung dari anjungan.</p></div>
+    <div class="kartu"><h4>Tiket tertaut ke kunjungan</h4><p>Pendaftaran dari tiket otomatis menyelesaikan tiket tersebut. Tidak ada pencatatan ganda, waktu tunggu terukur.</p></div>
+  </div>
+</section>
+
+<section class="bab" id="t2">
+  <h1 id="t2-judul">Tahap 2 — Pendaftaran &amp; BPJS</h1>
+  <p class="pengantar">Di Loket 1, petugas Yusuf mencari Pak Tigor dengan NIK di KTP-nya. Kepesertaan BPJS diperiksa, rujukan dari FKTP
+    diambil, dan kunjungan ke Poli Penyakit Dalam tersimpan. Tanpa pindah menu, SEP diterbitkan dari layar yang sama, lalu bukti
+    pendaftaran dan gelang dicetak.</p>
+  <dl class="info">
+    <dt>Login sebagai</dt><dd>Petugas Pendaftaran <span class="akun">daftar.yusuf</span></dd>
+    <dt>Menu</dt><dd><span class="jalur">Pendaftaran › Pendaftaran Kunjungan</span> (atau tombol <span class="ui">Daftarkan Pasien</span> dari antrean); <span class="jalur">Bridging BPJS › Cek Kepesertaan</span>, <span class="jalur">SEP</span>, <span class="jalur">Antrean Online</span></dd>
+    <dt>Waktu demo</dt><dd>± 6 menit</dd>
+    <dt>Paling menarik untuk</dt><dd>Keuangan &amp; klaim, IT (bridging), Direksi</dd>
+  </dl>
+
+  <h2 id="t2-langkah">Langkah demo</h2>
+  <h3>A. Cari pasien dengan NIK</h3>
+  <ol class="langkah">
+    <li><span class="no">1</span>Dari wizard yang terbuka di Tahap 1 (atau klik <span class="ui">Daftar Kunjungan</span>), ketik <b>NIK</b> Pak Tigor. Pencarian juga menerima No. RM, No. BPJS, nama, atau tanggal lahir.</li>
+    <li><span class="no">2</span>Klik baris pasien. Periksa nama, umur, tanggal lahir, dan alamat agar tidak tertukar. Bila pasien punya alergi tercatat, kotak merah <b>Riwayat alergi</b> tampil di setiap langkah.</li>
+    <li>Bila belum terdaftar, klik <span class="ui">Pasien Baru</span>: NIK 16 digit langsung dibaca untuk provinsi, tanggal lahir, dan jenis kelamin; NIK yang sudah terdaftar ditolak agar tidak terjadi No. RM ganda.</li>
+  </ol>
+
+  <h3>B. Kunjungan rawat jalan dengan penjamin BPJS</h3>
+  <ol class="langkah">
+    <li><span class="no">1</span>Pilih <span class="ui">Rawat Jalan</span>, lalu klik kartu dokter Poli Penyakit Dalam. Setiap kartu menampilkan jam praktik dan <b>sisa kuota</b>.</li>
+    <li><span class="no">2</span>Di kartu <b>Penjamin &amp; rujukan</b>, penjamin <span class="ui">BPJS Kesehatan</span> terisi dari data pasien, begitu pula No. kartu BPJS.</li>
+    <li><span class="no">3</span>Klik <span class="ui">Cek Kepesertaan BPJS</span>: status aktif, jenis peserta, hak kelas, dan faskes tingkat 1 diperiksa lewat VClaim.</li>
+    <li><span class="no">4</span>Klik <span class="ui">Pilih rujukan</span>: No. rujukan, perujuk, dan cara masuk terisi otomatis dari rujukan FKTP.</li>
+    <li>Isi keluhan utama ("gula darah tinggi, sering haus, lemas"), klik <span class="ui">Lanjut</span>, periksa ringkasan, lalu <span class="ui">Simpan Pendaftaran</span>.</li>
+  </ol>
+  <figure><img src="_img-pdf/pendaftaran/kunjungan-13-bpjs.jpg" alt=""><figcaption>Pasien BPJS dengan No. kartu dari data pasien: penjamin (1), cek kepesertaan (3), perujuk (4).</figcaption></figure>
+  <div class="catatan penting"><b>Bridging BPJS di lingkungan demo</b>Di lingkungan demo, bridging VClaim belum memakai kredensial resmi, sehingga muncul pesan <i>"Bridging BPJS belum diaktifkan. Lanjutkan pendaftaran secara manual."</i> Pendaftaran tetap tersimpan. Katakan terus terang: "Di RS Anda, cek kepesertaan, rujukan, dan SEP aktif setelah kredensial BPJS diisi Super Admin di Konsol Sistem › Integrasi."</div>
+
+  <h3>C. Terbitkan SEP dari layar hasil</h3>
+  <ol class="langkah">
+    <li><span class="no">1</span>Layar hasil menampilkan No. registrasi (<code>RJ-yyyymmdd-urut</code>) dan nomor antrean poli (mis. <b>C-008</b>). Panel <b>Pasien JKN</b> menampilkan tombol <span class="ui">Terbitkan SEP</span>.</li>
+    <li><span class="no">2</span>Klik <span class="ui">Terbitkan SEP</span>. Form SEP terisi otomatis dari kunjungan: No. kartu, No. RM, telepon, rujukan, poli BPJS, DPJP, hak kelas.</li>
+    <li><span class="no">3</span>Baca kotak peringatan di atas form (mis. kode DPJP atau poli BPJS belum dipetakan). Sistem memberi tahu <b>sebelum</b> SEP ditolak BPJS.</li>
+    <li><span class="no">4</span>Pilih <span class="ui">Diagnosis awal (ICD-10)</span>, lalu klik <span class="ui">Terbitkan SEP</span>. Bila bridging aktif, muncul <i>"SEP terbit: &lt;nomor&gt;"</i> dan tombol <span class="ui">Cetak SEP</span>.</li>
+  </ol>
+  <figure class="kecil"><img src="_img-pdf/pendaftaran/kunjungan-14-bpjs-berhasil.jpg" alt=""><figcaption>Hasil pendaftaran pasien BPJS: No. registrasi, nomor antrean poli, tombol Bukti, Kartu / label, Gelang, dan panel Terbitkan SEP.</figcaption></figure>
+  <figure><img src="_img-pdf/bpjs/sep-03-form-draf.jpg" alt=""><figcaption>Form Terbitkan SEP yang terisi otomatis dari kunjungan.</figcaption></figure>
+
+  <h3>D. Cetak bukti, kartu, gelang</h3>
+  <ol class="langkah">
+    <li><span class="no">1</span>Klik <span class="ui">Bukti</span>: struk berisi nomor antrean poli, data pasien, dokter, dan barcode registrasi.</li>
+    <li><span class="no">2</span>Klik <span class="ui">Kartu / label</span> (No. RM, barcode, QR) dan <span class="ui">Gelang</span>. Bila pasien punya alergi tercatat, pita merah <b>ALERGI</b> otomatis ikut tercetak di gelang.</li>
+  </ol>
+  <figure class="kecil"><img src="_img-pdf/pendaftaran/kunjungan-10-gelang.jpg" alt=""><figcaption>Gelang pasien; pita merah "ALERGI" otomatis tercetak bila pasien memiliki riwayat alergi.</figcaption></figure>
+
+  <h3>E. TaskID antrean terkirim sendiri</h3>
+  <ol class="langkah">
+    <li><span class="no">1</span>Buka <span class="jalur">Bridging BPJS › Antrean Online</span>, tab <span class="ui">Status TaskID</span>. Kunjungan Pak Tigor sudah tercatat dengan task pertamanya.</li>
+    <li><span class="no">2</span>Jelaskan: setiap tahap layanan (tiba, mulai dilayani, dokter, farmasi, selesai) tercatat sebagai TaskID dan dikirim ke BPJS di latar belakang. Pelayanan tidak pernah menunggu BPJS.</li>
+    <li><span class="no">3</span>Arahkan kursor ke lencana task untuk melihat waktu dan respons BPJS. Pasien yang datang tanpa booking dapat dilaporkan dengan <span class="ui">Laporkan</span>.</li>
+  </ol>
+  <figure><img src="_img-pdf/bpjs/antrean-02-task.jpg" alt=""><figcaption>Tab Status TaskID: Kirim semua tertunda (1), Laporkan (2), dan lencana task per kunjungan (3).</figcaption></figure>
+  <div class="catatan info-biasa"><b>Di lingkungan demo</b>Karena bridging Antrean RS belum aktif, lencana task berwarna abu-abu (belum dicoba) dan label <i>Belum dilaporkan</i>. Di RS, lencana hijau berarti terkirim; task yang gagal dicoba ulang otomatis tiap 2 menit (maksimal 10 kali).</div>
+
+  <h2 id="t2-katakan">Yang ditunjukkan &amp; dikatakan</h2>
+  <div class="catatan tips"><b>Kalimat kunci — SEP tanpa pindah aplikasi</b>"Petugas tidak perlu membuka aplikasi BPJS terpisah dan mengetik ulang. Cek kepesertaan, ambil rujukan, dan terbitkan SEP, semuanya dari layar pendaftaran. Datanya terisi sendiri dari kunjungan."</div>
+  <div class="catatan tips"><b>Kalimat kunci — kesalahan dicegah sebelum ditolak BPJS</b>"Sebelum SEP dikirim, sistem sudah memberi tahu kalau ada mapping poli atau dokter yang kurang. Petugas tidak menunggu ditolak dulu baru mencari penyebabnya."</div>
+  <div class="catatan tips"><b>Kalimat kunci — TaskID otomatis</b>"Waktu layanan Pak Tigor dilaporkan ke BPJS secara otomatis di latar belakang. Tidak ada petugas yang harus menekan tombol satu per satu, dan kalau gagal, sistem mencoba lagi sendiri."</div>
+
+  <h2 id="t2-keluaran">Keluaran &amp; dokumen</h2>
+  <table>
+    <thead><tr><th>Keluaran / dokumen</th><th>Isi</th><th>Cetak / digital / terkirim ke</th></tr></thead>
+    <tbody>
+      <tr><td>Kunjungan &amp; No. registrasi</td><td><code>RJ-yyyymmdd-urut</code>, poli, dokter, penjamin, rujukan</td><td>Digital; muncul di daftar Rawat Jalan perawat &amp; dokter</td></tr>
+      <tr><td>Nomor antrean poli</td><td>Mis. C-008</td><td>Bukti pendaftaran dan layar TV poli</td></tr>
+      <tr><td>Bukti pendaftaran</td><td>Antrean poli, data pasien, dokter, barcode registrasi</td><td>Cetak (struk termal)</td></tr>
+      <tr><td>Kartu berobat / label</td><td>No. RM, barcode, kode QR</td><td>Cetak (printer kartu/label)</td></tr>
+      <tr><td>Gelang pasien</td><td>Nama, No. RM, tanggal lahir, No. registrasi, barcode &amp; QR; pita ALERGI berisi nama alergen bila ada alergi</td><td>Cetak (printer gelang)</td></tr>
+      <tr><td>SEP</td><td>Nomor SEP, peserta, rujukan, diagnosis awal, poli, DPJP</td><td>Terkirim ke BPJS (VClaim) dan dicetak; nomor tersimpan di kunjungan</td></tr>
+      <tr><td>TaskID antrean</td><td>Waktu tiap tahap layanan (T1–T7)</td><td>Terkirim otomatis ke BPJS (Antrean RS / Mobile JKN)</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="t2-andalan">Fitur andalan</h2>
+  <div class="kartu-grid">
+    <div class="kartu"><h4>SEP satu klik dari kunjungan</h4><p>Tombol Terbitkan SEP langsung di layar hasil pendaftaran. Form terisi otomatis dan SEP terhubung ke kunjungan.</p></div>
+    <div class="kartu biru"><h4>Cek kepesertaan &amp; rujukan di tempat</h4><p>Status aktif, hak kelas, faskes tingkat 1, dan rujukan aktif diambil dari VClaim tanpa meninggalkan wizard pendaftaran.</p></div>
+    <div class="kartu kuning"><h4>NIK dibaca &amp; dijaga</h4><p>NIK otomatis mengisi tanggal lahir dan jenis kelamin, memberi peringatan bila tidak cocok, dan menolak NIK ganda.</p></div>
+    <div class="kartu"><h4>TaskID Mobile JKN otomatis</h4><p>Waktu layanan terkirim di latar belakang, dicoba ulang bila gagal, dan bisa dipantau per kunjungan.</p></div>
+  </div>
+</section>
+
+<section class="bab" id="t3">
+  <h1 id="t3-judul">Tahap 3 — Perawat: Alergi, TTV &amp; Asesmen</h1>
+  <p class="pengantar">Di Poli Penyakit Dalam, Ners Dewi membuka rekam medis elektronik Pak Tigor. Pak Tigor bercerita pernah gatal-gatal
+    setelah minum Amoxicillin; alergi itu dicatat terstruktur. Tanda vital diukur, gula darah dari glukometer tinggi, dan skor NEWS2
+    langsung terhitung. Asesmen keperawatan diisi sebelum pasien masuk ke ruang dokter.</p>
+  <dl class="info">
+    <dt>Login sebagai</dt><dd>Perawat <span class="akun">ns.dewi</span></dd>
+    <dt>Menu</dt><dd><span class="jalur">Pelayanan › Rawat Jalan</span> › klik nama pasien → Ruang Kerja RME (pita alergi, tab <span class="ui">TTV</span>, tab <span class="ui">Asesmen</span>)</dd>
+    <dt>Waktu demo</dt><dd>± 4 menit</dd>
+    <dt>Paling menarik untuk</dt><dd>Klinis (perawat), Mutu &amp; akreditasi</dd>
+  </dl>
+
+  <h2 id="t3-langkah">Langkah demo</h2>
+  <h3>A. Buka ruang kerja RME</h3>
+  <ol class="langkah">
+    <li><span class="no">1</span>Buka <span class="jalur">Pelayanan › Rawat Jalan</span>, pilih poli dan dokter. Klik <b>nama</b> Pak Tigor (bukan <span class="ui">Layani</span>) agar RME terbuka tanpa memulai pelayanan dokter.</li>
+    <li><span class="no">2</span>Tunjukkan <b>kepala pasien</b> yang selalu tampil di atas: identitas, status kunjungan, No. RM, umur, unit, DPJP, penjamin, dan antrean.</li>
+    <li><span class="no">3</span>Tunjuk <b>pita oranye</b> "<i>Status alergi belum dikaji — klik untuk mengkaji</i>". Pita ini tidak akan hilang sampai alergi dikaji.</li>
+  </ol>
+  <figure><img src="_img-pdf/pelayanan/rme-01-kepala.jpg" alt=""><figcaption>Kepala pasien Ruang Kerja RME sebelum pelayanan dimulai: identitas, tombol aksi, data kunjungan, dan pita alergi.</figcaption></figure>
+
+  <h3>B. Catat alergi terstruktur</h3>
+  <ol class="langkah">
+    <li><span class="no">1</span>Klik pita oranye. Laci <b>Alergi pasien</b> terbuka. Klik <span class="ui">Tambah alergi</span> (atau <span class="ui">Tidak ada alergi</span> bila pasien menyangkal).</li>
+    <li><span class="no">2</span>Pilih sumber zat <i>Obat formularium</i>, ketik "amox", pilih Amoxicillin. Pilihan ini membuat CDSS bisa mencocokkan obat dan golongannya.</li>
+    <li><span class="no">3</span>Isi manifestasi (mis. urtikaria/biduran), keparahan, dan sumber informasi, lalu klik <span class="ui">Simpan</span>. Muncul <i>"Alergi dicatat"</i>; pita berubah merah "<i>ALERGI: Amoxicillin</i>".</li>
+    <li>Sebutkan: gelang dapat dicetak ulang dari menu <span class="ui">Cetak</span> di kepala pasien, dan pita ALERGI kini ikut tercetak.</li>
+  </ol>
+  <figure><img src="_img-pdf/pelayanan/rme-06-alergi-form.jpg" alt=""><figcaption>Formulir Catat alergi / intoleransi.</figcaption></figure>
+
+  <h3>C. Ukur tanda vital, NEWS2 terhitung</h3>
+  <ol class="langkah">
+    <li><span class="no">1</span>Klik tab <span class="ui">TTV</span>. Isi tekanan darah, nadi, respirasi, suhu, SpO₂, nyeri, BB, dan TB. Isi hanya yang diukur.</li>
+    <li><span class="no">2</span>Pilih kesadaran (AVPU), oksigen tambahan, dan isi <b>gula darah (GDS)</b> dari glukometer, mis. <i>480</i>.</li>
+    <li><span class="no">3</span>Klik <span class="ui">Simpan TTV</span>. Muncul <i>"TTV tersimpan · NEWS2 n"</i> dan baris baru di riwayat dengan kolom NEWS2 berwarna.</li>
+    <li>Coba isi diastolik lebih besar dari sistolik untuk menunjukkan validasi: isian yang tidak masuk akal ditolak sebelum tersimpan.</li>
+  </ol>
+  <figure><img src="_img-pdf/pelayanan/rme-13-ttv-form.jpg" alt=""><figcaption>Formulir input tanda vital.</figcaption></figure>
+  <figure><img src="_img-pdf/pelayanan/rme-14-ttv-tersimpan.jpg" alt=""><figcaption>Ruang Kerja RME: tanda vital tersimpan dengan skor NEWS2 (1–2) dan pita alergi di kepala halaman.</figcaption></figure>
+  <div class="catatan penting"><b>Bila NEWS2 tinggi</b>Sistem menampilkan peringatan <i>"NEWS2 TINGGI — segera lapor DPJP / tim reaksi cepat"</i>. Tombol <span class="ui">Panggil RRT</span> ada di kepala pasien. Kemampuan ini ditunjukkan lebih lengkap di Tahap 9 (rawat inap).</div>
+
+  <h3>D. Asesmen awal keperawatan</h3>
+  <ol class="langkah">
+    <li><span class="no">1</span>Klik tab <span class="ui">Asesmen</span>, pilih <b>Asesmen Awal Keperawatan</b> di <i>Isi formulir baru</i>, klik <b>+</b>.</li>
+    <li><span class="no">2</span>Tunjukkan bagiannya: psikososial, status fungsional, risiko jatuh (Get Up &amp; Go, skor otomatis), nyeri, serta masalah &amp; rencana keperawatan (diagnosis SDKI). Bila <b>Ada nyeri = Ya</b>, skala nyeri menjadi wajib.</li>
+    <li><span class="no">3</span>Klik <span class="ui">Simpan Asesmen</span>. Formulir masuk daftar <b>Asesmen terisi</b> dan dapat dicetak.</li>
+  </ol>
+  <figure><img src="_img-pdf/pelayanan/rme-18-asesmen-tersimpan.jpg" alt=""><figcaption>Asesmen tersimpan muncul di daftar (1) dengan tombol Cetak, Ubah, Hapus.</figcaption></figure>
+
+  <h2 id="t3-katakan">Yang ditunjukkan &amp; dikatakan</h2>
+  <div class="catatan tips"><b>Kalimat kunci — alergi dicatat sekali, dipakai di mana-mana</b>"Alergi ini bukan catatan bebas. Ia terstruktur, sehingga dipakai untuk mencetak gelang, ditampilkan di setiap layar pasien, dikirim ke SATUSEHAT, dan nanti — Anda akan lihat — menahan resep dokter."</div>
+  <div class="catatan tips"><b>Kalimat kunci — NEWS2 tanpa kalkulator</b>"Perawat cukup mengisi tanda vital. Skor NEWS2 dihitung server, diberi warna, dan langsung terlihat di layar dokter tanpa memuat ulang halaman."</div>
+  <div class="catatan tips"><b>Kalimat kunci — siap akreditasi</b>"Formulir asesmen ini baku dan bisa dicetak. Isian wajib dijaga sistem, dan draf tersimpan otomatis kalau perawat dipanggil di tengah pengisian."</div>
+
+  <h2 id="t3-keluaran">Keluaran &amp; dokumen</h2>
+  <table>
+    <thead><tr><th>Keluaran / dokumen</th><th>Isi</th><th>Cetak / digital / terkirim ke</th></tr></thead>
+    <tbody>
+      <tr><td>Data alergi terstruktur</td><td>Zat (berkode), manifestasi, keparahan, sumber informasi</td><td>Digital: pita alergi, CDSS resep, gelang/label, SATUSEHAT</td></tr>
+      <tr><td>Tanda vital + NEWS2</td><td>TD, nadi, RR, suhu, SpO₂, AVPU, GDS, skor NEWS2, grafik tren</td><td>Digital di RME; cetak lembar observasi TTV &amp; EWS dari menu Cetak</td></tr>
+      <tr><td>Asesmen awal keperawatan</td><td>Psikososial, fungsional, risiko jatuh, nyeri, diagnosis &amp; rencana keperawatan</td><td>Digital di RME; dapat dicetak</td></tr>
+      <tr><td>Gelang dengan pita ALERGI</td><td>Identitas pasien + nama alergen</td><td>Cetak ulang dari menu Cetak di kepala pasien</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="t3-andalan">Fitur andalan</h2>
+  <div class="kartu-grid">
+    <div class="kartu merah"><h4>Pita alergi yang tidak bisa diabaikan</h4><p>Oranye bila belum dikaji, merah bila ada alergi. Tampil di setiap tab RME dan dipakai CDSS saat dokter menulis resep.</p></div>
+    <div class="kartu"><h4>NEWS2 otomatis</h4><p>Skor dihitung server dari tanda vital, lengkap dengan peringatan bila tinggi dan grafik tren setelah dua pengukuran.</p></div>
+    <div class="kartu biru"><h4>Layar ikut diperbarui</h4><p>TTV yang disimpan perawat langsung muncul di Ringkasan pada layar dokter tanpa memuat ulang.</p></div>
+    <div class="kartu kuning"><h4>Validasi isian klinis</h4><p>Rentang nilai dijaga (mis. diastolik harus lebih kecil dari sistolik), sehingga data yang dikirim ke laporan dan SATUSEHAT bersih.</p></div>
+  </div>
+</section>
+
+<section class="bab" id="t4">
+  <h1 id="t4-judul">Tahap 4 — Dokter: Rekam Medis Elektronik</h1>
+  <p class="pengantar">dr. Siti, spesialis penyakit dalam, memanggil Pak Tigor. Tanda vital dan alergi dari perawat sudah ada di layarnya.
+    Ia menulis asesmen dan CPPT dengan templat, memberi diagnosis ICD-10, merekam EKG, lalu mengorder pemeriksaan laboratorium
+    CITO karena gula darahnya sangat tinggi.</p>
+  <dl class="info">
+    <dt>Login sebagai</dt><dd>Dokter Sp.PD <span class="akun">dr.siti</span></dd>
+    <dt>Menu</dt><dd><span class="jalur">Pelayanan › Rawat Jalan</span> › <span class="ui">Layani</span> → Ruang Kerja RME (tab <span class="ui">Asesmen</span>, <span class="ui">CPPT</span>, <span class="ui">Diagnosis</span>, <span class="ui">Tindakan</span>, <span class="ui">Penunjang</span>)</dd>
+    <dt>Waktu demo</dt><dd>± 6 menit</dd>
+    <dt>Paling menarik untuk</dt><dd>Klinis (dokter), Keuangan (tindakan langsung tertagih), Direksi (waktu tunggu)</dd>
+  </dl>
+
+  <h2 id="t4-langkah">Langkah demo</h2>
+  <h3>A. Mulai melayani</h3>
+  <ol class="langkah">
+    <li><span class="no">1</span>Di daftar <span class="jalur">Pelayanan › Rawat Jalan</span>, tunjuk tanda <b>⚠ Alergi</b> merah di samping nama Pak Tigor.</li>
+    <li><span class="no">2</span>Klik <span class="ui">Layani</span>. Status menjadi <b>Dilayani</b>, muncul "<i>… mulai dilayani</i>", dan waktu mulai pelayanan tercatat (dasar indikator waktu tunggu rawat jalan).</li>
+    <li><span class="no">3</span>Tab <span class="ui">Ringkasan</span> menampilkan tanda vital terakhir dengan skor NEWS2, diagnosis, dan kronologi seluruh catatan kunjungan.</li>
+  </ol>
+  <figure><img src="_img-pdf/pelayanan/rme-03-ringkasan.jpg" alt=""><figcaption>Setelah Layani: pesan "mulai dilayani" (1), tombol Pulangkan (2), tab Ringkasan aktif (4).</figcaption></figure>
+
+  <h3>B. Asesmen medis &amp; CPPT dengan templat</h3>
+  <ol class="langkah">
+    <li><span class="no">1</span>Tab <span class="ui">Asesmen</span> › <b>Asesmen Awal Medis</b>: isi keluhan utama (wajib), riwayat penyakit, riwayat alergi, pemeriksaan fisik (TTV diambil dari tab TTV), dan diagnosis kerja (wajib). Klik <span class="ui">Simpan Asesmen</span>.</li>
+    <li><span class="no">2</span>Tab <span class="ui">CPPT</span>: klik <span class="ui">Templat</span> dan pilih templat, mis. <i>"Kontrol Diabetes Melitus"</i>. Kolom S/O/A/P terisi, dan <i>placeholder</i> seperti <code>{{ttv_terakhir}}</code> atau <code>{{alergi}}</code> otomatis diganti data Pak Tigor.</li>
+    <li><span class="no">3</span>Tunjukkan <span class="ui">Teks cepat</span>: ketik <code>/</code> + kata kunci (mis. <code>/diet-garam</code>) lalu <kbd>Tab</kbd>, kalimat langsung tersisip. <span class="ui">Salin CPPT sebelumnya</span> juga tersedia untuk pasien kontrol.</li>
+    <li><span class="no">4</span>Lengkapi <b>P — Plan</b>, lalu klik <span class="ui">Simpan CPPT</span>.</li>
+  </ol>
+  <figure><img src="_img-pdf/pelayanan-khusus/dokcepat-09-cppt-toolbar.jpg" alt=""><figcaption>Form Tulis CPPT (SOAP) dengan tombol dokumentasi cepat: Templat (1), Teks cepat (2), Salin CPPT sebelumnya (3), Kelola templat (4).</figcaption></figure>
+
+  <h3>C. Diagnosis ICD-10</h3>
+  <ol class="langkah">
+    <li><span class="no">1</span>Tab <span class="ui">Diagnosis</span>: ketik kode atau nama penyakit (minimal 2 huruf), mis. <code>E11</code> atau "diabetes", lalu pilih kode diabetes melitus tipe 2 yang sesuai.</li>
+    <li><span class="no">2</span>Biarkan tipe <i>Otomatis</i> (diagnosis pertama menjadi primer), klik <span class="ui">Tambah</span>. Diagnosis sekunder dan prosedur ICD-9-CM ditambahkan dengan cara yang sama.</li>
+    <li><span class="no">3</span>Tunjukkan bagian <b>Data klinis berkode (SATUSEHAT)</b> di bawahnya, dan peringatan koding kuning bila kode kurang spesifik.</li>
+  </ol>
+  <figure><img src="_img-pdf/pelayanan/rme-26-diagnosis-hasil.jpg" alt=""><figcaption>Diagnosis primer, sekunder, dan prosedur ICD-9-CM (1).</figcaption></figure>
+
+  <h3>D. Tindakan langsung masuk tagihan</h3>
+  <ol class="langkah">
+    <li><span class="no">1</span>Tab <span class="ui">Tindakan</span>: cari "EKG", jumlah 1, pelaksana kosong (= dokter sendiri), catatan "EKG 12 sadapan, irama sinus".</li>
+    <li><span class="no">2</span>Klik <span class="ui">Tambah</span>. Muncul <i>"Rekam EKG dicatat &amp; masuk tagihan"</i>. Tarif mengikuti master tarif dan kelas pasien.</li>
+  </ol>
+  <figure><img src="_img-pdf/pelayanan/rme-29-tindakan-hasil.jpg" alt=""><figcaption>Tindakan tercatat beserta tarif dan subtotal.</figcaption></figure>
+
+  <h3>E. Order laboratorium (dan radiologi)</h3>
+  <ol class="langkah">
+    <li><span class="no">1</span>Tab <span class="ui">Penunjang</span>: pilih <span class="ui">Laboratorium</span>, klik <span class="ui">CITO</span> (tombol menjadi merah).</li>
+    <li><span class="no">2</span>Unit tujuan terisi otomatis. <b>Diagnosis klinis / indikasi</b> terisi dari diagnosis yang baru dimasukkan.</li>
+    <li><span class="no">3</span>Centang <b>Glukosa Sewaktu</b>, <b>Elektrolit (Na, K, Cl)</b>, dan <b>Darah Rutin</b>; harga tampil di samping. Tambahkan catatan untuk petugas bila perlu.</li>
+    <li><span class="no">4</span>Klik <span class="ui">Kirim Order (n)</span>. Muncul <i>"Order LAB-… terkirim"</i>; order masuk daftar kerja laboratorium.</li>
+    <li>Ulangi untuk <span class="ui">Radiologi</span> (mis. foto thorax sebagai persiapan rawat inap). Untuk pasien perempuan usia 10–55 tahun, status kehamilan wajib dipilih.</li>
+    <li>Di bawahnya, <b>Riwayat Order &amp; Hasil</b> menampilkan garis waktu Diminta → Diterima → Diproses → Selesai. Hasil akan muncul di sini (Tahap 5).</li>
+  </ol>
+  <figure><img src="_img-pdf/pelayanan/rme-30-penunjang-form.jpg" alt=""><figcaption>Order laboratorium dari tab Penunjang.</figcaption></figure>
+
+  <h2 id="t4-katakan">Yang ditunjukkan &amp; dikatakan</h2>
+  <div class="catatan tips"><b>Kalimat kunci — dokter tidak mengetik ulang</b>"Dokter tidak perlu menanyakan ulang tanda vital dan alergi. Semua yang dicatat perawat sudah ada di sini, dan templat mengisi data pasien secara otomatis. Dokumentasi lengkap, waktu konsultasi tetap untuk pasien."</div>
+  <div class="catatan tips"><b>Kalimat kunci — tidak ada tindakan yang lupa ditagih</b>"Begitu dokter menekan Tambah, tindakan ini sudah masuk tagihan dengan tarif yang benar. Kasir tidak perlu menunggu kertas dari poli."</div>
+  <div class="catatan tips"><b>Kalimat kunci — satu layar untuk semua</b>"Asesmen, CPPT, diagnosis, tindakan, order lab, sampai resep, semuanya di satu ruang kerja. Diagnosis yang sama dipakai lagi untuk koding klaim, SATUSEHAT, dan laporan RL — tidak diketik ulang."</div>
+
+  <h2 id="t4-keluaran">Keluaran &amp; dokumen</h2>
+  <table>
+    <thead><tr><th>Keluaran / dokumen</th><th>Isi</th><th>Cetak / digital / terkirim ke</th></tr></thead>
+    <tbody>
+      <tr><td>Asesmen awal medis</td><td>Anamnesis, pemeriksaan fisik, diagnosis kerja, rencana</td><td>Digital di RME; dapat dicetak</td></tr>
+      <tr><td>CPPT (SOAP)</td><td>S, O, A, P, instruksi PPA</td><td>Digital; cetak CPPT dari menu Cetak; diverifikasi DPJP</td></tr>
+      <tr><td>Diagnosis ICD-10 &amp; prosedur ICD-9-CM</td><td>Primer, sekunder, prosedur; data klinis berkode SNOMED CT</td><td>Dipakai koding klaim JKN; dikirim ke SATUSEHAT saat pasien pulang</td></tr>
+      <tr><td>Tindakan</td><td>Nama tindakan, jumlah, pelaksana, tarif</td><td>Otomatis masuk tagihan kasir</td></tr>
+      <tr><td>Order laboratorium / radiologi</td><td>Pemeriksaan, CITO, indikasi klinis, catatan</td><td>Terkirim ke daftar kerja unit penunjang</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="t4-andalan">Fitur andalan</h2>
+  <div class="kartu-grid">
+    <div class="kartu"><h4>Templat &amp; teks cepat</h4><p>Templat SOAP pribadi atau unit dengan <i>placeholder</i> data pasien, teks cepat <code>/kata-kunci</code>, dan salin CPPT sebelumnya.</p></div>
+    <div class="kartu biru"><h4>Satu ruang kerja RME</h4><p>Semua catatan satu kunjungan di satu layar bertab, dengan pita alergi dan tombol aksi selalu di atas.</p></div>
+    <div class="kartu kuning"><h4>Tindakan = tagihan</h4><p>Setiap tindakan yang dicatat langsung menjadi baris tagihan sesuai tarif dan kelas. Pendapatan tidak bocor.</p></div>
+    <div class="kartu"><h4>Order tanpa kertas, status terlacak</h4><p>Order lab dan radiologi masuk daftar kerja unit penunjang dengan garis waktu yang bisa dipantau dokter.</p></div>
+  </div>
+</section>
+
+<section class="bab" id="t5">
+  <h1 id="t5-judul">Tahap 5 — Laboratorium &amp; Radiologi</h1>
+  <p class="pengantar">Order CITO dr. Siti muncul paling atas di laboratorium. Darah Pak Tigor diambil, hasil dimasukkan, dan glukosa
+    sewaktunya <b>545 mg/dL — kritis</b>. Sistem tidak mengizinkan hasil divalidasi sebelum petugas lab melaporkannya ke dokter dan
+    dokter membaca ulang. Foto thorax juga dibaca radiografer dan divalidasi dokter radiolog. Semua hasil kembali ke RME dr. Siti.</p>
+  <dl class="info">
+    <dt>Login sebagai</dt><dd>Petugas Laboratorium <span class="akun">lab.rizky</span>; radiografer <span class="akun">rad.agus</span>; dokter radiolog <span class="akun">dr.nurul</span>; kembali ke <span class="akun">dr.siti</span></dd>
+    <dt>Menu</dt><dd><span class="jalur">Penunjang › Laboratorium</span>; <span class="jalur">Penunjang › Radiologi</span>; RME › tab <span class="ui">Penunjang</span></dd>
+    <dt>Waktu demo</dt><dd>± 5 menit (radiologi boleh dilewati di versi singkat)</dd>
+    <dt>Paling menarik untuk</dt><dd>Klinis, Mutu &amp; akreditasi (SKP 2, waktu tunggu hasil), Direksi</dd>
+  </dl>
+
+  <h2 id="t5-langkah">Langkah demo</h2>
+  <h3>A. Terima order &amp; catat sampel</h3>
+  <ol class="langkah">
+    <li><span class="no">1</span>Buka <span class="jalur">Penunjang › Laboratorium</span>, tab <span class="ui">Diminta</span>. Order CITO ditandai ikon sirene dan latar merah, selalu di urutan teratas.</li>
+    <li><span class="no">2</span>Klik baris order Pak Tigor, periksa identitas dan indikasi klinis, lalu klik <span class="ui">Terima Order</span>. Tagihan pemeriksaan terbentuk saat order diterima.</li>
+    <li><span class="no">3</span>Klik <span class="ui">Label Spesimen</span> untuk label barcode tabung, lalu <span class="ui">Sampel Diambil</span>. Waktu sampel tercatat permanen sebagai dasar waktu tunggu hasil (TAT).</li>
+  </ol>
+
+  <h3>B. Input hasil: nilai kritis terdeteksi</h3>
+  <ol class="langkah">
+    <li><span class="no">1</span>Ketik hasil per parameter, tekan <kbd>Enter</kbd> untuk pindah baris. Ketik <b>545</b> pada Glukosa Sewaktu: flag <b>KRITIS ↑</b> muncul dan baris menjadi merah saat itu juga.</li>
+    <li><span class="no">2</span>Tunjuk flag <b>L</b> (rendah) dan <b>H</b> (tinggi) yang terisi otomatis dari nilai rujukan.</li>
+    <li><span class="no">4</span>Klik <span class="ui">Simpan Hasil</span>. Muncul pesan merah <i>"Nilai KRITIS: Glukosa Sewaktu 545 — segera laporkan ke DPJP"</i>. Dokter yang membuka RME pasien juga langsung mendapat pemberitahuan.</li>
+  </ol>
+  <figure><img src="_img-pdf/penunjang/lab-07-input-hasil.jpg" alt=""><figcaption>Input hasil: nilai kritis (1), flag L = rendah (2), flag H = tinggi (3), tombol simpan (4).</figcaption></figure>
+  <figure class="kecil"><img src="_img-pdf/penunjang/lab-08-toast-kritis.jpg" alt=""><figcaption>Pemberitahuan nilai kritis setelah hasil disimpan.</figcaption></figure>
+
+  <h3>C. Lapor nilai kritis, lalu validasi</h3>
+  <ol class="langkah">
+    <li><span class="no">1</span>Klik <span class="ui">Validasi Hasil</span> lebih dulu untuk menunjukkan penolakan: <i>"Ada hasil KRITIS yang belum dilaporkan…"</i>. Inilah pengamannya.</li>
+    <li><span class="no">2</span>Isi form pelaporan: <b>Dilaporkan kepada</b> (dr. Siti, dokter), <b>Media</b> Telepon, waktu lapor, dan catatan instruksi DPJP.</li>
+    <li><span class="no">3</span>Centang <span class="ui">Penerima sudah membaca ulang (read back) hasil kritis dan mengonfirmasi</span>, lalu klik <span class="ui">Catat Pelaporan</span>. Kotak berubah hijau.</li>
+    <li><span class="no">4</span>Klik <span class="ui">Validasi Hasil</span> → <span class="ui">Validasi &amp; kirim</span>. Hasil terkunci dan langsung tampil di RME dokter pengirim.</li>
+    <li><span class="no">5</span>Klik <span class="ui">Cetak Hasil</span>: lembar berkop RS, flag, nama validator, dan kode QR untuk memeriksa keaslian dokumen.</li>
+  </ol>
+  <figure><img src="_img-pdf/penunjang/lab-09-lapor-kritis.jpg" alt=""><figcaption>Form pelaporan nilai kritis: penerima, media, waktu, catatan, dan konfirmasi baca ulang.</figcaption></figure>
+  <figure class="kecil"><img src="_img-pdf/penunjang/lab-13-cetak-hasil.jpg" alt=""><figcaption>Lembar hasil pemeriksaan laboratorium dengan kode QR keaslian.</figcaption></figure>
+  <div class="catatan bahaya"><b>Nilai kritis yang berubah wajib dilaporkan ulang</b>Bila hasil kritis diubah setelah dilaporkan, catatan pelaporan dikosongkan otomatis dan harus dicatat ulang sebelum validasi. Jejak pelaporan lama tetap tersimpan di jejak audit.</div>
+
+  <h3>D. Radiologi: draf radiografer, validasi radiolog</h3>
+  <ol class="langkah">
+    <li><span class="no">1</span>Profil radiologi (<span class="akun">rad.agus</span>): buka <span class="jalur">Penunjang › Radiologi</span>, klik order foto thorax, <span class="ui">Terima Order</span>.</li>
+    <li><span class="no">2</span>Tulis <span class="ui">Hasil / ekspertise</span> dan <span class="ui">Kesan</span>, klik <span class="ui">Simpan Hasil</span>. Tombol validasi tidak tampil untuk radiografer: <i>"Hasil tersimpan sebagai draf. Validasi radiologi dilakukan oleh dokter."</i></li>
+    <li><span class="no">3</span>Profil dokter radiolog (<span class="akun">dr.nurul</span>): buka order di tab <span class="ui">Dikerjakan</span>, sempurnakan ekspertise, klik <span class="ui">Validasi Hasil</span> → <span class="ui">Validasi &amp; kirim</span>.</li>
+    <li><span class="no">4</span>Tunjukkan kotak <b>SATUSEHAT ImagingStudy</b> dengan nomor akses (ACSN), tombol <span class="ui">Buka di PACS</span> / <span class="ui">Lihat citra</span>, dan <span class="ui">Cetak Hasil</span>.</li>
+  </ol>
+  <figure><img src="_img-pdf/penunjang/rad-06-selesai.jpg" alt=""><figcaption>Hasil radiologi divalidasi dokter radiolog dan dikirim ke dokter: status SATUSEHAT ImagingStudy (di lingkungan demo belum aktif), ekspertise, dan tombol Cetak Hasil (1).</figcaption></figure>
+
+  <h3>E. Hasil kembali ke dokter</h3>
+  <ol class="langkah">
+    <li><span class="no">1</span>Kembali ke profil dokter (<span class="akun">dr.siti</span>), tab <span class="ui">Penunjang</span>. <b>Riwayat Order &amp; Hasil</b> kini berstatus Selesai, dengan peringatan merah <i>"NILAI KRITIS …"</i> pada hasil glukosa.</li>
+    <li>Jembatani ke Tahap 6: "Dengan hasil ini, dr. Siti menulis resep — dan di sinilah sistem menunjukkan kemampuan terbaiknya."</li>
+  </ol>
+  <figure class="kecil"><img src="_img-pdf/penunjang/lab-03-order-terkirim.jpg" alt=""><figcaption>Order tampil di "Riwayat Order &amp; Hasil" dengan garis waktu Diminta → Diterima → Diproses → Selesai.</figcaption></figure>
+
+  <h2 id="t5-katakan">Yang ditunjukkan &amp; dikatakan</h2>
+  <div class="catatan tips"><b>Kalimat kunci — nilai kritis tidak bisa terlewat</b>"Hasil kritis tidak bisa divalidasi sebelum dilaporkan ke dokter dan dokter membaca ulang. Siapa melapor, kepada siapa, lewat apa, jam berapa — semua tercatat. Ini sasaran keselamatan pasien nomor dua, dijaga oleh sistem, bukan oleh ingatan petugas."</div>
+  <div class="catatan tips"><b>Kalimat kunci — waktu tunggu terukur sendiri</b>"Waktu order, terima, ambil sampel, dan validasi tercatat otomatis. Komite mutu tidak perlu menghitung manual waktu tunggu hasil laboratorium."</div>
+  <div class="catatan tips"><b>Kalimat kunci — ekspertise tetap kewenangan dokter</b>"Radiografer boleh menulis draf, tetapi hanya akun dokter yang bisa memvalidasi. Hasil yang sudah divalidasi terkunci dan tidak bisa diubah diam-diam."</div>
+
+  <h2 id="t5-keluaran">Keluaran &amp; dokumen</h2>
+  <table>
+    <thead><tr><th>Keluaran / dokumen</th><th>Isi</th><th>Cetak / digital / terkirim ke</th></tr></thead>
+    <tbody>
+      <tr><td>Label spesimen</td><td>Barcode tabung sampel</td><td>Cetak (printer label)</td></tr>
+      <tr><td>Hasil laboratorium</td><td>Parameter, hasil, flag L/H/kritis, nilai rujukan, validator, QR keaslian</td><td>Cetak; tampil di RME dokter; di Portal Pasien setelah dirilis RS</td></tr>
+      <tr><td>Catatan pelaporan nilai kritis</td><td>Penerima, media, waktu lapor, konfirmasi baca ulang</td><td>Digital; tersimpan di jejak audit</td></tr>
+      <tr><td>Ekspertise radiologi</td><td>Hasil bacaan dan kesan, ditandatangani dokter spesialis radiologi</td><td>Cetak; tampil di RME dokter; citra di PACS bila integrasi aktif</td></tr>
+      <tr><td>Status ImagingStudy</td><td>Nomor akses (ACSN), status kirim</td><td>Terkirim ke SATUSEHAT bila integrasi aktif</td></tr>
+      <tr><td>Tagihan pemeriksaan</td><td>Pemeriksaan lab/radiologi sesuai tarif</td><td>Otomatis masuk tagihan kasir saat order diterima</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="t5-andalan">Fitur andalan</h2>
+  <div class="kartu-grid">
+    <div class="kartu merah"><h4>Nilai kritis dikunci sampai dilaporkan</h4><p>Validasi ditolak sebelum pelaporan dengan baca ulang tercatat. Nilai kritis baru atau berubah wajib dilaporkan ulang.</p></div>
+    <div class="kartu"><h4>Flag otomatis &amp; TAT terukur</h4><p>Flag rendah/tinggi/kritis muncul saat mengetik. Waktu setiap tahap tercatat untuk indikator mutu waktu tunggu hasil.</p></div>
+    <div class="kartu biru"><h4>Hasil langsung ke RME, dengan QR</h4><p>Begitu divalidasi, hasil terkunci dan tampil di layar dokter. Lembar cetak memuat QR untuk verifikasi keaslian.</p></div>
+    <div class="kartu kuning"><h4>Validasi radiologi hanya oleh dokter</h4><p>Sesuai PMK 24/2020, radiografer menulis draf, dokter radiolog memvalidasi. Integrasi PACS dan SATUSEHAT ImagingStudy tersedia.</p></div>
+  </div>
+</section>
+
+<section class="bab" id="t6">
+  <h1 id="t6-judul">Tahap 6 — E-Resep dengan CDSS</h1>
+  <p class="pengantar">Ini puncak demo. dr. Siti menulis resep untuk Pak Tigor: obat untuk luka kecil di kakinya yang meradang dan
+    pereda nyeri kepala. Ia sempat memilih Amoxicillin — padahal perawat sudah mencatat Pak Tigor alergi Amoxicillin. Ia juga salah
+    menulis dosis Paracetamol. Kedua resep itu <b>ditahan oleh server</b>. Bukan sekadar pop-up yang bisa diklik lewat, melainkan
+    resep yang benar-benar tidak masuk ke farmasi sampai dokter memperbaikinya atau memberi konfirmasi dan alasan yang tercatat.</p>
+  <dl class="info">
+    <dt>Login sebagai</dt><dd>Dokter <span class="akun">dr.siti</span>; untuk aturan CDSS: Apoteker <span class="akun">apt.fajar</span> (atau <span class="akun">admin.rs</span>)</dd>
+    <dt>Menu</dt><dd>RME › tab <span class="ui">Resep</span>; <span class="jalur">Pengaturan RS › Aturan Keamanan Obat (CDSS)</span></dd>
+    <dt>Waktu demo</dt><dd>± 7 menit — <b>jangan dipotong</b>, juga di versi singkat</dd>
+    <dt>Paling menarik untuk</dt><dd>Semua peserta: Direksi (risiko hukum &amp; akreditasi), Klinis, Farmasi, IT (pengamanan di server)</dd>
+  </dl>
+  <div class="kutipan">"Banyak sistem memberi peringatan. Peringatan bisa diklik 'OK' tanpa dibaca. SIMRS DMP menahan resepnya di server — resep itu tidak sampai ke farmasi sampai dokter memperbaikinya, atau mengambil tanggung jawab dengan alasan yang tercatat."</div>
+
+  <h2 id="t6-langkah">Langkah demo</h2>
+  <h3>A. Buka tab Resep</h3>
+  <ol class="langkah">
+    <li><span class="no">1</span>Di RME Pak Tigor, klik tab <span class="ui">Resep</span>. Kotak oranye <b>Riwayat alergi pasien: Amoxicillin</b> tampil di atas form — data dari perawat di Tahap 3.</li>
+    <li><span class="no">2</span>Tunjukkan bagian form: pilih obat, jumlah, aturan pakai dengan tombol cepat (3x1, 2x1, … k/p), rute, <span class="ui">Tambah obat</span>, <span class="ui">Tambah racikan</span>, dan <span class="ui">CITO</span>.</li>
+  </ol>
+
+  <h3>B. Skenario 1 — obat yang membuat pasien alergi</h3>
+  <ol class="langkah">
+    <li><span class="no">1</span>Pilih <b>Amoxicillin</b>. Peringatan merah langsung muncul pada baris obat.</li>
+    <li><span class="no">2</span>Klik <span class="ui">Periksa keamanan</span>. Hasil: <b>Kontraindikasi · Alergi</b>. Pemeriksaan ini tidak mengirim resep.</li>
+    <li><span class="no">3</span>Klik <span class="ui">Kirim Resep</span> seolah-olah dokter mengabaikan peringatan. Server menolak dan muncul dialog <b>Peringatan alergi obat</b>.</li>
+    <li><span class="no">4</span>Klik <span class="ui">Batal</span>, hapus Amoxicillin, lalu jelaskan: dokter mengganti antibiotik dari golongan lain.</li>
+  </ol>
+  <figure><img src="_img-pdf/pelayanan/rme-33-resep-alergi.jpg" alt=""><figcaption>Amoxicillin pada pasien alergi Amoxicillin: peringatan merah (1), baris obat (2), Periksa keamanan (3), hasil Kontraindikasi · Alergi (4).</figcaption></figure>
+  <figure class="kecil"><img src="_img-pdf/pelayanan/rme-34-resep-alergi-dialog.jpg" alt=""><figcaption>Dialog peringatan alergi obat: Saya yakin, tetap kirim (1) atau Batal (2).</figcaption></figure>
+  <div class="catatan info-biasa"><b>Bila dokter yakin obat aman</b>Dokter dapat mengklik <span class="ui">Saya yakin, tetap kirim</span>. Tombol ini harus diklik dengan sengaja. Resep lalu ditandai <i>"ALERGI DIKONFIRMASI DOKTER"</i> agar terbaca apoteker saat telaah, dan kejadiannya tercatat di <b>Log override CDSS</b>.</div>
+
+  <h3>C. Skenario 2 — dosis melebihi batas maksimum</h3>
+  <ol class="langkah">
+    <li><span class="no">1</span>Tambahkan <b>Paracetamol 500 mg</b>, tulis dosis sekali minum 1.500 mg, empat kali sehari (seolah salah ketik). Klik <span class="ui">Kirim Resep</span>.</li>
+    <li><span class="no">2</span>Dialog <b>Dosis melebihi batas maksimum</b> muncul dengan rincian: <i>"Dosis sekali Paracetamol 1.500 mg melebihi maksimum 1.000 mg"</i> dan <i>"Dosis harian Paracetamol 6.000 mg melebihi maksimum 4.000 mg/hari"</i>, lengkap dengan saran.</li>
+    <li><span class="no">3</span>Ketik alasan pendek "nyeri" lalu klik <span class="ui">Tetap kirim</span>. Ditolak: <i>"Alasan klinis minimal 10 karakter (sekarang 5)"</i>. Kebijakan Komite Farmasi dan Terapi berlaku di server, bukan hanya di layar.</li>
+    <li><span class="no">4</span>Klik <span class="ui">Perbaiki resep</span> — langkah yang dianjurkan.</li>
+  </ol>
+  <figure><img src="_img-pdf/pelayanan/rme-35-resep-dosis-dialog.jpg" alt=""><figcaption>Dialog dosis melebihi maksimum: rincian peringatan (1), kolom alasan klinis (2), pesan alasan terlalu pendek (3), tombol Perbaiki resep (4).</figcaption></figure>
+
+  <h3>D. Resep aman, terkirim ke farmasi</h3>
+  <ol class="langkah">
+    <li><span class="no">1</span>Ubah aturan pakai Paracetamol menjadi "3x1 tab bila nyeri/demam" dengan tombol cepat.</li>
+    <li><span class="no">2</span>Klik <span class="ui">Tambah obat</span> untuk obat lain (di demo langsung, tambahkan obat yang tersedia di formularium RS Demo).</li>
+    <li><span class="no">3</span>Klik <span class="ui">Periksa keamanan</span>: <i>"tidak ada masalah alergi, interaksi, duplikasi, dosis, formularium, atau LASA"</i>.</li>
+    <li><span class="no">4</span>Klik <span class="ui">Kirim Resep</span> → <i>"Resep RSP-… terkirim ke farmasi"</i>. Resep tampil di <b>Resep Kunjungan Ini</b> beserta statusnya di farmasi.</li>
+  </ol>
+  <figure><img src="_img-pdf/pelayanan/rme-36-resep-siap.jpg" alt=""><figcaption>Resep diperbaiki: signa (1), Tambah obat (2), hasil pemeriksaan aman (3), Kirim Resep (4).</figcaption></figure>
+
+  <h3>E. Bonus — resep favorit, tetap diperiksa</h3>
+  <ol class="langkah">
+    <li><span class="no">1</span>Klik <span class="ui">Favorit / resep ulang</span>, pilih favorit, lalu klik <span class="ui">Pakai</span>. Form resep terisi dalam satu klik.</li>
+    <li><span class="no">2</span>Tekankan: resep dari favorit tetap melewati pemeriksaan keamanan obat yang sama. Cepat, tetapi tidak melewati pengaman.</li>
+  </ol>
+  <figure class="kecil"><img src="_img-pdf/pelayanan-khusus/dokcepat-12-resep-favorit-pakai.jpg" alt=""><figcaption>Klik Pakai untuk mengisi form resep dari favorit.</figcaption></figure>
+
+  <h3>F. Di balik layar — aturan milik Komite Farmasi</h3>
+  <ol class="langkah">
+    <li><span class="no">1</span>Pindah ke profil Farmasi (<span class="akun">apt.fajar</span>), buka <span class="jalur">Pengaturan RS › Aturan Keamanan Obat (CDSS)</span>.</li>
+    <li><span class="no">2</span>Tunjukkan empat tab: <span class="ui">Interaksi</span> (pasangan zat aktif dan levelnya), <span class="ui">Dosis maksimum</span> (sekali, harian, dosis anak mg/kg/hari), <span class="ui">Atribut obat</span> (kelas terapi untuk deteksi duplikasi, penanda high-alert), dan <span class="ui">Log override</span>.</li>
+    <li><span class="no">3</span>Buka <span class="ui">Log override</span>: setiap peringatan berat yang tetap dilanjutkan dokter tercatat dengan waktu, dokter, pasien, obat, peringatan, dan alasannya. Log ini ditinjau berkala di rapat Komite Farmasi dan Terapi.</li>
+  </ol>
+  <figure><img src="_img-pdf/pengaturan/cdss-01-menu.jpg" alt=""><figcaption>Menu CDSS (1), empat tab (2), dan tombol Tambah aturan (3).</figcaption></figure>
+  <figure><img src="_img-pdf/pengaturan/cdss-05-log.jpg" alt=""><figcaption>Log override: kolom waktu, dokter, pasien, obat, peringatan, dan alasan (di gambar masih kosong; setelah override di demo, barisnya muncul di sini).</figcaption></figure>
+
+  <h3>Bagaimana CDSS menyikapi setiap peringatan</h3>
+  <table>
+    <thead><tr><th>Peringatan</th><th>Sikap server</th><th>Agar resep bisa dikirim</th><th>Jejak</th></tr></thead>
+    <tbody>
+      <tr><td>Alergi (kontraindikasi)</td><td><b>Ditahan</b></td><td>Ganti obat, atau konfirmasi sadar "Saya yakin, tetap kirim"</td><td>Catatan pada resep untuk apoteker + Log override</td></tr>
+      <tr><td>Dosis sekali / harian melebihi maksimum</td><td><b>Ditahan</b> (kebijakan KFT)</td><td>Perbaiki dosis, atau alasan klinis minimal 10 karakter</td><td>Log override</td></tr>
+      <tr><td>Kontraindikasi lain / pelanggaran formularium RS</td><td><b>Ditahan</b></td><td>Ubah resep, atau tulis alasan klinis</td><td>Log override</td></tr>
+      <tr><td>Antibiotik <i>Reserve</i></td><td><b>Ditahan</b></td><td>Persetujuan Tim PPRA</td><td>Permintaan &amp; persetujuan PPRA</td></tr>
+      <tr><td>Interaksi mayor, duplikasi terapi</td><td>Tidak ditahan</td><td>Dialog peringatan wajib dilihat dokter sebelum resep terkirim</td><td>Tercatat dan ditelaah apoteker</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="t6-katakan">Yang ditunjukkan &amp; dikatakan</h2>
+  <div class="catatan tips"><b>Kalimat kunci — ditahan di server, bukan sekadar peringatan</b>"Perhatikan: ini bukan pesan yang bisa ditutup lalu resep tetap jalan. Pemeriksaannya terjadi di server. Dari layar mana pun resep dikirim, resep yang membahayakan pasien tidak akan masuk farmasi."</div>
+  <div class="catatan tips"><b>Kalimat kunci — boleh override, tapi tidak diam-diam</b>"Dokter tetap pemegang keputusan klinis. Kalau memang perlu, ia bisa melanjutkan — tetapi harus dengan sengaja dan dengan alasan. Semuanya masuk log yang dibaca Komite Farmasi dan Terapi."</div>
+  <div class="catatan tips"><b>Kalimat kunci — aturannya milik rumah sakit</b>"Batas dosis, interaksi, dan obat high-alert dikelola sendiri oleh apoteker dan Komite Farmasi lewat menu ini. Tidak perlu menunggu programmer."</div>
+  <h3>Antisipasi pertanyaan</h3>
+  <table>
+    <thead><tr><th>Pertanyaan peserta</th><th>Jawaban</th></tr></thead>
+    <tbody>
+      <tr><td>"Apakah ini memperlambat dokter?"</td><td>Pemeriksaan berjalan otomatis dan hanya menghentikan resep yang bermasalah. Resep favorit dan tombol cepat justru mempercepat penulisan.</td></tr>
+      <tr><td>"Bagaimana kalau dokter yakin obatnya aman?"</td><td>Override tersedia: konfirmasi sadar untuk alergi, alasan klinis untuk dosis. Keputusan tetap di tangan dokter, dan tercatat.</td></tr>
+      <tr><td>"Dari mana isi aturannya?"</td><td>Tersedia aturan bawaan berupa ringkasan referensi umum yang <b>wajib diverifikasi</b> apoteker klinis atau Komite Farmasi dan Terapi sebelum dipakai, lalu disesuaikan RS.</td></tr>
+      <tr><td>"Apa saja yang diperiksa?"</td><td>Alergi, interaksi, duplikasi, dosis maksimum, formularium, LASA, dan antibiotik PPRA.</td></tr>
+    </tbody>
+  </table>
+  <div class="catatan bahaya"><b>Jangan berlebihan</b>CDSS adalah alat bantu keputusan, bukan pengganti penilaian klinis. Hindari klaim seperti "kesalahan obat pasti nol". Katakan: "sistem menahan kesalahan yang paling berbahaya dan membuat setiap pengecualian tercatat".</div>
+
+  <h2 id="t6-keluaran">Keluaran &amp; dokumen</h2>
+  <table>
+    <thead><tr><th>Keluaran / dokumen</th><th>Isi</th><th>Cetak / digital / terkirim ke</th></tr></thead>
+    <tbody>
+      <tr><td>Resep elektronik</td><td>Nomor <code>RSP-…</code>, obat/racikan, jumlah, aturan pakai, rute, CITO, catatan untuk apoteker</td><td>Terkirim ke depo farmasi (Tahap 7); status tampil di RME</td></tr>
+      <tr><td>Hasil pemeriksaan keamanan</td><td>Alergi, interaksi, duplikasi, dosis, formularium, LASA</td><td>Digital di form resep</td></tr>
+      <tr><td>Tanda konfirmasi alergi</td><td>"ALERGI DIKONFIRMASI DOKTER: …" pada catatan resep</td><td>Dibaca apoteker saat telaah</td></tr>
+      <tr><td>Log override CDSS</td><td>Waktu, dokter, pasien, obat, peringatan, alasan</td><td>Digital di menu CDSS; ditinjau Komite Farmasi dan Terapi</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="t6-andalan">Fitur andalan</h2>
+  <div class="kartu-grid">
+    <div class="kartu merah"><h4>Ditahan di server</h4><p>Resep untuk pasien alergi dan dosis di atas batas maksimum tidak masuk farmasi. Pengamannya di server, bukan sekadar pesan di layar.</p></div>
+    <div class="kartu kuning"><h4>Override disengaja &amp; tercatat</h4><p>Konfirmasi sadar untuk alergi, alasan klinis minimal 10 karakter untuk dosis. Semua masuk Log override.</p></div>
+    <div class="kartu"><h4>Aturan dikelola Komite Farmasi</h4><p>Interaksi, dosis maksimum, kelas terapi, dan obat high-alert diatur sendiri oleh RS lewat menu CDSS.</p></div>
+    <div class="kartu biru"><h4>Cepat tanpa mengorbankan keamanan</h4><p>Resep favorit dan tombol aturan pakai mempercepat dokter, dan tetap melewati pemeriksaan yang sama.</p></div>
+  </div>
+</section>
+
+<section class="bab" id="t7">
+  <h1 id="t7-judul">Tahap 7 — Farmasi: telaah, siapkan, serahkan</h1>
+  <p class="pengantar">Resep Pak Tigor sudah dikirim dokter dari ruang praktik. Ia tidak perlu membawa kertas resep ke apotek: resep langsung
+    muncul di daftar kerja depo farmasi. Apoteker menelaah, menyiapkan obat, lalu menyerahkannya sambil memberi penjelasan cara minum obat.</p>
+  <dl class="info">
+    <dt>Login sebagai</dt><dd>Apoteker <span class="akun">apt.fajar</span></dd>
+    <dt>Menu</dt><dd><span class="jalur">Penunjang › Farmasi</span></dd>
+    <dt>Waktu demo</dt><dd>± 5 menit</dd>
+    <dt>Paling menarik untuk</dt><dd>Klinis (apoteker, Komite Farmasi &amp; Terapi), Direksi (mutu &amp; waktu tunggu)</dd>
+  </dl>
+
+  <h2 id="t7-langkah">Langkah demo</h2>
+  <ol class="langkah">
+    <li><span class="no">1</span>Klik menu <span class="ui">Farmasi</span> dan pilih depo rawat jalan. Tunjukkan tab status: <i>Resep Baru</i>, <i>Disiapkan</i>,
+      <i>Siap Diserahkan</i>, <i>Diserahkan</i>. Resep Pak Tigor ada di <i>Resep Baru</i>.</li>
+    <li><span class="no">2</span>Arahkan perhatian ke kotak oranye di atas daftar: obat FORNAS/formularium yang kosong atau kritis di depo ini.</li>
+  </ol>
+  <figure><img src="_img-pdf/penunjang/far-02-worklist.jpg" alt=""><figcaption>Daftar kerja Farmasi. Kotak oranye memperingatkan obat FORNAS/formularium yang kosong atau kritis di depo.</figcaption></figure>
+  <ol class="langkah">
+    <li><span class="no">3</span>Klik baris resep. Panel <b>Telaah resep</b> terbuka. Centang poin <i>Administratif</i>, <i>Farmasetik</i>, dan <i>Klinis</i>,
+      atau klik <span class="ui">Semua sesuai</span>. Klik <span class="ui">Simpan Telaah</span>. Resep pindah ke tab <i>Disiapkan</i>.</li>
+    <li><span class="no">4</span>Tunjukkan aturannya: bila ada poin yang tidak dicentang, <span class="ui">Catatan telaah / rekomendasi ke dokter</span> wajib diisi.
+      Telaah juga hanya bisa dilakukan akun apoteker; TTK cukup menyiapkan dan menyerahkan.</li>
+  </ol>
+  <figure class="lebar"><img src="_img-pdf/penunjang/far-03-telaah.jpg" alt=""><figcaption>Telaah resep: persyaratan administratif, farmasetik, dan klinis.</figcaption></figure>
+  <ol class="langkah">
+    <li><span class="no">5</span>Pada penyiapan, kolom <span class="ui">Diberikan</span> terisi sama dengan jumlah resep. Kolom <i>Stok depo</i> merah bila tidak cukup.
+      Klik <span class="ui">Obat Siap</span>. Stok diambil dari batch yang paling cepat kedaluwarsa (FEFO).</li>
+  </ol>
+  <figure class="kecil"><img src="_img-pdf/penunjang/far-04-siapkan.jpg" alt=""><figcaption>Penyiapan obat.</figcaption></figure>
+  <ol class="langkah">
+    <li><span class="no">6</span>Saat Pak Tigor dipanggil, isi <span class="ui">Diterima oleh</span>, centang <span class="ui">Identitas pasien sudah dicocokkan</span>
+      dan <span class="ui">Informasi obat (PIO) sudah diberikan</span>. Tulis <span class="ui">Catatan PIO</span>, mis. cara menyimpan dan waktu minum obat.</li>
+    <li><span class="no">7</span>Klik <span class="ui">Etiket</span> untuk mencetak etiket per obat dan <span class="ui">Resep</span> untuk salinan resep.</li>
+    <li><span class="no">8</span>Klik <span class="ui">Serahkan Obat</span>. Tombol ini baru aktif setelah kedua kotak dicentang. Muncul <i>"Obat diserahkan"</i>;
+      stok dipotong dan obat otomatis masuk tagihan.</li>
+  </ol>
+  <figure class="lebar"><img src="_img-pdf/penunjang/far-05-serahkan.jpg" alt=""><figcaption>Penyerahan obat: pencocokan identitas, PIO, cetak etiket &amp; resep, lalu Serahkan Obat.</figcaption></figure>
+  <div class="kolom2">
+    <figure><img src="_img-pdf/penunjang/far-08-etiket.jpg" alt=""><figcaption>Etiket obat.</figcaption></figure>
+    <figure><img src="_img-pdf/penunjang/far-09-cetak-resep.jpg" alt=""><figcaption>Cetak resep (status telaah &amp; serah tercantum).</figcaption></figure>
+  </div>
+  <div class="catatan info-biasa"><b>Bila obat kosong (sebut singkat)</b>Bila jumlah diberikan kurang dari resep, sistem meminta <b>alasan</b> dan
+    <b>tindak lanjut</b> (tidak ada / diganti obat lain / pasien beli di luar). Data ini otomatis masuk menu <span class="jalur">Penunjang › Kekosongan Obat</span>,
+    termasuk alur penggantian biaya bagi pasien JKN yang terpaksa membeli obat FORNAS di luar. Setelah diserahkan, bagian <i>Retur Obat</i> tersedia
+    bila ada obat yang dikembalikan; stok kembali ke batch asal dan tagihan disesuaikan otomatis.</div>
+
+  <h2 id="t7-katakan">Yang ditunjukkan &amp; dikatakan</h2>
+  <div class="catatan tips"><b>Kalimat kunci</b>"Resep dari dokter langsung masuk ke sini. Tidak ada tulisan tangan yang harus ditebak, tidak ada resep yang tercecer."</div>
+  <div class="catatan tips"><b>Kalimat kunci</b>"Sistem memaksa urutan yang benar sesuai standar kefarmasian: telaah dulu oleh apoteker, baru disiapkan, lalu
+    diserahkan setelah identitas dicocokkan dan PIO diberikan. Semua tercatat: siapa, kapan, dan apa catatannya."</div>
+  <div class="catatan tips"><b>Kalimat kunci</b>"Begitu obat diserahkan, stok terpotong dan tagihan terisi sendiri. Bagian gudang dan kasir tidak perlu
+    menyalin apa pun."</div>
+
+  <h2 id="t7-keluaran">Keluaran &amp; dokumen</h2>
+  <table>
+    <thead><tr><th>Keluaran / dokumen</th><th>Isi</th><th>Cetak / digital / terkirim ke</th></tr></thead>
+    <tbody>
+      <tr><td>Hasil telaah resep</td><td>Poin administratif, farmasetik, klinis; catatan ke dokter; nama apoteker</td><td>Digital (riwayat resep)</td></tr>
+      <tr><td>Etiket obat</td><td>Nama pasien, aturan pakai berhuruf besar, OBAT DALAM/LUAR</td><td>Cetak (tempel di kemasan)</td></tr>
+      <tr><td>Salinan resep</td><td>Isi resep beserta status telaah &amp; serah</td><td>Cetak / PDF</td></tr>
+      <tr><td>Bukti serah &amp; PIO</td><td>Penerima, pencocokan identitas, catatan PIO, waktu serah</td><td>Digital</td></tr>
+      <tr><td>Mutasi stok</td><td>Pengurangan stok per batch (FEFO)</td><td>Digital → Stok Obat &amp; Alkes</td></tr>
+      <tr><td>Item obat di tagihan</td><td>Obat yang diserahkan beserta tarifnya</td><td>Digital → Kasir (Tahap 8)</td></tr>
+      <tr><td>Catatan kekosongan obat</td><td>Obat yang tidak/sebagian terlayani, alasan, tindak lanjut</td><td>Digital → Kekosongan Obat</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="t7-andalan">Fitur andalan</h2>
+  <div class="kartu-grid">
+    <div class="kartu"><h4>Alur Permenkes 72/2016 terkunci</h4><p>Telaah hanya oleh apoteker, obat tidak bisa disiapkan sebelum ditelaah, dan
+      tidak bisa diserahkan sebelum identitas dicocokkan dan PIO dicentang.</p></div>
+    <div class="kartu biru"><h4>Stok FEFO &amp; peringatan obat kritis</h4><p>Stok dipotong dari batch kedaluwarsa terdekat. Obat FORNAS/formularium
+      yang kosong atau kritis langsung terlihat di daftar kerja.</p></div>
+    <div class="kartu kuning"><h4>Waktu tunggu obat terukur</h4><p>Menu <span class="jalur">Penunjang › Waktu Tunggu Obat</span> menghitung capaian
+      standar (obat jadi ≤ 30 menit, racikan ≤ 60 menit) dari resep masuk sampai diserahkan, lengkap dengan titik lambatnya.</p></div>
+    <div class="kartu merah"><h4>Kekosongan obat tercatat</h4><p>Setiap obat yang tidak terlayani punya alasan dan tindak lanjut, sehingga
+      manajemen bisa merencanakan pengadaan dan menangani penggantian biaya pasien JKN.</p></div>
+  </div>
+</section>
+
+<section class="bab" id="t8">
+  <h1 id="t8-judul">Tahap 8 — Kasir: tagihan sudah jadi sendiri</h1>
+  <p class="pengantar">Pak Tigor menuju kasir. Petugas tidak perlu mengumpulkan nota dari poli, laboratorium, dan apotek: semua biaya sudah
+    masuk ke satu tagihan sejak ia didaftarkan. Karena Pak Tigor peserta JKN, layanan yang dijamin tidak dibayar di loket; tagihannya tetap
+    dicatat lengkap sebagai dasar klaim ke BPJS.</p>
+  <dl class="info">
+    <dt>Login sebagai</dt><dd>Kasir <span class="akun">kasir.lina</span></dd>
+    <dt>Menu</dt><dd><span class="jalur">Keuangan &amp; Dokumen › Kasir</span></dd>
+    <dt>Waktu demo</dt><dd>± 4 menit</dd>
+    <dt>Paling menarik untuk</dt><dd>Keuangan, Direksi</dd>
+  </dl>
+
+  <h2 id="t8-langkah">Langkah demo</h2>
+  <ol class="langkah">
+    <li><span class="no">1</span>Klik menu <span class="ui">Kasir</span>. Tunjukkan tiga tab: <span class="ui">Siap dibayar</span>, <span class="ui">Masih terbuka</span>,
+      dan <span class="ui">Lunas</span>, serta tombol <span class="ui">Deposit</span> dan <span class="ui">Rekap / Tutup Shift</span>.</li>
+    <li><span class="no">2</span>Buka tab <span class="ui">Masih terbuka</span>, ketik nama atau No. RM pasien di kotak cari (tekan <kbd>/</kbd> untuk langsung ke kotak cari),
+      lalu klik barisnya.</li>
+  </ol>
+  <figure><img src="_img-pdf/keuangan/kasir-01-menu.jpg" alt=""><figcaption>Halaman Kasir: (1) menu Kasir, (2) tab status tagihan, (3) kotak pencarian, (4) Deposit, (5) Rekap / Tutup Shift.</figcaption></figure>
+  <ol class="langkah">
+    <li><span class="no">3</span>Panel tagihan terbuka. Tunjukkan rincian per kelompok: Administrasi, Tindakan &amp; Konsultasi, Laboratorium, Obat.
+      Bacakan pesan biru <i>"Tagihan masih terbuka — item bertambah otomatis dari pelayanan"</i>.</li>
+    <li><span class="no">4</span>Untuk pasien JKN, kotak <b>Penyesuaian</b> memuat kolom <b>Ditanggung BPJS</b> (mis. tarif INA-CBG) dengan tautan <i>Tanggung penuh</i>.</li>
+    <li><span class="no">5</span>Klik <span class="ui">Finalkan</span>, baca pesan konfirmasi, lalu <span class="ui">Ya, lanjutkan</span>. Item terkunci dan status menjadi <b>Belum lunas</b>.
+      Bila sisa Rp 0 karena seluruh biaya ditanggung, klik <span class="ui">Lunaskan (ditanggung)</span> untuk menutup tagihan tanpa uang masuk dari pasien.</li>
+  </ol>
+  <figure><img src="_img-pdf/keuangan/kasir-11-final.jpg" alt=""><figcaption>Tagihan FINAL siap dibayar: tombol Buka kembali, Bayar online / QRIS, dan Bayar.</figcaption></figure>
+
+  <h3>Variasi pasien umum: bayar QRIS, tunai, atau debit</h3>
+  <ol class="langkah">
+    <li><span class="no">6</span>Klik <span class="ui">Bayar Rp …</span>. Dialog <b>Terima Pembayaran</b> terbuka dengan nominal sebesar sisa tagihan.</li>
+    <li><span class="no">7</span><b>QRIS / Debit / Kredit / Transfer</b>: pilih metode, isi <b>No. referensi / approval</b> (ID transaksi QRIS atau nomor approval EDC).
+      Tombol simpan tetap nonaktif selama nomor referensi kosong.</li>
+    <li><span class="no">8</span><b>Tunai</b>: isi <b>Uang diterima</b> atau klik tombol cepat <span class="ui">Uang pas</span>; kembalian dihitung otomatis.</li>
+    <li><span class="no">9</span>Klik <span class="ui">Simpan Pembayaran</span> (atau <kbd>Enter</kbd>). Muncul <i>"Pembayaran diterima — KW-…"</i> dan kuitansi terbuka untuk dicetak.</li>
+  </ol>
+  <div class="kolom2">
+    <figure><img src="_img-pdf/keuangan/kasir-24-bayar-qris.jpg" alt=""><figcaption>Pelunasan dengan QRIS: (1) metode QRIS, (2) ID transaksi QRIS.</figcaption></figure>
+    <figure><img src="_img-pdf/keuangan/kasir-12-bayar-tunai.jpg" alt=""><figcaption>Pembayaran tunai dengan kembalian dihitung otomatis.</figcaption></figure>
+  </div>
+  <figure class="kecil"><img src="_img-pdf/keuangan/kasir-15-kuitansi.jpg" alt=""><figcaption>Kuitansi bernomor KW-… dengan nominal terbilang dan QR verifikasi.</figcaption></figure>
+  <div class="catatan info-biasa"><b>Catatan lingkungan demo</b>Tombol <span class="ui">Bayar online / QRIS</span> (QR dinamis lewat penyedia pembayaran) dan
+    kiriman nominal ke mesin EDC baru bekerja setelah Super Admin mengaktifkannya di Konsol. Di demo, tunjukkan QRIS dengan mengisi ID transaksi secara manual.</div>
+
+  <h3>Deposit &amp; estimasi biaya (sebut singkat)</h3>
+  <p>Untuk pasien umum yang akan dirawat atau dioperasi, kasir atau petugas pendaftaran dapat menyusun <b>Estimasi Biaya</b>
+    (<span class="jalur">Keuangan &amp; Dokumen › Estimasi Biaya</span>) dari tarif dan kontrak penjamin, menerbitkannya, dan mencatat persetujuan pasien.
+    Uang muka dicatat di <b>Deposit Pasien</b> dan dapat dipakai sebagai metode bayar saat pelunasan.</p>
+  <figure><img src="_img-pdf/keuangan/estimasi-05-hasil.jpg" alt=""><figcaption>Hasil estimasi: perkiraan total, diskon dan tanggungan penjamin, serta perkiraan dibayar pasien (rentang min–maks).</figcaption></figure>
+
+  <h2 id="t8-katakan">Yang ditunjukkan &amp; dikatakan</h2>
+  <div class="catatan tips"><b>Kalimat kunci</b>"Kasir tidak mengetik ulang apa pun. Konsultasi, lab, dan obat sudah masuk sendiri dari unit yang melayani.
+    Harga juga tidak bisa diketik bebas; semuanya dari master tarif."</div>
+  <div class="catatan tips"><b>Kalimat kunci</b>"Untuk pasien BPJS, tagihan tetap dicatat lengkap. Inilah dasar klaim. Klaim tidak bisa difinalkan sebelum
+    tagihan difinalkan di kasir, jadi tidak ada biaya yang terlewat."</div>
+  <div class="catatan tips"><b>Kalimat kunci</b>"Setiap pembayaran langsung tercatat di jurnal akuntansi dan rekap shift. Kuitansi punya QR: siapa pun bisa
+    memindai untuk memastikan kuitansi itu asli."</div>
+
+  <h2 id="t8-keluaran">Keluaran &amp; dokumen</h2>
+  <table>
+    <thead><tr><th>Keluaran / dokumen</th><th>Isi</th><th>Cetak / digital / terkirim ke</th></tr></thead>
+    <tbody>
+      <tr><td>Rincian tagihan</td><td>Item per kelompok biaya, diskon, bagian ditanggung penjamin</td><td>Cetak / PDF (ber-QR)</td></tr>
+      <tr><td>Kuitansi <code>KW-…</code></td><td>Metode &amp; No. referensi, rincian, terbilang, tanda tangan kasir, QR verifikasi</td><td>Cetak A5 / PDF</td></tr>
+      <tr><td>Tagihan JKN final</td><td>Tarif RS dan bagian ditanggung BPJS</td><td>Digital → Klaim JKN (Tahap 12)</td></tr>
+      <tr><td>Jurnal penerimaan</td><td>Jurnal otomatis per pembayaran</td><td>Digital → Akuntansi</td></tr>
+      <tr><td>Rekap / Tutup Shift</td><td>Penerimaan per metode bayar, deposit, transaksi batal</td><td>Cetak / Excel</td></tr>
+      <tr><td>Estimasi biaya (variasi)</td><td>Perkiraan biaya &amp; persetujuan pasien</td><td>Cetak</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="t8-andalan">Fitur andalan</h2>
+  <div class="kartu-grid">
+    <div class="kartu"><h4>Tagihan terbentuk otomatis</h4><p>Dibuat saat pendaftaran dan bertambah dari setiap pelayanan. Item dari pelayanan tidak bisa
+      dihapus di kasir; harus dibatalkan di unit asalnya.</p></div>
+    <div class="kartu biru"><h4>QRIS, EDC, transfer, deposit</h4><p>Semua metode bayar dalam satu dialog. Nomor referensi wajib untuk non-tunai, dan
+      pembayaran aman dari klik ganda.</p></div>
+    <div class="kartu kuning"><h4>Diskon &amp; pembatalan terkendali</h4><p>Diskon dan pembatalan wajib beralasan, dibatasi hak akses, tercatat di jejak audit,
+      dan jurnal dibalik otomatis.</p></div>
+    <div class="kartu merah"><h4>Kuitansi ber-QR</h4><p>Kuitansi dan rincian tagihan dapat diverifikasi keasliannya dengan memindai QR, sehingga sulit dipalsukan.</p></div>
+  </div>
+</section>
+
+<section class="bab" id="t9">
+  <h1 id="t9-judul">Tahap 9 — Rawat inap: bed, eMAR, NEWS2, serah terima</h1>
+  <p class="pengantar">Gula darah Pak Tigor sulit dikendalikan, sehingga dr. Siti memutuskan ia dirawat inap. Dari ruang kerja RME yang sama,
+    perawat memilih tempat tidur, SPRI diterbitkan, dan Pak Tigor pindah ke bangsal. Di bangsal, setiap pemberian obat diverifikasi dengan
+    memindai gelang, kondisi dipantau dengan skor NEWS2, dan pergantian shift memakai serah terima SBAR.</p>
+  <dl class="info">
+    <dt>Login sebagai</dt><dd>Perawat <span class="akun">ns.dewi</span>; dokter jaga <span class="akun">dr.andi</span> (respons RRT);
+      perawat shift berikutnya <span class="akun">ns.ratna</span>; kepala ruangan <span class="akun">karu.lusiana</span> (opsional, peta bed)</dd>
+    <dt>Menu</dt><dd>RME › <span class="ui">Rawat Inapkan</span>; <span class="jalur">Pelayanan › Rawat Inap</span>; RME › tab <span class="ui">Pemberian Obat</span>;
+      <span class="jalur">Pelayanan › RRT / Code Blue</span>; <span class="jalur">Pelayanan › Serah Terima Dinas</span></dd>
+    <dt>Waktu demo</dt><dd>± 8 menit</dd>
+    <dt>Paling menarik untuk</dt><dd>Klinis (perawat, dokter, Komite Mutu), Direksi (BOR, keselamatan pasien)</dd>
+  </dl>
+
+  <h2 id="t9-langkah">Langkah demo</h2>
+  <h3>A. Admisi &amp; SPRI</h3>
+  <ol class="langkah">
+    <li><span class="no">1</span>Di kepala pasien RME, klik <span class="ui">Rawat Inapkan</span> (tersedia untuk kunjungan rawat jalan dan IGD).</li>
+    <li><span class="no">2</span>Pilih <b>Tempat tidur</b> kosong. Kelas dan tarif per hari tampil di bawah pilihan. Pilih <b>DPJP</b> rawat inap.</li>
+    <li><span class="no">3</span><b>Penjamin</b> mengikuti kunjungan asal. Untuk pasien JKN, SPRI (Surat Perintah Rawat Inap) dapat langsung diterbitkan dari dialog ini.</li>
+    <li><span class="no">4</span>Isi <b>Indikasi rawat inap / diagnosis masuk</b> (wajib), lalu klik <span class="ui">Masukkan ke Rawat Inap</span>.
+      Muncul <i>"Pasien masuk rawat inap — RI-…"</i>; kunjungan asal ditutup otomatis dan RME rawat inap terbuka.</li>
+  </ol>
+  <figure><img src="_img-pdf/pelayanan/igd-10-admisi-form.jpg" alt=""><figcaption>Dialog Admisi Rawat Inap: tempat tidur, DPJP, penjamin/SEP, dan indikasi rawat inap.</figcaption></figure>
+  <div class="catatan info-biasa"><b>SPRI dari menu BPJS</b>SPRI juga dapat dibuat di <span class="jalur">Bridging BPJS › Rencana Kontrol &amp; SPRI</span>
+    (No. kartu 13 digit, rencana rawat inap, kode poli, kode DPJP). Di lingkungan demo bridging memakai mode pengembangan; di RS, nomor SPRI terbit
+    setelah kredensial BPJS diisi di Konsol.</div>
+
+  <h3>B. Peta tempat tidur</h3>
+  <ol class="langkah">
+    <li><span class="no">5</span>Buka <span class="jalur">Pelayanan › Rawat Inap</span>. Tunjukkan kartu atas: total bed, terisi (dengan BOR), kosong, dibersihkan, dipesan/rusak.</li>
+    <li><span class="no">6</span>Tab <b>Peta Bed</b>: setiap kamar berwarna sesuai status. Kartu bed Pak Tigor menampilkan nama, No. RM, hari rawat, dan DPJP.
+      Klik kartunya untuk membuka RME.</li>
+  </ol>
+  <figure class="lebar"><img src="_img-pdf/pelayanan/ri-01-peta-bed.jpg" alt=""><figcaption>Rawat Inap: menu (1), ringkasan bed &amp; BOR (2), tab Peta Bed (3) dan Pasien Dirawat (4), tombol Admisi Pasien (5).</figcaption></figure>
+
+  <h3>C. eMAR: pemberian obat dengan pindai gelang</h3>
+  <ol class="langkah">
+    <li><span class="no">7</span>Di RME, tab <span class="ui">Pemberian Obat</span>, klik <span class="ui">Jadwalkan dari resep</span>. Jam dosis diturunkan dari aturan pakai
+      (mis. 3×1 → 06, 14, 22). Syaratnya resep rawat inap sudah diserahkan depo farmasi.</li>
+    <li><span class="no">8</span>Klik jam dosis. Pada <b>1 · Benar pasien</b>, pindai gelang dengan scanner. <b>Peragakan dulu gelang pasien lain</b>:
+      sistem menolak dengan pesan <i>"Gelang tidak cocok"</i>.</li>
+    <li><span class="no">9</span>Pindai gelang yang benar, periksa waktu, dosis, dan rute, lalu klik <span class="ui">Konfirmasi diberikan</span>.
+      Dosis berubah hijau; petugas dan waktu tercatat otomatis.</li>
+  </ol>
+  <div class="kolom2">
+    <figure><img src="_img-pdf/pelayanan/emar-05-gelang-salah.jpg" alt=""><figcaption>Pindaian gelang yang bukan milik pasien ditolak dengan pesan "Gelang tidak cocok" (1).</figcaption></figure>
+    <figure><img src="_img-pdf/pelayanan/emar-06-diberikan.jpg" alt=""><figcaption>Dosis hijau "✓ 21:29" dan panel Rekonsiliasi obat.</figcaption></figure>
+  </div>
+  <div class="catatan penting"><b>Aturan 6 benar yang dijaga sistem</b>Di luar ±60 menit dari jadwal wajib alasan. Dosis/rute berbeda wajib catatan.
+    Obat bertanda HIGH-ALERT wajib diperiksa petugas kedua (double-check). Obat kedaluwarsa ditolak saat kemasan dipindai.
+    Bila gelang rusak, ada jalur <span class="ui">Tidak bisa memindai?</span> dengan alasan dan konfirmasi 2 identitas.</div>
+
+  <h3>D. NEWS2 &amp; tim reaksi cepat (RRT)</h3>
+  <ol class="langkah">
+    <li><span class="no">10</span>Di tab <span class="ui">TTV</span>, masukkan tanda vital yang memburuk. Server menghitung skor <b>NEWS2</b>; bila tinggi muncul
+      peringatan <i>"NEWS2 TINGGI — segera lapor DPJP / tim reaksi cepat"</i>.</li>
+    <li><span class="no">11</span>Klik <span class="ui">Panggil RRT</span> di kepala pasien, pilih <b>RRT</b>, tulis keterangan singkat, lalu <span class="ui">Aktifkan RRT</span>.
+      Semua anggota tim menerima notifikasi.</li>
+    <li><span class="no">12</span>Pindah ke akun <span class="akun">dr.andi</span>: buka <span class="jalur">Pelayanan › RRT / Code Blue</span>. Kartu aktivasi menampilkan lokasi,
+      pasien, dan lama sejak aktivasi. Klik <span class="ui">Terima</span>, lalu <span class="ui">Tiba di lokasi</span>.</li>
+  </ol>
+  <figure class="lebar"><img src="_img-pdf/pelayanan/rrt-02-papan.jpg" alt=""><figcaption>Papan aktivasi RRT dilihat dari akun dokter jaga (dr.andi).</figcaption></figure>
+
+  <h3>E. Serah terima dinas SBAR</h3>
+  <ol class="langkah">
+    <li><span class="no">13</span>Buka <span class="jalur">Pelayanan › Serah Terima Dinas</span>, pilih ruangan, tanggal, dan shift. Klik nama Pak Tigor:
+      laci SBAR terbuka dengan ringkasan otomatis (TTV/NEWS2, obat jatuh tempo, order tertunda).</li>
+    <li><span class="no">14</span>Klik <span class="ui">Isi dari draf otomatis</span>, lengkapi S–B–A–R, lalu <span class="ui">Serahkan</span>.</li>
+    <li><span class="no">15</span>Perawat shift berikutnya (<span class="akun">ns.ratna</span>) klik <span class="ui">Terima</span> dan mengetik username serta kata sandinya sendiri
+      sebagai tanda tangan penerimaan.</li>
+  </ol>
+  <figure><img src="_img-pdf/pelayanan/st-02-sbar.jpg" alt=""><figcaption>Laci SBAR pasien, disusun otomatis dari data RME.</figcaption></figure>
+  <div class="catatan info-biasa"><b>Aplicares (sebut singkat)</b>Setelah ruang dipetakan di <span class="jalur">Bridging BPJS › Aplicares</span> (Super Admin),
+    ketersediaan tempat tidur per kelas dikirim otomatis ke BPJS setiap kali status bed berubah: pasien masuk, pindah, atau pulang.
+    Di lingkungan demo integrasi Aplicares belum aktif, sehingga tombol <span class="ui">Sinkronkan sekarang</span> menampilkan pesan "belum aktif".</div>
+
+  <h2 id="t9-katakan">Yang ditunjukkan &amp; dikatakan</h2>
+  <div class="catatan tips"><b>Kalimat kunci</b>"Admisi tidak perlu formulir baru. Data dari poli ikut terbawa, bed langsung terisi di peta, dan BOR diperbarui saat itu juga."</div>
+  <div class="catatan tips"><b>Kalimat kunci</b>"Lihat: gelang pasien lain ditolak. Sistem tidak mengizinkan obat tercatat diberikan ke pasien yang salah.
+    Inilah sasaran keselamatan pasien nomor satu, identifikasi pasien, dijaga oleh sistem."</div>
+  <div class="catatan tips"><b>Kalimat kunci</b>"Skor NEWS2 dihitung server dari tanda vital. Bila tinggi, perawat cukup satu klik untuk memanggil tim reaksi cepat,
+    dan waktu respons tim tercatat untuk Komite Mutu."</div>
+
+  <h2 id="t9-keluaran">Keluaran &amp; dokumen</h2>
+  <table>
+    <thead><tr><th>Keluaran / dokumen</th><th>Isi</th><th>Cetak / digital / terkirim ke</th></tr></thead>
+    <tbody>
+      <tr><td>Kunjungan rawat inap <code>RI-…</code></td><td>Bed, kelas, DPJP, penjamin, indikasi rawat inap</td><td>Digital</td></tr>
+      <tr><td>SPRI</td><td>Surat Perintah Rawat Inap peserta JKN</td><td>Terkirim ke BPJS (VClaim)</td></tr>
+      <tr><td>Gelang identitas</td><td>Barcode No. RM dan penanda alergi</td><td>Cetak (menu Cetak di RME)</td></tr>
+      <tr><td>Catatan pemberian obat (MAR)</td><td>Dosis per jam, verifikasi 6 benar, petugas, rekonsiliasi obat</td><td>Digital / <span class="ui">Cetak MAR</span></td></tr>
+      <tr><td>Skor NEWS2 &amp; log RRT</td><td>Tren tanda vital, aktivasi, waktu respons, luaran</td><td>Digital → Laporan respons (Komite Mutu)</td></tr>
+      <tr><td>Serah terima SBAR</td><td>S–B–A–R per pasien, penyerah &amp; penerima terverifikasi</td><td>Digital / cetak lembar ruang</td></tr>
+      <tr><td>Ketersediaan tempat tidur</td><td>Kapasitas dan bed kosong per kelas</td><td>Terkirim ke BPJS (Aplicares), bila aktif</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="t9-andalan">Fitur andalan</h2>
+  <div class="kartu-grid">
+    <div class="kartu merah"><h4>eMAR 6 benar + pindai gelang</h4><p>Gelang pasien lain ditolak, obat kedaluwarsa ditolak, obat HIGH-ALERT wajib petugas kedua.
+      Semua otomatis terdokumentasi.</p></div>
+    <div class="kartu kuning"><h4>NEWS2 + aktivasi RRT</h4><p>Skor peringatan dini dihitung server; tim reaksi cepat dipanggil dari RME dan dipantau di papan aktivasi
+      yang diperbarui otomatis.</p></div>
+    <div class="kartu biru"><h4>Serah terima SBAR terverifikasi</h4><p>Draf disusun otomatis dari RME. Penerima menandatangani dengan akunnya sendiri,
+      sehingga tanggung jawab antar-shift jelas.</p></div>
+    <div class="kartu"><h4>Peta bed real-time</h4><p>Status setiap bed, BOR, dan pasien dirawat dalam satu layar; terhubung ke Aplicares BPJS saat integrasi aktif.</p></div>
+  </div>
+</section>
+
+<section class="bab" id="t10">
+  <h1 id="t10-judul">Tahap 10 — Pulang: resume, surat kontrol, bed dibebaskan</h1>
+  <p class="pengantar">Setelah beberapa hari, gula darah Pak Tigor terkendali dan ia boleh pulang. dr. Siti menyelesaikan pelayanan dari satu dialog:
+    cara pulang, keadaan pulang, dan tanggal kontrol. Untuk pasien JKN, tanggal pulang SEP dan surat kontrol dapat diterbitkan sekaligus.
+    Resume medis siap dicetak, dan tempat tidurnya langsung masuk antrean kebersihan untuk pasien berikutnya.</p>
+  <dl class="info">
+    <dt>Login sebagai</dt><dd>Dokter <span class="akun">dr.siti</span>; apoteker <span class="akun">apt.fajar</span> (obat pulang)</dd>
+    <dt>Menu</dt><dd>RME rawat inap › <span class="ui">Pulangkan</span> dan <span class="ui">Cetak</span>; <span class="jalur">Bridging BPJS › Rencana Kontrol &amp; SPRI</span></dd>
+    <dt>Waktu demo</dt><dd>± 4 menit</dd>
+    <dt>Paling menarik untuk</dt><dd>Klinis, Rekam Medis &amp; Klaim, Direksi (arus bed)</dd>
+  </dl>
+
+  <h2 id="t10-langkah">Langkah demo</h2>
+  <ol class="langkah">
+    <li><span class="no">1</span>Sebelum pulang, dokter menulis resep obat pulang di tab <span class="ui">Resep</span>. Resep masuk ke farmasi dengan jenis <i>Obat Pulang</i>
+      dan diproses seperti Tahap 7.</li>
+    <li><span class="no">2</span>Klik <span class="ui">Pulangkan</span> di kepala pasien. Bila diagnosis belum diisi, muncul peringatan kuning <i>"Diagnosis belum diisi"</i>.</li>
+    <li><span class="no">3</span><b>Peragakan validasi</b>: klik <span class="ui">Selesaikan Pelayanan</span> tanpa memilih cara pulang. Sistem menolak dengan pesan <i>"Pilih cara pulang"</i>.</li>
+  </ol>
+  <div class="kolom2">
+    <figure><img src="_img-pdf/pelayanan/rme-50-pulang-galat.jpg" alt=""><figcaption>Validasi: "Pilih cara pulang".</figcaption></figure>
+    <figure><img src="_img-pdf/pelayanan/rme-53-pulang-selesai.jpg" alt=""><figcaption>Status kunjungan menjadi Selesai.</figcaption></figure>
+  </div>
+  <ol class="langkah">
+    <li><span class="no">4</span>Pilih <b>Cara pulang</b> <i>Kontrol ulang</i> dan <b>Keadaan pulang</b> (wajib untuk rawat inap), periksa <b>Waktu pulang</b>,
+      isi <b>Tanggal kontrol</b> (wajib bila kontrol ulang), dan catatan.</li>
+    <li><span class="no">5</span>Klik <span class="ui">Selesaikan Pelayanan</span>. Muncul <i>"Pelayanan pasien selesai"</i>; status menjadi <b>Selesai</b>.
+      Bed dibebaskan dan biaya kamar dihitung final saat itu juga. Bed masuk daftar <i>Kebersihan</i> di
+      <span class="jalur">Pelayanan › Manajemen Bed</span>; setelah petugas kebersihan menekan <span class="ui">Selesai</span>, bed kembali <i>Kosong</i>.</li>
+  </ol>
+  <figure><img src="_img-pdf/pelayanan/rme-52-pulang-form.jpg" alt=""><figcaption>Dialog Pulangkan Pasien: cara pulang, keadaan pulang, waktu pulang, tanggal kontrol, catatan.</figcaption></figure>
+  <ol class="langkah">
+    <li><span class="no">6</span>Klik <span class="ui">Cetak</span> di kepala pasien. Tunjukkan pilihannya: resume medis, CPPT, lembar observasi TTV &amp; EWS, ringkasan masuk &amp; keluar
+      (RM 1, rawat inap), gelang, dan label identitas.</li>
+  </ol>
+  <figure class="kecil"><img src="_img-pdf/pelayanan/rme-02-cetak.jpg" alt=""><figcaption>Pilihan menu Cetak.</figcaption></figure>
+  <ol class="langkah">
+    <li><span class="no">7</span>Buka <span class="jalur">Bridging BPJS › Rencana Kontrol &amp; SPRI</span> untuk menunjukkan surat kontrol yang tercatat. Bila dibuat dari dialog
+      pulang, No. SEP, No. kartu, kode poli, dan kode DPJP terisi otomatis; dokter cukup memilih tanggal.</li>
+  </ol>
+  <figure class="lebar"><img src="_img-pdf/bpjs/kontrol-01-menu.jpg" alt=""><figcaption>Halaman Rencana Kontrol &amp; SPRI. Daftar langsung dimuat saat halaman dibuka (5).</figcaption></figure>
+  <div class="catatan info-biasa"><b>Catatan lingkungan demo</b>Penerbitan surat kontrol dan SPRI memanggil VClaim BPJS. Di lingkungan demo bridging memakai mode
+    pengembangan (atau belum aktif); di RS, nomor surat terbit setelah kredensial BPJS diisi di Konsol.</div>
+
+  <h3>Tanda tangan elektronik resume</h3>
+  <p>Resume medis dan ringkasan pulang dapat ditandatangani secara elektronik oleh DPJP di <span class="jalur">Rekam Medis &amp; Klaim › Tanda Tangan Elektronik</span>
+    (PDF diunggah, DPJP memasukkan passphrase sertifikat). TTE resume diperiksa otomatis pada audit klaim di Tahap 12.
+    Fitur ini aktif setelah penyedia TTE (PSrE) dikonfigurasi dan DPJP didaftarkan sebagai penanda tangan; di lingkungan demo daftar dokumennya masih kosong,
+    jadi cukup dijelaskan.</p>
+
+  <h3>Obat rutin berikutnya lewat portal</h3>
+  <p>Sebagai pasien diabetes, Pak Tigor akan butuh obat rutin. Ia dapat mengajukan <b>resep ulang</b> dari portal pasien (Tahap 13). Permintaan masuk ke
+    <span class="jalur">Penunjang › Resep Ulang Portal</span>; apoteker atau dokter menyetujui dan menentukan tanggal ambil, lalu dokter tetap menulis resep baru di RME.</p>
+  <figure class="kecil"><img src="_img-pdf/penunjang/resepulang-01-menu.jpg" alt=""><figcaption>Daftar permintaan resep ulang (saring status; dokter dapat mencentang "Hanya pasien saya").</figcaption></figure>
+
+  <h2 id="t10-katakan">Yang ditunjukkan &amp; dikatakan</h2>
+  <div class="catatan tips"><b>Kalimat kunci</b>"Satu dialog menutup semuanya: status kunjungan, tanggal pulang SEP, surat kontrol, biaya kamar, dan bed.
+    Petugas kebersihan langsung mendapat tugas membersihkan bed itu, dan admisi melihatnya siap dipakai begitu selesai dibersihkan."</div>
+  <div class="catatan tips"><b>Kalimat kunci</b>"Sistem tidak membiarkan pasien pulang dengan data setengah jadi. Cara pulang, keadaan pulang, dan tanggal kontrol
+    divalidasi sebelum disimpan."</div>
+  <div class="catatan tips"><b>Kalimat kunci</b>"Begitu pasien pulang, datanya otomatis antre untuk SATUSEHAT dan klaimnya muncul di daftar kerja koder. Itu dua tahap berikutnya."</div>
+
+  <h2 id="t10-keluaran">Keluaran &amp; dokumen</h2>
+  <table>
+    <thead><tr><th>Keluaran / dokumen</th><th>Isi</th><th>Cetak / digital / terkirim ke</th></tr></thead>
+    <tbody>
+      <tr><td>Resume medis</td><td>Ringkasan diagnosis, terapi, kondisi pulang; QR verifikasi</td><td>Cetak / PDF; TTE bila aktif</td></tr>
+      <tr><td>Ringkasan masuk &amp; keluar (RM 1)</td><td>Data admisi dan pulang rawat inap</td><td>Cetak</td></tr>
+      <tr><td>CPPT &amp; lembar observasi TTV/EWS</td><td>Catatan terintegrasi dan tren tanda vital</td><td>Cetak / digital</td></tr>
+      <tr><td>Surat kontrol</td><td>Tanggal kontrol, poli, DPJP; nomor dipakai untuk SEP kunjungan berikutnya</td><td>Terkirim ke BPJS (VClaim) / cetak</td></tr>
+      <tr><td>Tanggal pulang SEP</td><td>Pembaruan SEP rawat inap</td><td>Terkirim ke BPJS (VClaim)</td></tr>
+      <tr><td>Resep obat pulang</td><td>Obat yang dibawa pulang</td><td>Digital → Farmasi; etiket dicetak</td></tr>
+      <tr><td>Bed dibebaskan &amp; biaya kamar final</td><td>Status bed (masuk antrean kebersihan), hari rawat, tarif kamar</td><td>Digital → Peta bed, Manajemen Bed, Kasir, Aplicares</td></tr>
+      <tr><td>Antrean SATUSEHAT &amp; klaim</td><td>Kunjungan selesai masuk antrean kirim dan daftar <i>Belum dikoding</i></td><td>Digital → Tahap 11 &amp; 12</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="t10-andalan">Fitur andalan</h2>
+  <div class="kartu-grid">
+    <div class="kartu"><h4>Satu klik, banyak efek</h4><p>Selesaikan Pelayanan menutup kunjungan, membebaskan bed, menghitung biaya kamar, dan memicu SATUSEHAT serta klaim.</p></div>
+    <div class="kartu biru"><h4>Surat kontrol terisi otomatis</h4><p>No. SEP, No. kartu, kode poli, dan DPJP diambil dari kunjungan; tidak perlu membuka aplikasi VClaim terpisah.</p></div>
+    <div class="kartu kuning"><h4>Validasi sebelum pulang</h4><p>Cara pulang, keadaan pulang, dan tanggal kontrol wajib benar. Cara pulang "Dirawat Inap" ditolak dan diarahkan ke Rawat Inapkan.</p></div>
+    <div class="kartu merah"><h4>Dokumen ber-QR &amp; TTE</h4><p>Resume medis dapat diverifikasi keasliannya dengan QR dan ditandatangani elektronik melalui PSrE tersertifikasi.</p></div>
+  </div>
+</section>
+
+<section class="bab" id="t11">
+  <h1 id="t11-judul">Tahap 11 — SATUSEHAT: terkirim otomatis</h1>
+  <p class="pengantar">Saat kunjungan Pak Tigor selesai, tidak ada petugas yang mengetik ulang ke aplikasi lain. Kunjungan, diagnosis, tanda vital, hasil lab,
+    obat, dan resume otomatis masuk antrean kirim ke platform SATUSEHAT Kemenkes. Petugas rekam medis cukup memantau: mana yang terkirim, mana yang gagal,
+    dan data apa yang perlu dilengkapi.</p>
+  <dl class="info">
+    <dt>Login sebagai</dt><dd>Admin RS <span class="akun">admin.rs</span> (tab Mapping, Sinkron IHS, dan Terminologi hanya tampil bagi Super Admin/Admin RS)</dd>
+    <dt>Menu</dt><dd><span class="jalur">Integrasi Nasional › SATUSEHAT</span>; <span class="jalur">Integrasi Nasional › Kepatuhan SATUSEHAT</span></dd>
+    <dt>Waktu demo</dt><dd>± 4 menit</dd>
+    <dt>Paling menarik untuk</dt><dd>IT, Rekam Medis, Direksi (kepatuhan regulasi)</dd>
+  </dl>
+  <div class="catatan penting"><b>Sampaikan dengan jujur</b>Pengiriman ke SATUSEHAT memerlukan <b>kredensial SATUSEHAT milik RS</b> (Organization ID, Client ID,
+    Client Secret) yang diisi Super Admin di Konsol. Di lingkungan demo kredensial belum diisi, sehingga halaman menampilkan banner kuning
+    <i>"Integrasi SATUSEHAT belum aktif"</i>. Data tetap diantrekan dan pemetaan tetap bisa disiapkan. Jangan menyebut jumlah resource yang sudah terkirim.</div>
+
+  <h2 id="t11-langkah">Langkah demo</h2>
+  <ol class="langkah">
+    <li><span class="no">1</span>Buka <span class="jalur">Integrasi Nasional › SATUSEHAT</span>. Tab <b>Ringkasan</b> menampilkan kunjungan selesai, yang terkirim, dan tingkat kepatuhan
+      per periode, plus tren harian dan per unit.</li>
+    <li><span class="no">2</span>Buka tab <b>Antrean Kirim</b>. Tunjukkan baris per kunjungan dan jenis data, dengan status <i>Menunggu / Diproses / Terkirim / Gagal</i>.
+      Kolom <b>Keterangan</b> berisi alasan penolakan dari SATUSEHAT atau data yang kurang.</li>
+    <li><span class="no">3</span>Jelaskan alur perbaikan: lengkapi data di menu asal (mis. alamat pasien, NIK dokter), lalu kirim ulang baris tersebut.</li>
+  </ol>
+  <figure><img src="_img-pdf/integrasi/ss-02-antrean.jpg" alt=""><figcaption>Antrean kirim per kunjungan dan jenis data, dengan status Menunggu / Diproses / Terkirim / Gagal.</figcaption></figure>
+  <ol class="langkah">
+    <li><span class="no">4</span>Buka tab <b>Prasyarat</b>: daftar kesiapan data minimum beserta persentase dan tempat melengkapinya (Location unit &amp; kamar, IHS dokter,
+      IHS pasien, kode KFA obat, LOINC lab/radiologi).</li>
+  </ol>
+  <figure class="lebar"><img src="_img-pdf/integrasi/ss-03-prasyarat.jpg" alt=""><figcaption>Kesiapan data minimum agar pengiriman tidak ditolak, beserta persentase dan tempat melengkapinya.</figcaption></figure>
+  <ol class="langkah">
+    <li><span class="no">5</span>Tab <b>Mapping</b>: unit dan kamar dipetakan ke Location, obat ke kode KFA, parameter dan layanan lab/radiologi ke LOINC.</li>
+    <li><span class="no">6</span>Tab <b>Sinkron IHS</b>: <span class="ui">Sinkronkan dari NIK</span> untuk IHS Number pasien dan IHS Practitioner dokter.
+      IHS pasien juga dicari otomatis saat pendaftaran bila NIK valid.</li>
+  </ol>
+  <div class="kolom2">
+    <figure><img src="_img-pdf/integrasi/ss-04-mapping.jpg" alt=""><figcaption>Pemetaan data lokal ke kode SATUSEHAT.</figcaption></figure>
+    <figure><img src="_img-pdf/integrasi/ss-05-ihs.jpg" alt=""><figcaption>Sinkron IHS Number dokter (Practitioner) dan pasien.</figcaption></figure>
+  </div>
+  <ol class="langkah">
+    <li><span class="no">7</span>Buka <span class="jalur">Integrasi Nasional › Kepatuhan SATUSEHAT</span>. Tunjukkan kartu <b>Alarm</b>: modul dengan kepatuhan rendah,
+      kunjungan pulang &gt; 48 jam tanpa Encounter, dan radiologi tervalidasi &gt; 24 jam tanpa ImagingStudy. Di bawahnya ada daftar kekurangan per kunjungan.</li>
+  </ol>
+  <figure><img src="_img-pdf/integrasi/kepatuhan-01.jpg" alt=""><figcaption>Menu Kepatuhan SATUSEHAT (1) dan kartu Alarm (2).</figcaption></figure>
+  <div class="catatan info-biasa"><b>Bonus: riwayat lintas fasyankes</b>Di RME ada tab <span class="ui">Riwayat SATUSEHAT</span> untuk membaca ringkasan riwayat pasien
+    dari fasyankes lain: baca-saja, tidak disimpan, hanya atas persetujuan pasien, dan setiap pembacaan tercatat. Fitur ini juga memerlukan integrasi aktif.</div>
+  <figure class="kecil"><img src="_img-pdf/pelayanan/rme-47-satusehat.jpg" alt=""><figcaption>Tab Riwayat SATUSEHAT di RME: meminta persetujuan pasien; banner menunjukkan integrasi belum aktif di lingkungan demo.</figcaption></figure>
+
+  <h2 id="t11-katakan">Yang ditunjukkan &amp; dikatakan</h2>
+  <div class="catatan tips"><b>Kalimat kunci</b>"Petugas tidak mengirim data ke SATUSEHAT secara manual. Setiap kunjungan selesai otomatis masuk antrean kirim,
+    dan yang gagal bisa diperbaiki lalu dikirim ulang."</div>
+  <div class="catatan tips"><b>Kalimat kunci</b>"Halaman Prasyarat memberi tahu apa yang harus dilengkapi sebelum go-live, jadi kiriman tidak ditolak karena data dasar kurang."</div>
+  <div class="catatan tips"><b>Kalimat kunci</b>"PT Dania Multi Prima terdaftar sebagai penyedia sistem RME di platform SATUSEHAT Kemenkes. Setelah RS mengisi kredensialnya sendiri,
+    pengiriman berjalan dari layar ini."</div>
+  <p>Rujukan daftar penyedia sistem RME: <code>https://satusehat.kemkes.go.id/platform/system-rme-list/1224</code></p>
+
+  <h2 id="t11-keluaran">Keluaran &amp; dokumen</h2>
+  <table>
+    <thead><tr><th>Keluaran / dokumen</th><th>Isi</th><th>Cetak / digital / terkirim ke</th></tr></thead>
+    <tbody>
+      <tr><td>Data RME kunjungan</td><td>Kunjungan (Encounter), diagnosis, tanda vital, prosedur, lab, radiologi, obat, alergi, resume, data program</td><td>Terkirim ke SATUSEHAT (FHIR R4), bila kredensial aktif</td></tr>
+      <tr><td>Status antrean kirim</td><td>Menunggu / Diproses / Terkirim / Gagal + alasan</td><td>Digital</td></tr>
+      <tr><td>Laporan kepatuhan</td><td>Lima modul wajib per unit dan per kunjungan, alarm</td><td>Digital → Dashboard Direksi (tab Kepatuhan regulasi)</td></tr>
+      <tr><td>IHS Number &amp; pemetaan</td><td>ID SATUSEHAT pasien/dokter, Location, KFA, LOINC</td><td>Digital (data induk)</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="t11-andalan">Fitur andalan</h2>
+  <div class="kartu-grid">
+    <div class="kartu"><h4>Kirim otomatis + kirim ulang</h4><p>Kunjungan selesai langsung diantrekan. Pelayanan tidak menunggu SATUSEHAT; kiriman gagal tampil beserta alasannya.</p></div>
+    <div class="kartu kuning"><h4>Daftar prasyarat yang jelas</h4><p>Persentase kesiapan data dan tempat melengkapinya, sehingga tim IT tahu persis pekerjaan sebelum go-live.</p></div>
+    <div class="kartu merah"><h4>Alarm kepatuhan</h4><p>Lima modul wajib (Encounter, Condition, Medication, Specimen, ImagingStudy) dipantau per unit, dengan alarm data yang tertinggal.</p></div>
+    <div class="kartu biru"><h4>Kode baku sejak formulir</h4><p>ICD-10, LOINC, KFA, dan SNOMED CT dipakai sejak input, sehingga data bisa dipertukarkan tanpa pemetaan ulang.</p></div>
+  </div>
+</section>
+
+<section class="bab" id="t12">
+  <h1 id="t12-judul">Tahap 12 — Klaim JKN: koding, audit, grouping</h1>
+  <p class="pengantar">Kunjungan Pak Tigor sudah selesai, jadi klaimnya otomatis muncul di daftar kerja koder dengan status <i>Belum dikoding</i>.
+    Diagnosis dari dokter sudah terisi. Koder memeriksa kode, sistem mengaudit kelengkapan sebelum klaim dikirim, lalu klaim di-grouping lewat E-Klaim
+    dan difinalkan. Peringatan batas waktu membantu agar tidak ada klaim yang kedaluwarsa.</p>
+  <dl class="info">
+    <dt>Login sebagai</dt><dd>Koder &amp; Klaim JKN <span class="akun">koder.maya</span></dd>
+    <dt>Menu</dt><dd><span class="jalur">Rekam Medis &amp; Klaim › Koding &amp; Kelengkapan</span>; <span class="jalur">Rekam Medis &amp; Klaim › Klaim JKN</span>;
+      <span class="jalur">Bridging BPJS › Monitoring VClaim</span></dd>
+    <dt>Waktu demo</dt><dd>± 6 menit</dd>
+    <dt>Paling menarik untuk</dt><dd>Keuangan &amp; klaim, Direksi, Rekam Medis</dd>
+  </dl>
+  <div class="catatan penting"><b>Sampaikan dengan jujur</b>Grouping, kirim klaim, dan unggah berkas memerlukan integrasi E-Klaim (INA-CBG/iDRG) yang dikonfigurasi
+    Super Admin. Di lingkungan demo integrasi ini belum aktif, sehingga grouping ditunjukkan dengan jalur <span class="ui">Input hasil grouping manual</span>.
+    Setelah integrasi aktif, tombol "via E-Klaim" bekerja langsung.</div>
+
+  <h2 id="t12-langkah">Langkah demo</h2>
+  <ol class="langkah">
+    <li><span class="no">1</span>Buka <span class="jalur">Rekam Medis &amp; Klaim › Koding &amp; Kelengkapan</span>. Tunjukkan kotak merah <b>Batas waktu pengajuan klaim</b>
+      (bawaan 10 hari kerja sejak pulang), lalu klik kotak status <i>Belum dikoding</i> dan klik baris klaim pasien.</li>
+    <li><span class="no">2</span>Kartu <b>Koding</b> sudah terisi dari diagnosis dan prosedur di RME. Tambah atau ubah kode ICD-10 / ICD-9-CM bila perlu.
+      Perubahan di sini hanya menjadi koding klaim; RME tidak berubah.</li>
+    <li><span class="no">3</span>Klik <span class="ui">Simpan koding</span>. Muncul <i>"Koding tersimpan"</i> dan riwayat status mencatat nama koder.</li>
+  </ol>
+  <figure><img src="_img-pdf/rekam-medis/klaim-06-koding-awal.jpg" alt=""><figcaption>Kartu Koding: diagnosis dari RME (1), tambah diagnosis (2), tambah prosedur (3), saran AI (4).</figcaption></figure>
+  <div class="catatan info-biasa"><b>Saran koding AI</b>Tombol <span class="ui">Minta saran</span> memberi usulan kode sebagai alat bantu. Koder tetap wajib memverifikasi.
+    Tersedia setelah Admin mengaktifkan Layanan AI.</div>
+  <ol class="langkah">
+    <li><span class="no">4</span>Tunjukkan kartu <b>Audit pra-kirim</b>: pemeriksaan otomatis No. SEP, resume medis &amp; TTE DPJP, status tagihan, diagnosis utama,
+      CPPT terverifikasi, durasi wajar, readmisi ≤ 30 hari, SEP ganda, obat FORNAS, hasil penunjang, dan aturan koding ICD-10.
+      Butir merah memblokir; butir kuning boleh dilanjutkan setelah diperiksa.</li>
+    <li><span class="no">5</span>Setelah audit <b>Lolos</b> (0 kesalahan), klik <span class="ui">Tandai siap</span>. Status menjadi <i>Siap grouping</i>.</li>
+  </ol>
+  <div class="kolom2">
+    <figure><img src="_img-pdf/rekam-medis/klaim-05-audit.jpg" alt=""><figcaption>Audit pra-kirim dengan 1 kesalahan (Nomor SEP belum ada): klaim tidak bisa difinalkan.</figcaption></figure>
+    <figure><img src="_img-pdf/rekam-medis/klaim-09-audit-lolos.jpg" alt=""><figcaption>Audit pra-kirim lolos (0 kesalahan, beberapa peringatan).</figcaption></figure>
+  </div>
+  <ol class="langkah">
+    <li><span class="no">6</span>Klik <span class="ui">Grouping via E-Klaim</span> (bila integrasi aktif), atau <span class="ui">Input hasil grouping manual</span>: isi kode CBG/iDRG
+      dan tarif klaim. Hasil grouping tampil di halaman klaim; berkas klaim elektronik dibangkitkan.</li>
+    <li><span class="no">7</span>Klik <span class="ui">Finalkan klaim</span>. Syaratnya audit tanpa kesalahan <b>dan</b> tagihan sudah difinalkan kasir (Tahap 8).
+      Bila belum, sistem menolak; ini cara menunjukkan bahwa keuangan dan klaim saling terkunci.</li>
+  </ol>
+  <figure><img src="_img-pdf/rekam-medis/klaim-12-sudah-grouping.jpg" alt=""><figcaption>Hasil grouping tampil (1); tombol Finalkan klaim (2).</figcaption></figure>
+  <figure class="kecil"><img src="_img-pdf/rekam-medis/klaim-13-finalkan.jpg" alt=""><figcaption>Finalisasi ditolak karena tagihan belum difinalkan kasir (1).</figcaption></figure>
+  <ol class="langkah">
+    <li><span class="no">8</span>Klaim <i>Final</i> dikirim lewat <span class="ui">Kirim via E-Klaim</span>, atau <span class="ui">Tandai terkirim (kolektif)</span> bila dikirim
+      berkelompok dari aplikasi E-Klaim. Hasil verifikasi BPJS (Layak/Pending/Dispute/Tidak layak) dan pembayaran dicatat di halaman yang sama.</li>
+    <li><span class="no">9</span>Buka <span class="jalur">Rekam Medis &amp; Klaim › Klaim JKN</span>. Tunjukkan peringatan batas waktu dan klaim hampir kedaluwarsa (bawaan 6 bulan sejak pulang),
+      kartu metrik bulan ini (nilai klaim, selisih klaim − tarif RS, pending rate, indeks case-mix), dan grafik umur klaim belum terkirim.</li>
+  </ol>
+  <figure><img src="_img-pdf/rekam-medis/klaim-02-klaim-menu.jpg" alt=""><figcaption>Klaim JKN: menu (1), peringatan batas waktu (2), kartu metrik (3), kotak status (4).</figcaption></figure>
+  <div class="catatan info-biasa"><b>Pemantauan langsung dari BPJS (sebut singkat)</b><span class="jalur">Bridging BPJS › Monitoring VClaim</span>, tab <b>Klaim</b>,
+    menampilkan status klaim langsung dari server BPJS (proses verifikasi, pending, klaim) untuk dicocokkan dengan data SIMRS. Bila TaskID antrean belum dibahas
+    di tahap awal, tunjukkan juga <span class="jalur">Bridging BPJS › Antrean Online</span> tab <b>Status TaskID</b> (login <span class="akun">admin.rs</span>):
+    waktu layanan T1–T7 tiap kunjungan terkirim ke BPJS di latar belakang, hijau = terkirim, merah = gagal, dan dicoba ulang otomatis.</div>
+
+  <h2 id="t12-katakan">Yang ditunjukkan &amp; dikatakan</h2>
+  <div class="catatan tips"><b>Kalimat kunci</b>"Koder tidak mulai dari nol. Diagnosis dokter sudah ada; koder tinggal memeriksa dan menyempurnakan."</div>
+  <div class="catatan tips"><b>Kalimat kunci</b>"Audit pra-kirim menangkap masalah kelengkapan yang bisa membuat klaim tertahan, seperti SEP belum ada, resume belum ditandatangani, atau diagnosis
+    utama ganda, sebelum klaim sampai ke verifikator BPJS."</div>
+  <div class="catatan tips"><b>Kalimat kunci</b>"Klaim yang lewat batas waktu tidak bisa ditagihkan. Di sini direksi dan tim klaim melihat umur setiap klaim, jadi uang RS tidak hilang
+    karena terlambat."</div>
+
+  <h2 id="t12-keluaran">Keluaran &amp; dokumen</h2>
+  <table>
+    <thead><tr><th>Keluaran / dokumen</th><th>Isi</th><th>Cetak / digital / terkirim ke</th></tr></thead>
+    <tbody>
+      <tr><td>Koding klaim</td><td>ICD-10 &amp; ICD-9-CM, nama koder, riwayat status</td><td>Digital</td></tr>
+      <tr><td>Hasil audit pra-kirim</td><td>Daftar butir error/peringatan</td><td>Digital</td></tr>
+      <tr><td>Hasil grouping</td><td>Kode CBG/iDRG, tarif klaim, severity</td><td>Dari/ke E-Klaim (bila aktif) atau input manual</td></tr>
+      <tr><td>Berkas klaim elektronik</td><td>Kumpulan dokumen pendukung klaim</td><td>Digital → unggah E-Klaim (bila aktif)</td></tr>
+      <tr><td>Lembar Pengajuan Klaim (LPK)</td><td>Lembar pengajuan klaim BPJS</td><td>Cetak</td></tr>
+      <tr><td>Status verifikasi &amp; pembayaran</td><td>Layak/Pending/Dispute, nominal disetujui &amp; dibayar, selisih</td><td>Digital → Akuntansi (piutang BPJS)</td></tr>
+      <tr><td>Metrik klaim</td><td>Nilai klaim, selisih, pending rate, CMI, umur klaim</td><td>Digital → Dashboard Direksi</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="t12-andalan">Fitur andalan</h2>
+  <div class="kartu-grid">
+    <div class="kartu merah"><h4>Audit pra-kirim</h4><p>Pemeriksaan otomatis kelengkapan dan aturan koding; butir error memblokir finalisasi agar klaim tidak dikembalikan.</p></div>
+    <div class="kartu kuning"><h4>Peringatan batas waktu</h4><p>Batas kirim (hari kerja) dan kedaluwarsa klaim dipantau, lengkap dengan umur klaim per kelompok hari.</p></div>
+    <div class="kartu biru"><h4>Grouping E-Klaim dari layar SIMRS</h4><p>Koding dikirim ke grouper INA-CBG/iDRG tanpa ketik ulang (setelah integrasi aktif); jalur manual tersedia sebagai cadangan.</p></div>
+    <div class="kartu"><h4>Klaim terkunci ke tagihan</h4><p>Klaim hanya bisa difinalkan setelah tagihan kasir final, sehingga tarif RS dan klaim selalu cocok untuk analisis selisih.</p></div>
+  </div>
+</section>
+
+<section class="bab" id="t13">
+  <h1 id="t13-judul">Tahap 13 — Portal pasien: hasil &amp; tagihan di HP</h1>
+  <p class="pengantar">Di rumah, Pak Tigor (atau anaknya, lewat akses keluarga) membuka portal pasien dari peramban HP tanpa memasang aplikasi.
+    Ia masuk dengan No. RM atau NIK, tanggal lahir, dan kode OTP. Hasil laboratorium yang sudah dirilis RS, riwayat berobat, tagihan, dan surat
+    bisa dilihat sendiri. Ia juga mengisi survei kepuasan dan bisa memverifikasi keaslian dokumen dengan memindai QR.</p>
+  <dl class="info">
+    <dt>Login sebagai</dt><dd>Pasien (di HP, tanpa akun petugas); petugas pendaftaran <span class="akun">daftar.yusuf</span> untuk merilis hasil</dd>
+    <dt>Menu</dt><dd>Alamat portal <code>/portal</code> di domain RS; <span class="jalur">Pendaftaran › Portal Pasien &amp; Booking</span> (tab Rilis Hasil &amp; Surat);
+      survei <code>/survei</code>; verifikasi <code>/verifikasi/&lt;kode&gt;</code></dd>
+    <dt>Waktu demo</dt><dd>± 4 menit</dd>
+    <dt>Paling menarik untuk</dt><dd>Direksi (layanan &amp; citra RS), Pendaftaran, Mutu</dd>
+  </dl>
+  <div class="catatan penting"><b>Siapkan sebelum demo</b>Kode OTP dikirim lewat WhatsApp atau email. Bila gateway WhatsApp/email di lingkungan demo belum aktif,
+    OTP tidak akan diterima. Pastikan gateway aktif dan nomor HP pasien contoh benar, atau tampilkan langkah login dari gambar di naskah ini.</div>
+
+  <h2 id="t13-langkah">Langkah demo</h2>
+  <h3>A. Petugas merilis hasil ke portal</h3>
+  <ol class="langkah">
+    <li><span class="no">1</span>Login <span class="akun">daftar.yusuf</span>, buka <span class="jalur">Pendaftaran › Portal Pasien &amp; Booking</span>, tab <b>Rilis Hasil &amp; Surat</b>.</li>
+    <li><span class="no">2</span>Pilih jenis <i>Hasil lab &amp; radiologi</i> atau <i>Surat keterangan</i>. Nyalakan sakelar <b>Di portal</b> pada hasil pasien:
+      muncul <i>"Dirilis ke portal pasien"</i>. Matikan untuk menarik kembali.</li>
+  </ol>
+  <figure><img src="_img-pdf/pendaftaran/portal-02-rilis.jpg" alt=""><figcaption>Tab Rilis Hasil &amp; Surat (1) dan pilihan jenis dokumen (2).</figcaption></figure>
+
+  <h3>B. Pasien masuk dengan OTP</h3>
+  <ol class="langkah">
+    <li><span class="no">3</span>Di HP (atau mode tampilan ponsel di peramban), buka alamat portal. Isi <span class="ui">No. Rekam Medis atau NIK</span> dan
+      <span class="ui">Tanggal lahir</span>, lalu ketuk <span class="ui">Kirim Kode Masuk</span>.</li>
+    <li><span class="no">4</span>Ketik kode 6 angka yang diterima (berlaku 5 menit), lalu ketuk <span class="ui">Masuk</span>. Tujuan pengiriman ditampilkan tersamar.</li>
+  </ol>
+  <div class="kolom2">
+    <figure><img src="_img-pdf/portal/portal-01-masuk.jpg" alt=""><figcaption>Langkah pertama: identitas (1), tanggal lahir (2), kirim kode (3).</figcaption></figure>
+    <figure><img src="_img-pdf/portal/portal-02-otp.jpg" alt=""><figcaption>Kode OTP (1) lalu Masuk (2). Tujuan pengiriman ditampilkan tersamar.</figcaption></figure>
+  </div>
+
+  <h3>C. Beranda: hasil, tagihan, antrean</h3>
+  <ol class="langkah">
+    <li><span class="no">5</span>Tunjukkan beranda: sapaan dan No. RM, catatan alergi, antrean hari ini, dan ubin layanan.</li>
+    <li><span class="no">6</span>Ketuk <span class="ui">Hasil lab/radiologi</span>: hanya hasil yang sudah divalidasi dokter <b>dan</b> dirilis RS yang tampil.
+      Ketuk <span class="ui">Tagihan</span> (Lunas/Belum lunas) dan <span class="ui">Riwayat berobat</span>.</li>
+    <li><span class="no">7</span>Sebut ubin lain: <span class="ui">Antrean saya</span> (posisi antrean dan status "Obat siap diambil"), <span class="ui">Resep ulang obat</span>,
+      <span class="ui">Pengingat obat</span>, <span class="ui">Akses keluarga</span>, dan <span class="ui">Pengaduan</span>.</li>
+  </ol>
+  <figure class="kecil"><img src="_img-pdf/portal/portal-03-beranda.jpg" alt=""><figcaption>Beranda Portal Pasien dan navigasi bawah.</figcaption></figure>
+
+  <h3>D. Survei kepuasan &amp; verifikasi dokumen</h3>
+  <ol class="langkah">
+    <li><span class="no">8</span>Pindai QR survei di ruang tunggu (atau tautan sekali pakai setelah kunjungan). Jawab 9 pertanyaan, lalu <span class="ui">Kirim penilaian</span>.
+      Survei anonim, sekitar 1 menit; hasilnya menjadi Indeks Kepuasan Masyarakat per unit untuk Komite Mutu.</li>
+    <li><span class="no">9</span>Pindai QR pada dokumen cetak (mis. hasil lab, resume, kuitansi). Halaman verifikasi menampilkan <i>"Dokumen asli ✔"</i> beserta ringkasannya,
+      atau <i>"Dokumen tidak terverifikasi"</i> bila kode tidak dikenal atau dokumen dibatalkan.</li>
+  </ol>
+  <div class="kolom2">
+    <figure><img src="_img-pdf/portal/survei-02-isi.jpg" alt=""><figcaption>Pertanyaan survei terjawab; tombol Kirim penilaian (1).</figcaption></figure>
+    <figure><img src="_img-pdf/portal/verifikasi-01-asli.jpg" alt=""><figcaption>Dokumen asli ✔: hasil radiologi terverifikasi.</figcaption></figure>
+  </div>
+  <div class="catatan info-biasa"><b>Booking untuk peserta JKN</b>Pasien JKN memesan antrean lewat aplikasi <b>Mobile JKN</b>, bukan portal. Portal tetap dipakai pasien JKN
+    untuk melihat hasil, riwayat, tagihan, surat, dan resep ulang.</div>
+
+  <h2 id="t13-katakan">Yang ditunjukkan &amp; dikatakan</h2>
+  <div class="catatan tips"><b>Kalimat kunci</b>"Pasien tidak perlu kembali ke RS hanya untuk mengambil hasil lab. Setelah dokter memvalidasi dan RS merilis, hasilnya ada di HP pasien."</div>
+  <div class="catatan tips"><b>Kalimat kunci</b>"Login tanpa kata sandi: cukup No. RM atau NIK, tanggal lahir, dan kode OTP. Demi keamanan, portal selalu memberi jawaban yang sama
+    agar orang lain tidak bisa menebak siapa pasien RS."</div>
+  <div class="catatan tips"><b>Kalimat kunci</b>"Setiap dokumen penting punya QR. Asuransi, perusahaan, atau instansi bisa memastikan sendiri dokumen itu asli dan belum diubah."</div>
+
+  <h2 id="t13-keluaran">Keluaran &amp; dokumen</h2>
+  <table>
+    <thead><tr><th>Keluaran / dokumen</th><th>Isi</th><th>Cetak / digital / terkirim ke</th></tr></thead>
+    <tbody>
+      <tr><td>Hasil lab/radiologi di portal</td><td>Parameter, hasil, nilai rujukan, kesan</td><td>Digital (HP pasien)</td></tr>
+      <tr><td>Tagihan &amp; riwayat berobat</td><td>Status Lunas/Belum lunas, daftar kunjungan</td><td>Digital</td></tr>
+      <tr><td>Surat keterangan</td><td>Surat yang dirilis RS</td><td>Digital; dapat dicetak/disimpan PDF</td></tr>
+      <tr><td>Respons survei kepuasan</td><td>9 jawaban, data demografi opsional, saran</td><td>Digital → Survei Kepuasan &amp; Pengaduan, INM</td></tr>
+      <tr><td>Hasil verifikasi QR</td><td>Jenis dokumen, nomor, nama tersamar, waktu terbit</td><td>Halaman web publik</td></tr>
+      <tr><td>Permintaan resep ulang / pengaduan</td><td>Diajukan pasien dari portal</td><td>Digital → Farmasi / Mutu</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="t13-andalan">Fitur andalan</h2>
+  <div class="kartu-grid">
+    <div class="kartu"><h4>Login OTP tanpa aplikasi</h4><p>Dibuka di peramban HP. Kode 6 angka lewat WhatsApp atau email, berlaku 5 menit, dengan pembatasan percobaan.</p></div>
+    <div class="kartu biru"><h4>Hasil dirilis terkendali</h4><p>Hanya hasil yang sudah divalidasi dan dirilis yang tampil; RS bisa menarik kembali kapan saja.</p></div>
+    <div class="kartu kuning"><h4>Akses keluarga &amp; hak data UU PDP</h4><p>Pasien dapat memberi akses terbatas ke keluarga (setiap akses tercatat) dan mengajukan permintaan hak subjek data.</p></div>
+    <div class="kartu merah"><h4>Verifikasi dokumen QR</h4><p>Resume, hasil lab/radiologi, kuitansi, rincian tagihan, resep, surat, dan formulir persetujuan dapat diperiksa keasliannya.</p></div>
+  </div>
+</section>
+
+<section class="bab" id="t14">
+  <h1 id="t14-judul">Tahap 14 — Dashboard direksi: semua data jadi angka keputusan</h1>
+  <p class="pengantar">Perjalanan Pak Tigor dari pendaftaran sampai klaim kini tercermin di angka manajemen: kunjungan, okupansi tempat tidur, pendapatan,
+    margin klaim, dan kepatuhan regulasi. Direksi tidak menunggu laporan bulanan dari tiap unit; semua angka berasal dari data pelayanan yang sama.</p>
+  <dl class="info">
+    <dt>Login sebagai</dt><dd>Admin RS <span class="akun">admin.rs</span> (dashboard harian); Direktur <span class="akun">direktur.hadi</span> (Dashboard Direksi &amp; INM)</dd>
+    <dt>Menu</dt><dd><span class="jalur">Utama › Dashboard</span>; <span class="jalur">Utama › Dashboard Direksi</span>; <span class="jalur">Mutu &amp; Keselamatan › Indikator Mutu Nasional</span></dd>
+    <dt>Waktu demo</dt><dd>± 5 menit</dd>
+    <dt>Paling menarik untuk</dt><dd>Direksi, Keuangan, Komite Mutu</dd>
+  </dl>
+
+  <h2 id="t14-langkah">Langkah demo</h2>
+  <h3>A. Dashboard harian</h3>
+  <ol class="langkah">
+    <li><span class="no">1</span>Login <span class="akun">admin.rs</span>. Dashboard tampil sebagai halaman pertama dan diperbarui otomatis tiap 60 detik.</li>
+    <li><span class="no">2</span>Tunjukkan kartu: kunjungan hari ini (RJ · IGD · RI), menunggu dilayani, pasien rawat inap &amp; bed kosong, dan penerimaan kas hari ini.</li>
+    <li><span class="no">3</span>Gulir ke bawah: tren kunjungan 14 hari, keterisian tempat tidur (kuning &gt; 80%, merah &gt; 90%), 5 diagnosis terbanyak, dan proporsi penjamin.</li>
+  </ol>
+  <figure><img src="_img-pdf/utama/dashboard-01-adminrs.jpg" alt=""><figcaption>Dashboard Admin RS: menu (1), tombol pintasan (2), kartu ringkas (3–6).</figcaption></figure>
+  <figure><img src="_img-pdf/utama/dashboard-02-grafik.jpg" alt=""><figcaption>Grafik dan ringkasan di bagian bawah dashboard (1–5).</figcaption></figure>
+
+  <h3>B. Dashboard Direksi</h3>
+  <ol class="langkah">
+    <li><span class="no">4</span>Login <span class="akun">direktur.hadi</span>, buka <span class="jalur">Utama › Dashboard Direksi</span>. Pilih <b>Periode</b> (mis. <i>Bulan ini</i>).
+      Empat kartu atas: kunjungan, pasien baru, pendapatan (bruto) dan penerimaan kas, serta margin klaim INA-CBG/iDRG.</li>
+    <li><span class="no">5</span>Tunjukkan <b>indikator efisiensi rawat inap</b>: BOR, ALOS, TOI, BTO, NDR, GDR dengan rentang idealnya. Label kuning
+      <i>"Di luar rentang ideal"</i> menandai angka yang perlu perhatian. Rumusnya sama dengan pelaporan RL SIRS.</li>
+  </ol>
+  <figure><img src="_img-pdf/utama/direksi-02-efisiensi.jpg" alt=""><figcaption>Indikator efisiensi rawat inap dengan rentang ideal; label kuning "Di luar rentang ideal" menandai angka yang perlu perhatian.</figcaption></figure>
+  <ol class="langkah">
+    <li><span class="no">6</span>Kartu <b>Rincian</b>: buka tab <b>Pendapatan</b> dan pecah per ruang/unit, penjamin, DPJP, atau grup INA-CBG/iDRG.</li>
+    <li><span class="no">7</span>Buka tab <b>Kepatuhan regulasi</b>: status kewajiban pelaporan seperti SATUSEHAT, SIRS, dan klaim.</li>
+    <li><span class="no">8</span>Klik <span class="ui">Excel</span> untuk mengunduh semua angka periode terpilih sebagai bahan rapat.</li>
+  </ol>
+  <div class="kolom2">
+    <figure><img src="_img-pdf/utama/direksi-05-pendapatan.jpg" alt=""><figcaption>Tab Pendapatan (1).</figcaption></figure>
+    <figure><img src="_img-pdf/utama/direksi-07-kepatuhan.jpg" alt=""><figcaption>Tab Kepatuhan regulasi (1).</figcaption></figure>
+  </div>
+
+  <h3>C. Indikator Mutu Nasional (INM)</h3>
+  <ol class="langkah">
+    <li><span class="no">9</span>Buka <span class="jalur">Mutu &amp; Keselamatan › Indikator Mutu Nasional</span>. Sebagian besar indikator dihitung otomatis dari data pelayanan
+      (kebersihan tangan, APD, waktu tunggu rawat jalan, visite, hasil kritis, Fornas, komplain, kepuasan); sisanya diisi manual. Tombol
+      <span class="ui">Hitung otomatis</span> dipakai Komite Mutu atau kepala ruangan.</li>
+    <li><span class="no">10</span>Buka tab <b>Tren</b>: run chart 12 bulan per indikator dengan garis target. Titik bertepi merah berarti bulan itu belum mencapai target.</li>
+  </ol>
+  <figure><img src="_img-pdf/mutu/inm-06-tren.jpg" alt=""><figcaption>Run chart per indikator; kartu INM-01 (1) tercapai 4 dari 4 bulan.</figcaption></figure>
+  <div class="catatan info-biasa"><b>Angka di demo</b>Angka di dashboard berasal dari data contoh lingkungan demo, bukan kinerja RS mana pun. Angka rupiah hanya tampil bagi akun
+    dengan izin laporan keuangan. Data Dashboard Direksi dihitung otomatis tiap 15 menit; <span class="ui">Hitung ulang</span> memperbarui setelah koreksi data lama.</div>
+
+  <h2 id="t14-katakan">Yang ditunjukkan &amp; dikatakan</h2>
+  <div class="catatan tips"><b>Kalimat kunci</b>"Angka ini tidak diketik siapa pun. Setiap pendaftaran, tindakan, obat, pembayaran, dan klaim yang kita lihat tadi langsung menjadi angka di sini."</div>
+  <div class="catatan tips"><b>Kalimat kunci</b>"BOR, ALOS, dan TOI memakai rumus yang sama dengan RL SIRS, jadi angka rapat direksi sama dengan angka yang dilaporkan ke Kemenkes."</div>
+  <div class="catatan tips"><b>Kalimat kunci</b>"Margin klaim INA-CBG per grup dan per DPJP membantu direksi melihat layanan mana yang perlu dibenahi, berdasarkan data, bukan perkiraan."</div>
+
+  <h2 id="t14-keluaran">Keluaran &amp; dokumen</h2>
+  <table>
+    <thead><tr><th>Keluaran / dokumen</th><th>Isi</th><th>Cetak / digital / terkirim ke</th></tr></thead>
+    <tbody>
+      <tr><td>Dashboard harian</td><td>Kunjungan, antrean, bed, penerimaan kas, tren, diagnosis terbanyak, penjamin</td><td>Digital (layar)</td></tr>
+      <tr><td>Indikator efisiensi RI</td><td>BOR, ALOS, TOI, BTO, NDR, GDR</td><td>Digital / Excel</td></tr>
+      <tr><td>Rincian pendapatan, klaim &amp; CMI, umur piutang</td><td>Drill-down per unit, penjamin, DPJP, grup INA-CBG/iDRG</td><td>Digital / Excel</td></tr>
+      <tr><td>Status kepatuhan regulasi</td><td>SATUSEHAT, SIRS, klaim, dsb.</td><td>Digital</td></tr>
+      <tr><td>Capaian INM bulanan</td><td>Numerator, denominator, capaian, status, analisis PDSA</td><td>Digital / Excel (bahan laporan ke Kemenkes)</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="t14-andalan">Fitur andalan</h2>
+  <div class="kartu-grid">
+    <div class="kartu"><h4>BOR, ALOS, TOI dengan rentang ideal</h4><p>Angka di luar rentang langsung ditandai; rumus selaras RL 3.1 SIRS.</p></div>
+    <div class="kartu biru"><h4>Pendapatan &amp; margin klaim</h4><p>Pendapatan bruto, penerimaan kas, dan selisih tarif klaim terhadap tarif RS, bisa dipecah sampai per DPJP.</p></div>
+    <div class="kartu kuning"><h4>Kepatuhan regulasi satu layar</h4><p>Status SATUSEHAT, pelaporan SIRS, dan klaim dipantau dari dashboard yang sama.</p></div>
+    <div class="kartu merah"><h4>INM dihitung otomatis</h4><p>Sebagian besar Indikator Mutu Nasional terisi dari data pelayanan, lengkap dengan run chart dan unduhan Excel.</p></div>
+  </div>
+</section>
+
+<section class="bab" id="penutup">
+  <h1 id="penutup-judul">Penutup — rangkuman nilai &amp; menjawab keberatan</h1>
+  <p class="pengantar">Pakai bab ini untuk menutup demo dalam 5–10 menit: ulangi empat nilai utama, tunjukkan berapa banyak dokumen yang dihasilkan dari satu
+    perjalanan pasien, jawab keberatan yang muncul, lalu sepakati langkah berikutnya.</p>
+
+  <h2 id="penutup-nilai">Empat nilai yang perlu diingat klien</h2>
+  <div class="kartu-grid">
+    <div class="kartu"><h4>1. Sekali input, dipakai semua unit</h4><p>Data Pak Tigor diketik sekali di pendaftaran. Diagnosis dokter menjadi koding klaim,
+      tindakan dan obat menjadi tagihan, kunjungan selesai menjadi kiriman SATUSEHAT dan angka direksi. Tidak ada ketik ulang antar-unit.</p></div>
+    <div class="kartu merah"><h4>2. Keselamatan pasien dijaga sistem</h4><p>CDSS menahan resep alergi dan dosis berlebih (wajib alasan klinis, tercatat),
+      eMAR menolak gelang pasien lain, NEWS2 memicu tim reaksi cepat, dan serah terima memakai SBAR terverifikasi.</p></div>
+    <div class="kartu biru"><h4>3. Siap BPJS &amp; SATUSEHAT</h4><p>Cek kepesertaan, SEP, SPRI, surat kontrol, TaskID antrean, Aplicares, audit pra-kirim, grouping E-Klaim,
+      dan antrean kirim SATUSEHAT dari layar yang sama. Aktif setelah kredensial resmi RS diisi di Konsol.</p></div>
+    <div class="kartu kuning"><h4>4. Data untuk manajemen</h4><p>BOR, ALOS, pendapatan, margin klaim, umur klaim, kepatuhan regulasi, dan INM dihitung dari data pelayanan,
+      bukan dari rekap manual tiap unit.</p></div>
+  </div>
+  <div class="kutipan">"Satu pasien, satu alur, satu data: dari pasien datang sampai klaim dibayar dan angka sampai di meja direksi."</div>
+
+  <h2 id="penutup-dokumen">Dokumen yang dihasilkan sepanjang alur</h2>
+  <p>Tunjukkan tabel ini untuk menegaskan bahwa semua dokumen lahir dari satu sistem. Nomor tahap mengikuti bab di naskah ini.</p>
+  <table>
+    <thead><tr><th>Dokumen</th><th>Dari tahap</th><th>Cetak / digital</th></tr></thead>
+    <tbody>
+      <tr><td>Tiket antrean / kode booking</td><td>1 — Datang &amp; antrean</td><td>Cetak (tiket) / digital (Mobile JKN)</td></tr>
+      <tr><td>Bukti pendaftaran (No. antrean poli, barcode registrasi)</td><td>2 — Pendaftaran &amp; BPJS</td><td>Cetak</td></tr>
+      <tr><td>Kartu berobat, label identitas, gelang berbarcode</td><td>2 — Pendaftaran &amp; BPJS (gelang juga saat rawat inap)</td><td>Cetak</td></tr>
+      <tr><td>SEP</td><td>2 — Pendaftaran &amp; BPJS</td><td>Terkirim ke BPJS + cetak</td></tr>
+      <tr><td>Asesmen keperawatan, TTV &amp; skor NEWS2, status alergi</td><td>3 — Perawat</td><td>Digital</td></tr>
+      <tr><td>CPPT, diagnosis ICD-10, order laboratorium</td><td>4 — Dokter / RME</td><td>Digital; CPPT dapat dicetak</td></tr>
+      <tr><td>Hasil laboratorium (ber-QR), laporan nilai kritis</td><td>5 — Lab &amp; radiologi</td><td>Cetak / digital / portal</td></tr>
+      <tr><td>E-resep &amp; catatan peringatan CDSS</td><td>6 — E-resep &amp; CDSS</td><td>Digital</td></tr>
+      <tr><td>Hasil telaah, etiket obat, salinan resep, bukti serah &amp; PIO</td><td>7 — Farmasi</td><td>Etiket &amp; resep cetak; lainnya digital</td></tr>
+      <tr><td>Rincian tagihan &amp; kuitansi <code>KW-…</code> (ber-QR)</td><td>8 — Kasir</td><td>Cetak / PDF</td></tr>
+      <tr><td>Estimasi biaya (pasien umum)</td><td>8 — Kasir (variasi)</td><td>Cetak</td></tr>
+      <tr><td>SPRI</td><td>9 — Rawat inap</td><td>Terkirim ke BPJS</td></tr>
+      <tr><td>Catatan pemberian obat (MAR), log RRT, serah terima SBAR</td><td>9 — Rawat inap</td><td>Digital; MAR &amp; lembar ruang dapat dicetak</td></tr>
+      <tr><td>Resume medis (ber-QR), ringkasan masuk &amp; keluar (RM 1), lembar observasi TTV &amp; EWS</td><td>10 — Pulang</td><td>Cetak / PDF; TTE bila aktif</td></tr>
+      <tr><td>Surat kontrol</td><td>10 — Pulang</td><td>Terkirim ke BPJS + cetak</td></tr>
+      <tr><td>Data RME kunjungan (FHIR)</td><td>11 — SATUSEHAT</td><td>Terkirim ke SATUSEHAT</td></tr>
+      <tr><td>Koding klaim, berkas klaim elektronik, Lembar Pengajuan Klaim (LPK)</td><td>12 — Klaim JKN</td><td>Digital / E-Klaim; LPK cetak</td></tr>
+      <tr><td>Hasil &amp; tagihan di portal, respons survei kepuasan</td><td>13 — Portal pasien</td><td>Digital</td></tr>
+      <tr><td>Dashboard direksi, capaian INM</td><td>14 — Dashboard direksi</td><td>Digital / Excel</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="penutup-keberatan">Jawaban siap pakai untuk keberatan umum</h2>
+  <h3>"Berapa biayanya?"</h3>
+  <div class="catatan tips"><b>Jawaban</b>"Biaya disusun sesuai modul yang dipakai, jumlah lokasi, integrasi yang diaktifkan, dan tingkat pendampingan. Setelah survei kebutuhan,
+    kami kirim penawaran tertulis yang rinci." <i>Jangan menyebut angka di depan klien sebelum survei.</i></div>
+  <h3>"Data di SIMRS lama bagaimana?"</h3>
+  <div class="catatan tips"><b>Jawaban</b>"Data lama masuk lewat menu <span class="jalur">Pengaturan RS › Impor Data</span> dari berkas Excel/CSV: pasien, obat dan stok awal, tarif,
+    tenaga kesehatan, hingga saldo awal. Setiap baris diperiksa, galat ditampilkan per baris, diuji coba dulu baru diproses, dan riwayat impor tercatat di audit."</div>
+  <h3>"Kalau internet putus atau sistem mati?"</h3>
+  <div class="catatan tips"><b>Jawaban</b>"SIMRS bisa dipasang di server milik RS (Windows atau Linux), sehingga pelayanan internal tetap berjalan walau internet terganggu.
+    Kiriman ke BPJS dan SATUSEHAT diantrekan dan dicoba ulang; pelayanan tidak menunggu. Bila SIMRS sendiri tidak tersedia, ada <b>Mode Downtime</b>:
+    deklarasi gangguan, formulir kertas siap cetak, snapshot luring terenkripsi (sensus pasien, alergi, obat aktif), input susulan bertanda, dan checklist pemulihan."</div>
+  <h3>"Apakah data pasien aman? Bagaimana dengan UU PDP?"</h3>
+  <div class="catatan tips"><b>Jawaban</b>"Hak akses diperiksa di server per peran dan per unit. Verifikasi 2 langkah dapat diwajibkan. Jejak audit hanya-tambah dengan rantai hash
+    yang dapat diverifikasi, dan setiap pembukaan rekam medis tercatat per pengguna. NIK, nomor BPJS, dan nomor HP disamarkan di daftar. Cadangan data
+    dienkripsi. Untuk UU 27/2022, tersedia pencatatan permintaan hak subjek data, ROPA, DPIA, insiden, dan kontak DPO di menu Pelindungan Data Pribadi."
+    <i>Jangan mengklaim sertifikasi ISO atau sertifikasi lain; sistem dirancang selaras dengan standar, kepatuhan akhir tergantung penerapan di RS.</i></div>
+  <h3>"Petugas kami sudah terbiasa dengan cara lama."</h3>
+  <div class="catatan tips"><b>Jawaban</b>"Pelatihan dilakukan per peran dengan skenario dari unit masing-masing, di lingkungan latihan berisi data contoh. Setiap petugas mendapat
+    buku panduan per menu. Pendampingan tersedia di lokasi maupun jarak jauh, termasuk setelah go-live."</div>
+  <h3>"Kami RSUD, pengadaannya harus sesuai aturan."</h3>
+  <div class="catatan tips"><b>Jawaban</b>"Kami bantu menyiapkan spesifikasi teknis, rincian modul, dan dokumen penawaran sesuai mekanisme pengadaan yang dipakai RS.
+    Untuk RS berpola BLU/BLUD, laporan keuangan basis SAP diturunkan dari jurnal yang sama, tanpa input ganda." <i>Bila ditanya jalur katalog elektronik
+    atau mekanisme pengadaan tertentu, catat pertanyaannya dan minta tim penjualan mengonfirmasi; jangan menjanjikan di tempat.</i></div>
+  <h3>"Integrasi BPJS dan SATUSEHAT di demo tadi belum aktif?"</h3>
+  <div class="catatan tips"><b>Jawaban</b>"Betul. Integrasi resmi memerlukan kredensial milik RS. Di lingkungan demo, bridging memakai mode pengembangan atau belum diaktifkan.
+    Di RS Anda, Super Admin mengisi kredensial di Konsol, menekan Uji koneksi, lalu fitur yang sama langsung terhubung."</div>
+
+  <h2 id="penutup-lanjut">Langkah lanjut setelah demo</h2>
+  <ol class="langkah">
+    <li><span class="no">1</span><b>Survei kebutuhan.</b> Memetakan alur pasien (RJ, IGD, RI, penunjang), peran, penjamin, dan integrasi yang dipakai RS, lalu menyepakati modul pertama.</li>
+    <li><span class="no">2</span><b>Penawaran tertulis.</b> Disusun dari hasil survei: modul, lokasi, integrasi, pendampingan, dan jadwal.</li>
+    <li><span class="no">3</span><b>Konfigurasi, migrasi data, dan pelatihan.</b> Master data dan format dokumen diisi dari layar; data lama diimpor dan diuji; petugas dilatih per peran.</li>
+    <li><span class="no">4</span><b>Uji coba paralel.</b> SIMRS berjalan berdampingan dengan cara lama sampai alur, tagihan, dan laporan dipastikan sesuai. Cadangan dan uji pemulihan
+      dilakukan, formulir downtime siap di setiap unit.</li>
+    <li><span class="no">5</span><b>Go-live &amp; pendampingan.</b> Peralihan penuh dengan daftar periksa keamanan dan operasional tertulis, lalu pendampingan penyesuaian alur dan laporan.</li>
+  </ol>
+  <div class="catatan penting"><b>Sebelum meninggalkan ruangan</b>Sepakati satu hal konkret: tanggal survei kebutuhan, nama kontak di RS (IT, keuangan/klaim, pelayanan),
+    dan daftar data contoh yang ingin mereka lihat di demo lanjutan.</div>
+</section>
+
+<section class="bab" id="lampiran">
+  <h1 id="lampiran-judul">Lampiran — contekan, daftar periksa, rencana cadangan</h1>
+  <p class="pengantar">Cetak lampiran ini terpisah dan letakkan di samping laptop presenter. Lembar contekan memuat urutan klik per tahap; daftar periksa dipakai
+    sehari sebelum dan 30 menit sebelum demo; rencana cadangan dipakai bila koneksi atau sistem bermasalah.</p>
+
+  <h2 id="lampiran-contekan">A. Lembar contekan: urutan klik per tahap</h2>
+  <p>Semua akun memakai kata sandi <code>demo12345</code>. <b>Hanya untuk lingkungan demo</b>; jangan dipakai di server RS.</p>
+  <table>
+    <thead><tr><th>Tahap</th><th>Akun</th><th>Urutan klik ringkas</th></tr></thead>
+    <tbody>
+      <tr><td>1 Datang &amp; antrean</td><td><span class="akun">daftar.yusuf</span></td><td>(Anjungan) ambil nomor / check-in kode booking → Pendaftaran › Antrean → pilih jenis layanan &amp; loket → Panggil Berikutnya (<kbd>Spasi</kbd>/<kbd>F2</kbd>) → tampil di layar TV</td></tr>
+      <tr><td>2 Pendaftaran &amp; BPJS</td><td><span class="akun">daftar.yusuf</span></td><td>Pendaftaran › Pendaftaran Kunjungan → cari pasien → poli Penyakit Dalam, dr. Siti, penjamin BPJS → cek kepesertaan → Simpan → terbitkan SEP → cetak bukti &amp; gelang</td></tr>
+      <tr><td>3 Perawat</td><td><span class="akun">ns.dewi</span></td><td>Pelayanan › Rawat Jalan → pasien → Mulai Layani → tab TTV (NEWS2) → Asesmen → pita alergi</td></tr>
+      <tr><td>4 Dokter / RME</td><td><span class="akun">dr.siti</span></td><td>RME pasien → CPPT (SOAP) → Diagnosis ICD-10 → Penunjang (order lab)</td></tr>
+      <tr><td>5 Lab &amp; radiologi</td><td><span class="akun">lab.rizky</span></td><td>Penunjang › Laboratorium → sampel → isi hasil (flag kritis) → lapor nilai kritis → validasi</td></tr>
+      <tr><td>6 E-resep &amp; CDSS</td><td><span class="akun">dr.siti</span></td><td>RME › tab Resep → tambah obat → Periksa keamanan (CDSS) → dosis berlebih ditahan → ubah dosis / alasan klinis → Kirim Resep</td></tr>
+      <tr><td>7 Farmasi</td><td><span class="akun">apt.fajar</span></td><td>Penunjang › Farmasi → pilih depo → resep → Simpan Telaah → Obat Siap → centang identitas &amp; PIO → Etiket / Resep → Serahkan Obat</td></tr>
+      <tr><td>8 Kasir</td><td><span class="akun">kasir.lina</span></td><td>Keuangan &amp; Dokumen › Kasir → Masih terbuka → cari pasien → Finalkan → Lunaskan (ditanggung) / Bayar (QRIS, tunai, debit) → kuitansi</td></tr>
+      <tr><td>9 Rawat inap</td><td><span class="akun">ns.dewi</span>, <span class="akun">dr.andi</span>, <span class="akun">ns.ratna</span></td><td>RME › Rawat Inapkan → bed, DPJP, SPRI, indikasi → Pelayanan › Rawat Inap (peta bed) → tab Pemberian Obat → Jadwalkan dari resep → pindai gelang salah, lalu benar → TTV memburuk → Panggil RRT → (dr.andi) RRT / Code Blue › Terima → Serah Terima Dinas › SBAR → Serahkan → (ns.ratna) Terima</td></tr>
+      <tr><td>10 Pulang</td><td><span class="akun">dr.siti</span></td><td>RME rawat inap → Pulangkan → coba simpan kosong (validasi) → cara pulang Kontrol ulang, keadaan, tanggal kontrol → Selesaikan Pelayanan → Cetak › Resume medis → Bridging BPJS › Rencana Kontrol &amp; SPRI</td></tr>
+      <tr><td>11 SATUSEHAT</td><td><span class="akun">admin.rs</span></td><td>Integrasi Nasional › SATUSEHAT → Ringkasan → Antrean Kirim → Prasyarat → Mapping → Sinkron IHS → Kepatuhan SATUSEHAT (Alarm)</td></tr>
+      <tr><td>12 Klaim JKN</td><td><span class="akun">koder.maya</span></td><td>Rekam Medis &amp; Klaim › Koding &amp; Kelengkapan → Belum dikoding → klaim → Simpan koding → Audit lolos → Tandai siap → grouping (E-Klaim / manual) → Finalkan klaim → Klaim JKN (batas waktu, umur klaim)</td></tr>
+      <tr><td>13 Portal pasien</td><td><span class="akun">daftar.yusuf</span> + HP pasien</td><td>Pendaftaran › Portal Pasien &amp; Booking › Rilis Hasil &amp; Surat → sakelar Di portal → (HP) /portal → No. RM + tgl lahir → OTP → Hasil, Tagihan → survei → pindai QR dokumen</td></tr>
+      <tr><td>14 Dashboard direksi</td><td><span class="akun">admin.rs</span>, <span class="akun">direktur.hadi</span></td><td>Utama › Dashboard → (direktur.hadi) Utama › Dashboard Direksi → periode → efisiensi RI → Rincian › Pendapatan, Kepatuhan regulasi → Excel → Mutu &amp; Keselamatan › INM › Tren</td></tr>
+    </tbody>
+  </table>
+  <div class="catatan info-biasa"><b>Akun cadangan</b>Super Admin <span class="akun">admin</span> dapat membuka semua menu bila akun peran bermasalah. Gunakan hanya sebagai cadangan:
+    demo terasa lebih meyakinkan bila setiap tahap dibuka dengan akun perannya sendiri.</div>
+
+  <h2 id="lampiran-periksa">B. Daftar periksa sebelum demo</h2>
+  <h3>H-1 (sehari sebelum)</h3>
+  <ul>
+    <li>☐ Alamat lingkungan demo dapat dibuka dari jaringan yang akan dipakai di lokasi klien (uji juga lewat tethering HP).</li>
+    <li>☐ Semua akun di lembar contekan bisa login dengan <code>demo12345</code>; tidak ada yang terkunci atau meminta ganti kata sandi.</li>
+    <li>☐ Data pasien contoh siap: pasien JKN untuk alur utama, satu pasien umum untuk variasi kasir, resep dengan dosis berlebih untuk CDSS,
+      hasil lab yang bisa dirilis ke portal, dan bed kosong di bangsal.</li>
+    <li>☐ Tentukan apakah login portal (OTP) bisa diperagakan langsung. Bila gateway WhatsApp/email demo tidak aktif, siapkan halaman gambar portal di naskah ini.</li>
+    <li>☐ Status integrasi di demo diketahui (BPJS, SATUSEHAT, E-Klaim, Aplicares, pembayaran online), supaya jawaban "mode pengembangan / belum aktif" konsisten.</li>
+    <li>☐ Naskah ini (PDF) tersimpan di laptop dan di HP, tidak hanya di internet.</li>
+    <li>☐ Opsional: printer struk/label untuk tiket, etiket, dan gelang; scanner barcode USB untuk eMAR (tanpa scanner, ketik No. RM gelang ke kolom pindai).</li>
+  </ul>
+  <h3>30 menit sebelum demo</h3>
+  <ul>
+    <li>☐ Internet di ruangan stabil; siapkan tethering HP sebagai cadangan.</li>
+    <li>☐ Laptop tersambung ke layar TV/proyektor; resolusi terbaca dari kursi paling belakang; zoom peramban sekitar 110–125%.</li>
+    <li>☐ Aplikasi memakai <b>tema terang</b> (lebih jelas di proyektor).</li>
+    <li>☐ Notifikasi laptop dimatikan (mode fokus); tab lain ditutup.</li>
+    <li>☐ Buka tab peramban per akun (atau profil peramban terpisah) supaya perpindahan peran cepat: pendaftaran, perawat, dokter, apoteker, kasir, koder, direktur.</li>
+    <li>☐ Login uji satu kali di setiap tab; pastikan pasien contoh terlihat di daftar kerja masing-masing.</li>
+    <li>☐ Opsional: layar TV antrean dibuka di monitor kedua; printer menyala dan berkertas.</li>
+  </ul>
+
+  <h2 id="lampiran-cadangan">C. Rencana cadangan bila koneksi atau sistem bermasalah</h2>
+  <table>
+    <thead><tr><th>Masalah</th><th>Tindakan presenter</th></tr></thead>
+    <tbody>
+      <tr><td>Internet ruangan putus</td><td>Pindah ke tethering HP. Sambil menunggu, lanjutkan cerita tahap berjalan memakai gambar di naskah ini.</td></tr>
+      <tr><td>Aplikasi lambat atau tidak bisa dibuka</td><td>Jangan memuat ulang berkali-kali di depan klien. Pindah ke PDF naskah ini sebagai materi visual: setiap tahap punya gambar layar,
+        kalimat kunci, dan tabel keluaran. Lanjutkan alur seperti biasa.</td></tr>
+      <tr><td>Satu akun tidak bisa login</td><td>Pakai akun cadangan <span class="akun">admin</span>, sampaikan bahwa ini akun Super Admin, lalu lanjutkan.</td></tr>
+      <tr><td>Data pasien contoh berubah atau tidak muncul</td><td>Pakai pasien contoh lain yang sudah ada di daftar kerja; ingatkan bahwa gambar memakai data demo sehingga nama bisa berbeda.</td></tr>
+      <tr><td>Integrasi menampilkan "belum aktif" / galat bridging</td><td>Wajar di demo. Jelaskan bahwa integrasi aktif setelah kredensial resmi RS diisi di Konsol, lalu tunjukkan bagian yang tetap jalan (antrean kirim, prasyarat, audit).</td></tr>
+      <tr><td>OTP portal tidak masuk</td><td>Beralih ke gambar portal di Tahap 13; jelaskan alur OTP lewat WhatsApp/email.</td></tr>
+      <tr><td>Waktu demo dipotong</td><td>Prioritaskan: pendaftaran + SEP (2), CDSS e-resep (6), eMAR pindai gelang (9), audit klaim (12), dashboard direksi (14). Sisanya ringkas lewat tabel dokumen di Penutup.</td></tr>
+    </tbody>
+  </table>
+  <div class="catatan penting"><b>Pegang alurnya, bukan layarnya</b>Klien membeli alur yang utuh dari pasien datang sampai pulang. Bila sistem bermasalah, tetap ceritakan perjalanan Pak Tigor
+    dengan gambar di naskah ini, lalu tawarkan demo lanjutan di lokasi atau lewat video call.</div>
+</section>
+
+</body></html>

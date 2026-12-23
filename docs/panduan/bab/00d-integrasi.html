@@ -1,0 +1,235 @@
+<section class="bab" id="bab-integrasi">
+  <h1 id="bab-integrasi-judul">Integrasi &amp; Interoperabilitas</h1>
+  <p class="pengantar">Rumah sakit tidak bekerja sendirian. SIMRS terhubung dengan BPJS Kesehatan, platform SATUSEHAT dan aplikasi
+    Kementerian Kesehatan lainnya, layanan identitas dan tanda tangan elektronik, bank dan penyedia pembayaran, alat laboratorium
+    dan radiologi, perangkat di ruang rawat, hingga sistem lain di lingkungan rumah sakit. Bab ini memetakan setiap sambungan tersebut,
+    standar yang dipakai, dan status kesiapannya.</p>
+
+  <!-- ================================================================== -->
+  <h2 id="integrasi-peta">Peta integrasi</h2>
+  <p>SIMRS berperan sebagai pusat (<i>hub</i>): data dicatat sekali di SIMRS, lalu dikirim ke atau diterima dari setiap sistem mitra
+    sesuai kebutuhannya.</p>
+  <div class="diagram">
+    <svg viewBox="0 0 760 430" xmlns="http://www.w3.org/2000/svg" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" role="img" aria-label="Peta integrasi SIMRS">
+      <g stroke="#0e7c86" stroke-width="2">
+        <line x1="380" y1="215" x2="380" y2="45"/>
+        <line x1="380" y1="215" x2="640" y2="100"/>
+        <line x1="380" y1="215" x2="650" y2="215"/>
+        <line x1="380" y1="215" x2="640" y2="330"/>
+        <line x1="380" y1="215" x2="380" y2="385"/>
+        <line x1="380" y1="215" x2="120" y2="330"/>
+        <line x1="380" y1="215" x2="110" y2="215"/>
+        <line x1="380" y1="215" x2="120" y2="100"/>
+      </g>
+      <circle cx="380" cy="215" r="66" fill="#0a5c63"/>
+      <circle cx="380" cy="215" r="74" fill="none" stroke="#0e7c86" stroke-width="2" stroke-dasharray="4 4"/>
+      <text x="380" y="210" text-anchor="middle" font-size="22" font-weight="800" fill="#fff">SIMRS</text>
+      <text x="380" y="230" text-anchor="middle" font-size="11" fill="#fff">satu data kunjungan</text>
+      <g font-size="11">
+        <!-- Kemenkes -->
+        <rect x="270" y="10" width="220" height="62" rx="10" fill="#0e7c86"/>
+        <text x="380" y="31" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fff">Kementerian Kesehatan</text>
+        <text x="380" y="48" text-anchor="middle" fill="#fff">SATUSEHAT (FHIR R4) · E-Klaim</text>
+        <text x="380" y="63" text-anchor="middle" fill="#fff">SIRANAP · SIRS RL</text>
+        <!-- BPJS -->
+        <rect x="540" y="70" width="216" height="62" rx="10" fill="#0e7c86"/>
+        <text x="648" y="91" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fff">BPJS Kesehatan</text>
+        <text x="648" y="108" text-anchor="middle" fill="#fff">VClaim · Antrean RS/Mobile JKN</text>
+        <text x="648" y="123" text-anchor="middle" fill="#fff">Aplicares · Apotek Online · iCare</text>
+        <!-- Identitas & legal -->
+        <rect x="546" y="185" width="210" height="62" rx="10" fill="#fff" stroke="#0e7c86" stroke-width="2"/>
+        <text x="651" y="206" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0a5c63">Identitas &amp; legal</text>
+        <text x="651" y="223" text-anchor="middle" fill="#1f2937">Dukcapil · KTP-el · IKD</text>
+        <text x="651" y="238" text-anchor="middle" fill="#1f2937">TTE (PSrE) · e-Meterai</text>
+        <!-- Pembayaran -->
+        <rect x="540" y="300" width="216" height="62" rx="10" fill="#fff" stroke="#0e7c86" stroke-width="2"/>
+        <text x="648" y="321" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0a5c63">Pembayaran</text>
+        <text x="648" y="338" text-anchor="middle" fill="#1f2937">QRIS · VA · e-wallet · kartu</text>
+        <text x="648" y="353" text-anchor="middle" fill="#1f2937">SNAP BI · EDC kasir</text>
+        <!-- Penjamin & sistem lain -->
+        <rect x="270" y="360" width="220" height="62" rx="10" fill="#fff" stroke="#0e7c86" stroke-width="2"/>
+        <text x="380" y="381" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0a5c63">Penjamin &amp; sistem lain</text>
+        <text x="380" y="398" text-anchor="middle" fill="#1f2937">TPA asuransi · grup RS</text>
+        <text x="380" y="413" text-anchor="middle" fill="#1f2937">API FHIR · SIEM · AI lokal</text>
+        <!-- Komunikasi -->
+        <rect x="4" y="300" width="216" height="62" rx="10" fill="#fff" stroke="#0e7c86" stroke-width="2"/>
+        <text x="112" y="321" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0a5c63">Komunikasi</text>
+        <text x="112" y="338" text-anchor="middle" fill="#1f2937">WhatsApp · email</text>
+        <text x="112" y="353" text-anchor="middle" fill="#1f2937">push petugas · video telekonsul</text>
+        <!-- Alat & penunjang -->
+        <rect x="4" y="185" width="210" height="62" rx="10" fill="#fff" stroke="#0e7c86" stroke-width="2"/>
+        <text x="109" y="206" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0a5c63">Alat &amp; penunjang</text>
+        <text x="109" y="223" text-anchor="middle" fill="#1f2937">LIS · HL7 v2/ASTM · PACS</text>
+        <text x="109" y="238" text-anchor="middle" fill="#1f2937">monitor ICU · nurse call</text>
+        <!-- Pelaporan program -->
+        <rect x="4" y="70" width="216" height="62" rx="10" fill="#fff1f2" stroke="#e11d48" stroke-width="2"/>
+        <text x="112" y="91" text-anchor="middle" font-size="12.5" font-weight="800" fill="#e11d48">Pelaporan program</text>
+        <text x="112" y="108" text-anchor="middle" fill="#1f2937">SITB · SIHA · SKDR · MPDN</text>
+        <text x="112" y="123" text-anchor="middle" fill="#1f2937">ekspor ASPAK · SIPNAP · dll.</text>
+      </g>
+    </svg>
+  </div>
+  <p>Kotak hijau tua adalah integrasi nasional yang terhubung langsung lewat API resmi. Kotak merah memuat pelaporan program yang
+    adapternya sudah siap tetapi menunggu spesifikasi resmi, serta laporan untuk aplikasi pemerintah yang tidak menyediakan API.</p>
+
+  <!-- ================================================================== -->
+  <h2 id="integrasi-status">Arti status kesiapan</h2>
+  <div class="kartu-grid tiga">
+    <div class="kartu"><span class="ikon">S</span><h4>Siap pakai</h4>
+      <p>Adapter dibangun mengikuti dokumentasi resmi penyedia dan diuji dengan server tiruan. Aktif setelah kredensial resmi diisi di
+        <span class="jalur">Konsol Super Admin › Integrasi &amp; Kredensial</span> dan uji koneksi berhasil. Data terkirim otomatis.</p></div>
+    <div class="kartu kuning"><span class="ikon">A</span><h4>Adapter siap, menunggu spesifikasi/PKS</h4>
+      <p>Data, antrean kirim, coba ulang, dan log sudah berjalan. Pengiriman otomatis aktif setelah rumah sakit menerima petunjuk teknis/PKS
+        dan kredensial. Sebelum itu petugas melapor di aplikasi resmi lalu menandai "dilaporkan manual" beserta nomor registrasinya.</p></div>
+    <div class="kartu biru"><span class="ikon">E</span><h4>Ekspor / impor berkas</h4>
+      <p>Aplikasi tujuan tidak menyediakan API untuk SIMRS. SIMRS menyiapkan berkas (Excel/CSV/XML) dengan kolom sesuai formulir aplikasi
+        tujuan, atau mengimpor berkas yang diunduh dari aplikasi tersebut.</p></div>
+  </div>
+  <div class="catatan penting"><b>Kejujuran status</b>"Siap pakai" berarti kode dan pengujiannya sudah tersedia. Kepastian akhir — misalnya format respons
+    tertentu atau alamat layanan produksi — hanya diperoleh setelah uji dengan kredensial sandbox dan produksi milik rumah sakit Anda.
+    Lakukan uji coba di mode Development sebelum beralih ke Produksi.</div>
+
+  <!-- ================================================================== -->
+  <h2 id="integrasi-bpjs">BPJS Kesehatan</h2>
+  <table>
+    <thead><tr><th>Sistem</th><th>Fungsi</th><th>Standar / protokol</th><th>Status kesiapan</th></tr></thead>
+    <tbody>
+      <tr><td><b>VClaim 2.0</b> (termasuk iCare)</td><td>Cek kepesertaan, SEP, rujukan, rencana kontrol &amp; SPRI, PRB, LPK, monitoring klaim, riwayat pelayanan iCare.</td><td>REST/JSON; tanda tangan HMAC-SHA256; respons terenkripsi AES-256 + LZString</td><td>Siap pakai — isi Cons ID, Secret, User Key, Kode PPK</td></tr>
+      <tr><td><b>Antrean RS / Mobile JKN</b></td><td>Kirim antrean dan TaskID 1–7 &amp; 99, kirim jadwal dokter; menerima booking dan check-in Mobile JKN melalui WS RS yang didaftarkan ke BPJS.</td><td>REST/JSON; WS RS dengan token</td><td>Siap pakai — WS RS perlu didaftarkan ke BPJS</td></tr>
+      <tr><td><b>Aplicares</b></td><td>Ketersediaan tempat tidur per kelas, terkirim otomatis saat status bed berubah.</td><td>REST/JSON</td><td>Siap pakai</td></tr>
+      <tr><td><b>Apotek Online</b></td><td>Klaim obat PRB, obat kronis (23 hari), dan kemoterapi.</td><td>REST/JSON (kredensial VClaim)</td><td>Siap pakai</td></tr>
+      <tr><td><b>Validasi biometrik</b></td><td>Pemantauan kepatuhan sidik jari / pengenalan wajah (FRISTA) sebelum SEP.</td><td>Melalui VClaim</td><td>Siap pakai</td></tr>
+    </tbody>
+  </table>
+  <p>Menu terkait: kelompok <a href="#bab-bpjs-judul">Bridging BPJS</a>, <a href="#m-bpjs-mapping">Referensi &amp; Mapping</a> (wajib diisi lebih dulu), dan <a href="#m-bpjs-antrean">Antrean Online</a>.</p>
+
+  <!-- ================================================================== -->
+  <h2 id="integrasi-kemenkes">Kementerian Kesehatan</h2>
+  <table>
+    <thead><tr><th>Sistem</th><th>Fungsi</th><th>Standar / protokol</th><th>Status kesiapan</th></tr></thead>
+    <tbody>
+      <tr><td><b>SATUSEHAT</b></td><td>Pengiriman RME per kunjungan: Encounter, Condition, Observation (TTV &amp; lab), Procedure, ServiceRequest, Specimen, DiagnosticReport, MedicationRequest/Dispense, AllergyIntolerance, Composition (resume), Immunization; sinkron IHS pasien &amp; nakes.</td><td>HL7 FHIR R4; OAuth2; ICD-10, ICD-9-CM, LOINC, SNOMED CT, KFA, UCUM</td><td>Siap pakai — uji di sandbox, lalu produksi</td></tr>
+      <tr><td><b>SATUSEHAT RME &amp; KYC</b></td><td>Membaca riwayat ringkas lintas fasyankes atas persetujuan pasien; verifikasi profil SATUSEHAT Mobile.</td><td>HL7 FHIR R4 (kredensial SATUSEHAT)</td><td>Siap pakai</td></tr>
+      <tr><td><b>SATUSEHAT Lanjutan</b></td><td>Rujukan, kefarmasian, TTE, dan klaim BPJS melalui SATUSEHAT; ImagingStudy radiologi via ACSN.</td><td>HL7 FHIR R4 (playbook Kemenkes)</td><td>Adapter siap — playbook masih sandbox; aktifkan per fase setelah diuji</td></tr>
+      <tr><td><b>E-Klaim INA-CBG / iDRG</b></td><td>Pembuatan klaim, isian data klaim, grouping, finalisasi, dan pengiriman klaim JKN.</td><td>Web service E-Klaim lokal; AES-256-CBC + HMAC-SHA256</td><td>Siap pakai — aplikasi E-Klaim harus terpasang di RS</td></tr>
+      <tr><td><b>SIRANAP / RS Online v3</b></td><td>Ketersediaan tempat tidur per ruang &amp; kelas, otomatis saat bed berubah dan berkala.</td><td>REST/JSON</td><td>Siap pakai</td></tr>
+      <tr><td><b>SIRS — RL revisi 6.3</b></td><td>Laporan RL (data dasar, kegiatan pelayanan, morbiditas) disusun otomatis dari data pelayanan.</td><td>Ekspor CSV sesuai urutan kolom formulir (Kemenkes tidak menyediakan API unggah RL)</td><td>Ekspor berkas</td></tr>
+      <tr><td><b>SITB · SIHA · SKDR/EWARS · MPDN</b></td><td>Notifikasi TBC, HIV &amp; IMS, penyakit potensial KLB (W1/W2), kematian ibu &amp; perinatal — draf dibuat otomatis dari diagnosis/pemulangan.</td><td>REST generik dengan antrean &amp; coba ulang</td><td>Adapter siap, menunggu spesifikasi/PKS</td></tr>
+      <tr><td><b>Imunisasi (ASIK)</b></td><td>Pemberian vaksin tampil di ASIK &amp; SATUSEHAT Mobile.</td><td>SATUSEHAT Immunization; ekspor untuk input manual</td><td>Siap pakai (lewat SATUSEHAT)</td></tr>
+      <tr><td><b>ASPAK, SIPNAP, SIGIZI, PKBRS, e-Watch Alkes, Si-INTAN, SPEED</b></td><td>Data alat kesehatan, narkotika &amp; psikotropika, gizi buruk &amp; stunting, KB rumah sakit, vigilans alat, dosis radiasi, dan neraca limbah B3.</td><td>Ekspor Excel/CSV dengan kolom isian aplikasi tujuan</td><td>Ekspor berkas — cocokkan dengan templat resmi terbaru</td></tr>
+    </tbody>
+  </table>
+  <p>Menu terkait: kelompok <a href="#bab-integrasi-nasional-judul">Integrasi Nasional</a>, terutama <a href="#m-satusehat">SATUSEHAT</a>,
+    <a href="#m-satusehat-kepatuhan">Kepatuhan SATUSEHAT</a>, <a href="#m-pelaporan">Pelaporan RL (SIRS)</a>, dan <a href="#m-surveilans">Pelaporan Program &amp; Surveilans</a>.</p>
+
+  <!-- ================================================================== -->
+  <h2 id="integrasi-identitas">Identitas, tanda tangan &amp; meterai</h2>
+  <table>
+    <thead><tr><th>Sistem</th><th>Fungsi</th><th>Standar / protokol</th><th>Status kesiapan</th></tr></thead>
+    <tbody>
+      <tr><td><b>Dukcapil — verifikasi NIK</b></td><td>Mencocokkan NIK, nama, tanggal lahir, dan jenis kelamin; hanya hasil cocok/tidak yang disimpan.</td><td>Web service Dukcapil di jaringan khusus/VPN</td><td>Adapter siap, menunggu PKS hak akses</td></tr>
+      <tr><td><b>Dukcapil — verifikasi wajah</b></td><td>Mencocokkan foto wajah dari kamera loket; foto tidak disimpan kecuali diizinkan.</td><td>Sesuai dokumen teknis PKS</td><td>Adapter siap, menunggu PKS</td></tr>
+      <tr><td><b>QR IKD &amp; pembaca KTP-el</b></td><td>Mengisi formulir pasien dari QR Identitas Kependudukan Digital atau chip KTP-el melalui agen lokal di PC loket.</td><td>QR IKD; WebSocket lokal (agen KTP-el)</td><td>Adapter siap — perlu agen pembaca di PC loket; pembacaan chip dan verifikasi resmi memerlukan PKS/SAM Dukcapil</td></tr>
+      <tr><td><b>Tanda Tangan Elektronik (PSrE)</b></td><td>Menandatangani resume medis, ringkasan pulang, dan surat; verifikasi PDF bertanda tangan.</td><td>BSrE: API Esign Client Service; Peruri/Privy/VIDA: adapter generik</td><td>BSrE siap pakai; penyedia lain menunggu spesifikasi &amp; PKS</td></tr>
+      <tr><td><b>e-Meterai</b></td><td>Pembubuhan meterai elektronik pada kuitansi/invoice di atas ambang nominal.</td><td>API distributor resmi Peruri (sesuai PKS)</td><td>Adapter siap, menunggu PKS; bila nonaktif dokumen ditandai "perlu meterai"</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ================================================================== -->
+  <h2 id="integrasi-alat">Alat penunjang &amp; perangkat medis</h2>
+  <table>
+    <thead><tr><th>Sistem</th><th>Fungsi</th><th>Standar / protokol</th><th>Status kesiapan</th></tr></thead>
+    <tbody>
+      <tr><td><b>LIS / middleware lab</b></td><td>Menerima hasil pemeriksaan ke worklist laboratorium; hasil tetap divalidasi petugas.</td><td>API JSON bertanda tangan HMAC-SHA256</td><td>Siap pakai</td></tr>
+      <tr><td><b>Gateway HL7 v2 / ASTM</b></td><td>Order lab &amp; radiologi ke LIS/RIS, hasil kembali ke SIMRS, ADT (admisi, pulang, ubah data, gabung pasien).</td><td>HL7 v2.3.1 (ORM^O01, ORU^R01, ADT) lewat MLLP; ASTM E1381/E1394</td><td>Siap pakai — uji dengan alat/broker setempat</td></tr>
+      <tr><td><b>RIS / Modality Worklist</b></td><td>Order radiologi beserta Accession Number dikirim ke broker worklist modalitas.</td><td>HL7 v2 ORM (profil IHE RAD-4) → DICOM MWL</td><td>Siap pakai — lewat broker MWL</td></tr>
+      <tr><td><b>PACS</b></td><td>Melihat citra radiologi dari drawer order dan RME.</td><td>DICOMweb (QIDO-RS/WADO-RS) atau URL viewer</td><td>Siap pakai</td></tr>
+      <tr><td><b>Perangkat ICU</b></td><td>Data monitor, ventilator, pompa infus masuk antrean validasi perawat sebelum menjadi flowsheet.</td><td>IHE PCD-01 (HL7 ORU^R01)</td><td>Siap pakai — uji dengan gateway vendor</td></tr>
+      <tr><td><b>Nurse call</b></td><td>Panggilan, darurat, hadir, dan reset per bed tampil realtime dengan waktu respons.</td><td>HTTP/MQTT JSON; HL7 ORU^R40 (IHE PCD-04)</td><td>Siap pakai — uji dengan sistem nurse call setempat</td></tr>
+    </tbody>
+  </table>
+  <p>Menu terkait: <a href="#m-gateway-hl7">Gateway HL7 / ASTM</a>, <a href="#m-perangkat">Validasi Data Perangkat</a>, <a href="#m-perangkat-nurse-call">Nurse Call</a>.</p>
+
+  <!-- ================================================================== -->
+  <h2 id="integrasi-pembayaran">Pembayaran</h2>
+  <table>
+    <thead><tr><th>Sistem</th><th>Fungsi</th><th>Standar / protokol</th><th>Status kesiapan</th></tr></thead>
+    <tbody>
+      <tr><td><b>Midtrans</b></td><td>QRIS di layar kasir/portal; halaman pembayaran (VA, e-wallet, kartu).</td><td>REST; notifikasi bertanda tangan SHA-512 + cek status</td><td>Siap pakai</td></tr>
+      <tr><td><b>Xendit</b></td><td>QRIS dan halaman pembayaran (VA, e-wallet).</td><td>REST; token callback + cek status</td><td>Siap pakai</td></tr>
+      <tr><td><b>Stripe</b></td><td>Pembayaran kartu melalui halaman Stripe Checkout.</td><td>REST; webhook bertanda tangan</td><td>Siap pakai; QRIS Stripe masih berstatus preview</td></tr>
+      <tr><td><b>Bank host-to-host</b></td><td>Virtual Account dan QRIS dinamis langsung ke bank.</td><td>Standar Nasional Open API Pembayaran (SNAP) Bank Indonesia</td><td>Adapter siap — uji dengan bank mitra</td></tr>
+      <tr><td><b>Terminal EDC</b></td><td>Mengirim nominal ke mesin EDC bank dan mencatat hasilnya otomatis.</td><td>Kontrak JSON (HTTP/TCP) melalui jembatan ECR lokal</td><td>Adapter siap — perlu jembatan ECR dari bank/vendor</td></tr>
+    </tbody>
+  </table>
+  <p>Pembayaran yang dikonfirmasi penyedia dicatat lewat jalur kasir yang sama: kuitansi, jurnal, dan rekap kasir terbentuk otomatis, dan
+    nominal selalu dihitung server dari sisa tagihan. Menu terkait: <a href="#m-kasir-pembayaran-online">Pembayaran Online</a>, <a href="#m-kasir-edc">Terminal EDC</a>.</p>
+
+  <!-- ================================================================== -->
+  <h2 id="integrasi-komunikasi">Komunikasi &amp; telemedisin</h2>
+  <table>
+    <thead><tr><th>Sistem</th><th>Fungsi</th><th>Standar / protokol</th><th>Status kesiapan</th></tr></thead>
+    <tbody>
+      <tr><td><b>WhatsApp Business Platform</b></td><td>Pengingat kontrol &amp; antrean dengan template resmi, status kirim/baca, opt-out, chatbot dua arah.</td><td>Cloud API Meta; webhook bertanda tangan</td><td>Siap pakai — template harus disetujui Meta</td></tr>
+      <tr><td><b>Gateway WhatsApp (HTTP)</b></td><td>Alternatif untuk gateway WhatsApp pilihan rumah sakit.</td><td>HTTP POST generik</td><td>Siap pakai</td></tr>
+      <tr><td><b>Email (SMTP)</b></td><td>Hasil pemeriksaan, slip gaji, dan notifikasi lewat email.</td><td>SMTP</td><td>Siap pakai</td></tr>
+      <tr><td><b>Notifikasi push petugas</b></td><td>Nilai kritis, konsul masuk, verifikasi CPPT, dokumen TTE, aktivasi RRT ke HP/PC petugas — tanpa data pasien.</td><td>Web Push (VAPID)</td><td>Siap pakai</td></tr>
+      <tr><td><b>Ruang video telekonsultasi</b></td><td>Konsultasi video pasien–dokter.</td><td>Jitsi Meet (disarankan server sendiri) atau templat URL penyedia lain</td><td>Siap pakai</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ================================================================== -->
+  <h2 id="integrasi-penjamin">Penjamin, pemerintahan &amp; pengadaan</h2>
+  <table>
+    <thead><tr><th>Sistem</th><th>Fungsi</th><th>Standar / protokol</th><th>Status kesiapan</th></tr></thead>
+    <tbody>
+      <tr><td><b>TPA / asuransi swasta</b> (6 koneksi)</td><td>Eligibilitas, GL/LOG awal, tambahan, LOG final, e-claim, dan status.</td><td>Adapter host-to-host generik; path &amp; field diatur sesuai dokumen teknis TPA</td><td>Adapter siap, menunggu PKS; tanpa koneksi kasus dicatat manual</td></tr>
+      <tr><td><b>e-Katalog / INAPROC</b></td><td>Rincian paket e-purchasing diubah menjadi PO draf tanpa ketik ulang.</td><td>Impor CSV/XLSX hasil unduhan aplikasi katalog</td><td>Impor berkas</td></tr>
+      <tr><td><b>SAKTI / SIMAK-BMN</b></td><td>Penatausahaan Barang Milik Negara bagi RS pemerintah.</td><td>Ekspor berkas</td><td>Ekspor berkas</td></tr>
+      <tr><td><b>Coretax DJP (e-Bupot)</b></td><td>Bukti potong PPh 21 dan PPh 23 dari penggajian, jasa pelayanan, dan utang usaha.</td><td>Berkas impor Coretax</td><td>Ekspor berkas</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ================================================================== -->
+  <h2 id="integrasi-sistem-rs">Sistem lain di lingkungan rumah sakit</h2>
+  <table>
+    <thead><tr><th>Sistem</th><th>Fungsi</th><th>Standar / protokol</th><th>Status kesiapan</th></tr></thead>
+    <tbody>
+      <tr><td><b>API FHIR internal</b></td><td>Akses <b>baca-saja</b> bagi sistem lain (TTE, bridging klaim, gudang data, aplikasi mitra): Patient, Encounter, Composition, DocumentReference, Binary, List.</td><td>HL7 FHIR R4; OAuth2 client credentials; scope SMART; profil IHE PDQm, PIXm, MHD</td><td>Siap pakai — kelola di <a href="#m-sistem-fhir-api">Klien API FHIR</a></td></tr>
+      <tr><td><b>Federasi grup RS</b></td><td>KPI agregat, master bersama, rujukan antar-RS, dan masuk tunggal (SSO) grup — data pasien tidak dikumpulkan di hub.</td><td>API mesin-ke-mesin bertanda tangan HMAC</td><td>Siap pakai — lihat bab <a href="#bab-grup-rs-judul">Grup RS</a></td></tr>
+      <tr><td><b>SIEM</b></td><td>Meneruskan peristiwa keamanan (login gagal, akses ditolak, akses darurat, dll.) ke sistem pemantauan keamanan.</td><td>Syslog RFC 5424 (TLS/TCP) atau HTTP JSON</td><td>Siap pakai — nonaktif bawaan</td></tr>
+      <tr><td><b>Penyedia AI</b></td><td>Saran koding ICD dan AI scribe.</td><td>API kompatibel OpenAI, Anthropic, atau Ollama; server lokal disarankan</td><td>Nonaktif bawaan — wajib DPIA disetujui DPO</td></tr>
+      <tr><td><b>Pemantauan server</b></td><td>Cek kesiapan untuk load balancer dan metrik untuk sistem pemantauan.</td><td>Endpoint kesehatan; metrik format Prometheus</td><td>Siap pakai — metrik nonaktif sampai dikonfigurasi</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ================================================================== -->
+  <h2 id="integrasi-aktivasi">Cara mengaktifkan integrasi</h2>
+  <p>Semua kredensial integrasi diisi oleh <b>Super Admin</b> dari satu tempat; tidak ada yang perlu diubah di berkas konfigurasi server
+    maupun kode program. Langkah umumnya:</p>
+  <ol class="langkah">
+    <li><span class="no">1</span>Siapkan kredensial resmi dari penyedia (mis. Cons ID BPJS, Client ID SATUSEHAT, kunci payment gateway) beserta dokumen PKS bila diperlukan.</li>
+    <li><span class="no">2</span>Buka <span class="jalur">Sistem › Konsol Super Admin › Integrasi &amp; Kredensial</span>, lalu klik kartu integrasi. Kotak <i>Cara memperoleh kredensial</i> menjelaskan sumber setiap isian.</li>
+    <li><span class="no">3</span>Pilih mode <span class="ui">Development</span> (sandbox) terlebih dahulu, isi kredensial, lalu klik <span class="ui">Simpan</span> dan <span class="ui">Uji koneksi</span>.</li>
+    <li><span class="no">4</span>Lengkapi pemetaan data yang dibutuhkan (mis. mapping poli &amp; dokter BPJS, lokasi dan kode KFA/LOINC untuk SATUSEHAT).</li>
+    <li><span class="no">5</span>Uji alur dengan satu transaksi percobaan, periksa <span class="ui">Log Integrasi</span>, lalu beralih ke mode <span class="ui">Produksi</span> dengan kredensial produksi.</li>
+  </ol>
+  <p>Langkah rinci dan pesan galatnya ada di <a href="#m-sistem">Konsol Super Admin</a>.</p>
+
+  <!-- ================================================================== -->
+  <h2 id="integrasi-prinsip">Prinsip keandalan &amp; keamanan integrasi</h2>
+  <div class="kartu-grid">
+    <div class="kartu"><span class="ikon">1</span><h4>Pelayanan tidak pernah tertahan</h4>
+      <p>Bila integrasi belum aktif atau penyedia sedang gangguan, pendaftaran, pelayanan, dan farmasi tetap berjalan. Data diantrekan dan dikirim ulang otomatis dengan jeda bertahap.</p></div>
+    <div class="kartu"><span class="ikon">2</span><h4>Tidak terkirim ganda</h4>
+      <p>Pengiriman dan pembayaran bersifat idempoten: pesan atau notifikasi yang datang dua kali tidak diproses dua kali.</p></div>
+    <div class="kartu merah"><span class="ikon">3</span><h4>Kredensial terlindungi</h4>
+      <p>Kredensial disimpan terenkripsi AES-256-GCM, tidak pernah dikirim ke peramban, dan tidak dicatat di log maupun jejak audit.</p></div>
+    <div class="kartu merah"><span class="ikon">4</span><h4>Data seminimal mungkin</h4>
+      <p>Log integrasi hanya menyimpan ringkasan; data identitas di pesan HL7 disamarkan sebelum disimpan; alamat tujuan integrasi divalidasi untuk mencegah penyalahgunaan.</p></div>
+    <div class="kartu biru"><span class="ikon">5</span><h4>Terpantau</h4>
+      <p>Setiap permintaan tercatat di Log Integrasi; jumlah antrean tertunda dan umurnya tampil di panel Kesehatan Sistem.</p></div>
+    <div class="kartu biru"><span class="ikon">6</span><h4>Mudah berganti penyedia</h4>
+      <p>Banyak adapter dibuat generik (TTE, TPA, e-Meterai, WhatsApp, AI), sehingga rumah sakit dapat memilih penyedia sesuai kontraknya.</p></div>
+  </div>
+</section>

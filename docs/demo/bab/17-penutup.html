@@ -1,0 +1,84 @@
+<section class="bab" id="penutup">
+  <h1 id="penutup-judul">Penutup — rangkuman nilai &amp; menjawab keberatan</h1>
+  <p class="pengantar">Pakai bab ini untuk menutup demo dalam 5–10 menit: ulangi empat nilai utama, tunjukkan berapa banyak dokumen yang dihasilkan dari satu
+    perjalanan pasien, jawab keberatan yang muncul, lalu sepakati langkah berikutnya.</p>
+
+  <h2 id="penutup-nilai">Empat nilai yang perlu diingat klien</h2>
+  <div class="kartu-grid">
+    <div class="kartu"><h4>1. Sekali input, dipakai semua unit</h4><p>Data Pak Tigor diketik sekali di pendaftaran. Diagnosis dokter menjadi koding klaim,
+      tindakan dan obat menjadi tagihan, kunjungan selesai menjadi kiriman SATUSEHAT dan angka direksi. Tidak ada ketik ulang antar-unit.</p></div>
+    <div class="kartu merah"><h4>2. Keselamatan pasien dijaga sistem</h4><p>CDSS menahan resep alergi dan dosis berlebih (wajib alasan klinis, tercatat),
+      eMAR menolak gelang pasien lain, NEWS2 memicu tim reaksi cepat, dan serah terima memakai SBAR terverifikasi.</p></div>
+    <div class="kartu biru"><h4>3. Siap BPJS &amp; SATUSEHAT</h4><p>Cek kepesertaan, SEP, SPRI, surat kontrol, TaskID antrean, Aplicares, audit pra-kirim, grouping E-Klaim,
+      dan antrean kirim SATUSEHAT dari layar yang sama. Aktif setelah kredensial resmi RS diisi di Konsol.</p></div>
+    <div class="kartu kuning"><h4>4. Data untuk manajemen</h4><p>BOR, ALOS, pendapatan, margin klaim, umur klaim, kepatuhan regulasi, dan INM dihitung dari data pelayanan,
+      bukan dari rekap manual tiap unit.</p></div>
+  </div>
+  <div class="kutipan">"Satu pasien, satu alur, satu data: dari pasien datang sampai klaim dibayar dan angka sampai di meja direksi."</div>
+
+  <h2 id="penutup-dokumen">Dokumen yang dihasilkan sepanjang alur</h2>
+  <p>Tunjukkan tabel ini untuk menegaskan bahwa semua dokumen lahir dari satu sistem. Nomor tahap mengikuti bab di naskah ini.</p>
+  <table>
+    <thead><tr><th>Dokumen</th><th>Dari tahap</th><th>Cetak / digital</th></tr></thead>
+    <tbody>
+      <tr><td>Tiket antrean / kode booking</td><td>1 — Datang &amp; antrean</td><td>Cetak (tiket) / digital (Mobile JKN)</td></tr>
+      <tr><td>Bukti pendaftaran (No. antrean poli, barcode registrasi)</td><td>2 — Pendaftaran &amp; BPJS</td><td>Cetak</td></tr>
+      <tr><td>Kartu berobat, label identitas, gelang berbarcode</td><td>2 — Pendaftaran &amp; BPJS (gelang juga saat rawat inap)</td><td>Cetak</td></tr>
+      <tr><td>SEP</td><td>2 — Pendaftaran &amp; BPJS</td><td>Terkirim ke BPJS + cetak</td></tr>
+      <tr><td>Asesmen keperawatan, TTV &amp; skor NEWS2, status alergi</td><td>3 — Perawat</td><td>Digital</td></tr>
+      <tr><td>CPPT, diagnosis ICD-10, order laboratorium</td><td>4 — Dokter / RME</td><td>Digital; CPPT dapat dicetak</td></tr>
+      <tr><td>Hasil laboratorium (ber-QR), laporan nilai kritis</td><td>5 — Lab &amp; radiologi</td><td>Cetak / digital / portal</td></tr>
+      <tr><td>E-resep &amp; catatan peringatan CDSS</td><td>6 — E-resep &amp; CDSS</td><td>Digital</td></tr>
+      <tr><td>Hasil telaah, etiket obat, salinan resep, bukti serah &amp; PIO</td><td>7 — Farmasi</td><td>Etiket &amp; resep cetak; lainnya digital</td></tr>
+      <tr><td>Rincian tagihan &amp; kuitansi <code>KW-…</code> (ber-QR)</td><td>8 — Kasir</td><td>Cetak / PDF</td></tr>
+      <tr><td>Estimasi biaya (pasien umum)</td><td>8 — Kasir (variasi)</td><td>Cetak</td></tr>
+      <tr><td>SPRI</td><td>9 — Rawat inap</td><td>Terkirim ke BPJS</td></tr>
+      <tr><td>Catatan pemberian obat (MAR), log RRT, serah terima SBAR</td><td>9 — Rawat inap</td><td>Digital; MAR &amp; lembar ruang dapat dicetak</td></tr>
+      <tr><td>Resume medis (ber-QR), ringkasan masuk &amp; keluar (RM 1), lembar observasi TTV &amp; EWS</td><td>10 — Pulang</td><td>Cetak / PDF; TTE bila aktif</td></tr>
+      <tr><td>Surat kontrol</td><td>10 — Pulang</td><td>Terkirim ke BPJS + cetak</td></tr>
+      <tr><td>Data RME kunjungan (FHIR)</td><td>11 — SATUSEHAT</td><td>Terkirim ke SATUSEHAT</td></tr>
+      <tr><td>Koding klaim, berkas klaim elektronik, Lembar Pengajuan Klaim (LPK)</td><td>12 — Klaim JKN</td><td>Digital / E-Klaim; LPK cetak</td></tr>
+      <tr><td>Hasil &amp; tagihan di portal, respons survei kepuasan</td><td>13 — Portal pasien</td><td>Digital</td></tr>
+      <tr><td>Dashboard direksi, capaian INM</td><td>14 — Dashboard direksi</td><td>Digital / Excel</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="penutup-keberatan">Jawaban siap pakai untuk keberatan umum</h2>
+  <h3>"Berapa biayanya?"</h3>
+  <div class="catatan tips"><b>Jawaban</b>"Biaya disusun sesuai modul yang dipakai, jumlah lokasi, integrasi yang diaktifkan, dan tingkat pendampingan. Setelah survei kebutuhan,
+    kami kirim penawaran tertulis yang rinci." <i>Jangan menyebut angka di depan klien sebelum survei.</i></div>
+  <h3>"Data di SIMRS lama bagaimana?"</h3>
+  <div class="catatan tips"><b>Jawaban</b>"Data lama masuk lewat menu <span class="jalur">Pengaturan RS › Impor Data</span> dari berkas Excel/CSV: pasien, obat dan stok awal, tarif,
+    tenaga kesehatan, hingga saldo awal. Setiap baris diperiksa, galat ditampilkan per baris, diuji coba dulu baru diproses, dan riwayat impor tercatat di audit."</div>
+  <h3>"Kalau internet putus atau sistem mati?"</h3>
+  <div class="catatan tips"><b>Jawaban</b>"SIMRS bisa dipasang di server milik RS (Windows atau Linux), sehingga pelayanan internal tetap berjalan walau internet terganggu.
+    Kiriman ke BPJS dan SATUSEHAT diantrekan dan dicoba ulang; pelayanan tidak menunggu. Bila SIMRS sendiri tidak tersedia, ada <b>Mode Downtime</b>:
+    deklarasi gangguan, formulir kertas siap cetak, snapshot luring terenkripsi (sensus pasien, alergi, obat aktif), input susulan bertanda, dan checklist pemulihan."</div>
+  <h3>"Apakah data pasien aman? Bagaimana dengan UU PDP?"</h3>
+  <div class="catatan tips"><b>Jawaban</b>"Hak akses diperiksa di server per peran dan per unit. Verifikasi 2 langkah dapat diwajibkan. Jejak audit hanya-tambah dengan rantai hash
+    yang dapat diverifikasi, dan setiap pembukaan rekam medis tercatat per pengguna. NIK, nomor BPJS, dan nomor HP disamarkan di daftar. Cadangan data
+    dienkripsi. Untuk UU 27/2022, tersedia pencatatan permintaan hak subjek data, ROPA, DPIA, insiden, dan kontak DPO di menu Pelindungan Data Pribadi."
+    <i>Jangan mengklaim sertifikasi ISO atau sertifikasi lain; sistem dirancang selaras dengan standar, kepatuhan akhir tergantung penerapan di RS.</i></div>
+  <h3>"Petugas kami sudah terbiasa dengan cara lama."</h3>
+  <div class="catatan tips"><b>Jawaban</b>"Pelatihan dilakukan per peran dengan skenario dari unit masing-masing, di lingkungan latihan berisi data contoh. Setiap petugas mendapat
+    buku panduan per menu. Pendampingan tersedia di lokasi maupun jarak jauh, termasuk setelah go-live."</div>
+  <h3>"Kami RSUD, pengadaannya harus sesuai aturan."</h3>
+  <div class="catatan tips"><b>Jawaban</b>"Kami bantu menyiapkan spesifikasi teknis, rincian modul, dan dokumen penawaran sesuai mekanisme pengadaan yang dipakai RS.
+    Untuk RS berpola BLU/BLUD, laporan keuangan basis SAP diturunkan dari jurnal yang sama, tanpa input ganda." <i>Bila ditanya jalur katalog elektronik
+    atau mekanisme pengadaan tertentu, catat pertanyaannya dan minta tim penjualan mengonfirmasi; jangan menjanjikan di tempat.</i></div>
+  <h3>"Integrasi BPJS dan SATUSEHAT di demo tadi belum aktif?"</h3>
+  <div class="catatan tips"><b>Jawaban</b>"Betul. Integrasi resmi memerlukan kredensial milik RS. Di lingkungan demo, bridging memakai mode pengembangan atau belum diaktifkan.
+    Di RS Anda, Super Admin mengisi kredensial di Konsol, menekan Uji koneksi, lalu fitur yang sama langsung terhubung."</div>
+
+  <h2 id="penutup-lanjut">Langkah lanjut setelah demo</h2>
+  <ol class="langkah">
+    <li><span class="no">1</span><b>Survei kebutuhan.</b> Memetakan alur pasien (RJ, IGD, RI, penunjang), peran, penjamin, dan integrasi yang dipakai RS, lalu menyepakati modul pertama.</li>
+    <li><span class="no">2</span><b>Penawaran tertulis.</b> Disusun dari hasil survei: modul, lokasi, integrasi, pendampingan, dan jadwal.</li>
+    <li><span class="no">3</span><b>Konfigurasi, migrasi data, dan pelatihan.</b> Master data dan format dokumen diisi dari layar; data lama diimpor dan diuji; petugas dilatih per peran.</li>
+    <li><span class="no">4</span><b>Uji coba paralel.</b> SIMRS berjalan berdampingan dengan cara lama sampai alur, tagihan, dan laporan dipastikan sesuai. Cadangan dan uji pemulihan
+      dilakukan, formulir downtime siap di setiap unit.</li>
+    <li><span class="no">5</span><b>Go-live &amp; pendampingan.</b> Peralihan penuh dengan daftar periksa keamanan dan operasional tertulis, lalu pendampingan penyesuaian alur dan laporan.</li>
+  </ol>
+  <div class="catatan penting"><b>Sebelum meninggalkan ruangan</b>Sepakati satu hal konkret: tanggal survei kebutuhan, nama kontak di RS (IT, keuangan/klaim, pelayanan),
+    dan daftar data contoh yang ingin mereka lihat di demo lanjutan.</div>
+</section>

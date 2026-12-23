@@ -1,0 +1,31 @@
+<section class="bab" id="peta">
+  <h1 id="peta-judul">Peta Cerita: Keluarga RSIA</h1>
+  <p class="pengantar">Empat pasien, satu cerita. Setiap tahap menghasilkan data RME yang terkirim ke SATUSEHAT dan, untuk pasien JKN, ke BPJS.
+    Tunjukkan tabel ini di awal agar peserta tahu arah demo.</p>
+
+  <h2 id="peta-tokoh">Tokoh</h2>
+  <div class="kartu-grid">
+    <div class="kartu"><h4>Ny. Salsabilla Anjani Rizki (26 th) — ANC live</h4><p>Pasien baru, BPJS PPU kelas 2, rujukan FKTP "Klinik Pratama Bunda Sehat" (O34.2 bekas SC). G2P1A0 hamil 37 minggu. Didaftarkan langsung saat demo.</p></div>
+    <div class="kartu merah"><h4>Ny. Ghina Assyifa (RM 00000050) — SC → bayi → klaim</h4><p>BPJS. ANC H-7 sudah terkirim ke SATUSEHAT. Dirawat H-1, SC elektif a.i. letak sungsang, nifas KF1. Dipulangkan saat demo, lalu klaim E-Klaim.</p></div>
+    <div class="kartu kuning"><h4>By. Ny. Ghina Assyifa (RM 00000051) — bayi baru lahir</h4><p>Rawat gabung. IMD, vit K1, salep mata, HB0, sampel SHK, KN1. Belum punya IHS SATUSEHAT — didaftarkan saat demo.</p></div>
+    <div class="kartu biru"><h4>Ny. Sonia Herdianti (RM 00000052) — telemedisin nifas</h4><p>Pasien umum. Sesi telekonsultasi dengan dr. Rina (sudah setuju di portal). Keluhan payudara nyeri → mastitis laktasi.</p></div>
+  </div>
+  <p>Ditambah <b>Alifa Zahra</b> (RM 00000022, bayi ± 3,5 bulan) untuk imunisasi kejar, grafik pertumbuhan WHO, dan KPSP.</p>
+
+  <h2 id="peta-tabel">Tahap, akun, menu, keluaran</h2>
+  <table class="rapat">
+    <thead><tr><th>Tahap</th><th>Menit</th><th>Akun</th><th>Menu</th><th>Keluaran</th></tr></thead>
+    <tbody>
+      <tr><td><b><a href="#t1">3</a></b> Pendaftaran &amp; BPJS</td><td>5</td><td><span class="akun">daftar.yusuf</span></td><td><span class="jalur">Pendaftaran › Pendaftaran Kunjungan</span></td><td>No. RM, No. registrasi, antrean poli, SEP, TaskID</td></tr>
+      <tr><td><b><a href="#t2">4</a></b> RME ANC</td><td>6</td><td><span class="akun">bd.nurhayati</span> <span class="akun">dr.rina</span> <span class="akun">apt.fajar</span></td><td><span class="jalur">Pelayanan › Rawat Jalan</span> › RME › KIA &amp; KB, CPPT, Diagnosis, Resep</td><td>Kartu ibu, KSPR, ANC 10T, CPPT, ICD-10, e-resep → SATUSEHAT</td></tr>
+      <tr><td><b><a href="#t3">5</a></b> SC &amp; nifas</td><td>5</td><td><span class="akun">dr.rina</span></td><td><span class="jalur">Pelayanan › Rawat Inap</span> › RME</td><td>Consent, laporan operasi, Robson, KF1, resume, pulang → SATUSEHAT</td></tr>
+      <tr><td><b><a href="#t4">6</a></b> Bayi baru lahir</td><td>3</td><td><span class="akun">daftar.yusuf</span> <span class="akun">dr.rina</span></td><td><span class="jalur">Pendaftaran › Data Pasien</span>; RME bayi › KIA &amp; KB</td><td>IHS bayi, BBL esensial, SHK, KN → SATUSEHAT</td></tr>
+      <tr><td><b><a href="#t5">7</a></b> Klaim JKN</td><td>3</td><td><span class="akun">koder.maya</span> <span class="akun">kasir.lina</span></td><td><span class="jalur">Rekam Medis &amp; Klaim › Klaim JKN</span></td><td>Audit pra-kirim, grouping INA-CBG, berkas, klaim terkirim</td></tr>
+      <tr><td><b><a href="#t6">8</a></b> Telemedisin</td><td>5</td><td><span class="akun">dr.rina</span> + HP Sonia</td><td><span class="jalur">Pelayanan › Telekonsultasi</span>; Portal › Telekonsultasi</td><td>Video, CPPT, O91.2, e-resep, Encounter kelas VR</td></tr>
+      <tr><td><b><a href="#t7">9</a></b> Anak</td><td>2</td><td><span class="akun">dr.budi</span></td><td><span class="jalur">Data Pasien</span> › tab Imunisasi &amp; Tumbuh Kembang</td><td>Jadwal imunisasi + kejar, z-skor WHO, KPSP</td></tr>
+      <tr><td><b><a href="#bukti">10</a></b> Bukti &amp; RME</td><td>4</td><td><span class="akun">admin</span></td><td><span class="jalur">Integrasi Nasional › SATUSEHAT</span>; Konsol Sistem › Log Integrasi; Keamanan &amp; Audit</td><td>Bundle FHIR, respons Kemenkes, log BPJS, rantai audit utuh</td></tr>
+    </tbody>
+  </table>
+
+  <p>Rincian tujuan pengiriman (SATUSEHAT sandbox resmi Kemenkes; BPJS lewat simulator) ada di <a href="#bukti">Bab 10</a>.</p>
+</section>

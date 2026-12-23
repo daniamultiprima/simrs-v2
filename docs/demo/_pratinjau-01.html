@@ -1,0 +1,152 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Naskah Demo SIMRS DMP</title>
+<link rel="stylesheet" href="gaya.css">
+<script>window.PagedConfig = { auto: true, after: () => { window.__pagedSelesai = true; } };</script>
+<script src="_paged.polyfill.js"></script></head><body>
+
+<section class="bab" id="persiapan">
+  <h1 id="persiapan-judul">Sebelum Demo</h1>
+  <p class="pengantar">Naskah ini memandu presenter mendemokan SIMRS DMP kepada calon klien rumah sakit. Ceritanya satu: seorang pasien
+    BPJS datang, berobat, dirawat, lalu pulang. Setiap bab tahap berisi apa yang diklik, apa yang ditunjukkan, apa yang dikatakan,
+    dokumen yang dihasilkan, dan fitur andalan. Bab ini berisi semua yang perlu disiapkan sebelum hari demo.</p>
+
+  <h2 id="persiapan-tujuan">Tujuan demo &amp; tiga pesan utama</h2>
+  <p>Tujuan demo bukan menunjukkan semua menu. Tujuannya membuat klien yakin bahwa <b>satu sistem</b> sanggup menjalankan seluruh
+    perjalanan pasien, aman untuk pasien, dan siap untuk regulasi serta klaim. Ulangi tiga pesan ini di awal, di tengah, dan di penutup.</p>
+  <div class="kartu-grid tiga">
+    <div class="kartu"><h4>1. Satu alur, tanpa ketik ulang</h4><p>Data diketik sekali di loket, lalu mengalir ke perawat, dokter, lab, farmasi, kasir, sampai klaim. Tindakan dan pemeriksaan langsung menjadi tagihan.</p></div>
+    <div class="kartu merah"><h4>2. Keselamatan pasien dijaga sistem</h4><p>Resep untuk pasien alergi dan dosis berlebih ditahan di server. Nilai kritis lab wajib dilaporkan. Obat rawat inap diverifikasi dengan pindai gelang.</p></div>
+    <div class="kartu biru"><h4>3. Siap regulasi &amp; klaim</h4><p>SEP dan cek kepesertaan dari layar pendaftaran, TaskID antrean otomatis, SATUSEHAT terkirim otomatis, audit pra-kirim klaim, dan dashboard direksi.</p></div>
+  </div>
+  <div class="kutipan">"Hari ini kita ikuti satu pasien, Pak Tigor, dari pintu depan sampai pulang. Perhatikan: datanya hanya diketik sekali, dan sistem ikut menjaga keselamatannya di setiap langkah."</div>
+
+  <h2 id="persiapan-acara">Susunan acara</h2>
+  <p>Versi lengkap berlangsung sekitar 85 menit. Bila waktu klien terbatas, pakai versi singkat 30 menit di bawahnya.</p>
+  <table>
+    <caption>Versi lengkap (± 85 menit)</caption>
+    <thead><tr><th>Menit ke-</th><th>Durasi</th><th>Bagian</th><th>Isi</th></tr></thead>
+    <tbody>
+      <tr><td>0–5</td><td>5</td><td>Pembukaan</td><td>Perkenalan tim, tanyakan masalah utama RS, sampaikan tiga pesan utama.</td></tr>
+      <tr><td>5–8</td><td>3</td><td>Peta alur</td><td>Tunjukkan peta 14 tahap (Bab 2) agar peserta tahu arah cerita.</td></tr>
+      <tr><td>8–18</td><td>10</td><td>Tahap 1–2</td><td>Booking, anjungan, antrean &amp; layar TV, pendaftaran BPJS, SEP, TaskID.</td></tr>
+      <tr><td>18–28</td><td>10</td><td>Tahap 3–4</td><td>Perawat (alergi, TTV, NEWS2, asesmen), dokter (CPPT, ICD-10, tindakan, order).</td></tr>
+      <tr><td>28–33</td><td>5</td><td>Tahap 5</td><td>Lab: nilai kritis wajib dilapor; radiologi: ekspertise divalidasi radiolog.</td></tr>
+      <tr><td>33–40</td><td>7</td><td>Tahap 6</td><td><b>Fitur andalan:</b> e-resep dengan CDSS yang menahan resep berbahaya.</td></tr>
+      <tr><td>40–48</td><td>8</td><td>Tahap 7–8</td><td>Farmasi (telaah, siapkan, serahkan) dan kasir (tagihan otomatis, QRIS/EDC/transfer).</td></tr>
+      <tr><td>48–58</td><td>10</td><td>Tahap 9–10</td><td>Rawat inap (SPRI, bed, eMAR pindai gelang, NEWS2) dan pulang (resume, surat kontrol).</td></tr>
+      <tr><td>58–66</td><td>8</td><td>Tahap 11–12</td><td>SATUSEHAT otomatis dan klaim JKN (koding, audit, grouping).</td></tr>
+      <tr><td>66–72</td><td>6</td><td>Tahap 13–14</td><td>Portal pasien (OTP, hasil, tagihan) dan dashboard direksi.</td></tr>
+      <tr><td>72–87</td><td>15</td><td>Tanya jawab &amp; penutup</td><td>Jawab pertanyaan, ulangi tiga pesan, sepakati langkah berikutnya.</td></tr>
+    </tbody>
+  </table>
+  <table>
+    <caption>Versi singkat (30 menit)</caption>
+    <thead><tr><th>Durasi</th><th>Tahap</th><th>Fokus</th></tr></thead>
+    <tbody>
+      <tr><td>2</td><td>Pembukaan</td><td>Tiga pesan utama dan peta alur sekilas.</td></tr>
+      <tr><td>5</td><td>Tahap 1–2</td><td>Panggil antrean (TV bersuara) → daftar pasien BPJS → tombol Terbitkan SEP.</td></tr>
+      <tr><td>5</td><td>Tahap 3–4</td><td>TTV + NEWS2, lalu dokter menulis CPPT dengan templat dan diagnosis ICD-10.</td></tr>
+      <tr><td>6</td><td>Tahap 6</td><td>CDSS menahan resep alergi dan dosis berlebih. Jangan dilewati.</td></tr>
+      <tr><td>3</td><td>Tahap 8</td><td>Tagihan sudah terbentuk sendiri dari pelayanan.</td></tr>
+      <tr><td>4</td><td>Tahap 11–12</td><td>Status kirim SATUSEHAT dan audit pra-kirim klaim JKN.</td></tr>
+      <tr><td>3</td><td>Tahap 14</td><td>Dashboard direksi: BOR, ALOS, pendapatan, klaim.</td></tr>
+      <tr><td>2</td><td>Penutup</td><td>Ulangi tiga pesan, tawarkan demo lanjutan per unit.</td></tr>
+    </tbody>
+  </table>
+  <div class="catatan tips"><b>Siapkan pasien cadangan</b>Sehari sebelumnya, jalankan alur sampai tahap tertentu pada satu atau dua pasien lain (mis. satu sudah sampai farmasi, satu sudah dirawat inap). Bila waktu habis atau satu langkah macet, lompat ke pasien cadangan tanpa mengulang dari awal.</div>
+
+  <h2 id="persiapan-teknis">Persiapan teknis</h2>
+  <h3>Perangkat &amp; jaringan</h3>
+  <ul>
+    <li><b>Laptop presenter</b> dengan pengisi daya, tetikus, dan adaptor HDMI/USB-C untuk proyektor.</li>
+    <li><b>Layar kedua</b> (TV atau monitor) untuk layar antrean. Bila tidak ada, buka layar TV di jendela terpisah dan tunjukkan sebentar.</li>
+    <li><b>HP presenter</b> untuk Portal Pasien (booking, login kode OTP, hasil &amp; tagihan).</li>
+    <li><b>Pengeras suara</b> agar suara panggilan antrean ("ding-dong … Nomor antrean …") terdengar peserta.</li>
+    <li><b>Internet</b> stabil, plus cadangan tethering dari HP. Uji kecepatan di ruang demo bila memungkinkan.</li>
+    <li>Printer termal/label <b>tidak wajib</b>. Cukup tunjukkan halaman cetak di layar, lalu bagikan contoh cetakan.</li>
+  </ul>
+  <h3>Peramban: satu peran, satu profil</h3>
+  <p>SIMRS memakai satu sesi per peramban. Bila Anda keluar atau login sebagai orang lain di satu tab, <b>semua tab SIMRS di peramban
+    yang sama ikut berganti identitas</b>. Karena itu, buat <b>profil peramban terpisah</b> untuk setiap peran (mis. profil Chrome
+    "Pendaftaran", "Perawat", "Dokter", dan seterusnya), lalu login sekali di masing-masing profil sebelum demo.</p>
+  <div class="catatan penting"><b>Sesi bisa berakhir sendiri</b>SIMRS mengeluarkan pengguna yang tidak aktif selama batas waktu yang diatur Super Admin (mis. 30 menit). Login ulang semua profil 10 menit sebelum demo. Draf formulir panjang (asesmen, CPPT) tidak hilang bila sesi berakhir.</div>
+  <h3>Tab yang dibuka sebelum demo</h3>
+  <table>
+    <thead><tr><th>Profil / perangkat</th><th>Akun</th><th>Tab yang dibuka</th></tr></thead>
+    <tbody>
+      <tr><td>HP presenter</td><td>— (pasien)</td><td>Portal Pasien <code>/portal</code></td></tr>
+      <tr><td>Anjungan</td><td>— (publik)</td><td>Anjungan <code>/kiosk</code></td></tr>
+      <tr><td>Layar kedua (TV)</td><td>— (publik)</td><td>Layar antrean <code>/display/antrean</code>. Sentuh/klik sekali agar suara aktif.</td></tr>
+      <tr><td>Pendaftaran</td><td><span class="akun">daftar.yusuf</span></td><td><span class="jalur">Pendaftaran › Antrean</span>, <span class="jalur">Pendaftaran › Pendaftaran Kunjungan</span>, <span class="jalur">Bridging BPJS › Antrean Online</span></td></tr>
+      <tr><td>Perawat</td><td><span class="akun">ns.dewi</span></td><td><span class="jalur">Pelayanan › Rawat Jalan</span></td></tr>
+      <tr><td>Dokter</td><td><span class="akun">dr.siti</span></td><td><span class="jalur">Pelayanan › Rawat Jalan</span></td></tr>
+      <tr><td>Laboratorium / Radiologi</td><td><span class="akun">lab.rizky</span>, <span class="akun">rad.agus</span>, <span class="akun">dr.nurul</span></td><td><span class="jalur">Penunjang › Laboratorium</span>, <span class="jalur">Penunjang › Radiologi</span></td></tr>
+      <tr><td>Farmasi</td><td><span class="akun">apt.fajar</span></td><td><span class="jalur">Penunjang › Farmasi</span>, <span class="jalur">Pengaturan RS › Aturan Keamanan Obat (CDSS)</span></td></tr>
+      <tr><td>Kasir</td><td><span class="akun">kasir.lina</span></td><td><span class="jalur">Keuangan &amp; Dokumen › Kasir</span></td></tr>
+      <tr><td>Rawat inap</td><td><span class="akun">karu.lusiana</span></td><td><span class="jalur">Pelayanan › Rawat Inap</span>, <span class="jalur">Pelayanan › Pemberian Obat (eMAR)</span></td></tr>
+      <tr><td>Klaim</td><td><span class="akun">koder.maya</span></td><td><span class="jalur">Rekam Medis &amp; Klaim › Klaim JKN</span></td></tr>
+      <tr><td>Manajemen</td><td><span class="akun">direktur.hadi</span></td><td><span class="jalur">Utama › Dashboard Direksi</span></td></tr>
+    </tbody>
+  </table>
+  <div class="catatan tips"><b>Portal pasien butuh kode OTP</b>Kode masuk portal dikirim lewat WhatsApp atau email ke kontak yang terdaftar di data pasien. Sebelum demo, isi nomor HP pasien demo dengan nomor HP presenter, lalu uji login sehari sebelumnya.</div>
+  <h3>Contoh cetakan untuk dibagikan</h3>
+  <p>Cetak satu set saat gladi, lalu bawa dalam map. Peserta senang memegang dokumen nyata.</p>
+  <ul class="kolom2">
+    <li>Tiket antrean</li>
+    <li>Bukti pendaftaran, kartu berobat, gelang (dengan pita ALERGI)</li>
+    <li>SEP (bila bridging aktif) atau tampilan form SEP</li>
+    <li>Lembar hasil laboratorium dengan kode QR keaslian</li>
+    <li>Lembar hasil radiologi</li>
+    <li>Etiket obat</li>
+    <li>Kuitansi</li>
+    <li>Resume medis dan surat kontrol</li>
+  </ul>
+
+  <h2 id="persiapan-akun">Akun demo</h2>
+  <p>Semua akun di bawah memakai password <code>demo12345</code>.</p>
+  <table>
+    <thead><tr><th>Peran</th><th>Akun</th><th>Dipakai di tahap</th></tr></thead>
+    <tbody>
+      <tr><td>Super Admin</td><td><span class="akun">admin</span></td><td>Konsol integrasi (bila ditanya)</td></tr>
+      <tr><td>Admin RS</td><td><span class="akun">admin.rs</span></td><td>Pengaturan, cadangan untuk semua menu</td></tr>
+      <tr><td>Petugas Pendaftaran</td><td><span class="akun">daftar.yusuf</span></td><td>1–2</td></tr>
+      <tr><td>Perawat / Bidan</td><td><span class="akun">ns.dewi</span></td><td>3, 9</td></tr>
+      <tr><td>Dokter (Sp.PD)</td><td><span class="akun">dr.siti</span></td><td>4, 6, 9, 10</td></tr>
+      <tr><td>Dokter (umum/IGD)</td><td><span class="akun">dr.andi</span></td><td>Variasi IGD</td></tr>
+      <tr><td>Petugas Laboratorium</td><td><span class="akun">lab.rizky</span></td><td>5</td></tr>
+      <tr><td>Petugas Radiologi (radiografer)</td><td><span class="akun">rad.agus</span></td><td>5</td></tr>
+      <tr><td>Dokter Radiolog <i>(tambahan)</i></td><td><span class="akun">dr.nurul</span></td><td>5 (validasi ekspertise)</td></tr>
+      <tr><td>Apoteker</td><td><span class="akun">apt.fajar</span></td><td>6 (aturan CDSS), 7</td></tr>
+      <tr><td>Kasir</td><td><span class="akun">kasir.lina</span></td><td>8</td></tr>
+      <tr><td>Koder &amp; Klaim JKN</td><td><span class="akun">koder.maya</span></td><td>12</td></tr>
+      <tr><td>Kepala Ruangan</td><td><span class="akun">karu.lusiana</span></td><td>9</td></tr>
+      <tr><td>Direktur / Manajemen</td><td><span class="akun">direktur.hadi</span></td><td>14</td></tr>
+    </tbody>
+  </table>
+  <div class="catatan bahaya"><b>Password ini HANYA untuk lingkungan demo</b>Jangan pernah memakai akun dan password demo di server rumah sakit. Di RS, setiap pengguna mendapat akun sendiri, wajib mengganti password sementara dari admin, dan dapat memakai verifikasi dua langkah (2FA).</div>
+  <div class="catatan info-biasa"><b>Tentang gambar di naskah ini</b>Semua tangkapan layar memakai <b>data contoh</b> dari lingkungan demo; nama rumah sakit dan pasien di gambar (mis. "RS Demo" atau "RS Sehat") hanyalah contoh. Karena itu nama pasien di gambar (mis. Agus Setiawan, Dewi Lestari) bisa berbeda dari cerita Pak Tigor, dan nomor registrasi atau tanggalnya juga berbeda. Integrasi BPJS dan SATUSEHAT di lingkungan demo belum memakai kredensial resmi, sehingga beberapa layar menampilkan status "belum aktif".</div>
+
+  <h2 id="persiapan-tips">Tips presenter</h2>
+  <h3>Kenali peserta, pilih tahap yang ditonjolkan</h3>
+  <p>Tanyakan di awal siapa saja yang hadir dan apa masalah terbesar mereka. Lalu beri waktu lebih pada tahap yang mereka pedulikan.</p>
+  <table>
+    <thead><tr><th>Peserta</th><th>Yang mereka pedulikan</th><th>Tahap yang ditonjolkan</th></tr></thead>
+    <tbody>
+      <tr><td>Direksi / pemilik</td><td>Pendapatan, klaim lancar, akreditasi, risiko hukum</td><td>6 (CDSS), 8 (tagihan otomatis), 12 (klaim JKN), 14 (dashboard)</td></tr>
+      <tr><td>Kepala IT</td><td>Integrasi, keamanan, kelangsungan layanan</td><td>2 (bridging BPJS, TaskID), 11 (SATUSEHAT &amp; kirim ulang), mode downtime, 2FA, jejak audit</td></tr>
+      <tr><td>Dokter &amp; perawat</td><td>Cepat, tidak menambah beban ketik, aman</td><td>3 (NEWS2), 4 (templat CPPT), 5 (nilai kritis), 6 (CDSS), 9 (eMAR, serah terima SBAR)</td></tr>
+      <tr><td>Keuangan &amp; klaim</td><td>Tidak ada tindakan yang lupa ditagih, klaim tidak dikembalikan</td><td>4 (tindakan masuk tagihan), 8 (kasir), 12 (audit pra-kirim, batas waktu klaim)</td></tr>
+      <tr><td>Farmasi</td><td>Kesalahan obat, telaah resep, stok</td><td>6 (CDSS &amp; log override), 7 (telaah, siapkan, serahkan)</td></tr>
+    </tbody>
+  </table>
+  <h3>Selama demo</h3>
+  <ul>
+    <li><b>Ceritakan, jangan membacakan menu.</b> Selalu kaitkan klik dengan Pak Tigor: "Sekarang Pak Tigor sampai di poli…".</li>
+    <li><b>Klik pelan dan tunjuk.</b> Arahkan tetikus ke bagian yang dibicarakan, beri jeda dua detik sebelum pindah layar.</li>
+    <li><b>Pakai kalimat kunci</b> di kotak biru setiap bab. Kalimat itu sudah disusun agar mudah diingat klien.</li>
+    <li><b>Jujur soal integrasi.</b> Bila layar menampilkan "bridging belum aktif", katakan: "Di lingkungan demo kami belum memakai kredensial resmi BPJS. Di RS Anda, fitur ini aktif setelah kredensial diisi di Konsol."</li>
+    <li><b>Bila ada galat,</b> tetap tenang, baca pesannya keras-keras (pesan SIMRS menjelaskan penyebab dan cara mengatasi), lalu lanjutkan atau pindah ke pasien cadangan.</li>
+    <li><b>Jangan menjanjikan fitur</b> yang tidak Anda lihat di sistem. Catat pertanyaannya dan janjikan jawaban tertulis.</li>
+  </ul>
+</section>
+
+</body></html>

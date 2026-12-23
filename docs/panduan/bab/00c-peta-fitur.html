@@ -1,0 +1,390 @@
+<section class="bab" id="bab-peta-fitur">
+  <h1 id="bab-peta-fitur-judul">Peta Fitur Lengkap</h1>
+  <p class="pengantar">Bab ini memetakan <b>seluruh 214 menu</b> SIMRS dalam 17 kelompok modul, sesuai urutan di sidebar.
+    Setiap baris memuat nama menu (klik untuk membuka penjelasan lengkapnya di bab penggunaan), fungsi singkatnya, dan pengguna utamanya.
+    Super Admin dapat membuka semua menu; Admin RS membuka sebagian besar menu operasional dan pengaturan rumah sakit.</p>
+
+  <div class="angka-grid">
+    <div class="angka"><b>214</b><span>menu</span></div>
+    <div class="angka"><b>17</b><span>kelompok modul</span></div>
+    <div class="angka"><b>31</b><span>peran pengguna bawaan</span></div>
+    <div class="angka"><b>42</b><span>konektor integrasi</span></div>
+  </div>
+
+  <h2 id="peta-ringkasan">Ringkasan kelompok modul</h2>
+  <table>
+    <thead><tr><th>Kelompok</th><th>Menu</th><th>Cakupan</th></tr></thead>
+    <tbody>
+      <tr><td><a href="#peta-utama"><b>Utama</b></a></td><td>3</td><td>Pintu masuk setiap pengguna: ringkasan kerja hari ini, indikator untuk pimpinan, dan layanan mandiri pegawai.</td></tr>
+      <tr><td><a href="#peta-pendaftaran"><b>Pendaftaran</b></a></td><td>8</td><td>Penerimaan pasien dari antrean sampai kunjungan tercatat, termasuk anjungan, portal pasien, dan WhatsApp.</td></tr>
+      <tr><td><a href="#peta-pelayanan"><b>Pelayanan</b></a></td><td>34</td><td>Rekam medis elektronik dan pelayanan klinis rawat jalan, IGD, rawat inap, ICU, kamar operasi, serta layanan khusus.</td></tr>
+      <tr><td><a href="#peta-penunjang"><b>Penunjang</b></a></td><td>22</td><td>Laboratorium, radiologi, patologi, bank darah, farmasi klinik &amp; stok, CSSD, gizi, ambulans, dan gateway alat.</td></tr>
+      <tr><td><a href="#peta-bpjs"><b>Bridging BPJS</b></a></td><td>12</td><td>Bridging BPJS Kesehatan: kepesertaan, SEP, rujukan, kontrol, PRB, LPK, monitoring, antrean online, dan Aplicares.</td></tr>
+      <tr><td><a href="#peta-rekam-medis"><b>Rekam Medis &amp; Klaim</b></a></td><td>14</td><td>Koding, klaim JKN, berkas klaim elektronik, sertifikat kematian, retensi, salinan RM, dan tanda tangan elektronik.</td></tr>
+      <tr><td><a href="#peta-integrasi-nasional"><b>Integrasi Nasional</b></a></td><td>16</td><td>Pertukaran data dengan Kemenkes: SATUSEHAT, rujukan, pelaporan RL, surveilans program, dan SIRANAP.</td></tr>
+      <tr><td><a href="#peta-keuangan"><b>Keuangan &amp; Dokumen</b></a></td><td>10</td><td>Kasir, deposit, estimasi biaya, pembayaran online, e-Meterai, cicilan, EDC, surat keterangan, laporan, dan ekspor.</td></tr>
+      <tr><td><a href="#peta-penjamin"><b>Penjamin &amp; Jaminan</b></a></td><td>10</td><td>Kontrak dan penjaminan asuransi/perusahaan, TPA, kasus kecelakaan, tagihan penjamin, dan pemantauan biaya JKN.</td></tr>
+      <tr><td><a href="#peta-akuntansi"><b>Akuntansi &amp; Keuangan</b></a></td><td>16</td><td>Akuntansi SAK EP dengan jurnal otomatis, piutang, utang, pajak, aset, anggaran, laporan SAP BLU/BLUD, dan unit cost.</td></tr>
+      <tr><td><a href="#peta-logistik"><b>Logistik &amp; Aset</b></a></td><td>18</td><td>Pengadaan, gudang, inventaris &amp; kalibrasi alat, BMN, limbah B3, utilitas, dan vigilans alat kesehatan.</td></tr>
+      <tr><td><a href="#peta-sdm"><b>SDM &amp; Kepegawaian</b></a></td><td>12</td><td>Data pegawai, kredensial &amp; kewenangan klinis, jadwal, presensi, cuti, diklat, penggajian, dan jasa pelayanan.</td></tr>
+      <tr><td><a href="#peta-akademik"><b>Pendidikan &amp; Penelitian</b></a></td><td>2</td><td>Pendidikan klinik dan registrasi penelitian.</td></tr>
+      <tr><td><a href="#peta-mutu"><b>Mutu &amp; Keselamatan</b></a></td><td>14</td><td>Keselamatan pasien, indikator mutu, audit klinis, risiko, PPI, kepuasan, dan manajemen fasilitas &amp; keselamatan.</td></tr>
+      <tr><td><a href="#peta-pengaturan"><b>Pengaturan RS</b></a></td><td>13</td><td>Konfigurasi rumah sakit oleh Admin RS: master data, formulir, CDSS, pengguna, dokumen, notifikasi, audit, dan AI.</td></tr>
+      <tr><td><a href="#peta-grup-rs"><b>Grup RS</b></a></td><td>4</td><td>Federasi beberapa rumah sakit dalam satu grup: KPI agregat, master bersama, dan rujukan grup.</td></tr>
+      <tr><td><a href="#peta-sistem"><b>Sistem</b></a></td><td>6</td><td>Pengaturan tingkat sistem oleh Super Admin: konsol, keamanan, pelindungan data, downtime, asesmen keamanan, API FHIR.</td></tr>
+    </tbody>
+  </table>
+  <div class="catatan info-biasa"><b>Kolom "Pengguna utama"</b>Menunjukkan peran bawaan yang paling sering memakai menu tersebut, bukan daftar lengkap hak akses.
+    Super Admin dan Admin RS tidak disebut kecuali menu itu memang khusus untuk mereka. Hak akses dapat disesuaikan rumah sakit di
+    <a href="#m-pengguna">Pengguna &amp; Akses</a>; daftar menu per peran ada di bab <a href="#bab-peran-judul">Peran Pengguna &amp; Akun</a>.</div>
+
+  <h2 id="peta-utama">Utama</h2>
+  <p><span class="lencana">3 menu</span> Pintu masuk setiap pengguna: ringkasan kerja hari ini, indikator untuk pimpinan, dan layanan mandiri pegawai.</p>
+  <table>
+    <thead><tr><th>Menu</th><th>Fungsi singkat</th><th>Pengguna utama</th></tr></thead>
+    <tbody>
+      <tr><td><a href="#m-dashboard">Dashboard</a></td><td>Ringkasan pelayanan hari ini (kunjungan, antrean, rawat inap, bed, kas) dan pintasan sesuai peran.</td><td>Semua petugas</td></tr>
+      <tr><td><a href="#m-direksi">Dashboard Direksi</a></td><td>Indikator kinerja RS untuk keputusan pimpinan: efisiensi rawat inap, pendapatan, klaim, piutang, kepatuhan regulasi.</td><td>Manajemen</td></tr>
+      <tr><td><a href="#m-saya">Layanan Mandiri Pegawai</a></td><td>Pegawai melihat jadwal, saldo cuti, masa berlaku STR/SIP, slip gaji, dan mengajukan cuti/lembur.</td><td>Semua pegawai</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="peta-pendaftaran">Pendaftaran</h2>
+  <p><span class="lencana">8 menu</span> Penerimaan pasien dari antrean sampai kunjungan tercatat, termasuk anjungan, portal pasien, dan WhatsApp.</p>
+  <table>
+    <thead><tr><th>Menu</th><th>Fungsi singkat</th><th>Pengguna utama</th></tr></thead>
+    <tbody>
+      <tr><td><a href="#m-antrean">Antrean</a></td><td>Konsol loket untuk memanggil, melayani, melewati, dan menyelesaikan nomor antrean.</td><td>Pendaftaran, Kasir, Apoteker/TTK, Perawat/Bidan</td></tr>
+      <tr><td><a href="#m-pendaftaran">Pendaftaran Kunjungan</a></td><td>Mencatat kedatangan pasien rawat jalan &amp; IGD, menerbitkan No. registrasi dan nomor antrean poli.</td><td>Pendaftaran</td></tr>
+      <tr><td><a href="#m-pasien">Data Pasien</a></td><td>Master Pasien Index: satu pasien satu No. Rekam Medis seumur hidup, lengkap dengan alergi &amp; keluarga.</td><td>Pendaftaran, Rekam Medis, petugas klinis</td></tr>
+      <tr><td><a href="#m-pasien-gabung">Gabung Pasien Ganda</a></td><td>Menyatukan rekam medis pasien yang terdaftar lebih dari sekali (No. RM ganda).</td><td>Rekam Medis</td></tr>
+      <tr><td><a href="#m-apm">Anjungan SEP Mandiri</a></td><td>Mengelola perangkat anjungan tempat pasien JKN menerbitkan SEP sendiri.</td><td>Pendaftaran, Manajemen</td></tr>
+      <tr><td><a href="#m-portal-pasien">Portal Pasien &amp; Booking</a></td><td>Memantau booking online, check-in di loket, dan merilis hasil pemeriksaan serta surat ke portal pasien.</td><td>Pendaftaran</td></tr>
+      <tr><td><a href="#m-portal-pasien-edukasi">Edukasi &amp; Akses Keluarga Portal</a></td><td>Menerbitkan materi edukasi di portal serta memberi dan mengawasi akses keluarga/wali.</td><td>Pendaftaran</td></tr>
+      <tr><td><a href="#m-notifikasi-inbox">Kotak Masuk WhatsApp</a></td><td>Menangani percakapan pasien yang meminta bantuan petugas lewat chatbot WhatsApp RS.</td><td>Pendaftaran</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="peta-pelayanan">Pelayanan</h2>
+  <p><span class="lencana">34 menu</span> Rekam medis elektronik dan pelayanan klinis rawat jalan, IGD, rawat inap, ICU, kamar operasi, serta layanan khusus.</p>
+  <table>
+    <thead><tr><th>Menu</th><th>Fungsi singkat</th><th>Pengguna utama</th></tr></thead>
+    <tbody>
+      <tr><td><a href="#m-pasien-saya">Pasien Saya</a></td><td>Satu daftar semua pasien aktif yang menjadi tanggung jawab Anda.</td><td>MPP, Dokter, Perawat/Bidan, Kepala Unit</td></tr>
+      <tr><td><a href="#m-rawat-jalan">Rawat Jalan</a></td><td>Daftar kerja poliklinik per poli dan dokter; pintu masuk ke Ruang Kerja RME.</td><td>Dokter, Perawat/Bidan, Terapis, Rekam Medis</td></tr>
+      <tr><td><a href="#m-igd">Gawat Darurat</a></td><td>Daftar kerja IGD diurutkan menurut triase lalu waktu datang.</td><td>Dokter, Perawat/Bidan, Kepala Unit</td></tr>
+      <tr><td><a href="#m-igd-kinerja">Kinerja IGD</a></td><td>Mutu IGD: door-to-triage, door-to-doctor, lama tinggal, boarding, kematian di IGD.</td><td>Kepala Unit, Komite Mutu, Komite Medik, Manajemen</td></tr>
+      <tr><td><a href="#m-rawat-inap">Rawat Inap</a></td><td>Peta tempat tidur (bed board) dan pasien dirawat; admisi, pindah bed, dan RME rawat inap.</td><td>Perawat/Bidan, Dokter, Pendaftaran (admisi), MPP</td></tr>
+      <tr><td><a href="#m-rawat-inap-manajemen-bed">Manajemen Bed</a></td><td>Arus pasien rawat inap: okupansi, daftar tunggu bed, kebersihan bed, rencana pulang.</td><td>Perawat/Bidan, Kepala Unit, Pendaftaran, Petugas Kebersihan</td></tr>
+      <tr><td><a href="#m-rawat-inap-kris">Kepatuhan KRIS &amp; Sarana TT</a></td><td>Memantau kesiapan Kelas Rawat Inap Standar (KRIS) dan sarana tempat tidur.</td><td>Komite Mutu &amp; PPI, Kepala Unit, Manajemen</td></tr>
+      <tr><td><a href="#m-icu">ICU / HCU</a></td><td>Flowsheet perawatan intensif 24 jam dengan penanda nilai kritis.</td><td>Perawat/Bidan, Dokter, Kepala Unit</td></tr>
+      <tr><td><a href="#m-konsul">Konsultasi Dokter</a></td><td>Kotak masuk/keluar konsultasi antardokter, rawat bersama, dan alih rawat.</td><td>Dokter, Perawat/Bidan</td></tr>
+      <tr><td><a href="#m-mpp">Manajer Pelayanan Pasien</a></td><td>Kerja Manajer Pelayanan Pasien: skrining, asesmen, perencanaan pulang, dan terminasi kasus.</td><td>MPP, Dokter, Perawat/Bidan, Komite Mutu</td></tr>
+      <tr><td><a href="#m-emar">Pemberian Obat (eMAR)</a></td><td>Catatan pemberian obat elektronik dengan verifikasi 6 benar dan pindai gelang pasien.</td><td>Perawat/Bidan, Dokter, Apoteker/TTK</td></tr>
+      <tr><td><a href="#m-rrt">RRT / Code Blue</a></td><td>Aktivasi tim reaksi cepat / Code Blue, pemantauan respons tim, dan luaran.</td><td>Perawat/Bidan, Dokter, Kepala Unit, Komite Mutu</td></tr>
+      <tr><td><a href="#m-serah-terima">Serah Terima Dinas</a></td><td>Serah terima pasien antarshift dengan format SBAR (SKP 2 — komunikasi efektif).</td><td>Perawat/Bidan, Dokter, Kepala Unit</td></tr>
+      <tr><td><a href="#m-visite">Visite &amp; Kehadiran Dokter</a></td><td>Mencatat visite DPJP, kehadiran praktik dokter, dan INM kepatuhan waktu visite.</td><td>Dokter, Perawat/Bidan, Kepala Unit</td></tr>
+      <tr><td><a href="#m-serah-terima-kebutuhan-perawat">Kebutuhan Tenaga Perawat</a></td><td>Kebutuhan perawat per shift menurut ketergantungan pasien dibanding jadwal dinas.</td><td>SDM, Kepala Unit, Manajemen</td></tr>
+      <tr><td><a href="#m-verifikasi-cppt">Verifikasi CPPT</a></td><td>DPJP memverifikasi CPPT profesi lain dan instruksi lisan/telepon (TBaK).</td><td>Dokter, Kepala Unit</td></tr>
+      <tr><td><a href="#m-clinical-pathway">Clinical Pathway</a></td><td>Alur pelayanan terstandar per diagnosis: checklist harian, varian, dan kepatuhan.</td><td>Dokter, Perawat/Bidan, Komite Mutu, Koder</td></tr>
+      <tr><td><a href="#m-hemodialisa">Hemodialisis</a></td><td>Layanan cuci darah: jadwal per mesin, sesi pre/intra/post-HD, dan tagihan otomatis.</td><td>Dokter, Perawat/Bidan</td></tr>
+      <tr><td><a href="#m-kamar-operasi">Kamar Operasi</a></td><td>Jadwal operasi per kamar, kesiapan pra-operasi, dan checklist keselamatan bedah WHO.</td><td>Dokter, Perawat/Bidan</td></tr>
+      <tr><td><a href="#m-dokumentasi-cepat">Templat &amp; Resep Favorit</a></td><td>Templat CPPT, teks cepat, dan resep favorit agar dokumentasi lebih cepat dan seragam.</td><td>Dokter, Perawat/Bidan, Nutrisionis</td></tr>
+      <tr><td><a href="#m-kamar-operasi-utilisasi">Utilisasi Kamar Operasi</a></td><td>Efisiensi kamar operasi: pemakaian ruang, ketepatan mulai, waktu turnover, pembatalan &amp; penundaan.</td><td>Dokter, Perawat/Bidan</td></tr>
+      <tr><td><a href="#m-perangkat">Validasi Data Perangkat</a></td><td>Validasi data monitor, ventilator, dan pompa infus (IHE PCD-01) sebelum masuk flowsheet.</td><td>Dokter, Perawat/Bidan, Kepala Unit</td></tr>
+      <tr><td><a href="#m-perangkat-nurse-call">Nurse Call</a></td><td>Panggilan nurse call realtime per bed beserta waktu respons petugas.</td><td>Perawat/Bidan, Kepala Unit, Komite Mutu</td></tr>
+      <tr><td><a href="#m-rehab-medik">Rehabilitasi Medik</a></td><td>Program terapi Kedokteran Fisik &amp; Rehabilitasi: asesmen, sesi, dan evaluasi.</td><td>Terapis, Dokter, Perawat/Bidan</td></tr>
+      <tr><td><a href="#m-odontogram">Odontogram</a></td><td>Bagan gigi FDI per kunjungan, pemeriksaan intraoral, dan tindakan per gigi berkode ICD.</td><td>Dokter (gigi), Perawat, Koder</td></tr>
+      <tr><td><a href="#m-mcu">Medical Check Up</a></td><td>Medical Check Up perorangan &amp; korporat: paket, pemeriksaan multi-pos, kesimpulan kelaikan kerja.</td><td>Pendaftaran, Dokter, Laboratorium, Radiologi, Kasir</td></tr>
+      <tr><td><a href="#m-mcu-korporat">Portal MCU Korporat</a></td><td>Portal web bagi HR perusahaan klien: pengajuan peserta, hasil kelaikan kerja, rekap departemen.</td><td>Pendaftaran, Kasir</td></tr>
+      <tr><td><a href="#m-telekonsultasi">Telekonsultasi</a></td><td>Konsultasi video pasien–dokter dari booking portal atau jadwal petugas.</td><td>Dokter, Pendaftaran, Kepala Unit</td></tr>
+      <tr><td><a href="#m-imunisasi">Imunisasi</a></td><td>Mencatat setiap vaksin yang diberikan dan mengirimkannya ke SATUSEHAT.</td><td>Rekam Medis, Dokter, Perawat/Bidan</td></tr>
+      <tr><td><a href="#m-tele-ekspertise">Tele-ekspertise Antar-RS</a></td><td>Konsultasi kasus antar-RS dalam jejaring pengampuan (hub–spoke).</td><td>Dokter, Kepala Unit, Pendaftaran</td></tr>
+      <tr><td><a href="#m-consent">Persetujuan Umum &amp; Tindakan</a></td><td>Persetujuan umum dan persetujuan tindakan elektronik bertanda tangan digital.</td><td>Pendaftaran, Dokter, Perawat/Bidan</td></tr>
+      <tr><td><a href="#m-transfusi">Transfusi di Samping Pasien</a></td><td>Pencocokan darah–pasien di samping tempat tidur dan pemantauan reaksi transfusi.</td><td>Perawat/Bidan, Dokter, Laboratorium (BDRS)</td></tr>
+      <tr><td><a href="#m-asi-perah">ASI Perah</a></td><td>Melacak ASI perah dari ibu untuk bayinya yang dirawat.</td><td>Perawat/Bidan, Nutrisionis, Dokter</td></tr>
+      <tr><td><a href="#m-jenazah">Pemulasaraan Jenazah</a></td><td>Register jenazah, lemari pendingin, layanan pemulasaraan, forensik, dan serah terima.</td><td>Petugas Jenazah, Dokter, Kasir</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="peta-penunjang">Penunjang</h2>
+  <p><span class="lencana">22 menu</span> Laboratorium, radiologi, patologi, bank darah, farmasi klinik &amp; stok, CSSD, gizi, ambulans, dan gateway alat.</p>
+  <table>
+    <thead><tr><th>Menu</th><th>Fungsi singkat</th><th>Pengguna utama</th></tr></thead>
+    <tbody>
+      <tr><td><a href="#m-laboratorium">Laboratorium</a></td><td>Daftar kerja laboratorium patologi klinik: sampel, hasil, nilai kritis, dan validasi.</td><td>Laboratorium, Dokter, Perawat/Bidan</td></tr>
+      <tr><td><a href="#m-radiologi">Radiologi</a></td><td>Daftar kerja radiologi: order, ekspertise, citra PACS/DICOM, validasi, dan cetak hasil.</td><td>Radiologi, Dokter, Perawat/Bidan</td></tr>
+      <tr><td><a href="#m-radiologi-dosis">Dosis Radiasi &amp; DRL</a></td><td>Merekam dosis radiasi per pemeriksaan dan membandingkannya dengan DRL.</td><td>Radiologi, Komite Mutu, Komite Medik</td></tr>
+      <tr><td><a href="#m-patologi-anatomi">Patologi Anatomi</a></td><td>Daftar kerja histopatologi, sitologi, dan FNAB hingga validasi dokter Sp.PA.</td><td>Laboratorium, Dokter</td></tr>
+      <tr><td><a href="#m-mikrobiologi">Mikrobiologi</a></td><td>Pewarnaan Gram, kultur, isolat, uji kepekaan antibiotik, dan antibiogram.</td><td>Laboratorium, Dokter</td></tr>
+      <tr><td><a href="#m-endoskopi">Endoskopi</a></td><td>Laporan EGD, kolonoskopi, dan prosedur endoskopi lain.</td><td>Radiologi, Dokter</td></tr>
+      <tr><td><a href="#m-bank-darah">Bank Darah</a></td><td>Bank Darah RS: permintaan, golongan darah, uji silang, stok kantong, dan reaksi.</td><td>Laboratorium (BDRS), Dokter, Perawat/Bidan</td></tr>
+      <tr><td><a href="#m-farmasi">Farmasi</a></td><td>Daftar kerja depo farmasi: telaah resep, penyiapan (FEFO), penyerahan, dan etiket.</td><td>Apoteker/TTK, Kepala Farmasi, Dokter</td></tr>
+      <tr><td><a href="#m-farmasi-waktu-tunggu">Waktu Tunggu Obat</a></td><td>Capaian standar waktu tunggu obat jadi dan racikan per depo.</td><td>Apoteker/TTK, Kepala Farmasi, Komite Mutu, Manajemen</td></tr>
+      <tr><td><a href="#m-farmasi-kekosongan">Kekosongan Obat</a></td><td>Mencatat item resep yang tidak terlayani beserta alasan dan tindak lanjut.</td><td>Apoteker/TTK, Kepala Farmasi, Manajemen</td></tr>
+      <tr><td><a href="#m-farmasi-resep-ulang">Resep Ulang Portal</a></td><td>Menangani permintaan resep ulang obat kronis dari portal pasien.</td><td>Apoteker/TTK, Dokter, Kepala Farmasi</td></tr>
+      <tr><td><a href="#m-farmasi-stok">Stok Obat &amp; Alkes</a></td><td>Persediaan obat, alkes, dan BMHP per depo (FEFO): penerimaan, transfer, opname, pemusnahan.</td><td>Apoteker/TTK, Kepala Farmasi</td></tr>
+      <tr><td><a href="#m-farmasi-formularium">Formularium &amp; Keselamatan Obat</a></td><td>Formularium RS, restriksi, dan atribut keselamatan obat (high-alert, LASA, tall-man).</td><td>Apoteker/TTK, Kepala Farmasi, Tim PPRA, Dokter</td></tr>
+      <tr><td><a href="#m-farmasi-ppra">PPRA (Antibiotik)</a></td><td>Program Pengendalian Resistensi Antimikroba: AWaRe, persetujuan Reserve, DDD.</td><td>Tim PPRA, Apoteker/TTK, Dokter, Komite Mutu</td></tr>
+      <tr><td><a href="#m-farmasi-meso">Pelaporan ESO (MESO)</a></td><td>Pelaporan dugaan efek samping obat (formulir kuning) dengan penilaian Naranjo.</td><td>Apoteker/TTK, Dokter, Perawat/Bidan</td></tr>
+      <tr><td><a href="#m-farmasi-pto">PTO &amp; Visite Apoteker</a></td><td>Pemantauan Terapi Obat dan visite apoteker pasien rawat inap (SOAP, DRP).</td><td>Apoteker/TTK, Dokter, Kepala Farmasi</td></tr>
+      <tr><td><a href="#m-farmasi-udd">Unit Dose (UDD)</a></td><td>Unit Dose Dispensing: dosis siap pakai sesuai jadwal pemberian obat.</td><td>Apoteker/TTK, Perawat/Bidan, Kepala Farmasi</td></tr>
+      <tr><td><a href="#m-cssd">CSSD (Sterilisasi)</a></td><td>Penelusuran alat steril dari dekontaminasi, sterilisasi berindikator, hingga distribusi dan recall.</td><td>Petugas CSSD, Kepala Unit, Komite Mutu</td></tr>
+      <tr><td><a href="#m-gizi">Pelayanan Gizi</a></td><td>Skrining &amp; asesmen gizi, order diet, distribusi makanan, dan etiket.</td><td>Nutrisionis, Dokter, Perawat/Bidan</td></tr>
+      <tr><td><a href="#m-gizi-kasus-anak">Register Gizi Buruk &amp; Stunting</a></td><td>Register gizi buruk &amp; stunting anak 0–72 bulan (z-skor WHO), sumber laporan SIGIZI.</td><td>Nutrisionis, Dokter, Perawat/Bidan</td></tr>
+      <tr><td><a href="#m-ambulans">Ambulans</a></td><td>Order ambulans, penugasan armada &amp; kru, catatan perjalanan, dan tarif.</td><td>Petugas Ambulans, Pendaftaran, Kasir</td></tr>
+      <tr><td><a href="#m-gateway-hl7">Gateway HL7 / ASTM</a></td><td>Memantau pesan HL7 v2 / ASTM dengan LIS dan RIS/Modality Worklist.</td><td>Super Admin</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="peta-bpjs">Bridging BPJS</h2>
+  <p><span class="lencana">12 menu</span> Bridging BPJS Kesehatan: kepesertaan, SEP, rujukan, kontrol, PRB, LPK, monitoring, antrean online, dan Aplicares.</p>
+  <table>
+    <thead><tr><th>Menu</th><th>Fungsi singkat</th><th>Pengguna utama</th></tr></thead>
+    <tbody>
+      <tr><td><a href="#m-bpjs">Ringkasan BPJS</a></td><td>Halaman awal bridging BPJS: kesiapan mapping, TaskID tertunda, dan pintasan.</td><td>Pendaftaran, Koder, Rekam Medis</td></tr>
+      <tr><td><a href="#m-bpjs-peserta">Cek Kepesertaan</a></td><td>Memastikan peserta JKN aktif: hak kelas, faskes, PRB, dan rujukan aktif.</td><td>Pendaftaran, Koder, Rekam Medis, Dokter</td></tr>
+      <tr><td><a href="#m-bpjs-sep">SEP</a></td><td>Menerbitkan, mencari, mencetak, dan menghapus Surat Eligibilitas Peserta (SEP).</td><td>Pendaftaran, Koder, Rekam Medis, Dokter</td></tr>
+      <tr><td><a href="#m-bpjs-biometrik">Kepatuhan Biometrik SEP</a></td><td>Kepatuhan validasi biometrik (sidik jari / FRISTA) sebelum SEP diterbitkan.</td><td>Pendaftaran, Koder, Rekam Medis, Dokter</td></tr>
+      <tr><td><a href="#m-bpjs-rujukan">Rujukan</a></td><td>Rujukan masuk dan keluar peserta JKN serta rujukan khusus.</td><td>Pendaftaran, Rekam Medis, Dokter</td></tr>
+      <tr><td><a href="#m-bpjs-kontrol">Rencana Kontrol &amp; SPRI</a></td><td>Surat kontrol dan Surat Perintah Rawat Inap (SPRI) peserta JKN.</td><td>Dokter, Pendaftaran, Rekam Medis</td></tr>
+      <tr><td><a href="#m-bpjs-prb">Program Rujuk Balik</a></td><td>Surat Rujuk Balik bagi pasien penyakit kronis yang sudah stabil.</td><td>Dokter, Pendaftaran, Rekam Medis</td></tr>
+      <tr><td><a href="#m-bpjs-lpk">Lembar Pengajuan Klaim</a></td><td>Mengirim Lembar Pengajuan Klaim (ringkasan pelayanan per SEP) ke BPJS.</td><td>Koder</td></tr>
+      <tr><td><a href="#m-bpjs-monitoring">Monitoring VClaim</a></td><td>Data langsung dari server BPJS: kunjungan SEP, status klaim, histori pelayanan.</td><td>Koder, Rekam Medis</td></tr>
+      <tr><td><a href="#m-bpjs-antrean">Antrean Online</a></td><td>Booking Mobile JKN (WS RS), pengiriman TaskID, dan jadwal dokter ke BPJS.</td><td>Pendaftaran</td></tr>
+      <tr><td><a href="#m-bpjs-aplicares">Aplicares</a></td><td>Melaporkan ketersediaan tempat tidur per kelas ke BPJS.</td><td>Super Admin</td></tr>
+      <tr><td><a href="#m-bpjs-mapping">Referensi &amp; Mapping</a></td><td>Memetakan poli, dokter, dan referensi SIMRS ke kode resmi BPJS.</td><td>Super Admin</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="peta-rekam-medis">Rekam Medis &amp; Klaim</h2>
+  <p><span class="lencana">14 menu</span> Koding, klaim JKN, berkas klaim elektronik, sertifikat kematian, retensi, salinan RM, dan tanda tangan elektronik.</p>
+  <table>
+    <thead><tr><th>Menu</th><th>Fungsi singkat</th><th>Pengguna utama</th></tr></thead>
+    <tbody>
+      <tr><td><a href="#m-klaim-koding">Koding &amp; Kelengkapan</a></td><td>Antrean kerja koder: koding ICD-10/ICD-9-CM dan kelengkapan sebelum grouping.</td><td>Koder, Rekam Medis, Tim PK-JKN</td></tr>
+      <tr><td><a href="#m-klaim">Klaim JKN</a></td><td>Klaim JKN dari pulang sampai dibayar: audit pra-kirim, E-Klaim, pending rate, umur klaim.</td><td>Koder, Rekam Medis, Keuangan, Manajemen</td></tr>
+      <tr><td><a href="#m-klaim-berkas">Berkas Klaim Elektronik</a></td><td>Membangkitkan dan melengkapi berkas klaim elektronik (PDF) dari RME dan tagihan.</td><td>Koder, Rekam Medis, Keuangan</td></tr>
+      <tr><td><a href="#m-klaim-sengketa">Pending &amp; Dispute Klaim</a></td><td>Menanggapi klaim berstatus pending atau dispute sebelum tenggat.</td><td>Koder, Rekam Medis, Keuangan</td></tr>
+      <tr><td><a href="#m-smpk">Sertifikat Penyebab Kematian (SMPK)</a></td><td>Sertifikat Medis Penyebab Kematian format WHO.</td><td>Rekam Medis, Dokter</td></tr>
+      <tr><td><a href="#m-registri-kjsu">Registri KJSU</a></td><td>Registri kasus Kanker, Jantung, Stroke, dan Uronefrologi.</td><td>Rekam Medis, Dokter, Koder</td></tr>
+      <tr><td><a href="#m-klaim-denda">BA Kelengkapan &amp; Denda Bayar</a></td><td>Berita acara kelengkapan berkas BPJS, jatuh tempo bayar, dan denda keterlambatan.</td><td>Koder, Keuangan, Rekam Medis</td></tr>
+      <tr><td><a href="#m-klaim-fraud">Pencegahan Kecurangan JKN</a></td><td>Deteksi dini pola klaim berisiko dan register dugaan kecurangan JKN.</td><td>Tim PK-JKN</td></tr>
+      <tr><td><a href="#m-retensi-rm">Retensi &amp; Pemusnahan RM</a></td><td>Jadwal retensi, usulan, persetujuan, dan berita acara pemusnahan rekam medis.</td><td>Rekam Medis, Kepala Unit, Manajemen</td></tr>
+      <tr><td><a href="#m-berkas-rm">Peminjaman Berkas RM</a></td><td>Peminjaman map rekam medis fisik dengan tracer dan pemantauan pengembalian.</td><td>Pendaftaran, Rekam Medis, Kepala Unit</td></tr>
+      <tr><td><a href="#m-klaim-pengaturan">Pengaturan Klaim JKN</a></td><td>Aturan klaim RS: batas pengajuan, payor E-Klaim, dan tenggat tanggapan.</td><td>Koder</td></tr>
+      <tr><td><a href="#m-pelepasan-informasi">Permintaan Data &amp; Salinan RM</a></td><td>Permintaan data dan salinan rekam medis serta hak subjek data pribadi.</td><td>Rekam Medis, Kepala Unit, Manajemen</td></tr>
+      <tr><td><a href="#m-pengkajian-rm">Pengkajian Rekam Medis</a></td><td>Audit sampel rekam medis berkala (kelengkapan dan ketepatan pengisian).</td><td>Koder, Rekam Medis, Komite Mutu &amp; PPI, Manajemen</td></tr>
+      <tr><td><a href="#m-tte">Tanda Tangan Elektronik</a></td><td>Tanda tangan elektronik tersertifikasi untuk resume medis dan surat, serta verifikasi PDF.</td><td>Koder, Rekam Medis, Dokter, Kepala Unit</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="peta-integrasi-nasional">Integrasi Nasional</h2>
+  <p><span class="lencana">16 menu</span> Pertukaran data dengan Kemenkes: SATUSEHAT, rujukan, pelaporan RL, surveilans program, dan SIRANAP.</p>
+  <table>
+    <thead><tr><th>Menu</th><th>Fungsi singkat</th><th>Pengguna utama</th></tr></thead>
+    <tbody>
+      <tr><td><a href="#m-satusehat">SATUSEHAT</a></td><td>Mengirim rekam medis elektronik ke SATUSEHAT: pemetaan, antrean kirim, dan status.</td><td>Rekam Medis, Komite Mutu &amp; PPI, Manajemen</td></tr>
+      <tr><td><a href="#m-satusehat-kepatuhan">Kepatuhan SATUSEHAT</a></td><td>Memantau lima modul wajib RME terintegrasi SATUSEHAT beserta alarm.</td><td>Rekam Medis, Komite Mutu &amp; PPI, Manajemen</td></tr>
+      <tr><td><a href="#m-satusehat-imaging">ImagingStudy (ACSN)</a></td><td>Menautkan citra radiologi ke SATUSEHAT melalui Accession Number (ACSN).</td><td>Radiologi, Rekam Medis</td></tr>
+      <tr><td><a href="#m-satusehat-pasien-tanpa-nik">Pasien tanpa NIK (MPI)</a></td><td>Menangani pasien tanpa NIK/IHS agar data tidak terkirim dengan identitas salah.</td><td>Rekam Medis, Komite Mutu &amp; PPI, Manajemen</td></tr>
+      <tr><td><a href="#m-satusehat-kelahiran">Data Kelahiran (Akta)</a></td><td>Melengkapi data kelahiran untuk akta digital lewat SATUSEHAT–Dukcapil.</td><td>Rekam Medis, Dokter, Perawat/Bidan</td></tr>
+      <tr><td><a href="#m-satusehat-interop">SATUSEHAT Lanjutan</a></td><td>Fase lanjutan SATUSEHAT: rujukan, kefarmasian, TTE, dan klaim BPJS.</td><td>Rekam Medis, Koder, Keuangan, Kepala Farmasi</td></tr>
+      <tr><td><a href="#m-satusehat-program">Use Case Program SATUSEHAT</a></td><td>Mengaktifkan dan memantau pengiriman data program kesehatan ke SATUSEHAT.</td><td>Rekam Medis, Komite Mutu &amp; PPI, Manajemen</td></tr>
+      <tr><td><a href="#m-satusehat-rme">SATUSEHAT RME &amp; KYC</a></td><td>Verifikasi KYC SATUSEHAT Mobile, persetujuan pasien, dan riwayat lintas fasyankes.</td><td>Pendaftaran, Rekam Medis, Dokter</td></tr>
+      <tr><td><a href="#m-rujukan">Rujukan</a></td><td>Rujukan keluar, masuk, dan rujuk balik berbasis kompetensi layanan.</td><td>Pendaftaran, Rekam Medis, Dokter</td></tr>
+      <tr><td><a href="#m-rujukan-masuk">Rujukan Masuk SATUSEHAT</a></td><td>Menerima tugas rujukan dari fasyankes lain melalui SATUSEHAT.</td><td>Pendaftaran, Rekam Medis, Dokter</td></tr>
+      <tr><td><a href="#m-rujukan-kompetensi">Kompetensi Layanan RS</a></td><td>Klasifikasi kompetensi layanan RS per kelompok layanan.</td><td>Pendaftaran, Rekam Medis, Dokter</td></tr>
+      <tr><td><a href="#m-pelaporan">Pelaporan RL (SIRS)</a></td><td>Laporan RL SIRS Online disusun otomatis dari data pelayanan.</td><td>Koder, Rekam Medis, Manajemen</td></tr>
+      <tr><td><a href="#m-pelaporan-ppra">Laporan PPRA (SIRS RL 3.19.x)</a></td><td>Laporan PPRA format SIRS Online (RL 3.19.x).</td><td>Tim PPRA, Apoteker/TTK, Laboratorium, Komite Mutu</td></tr>
+      <tr><td><a href="#m-surveilans">Pelaporan Program &amp; Surveilans</a></td><td>Notifikasi SITB, SIHA, SKDR, dan MPDN serta ekspor ASPAK &amp; SIPNAP.</td><td>Rekam Medis, Dokter, Komite Mutu</td></tr>
+      <tr><td><a href="#m-prognas">Laporan PROGNAS</a></td><td>Laporan program nasional: SIGIZI, PKBRS (KB rumah sakit), dan PPRA.</td><td>Rekam Medis, Nutrisionis, Tim PPRA, Komite Mutu</td></tr>
+      <tr><td><a href="#m-satusehat-siranap">SIRANAP (Tempat Tidur)</a></td><td>Melaporkan ketersediaan tempat tidur ke SIRANAP secara otomatis.</td><td>Pendaftaran, Perawat/Bidan</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="peta-keuangan">Keuangan &amp; Dokumen</h2>
+  <p><span class="lencana">10 menu</span> Kasir, deposit, estimasi biaya, pembayaran online, e-Meterai, cicilan, EDC, surat keterangan, laporan, dan ekspor.</p>
+  <table>
+    <thead><tr><th>Menu</th><th>Fungsi singkat</th><th>Pengguna utama</th></tr></thead>
+    <tbody>
+      <tr><td><a href="#m-kasir">Kasir</a></td><td>Memeriksa dan memfinalkan tagihan, menerima pembayaran, dan mencetak kuitansi.</td><td>Kasir, Keuangan</td></tr>
+      <tr><td><a href="#m-kasir-deposit">Deposit Pasien</a></td><td>Uang muka pasien: penerimaan, pemakaian saat bayar, dan pengembalian.</td><td>Kasir, Keuangan</td></tr>
+      <tr><td><a href="#m-estimasi-biaya">Estimasi Biaya</a></td><td>Perkiraan biaya sebelum layanan berdasarkan tarif dan kontrak penjamin.</td><td>Kasir, Pendaftaran, Dokter, MPP</td></tr>
+      <tr><td><a href="#m-kasir-pembayaran-online">Pembayaran Online</a></td><td>Transaksi QRIS, virtual account, dan payment gateway yang tercatat otomatis.</td><td>Kasir, Keuangan</td></tr>
+      <tr><td><a href="#m-kasir-e-meterai">e-Meterai</a></td><td>Daftar kuitansi &amp; invoice yang wajib bea meterai dan pencatatan pembubuhan e-Meterai.</td><td>Kasir, Keuangan, Manajemen</td></tr>
+      <tr><td><a href="#m-kasir-cicilan">Cicilan Piutang Pasien</a></td><td>Jadwal angsuran sisa tagihan pasien beserta pengingat jatuh tempo.</td><td>Kasir, Keuangan, Manajemen</td></tr>
+      <tr><td><a href="#m-kasir-edc">Terminal EDC</a></td><td>Menghubungkan mesin EDC/ECR bank di loket kasir dengan SIMRS.</td><td>Kasir, Keuangan</td></tr>
+      <tr><td><a href="#m-surat">Surat Keterangan</a></td><td>Surat keterangan resmi bernomor otomatis dengan QR verifikasi.</td><td>Rekam Medis, Dokter</td></tr>
+      <tr><td><a href="#m-laporan">Laporan</a></td><td>Laporan operasional, keuangan, dan klinis per periode sesuai hak akses.</td><td>Manajemen, Keuangan, kepala unit &amp; staf (sesuai kategori laporan)</td></tr>
+      <tr><td><a href="#m-ekspor">Pusat Ekspor Data</a></td><td>Unduh data lengkap sesuai filter ke Excel atau CSV (data pribadi disamarkan, tercatat).</td><td>Staf sesuai izin data</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="peta-penjamin">Penjamin &amp; Jaminan</h2>
+  <p><span class="lencana">10 menu</span> Kontrak dan penjaminan asuransi/perusahaan, TPA, kasus kecelakaan, tagihan penjamin, dan pemantauan biaya JKN.</p>
+  <table>
+    <thead><tr><th>Menu</th><th>Fungsi singkat</th><th>Pengguna utama</th></tr></thead>
+    <tbody>
+      <tr><td><a href="#m-kontrak-penjamin">Kontrak Penjamin</a></td><td>Perjanjian kerja sama dengan asuransi dan perusahaan: diskon, plafon, masa berlaku.</td><td>Pendaftaran, Kasir, Keuangan</td></tr>
+      <tr><td><a href="#m-kontrak-penjamin-cek-jaminan">Cek Jaminan</a></td><td>Memastikan pasien asuransi/perusahaan dijamin kontrak yang berlaku dan sisa plafonnya.</td><td>Pendaftaran, Kasir, Keuangan</td></tr>
+      <tr><td><a href="#m-tpa">Bridging TPA (GL/LOG)</a></td><td>Penjaminan pasien asuransi melalui TPA: eligibilitas, GL/LOG, dan klaim.</td><td>Kasir, Pendaftaran, Keuangan, MPP</td></tr>
+      <tr><td><a href="#m-kontrak-penjamin-jkn-tertunda">JKN Tertunda (Reaktivasi)</a></td><td>Peserta JKN nonaktif sementara yang tetap dilayani hingga reaktivasi.</td><td>Pendaftaran, Kasir, Koder, Keuangan</td></tr>
+      <tr><td><a href="#m-kontrak-penjamin-kasus">Kasus KLL &amp; Kecelakaan Kerja</a></td><td>Data kecelakaan lalu lintas (Jasa Raharja) dan kecelakaan kerja.</td><td>Pendaftaran, Kasir, Koder, Keuangan</td></tr>
+      <tr><td><a href="#m-kontrak-penjamin-alat-bantu">Klaim Alat Bantu JKN</a></td><td>Pemberian alat bantu kesehatan peserta JKN dan klaimnya di luar paket INA-CBG.</td><td>Koder, Keuangan, Kasir</td></tr>
+      <tr><td><a href="#m-kontrak-penjamin-invoice">Tagihan ke Penjamin</a></td><td>Invoice kolektif ke asuransi/perusahaan dan pencatatan pembayarannya.</td><td>Kasir, Keuangan</td></tr>
+      <tr><td><a href="#m-kontrak-penjamin-harga-obat">Harga Obat per Penjamin</a></td><td>Margin harga jual obat yang berbeda per jenis penjamin.</td><td>Super Admin</td></tr>
+      <tr><td><a href="#m-kontrak-penjamin-monitoring-jkn">Monitoring Biaya JKN</a></td><td>Biaya berjalan pasien BPJS dibanding estimasi tarif klaim.</td><td>Koder, Keuangan, Manajemen, Tim PK-JKN</td></tr>
+      <tr><td><a href="#m-kontrak-penjamin-obat-kronis">Obat Kronis JKN</a></td><td>Rekap obat kronis BPJS: 7 hari dalam paket, 23 hari diklaim terpisah.</td><td>Apoteker/TTK, Koder, Keuangan</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="peta-akuntansi">Akuntansi &amp; Keuangan</h2>
+  <p><span class="lencana">16 menu</span> Akuntansi SAK EP dengan jurnal otomatis, piutang, utang, pajak, aset, anggaran, laporan SAP BLU/BLUD, dan unit cost.</p>
+  <table>
+    <thead><tr><th>Menu</th><th>Fungsi singkat</th><th>Pengguna utama</th></tr></thead>
+    <tbody>
+      <tr><td><a href="#m-akuntansi">Ringkasan Keuangan</a></td><td>Posisi keuangan RS hari ini dalam satu layar.</td><td>Keuangan, Manajemen</td></tr>
+      <tr><td><a href="#m-akuntansi-jurnal">Jurnal</a></td><td>Semua jurnal otomatis dan manual beserta sumber transaksinya.</td><td>Keuangan, Manajemen</td></tr>
+      <tr><td><a href="#m-akuntansi-persetujuan">Persetujuan Jurnal</a></td><td>Kotak masuk persetujuan jurnal manual.</td><td>Super Admin (atau peran yang diberi izin menyetujui jurnal)</td></tr>
+      <tr><td><a href="#m-akuntansi-buku-besar">Buku Besar</a></td><td>Mutasi dan saldo berjalan per akun untuk penelusuran dan audit.</td><td>Keuangan, Manajemen</td></tr>
+      <tr><td><a href="#m-akuntansi-piutang">Piutang</a></td><td>Buku pembantu piutang pasien, penjamin, dan klaim BPJS.</td><td>Kasir, Keuangan</td></tr>
+      <tr><td><a href="#m-akuntansi-hutang">Utang Usaha</a></td><td>Buku pembantu utang pemasok dan pembayarannya.</td><td>Keuangan</td></tr>
+      <tr><td><a href="#m-akuntansi-pajak">Pajak &amp; e-Bupot</a></td><td>Rekap PPh per masa, bukti potong, dan ekspor e-Bupot Coretax.</td><td>Keuangan, Manajemen</td></tr>
+      <tr><td><a href="#m-akuntansi-kas-bank">Kas &amp; Bank</a></td><td>Saldo rekening kas &amp; bank, mutasi, transfer, dan rekonsiliasi.</td><td>Keuangan</td></tr>
+      <tr><td><a href="#m-akuntansi-aset">Aset Tetap</a></td><td>Register aset tetap dan penyusutan bulanan.</td><td>Keuangan</td></tr>
+      <tr><td><a href="#m-akuntansi-laporan">Laporan Keuangan</a></td><td>Laporan keuangan SAK EP otomatis dari jurnal.</td><td>Keuangan, Manajemen</td></tr>
+      <tr><td><a href="#m-akuntansi-anggaran">Anggaran &amp; Realisasi</a></td><td>Penyusunan RKAP/RBA, pengesahan berjenjang, dan realisasi otomatis.</td><td>Keuangan, Kepala Unit, Manajemen</td></tr>
+      <tr><td><a href="#m-akuntansi-blu">Laporan SAP (BLU/BLUD)</a></td><td>Laporan basis SAP untuk RS BLU/BLUD diturunkan dari jurnal SAK EP.</td><td>Keuangan, Manajemen</td></tr>
+      <tr><td><a href="#m-akuntansi-unit-cost">Unit Cost &amp; Tarif</a></td><td>Biaya satuan setiap layanan sebagai dasar penetapan tarif.</td><td>Keuangan, Manajemen</td></tr>
+      <tr><td><a href="#m-akuntansi-costing">Biaya per Pasien</a></td><td>Biaya riil per episode pasien dibanding pendapatan.</td><td>Koder, Keuangan, Manajemen</td></tr>
+      <tr><td><a href="#m-akuntansi-tutup-buku">Tutup Buku &amp; Posting</a></td><td>Mengunci periode bulanan dan tahunan setelah laporan diperiksa.</td><td>Keuangan</td></tr>
+      <tr><td><a href="#m-akuntansi-master">Master Akuntansi</a></td><td>Bagan akun (COA), pemetaan jurnal otomatis, rekening, dan CKPN.</td><td>Keuangan, Manajemen</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="peta-logistik">Logistik &amp; Aset</h2>
+  <p><span class="lencana">18 menu</span> Pengadaan, gudang, inventaris &amp; kalibrasi alat, BMN, limbah B3, utilitas, dan vigilans alat kesehatan.</p>
+  <table>
+    <thead><tr><th>Menu</th><th>Fungsi singkat</th><th>Pengguna utama</th></tr></thead>
+    <tbody>
+      <tr><td><a href="#m-logistik">Ringkasan Logistik</a></td><td>Ringkasan pekerjaan logistik yang perlu ditindaklanjuti.</td><td>Logistik, Apoteker/TTK, Kepala Unit, Manajemen</td></tr>
+      <tr><td><a href="#m-logistik-persetujuan">Persetujuan</a></td><td>Kotak masuk persetujuan PR dan permintaan barang unit.</td><td>Kepala Unit, Kepala Farmasi, Logistik</td></tr>
+      <tr><td><a href="#m-logistik-permintaan-unit">Permintaan Barang Unit</a></td><td>Ruangan meminta BMHP, ATK, bahan kebersihan, dan linen ke gudang.</td><td>Kepala Unit, Logistik, Apoteker/TTK</td></tr>
+      <tr><td><a href="#m-logistik-pr">Permintaan Pembelian</a></td><td>Permintaan pembelian dengan justifikasi dan persetujuan berjenjang.</td><td>Logistik, Kepala Unit, Apoteker/TTK</td></tr>
+      <tr><td><a href="#m-logistik-po">Pesanan Pembelian (PO)</a></td><td>Pesanan pembelian ke pemasok dari PR yang disetujui.</td><td>Logistik, Apoteker/TTK, Manajemen</td></tr>
+      <tr><td><a href="#m-logistik-inaproc">Impor e-Katalog / INAPROC</a></td><td>Mengubah rincian paket e-Katalog/INAPROC menjadi PO draf tanpa ketik ulang.</td><td>Keuangan, Logistik</td></tr>
+      <tr><td><a href="#m-logistik-penerimaan">Penerimaan Barang</a></td><td>Mencatat barang datang dari pemasok berdasarkan PO dan faktur.</td><td>Logistik, Apoteker/TTK</td></tr>
+      <tr><td><a href="#m-logistik-retur">Retur Pemasok</a></td><td>Retur barang ke pemasok dengan nota kredit.</td><td>Logistik, Apoteker/TTK</td></tr>
+      <tr><td><a href="#m-logistik-gudang">Gudang &amp; Stok</a></td><td>Stok per gudang/ruangan (FEFO), kartu stok, opname, dan pemakaian unit.</td><td>Logistik, Apoteker/TTK, Kepala Unit</td></tr>
+      <tr><td><a href="#m-logistik-perencanaan">Perencanaan Kebutuhan</a></td><td>Saran pemesanan berbasis konsumsi rata-rata dan analisis ABC.</td><td>Logistik, Kepala Farmasi, Manajemen</td></tr>
+      <tr><td><a href="#m-logistik-pemasok">Pemasok &amp; Barang Umum</a></td><td>Data pemasok/PBF beserta izin usaha dan master barang umum.</td><td>Logistik, Apoteker/TTK</td></tr>
+      <tr><td><a href="#m-alat">Inventaris &amp; Kalibrasi Alat</a></td><td>Register alat, jadwal kalibrasi, dan pemeliharaan preventif.</td><td>Logistik</td></tr>
+      <tr><td><a href="#m-logistik-bmn">BMN (SAKTI / SIMAK-BMN)</a></td><td>Data Barang Milik Negara dan ekspor ke SAKTI/SIMAK-BMN (RS pemerintah).</td><td>Keuangan, Logistik</td></tr>
+      <tr><td><a href="#m-alat-perbaikan">Perbaikan Alat</a></td><td>Laporan kerusakan dan work order teknisi/IPSRS sampai selesai.</td><td>Logistik</td></tr>
+      <tr><td><a href="#m-limbah-b3">Limbah B3</a></td><td>Logbook limbah B3, penyimpanan di TPS, manifes, dan pelaporan.</td><td>K3RS/Kesling, Petugas CSSD, Perawat/Bidan, Logistik</td></tr>
+      <tr><td><a href="#m-mfk-b3">Bahan B3 &amp; MSDS</a></td><td>Inventaris bahan berbahaya &amp; beracun per unit beserta MSDS/SDS.</td><td>K3RS/Kesling, Logistik, Laboratorium, Komite Mutu</td></tr>
+      <tr><td><a href="#m-mfk-utilitas">Utilitas &amp; Inspeksi</a></td><td>Jadwal dan log inspeksi sistem utilitas (listrik, air, gas medis, genset).</td><td>K3RS/Kesling, Logistik, Komite Mutu</td></tr>
+      <tr><td><a href="#m-alat-vigilans">Vigilans Alkes (KTD)</a></td><td>Pelaporan dan investigasi kejadian tidak diinginkan terkait alat kesehatan.</td><td>Petugas klinis, Logistik, K3RS/Kesling, Komite Mutu</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="peta-sdm">SDM &amp; Kepegawaian</h2>
+  <p><span class="lencana">12 menu</span> Data pegawai, kredensial &amp; kewenangan klinis, jadwal, presensi, cuti, diklat, penggajian, dan jasa pelayanan.</p>
+  <table>
+    <thead><tr><th>Menu</th><th>Fungsi singkat</th><th>Pengguna utama</th></tr></thead>
+    <tbody>
+      <tr><td><a href="#m-sdm">Dashboard SDM</a></td><td>Ringkasan kepegawaian hari ini dalam satu layar.</td><td>SDM, Kepala Unit, Manajemen</td></tr>
+      <tr><td><a href="#m-sdm-pegawai">Data Pegawai</a></td><td>Biodata, kepegawaian, pajak &amp; BPJS, pendidikan, dan dokumen setiap pegawai.</td><td>SDM, Kepala Unit, Manajemen</td></tr>
+      <tr><td><a href="#m-sdm-kredensial">Kredensial &amp; Kewenangan Klinis</a></td><td>Masa berlaku STR/SIP dan surat penugasan klinis (kewenangan klinis).</td><td>SDM, Kepala Unit, Manajemen</td></tr>
+      <tr><td><a href="#m-sdm-oppe">OPPE Dokter (Komite Medik)</a></td><td>Evaluasi praktik profesional berkelanjutan (OPPE) per DPJP.</td><td>Komite Medik, Komite Mutu, Manajemen</td></tr>
+      <tr><td><a href="#m-sdm-jadwal">Jadwal Dinas</a></td><td>Jadwal dinas bulanan per unit/ruangan.</td><td>SDM, Kepala Unit, Manajemen</td></tr>
+      <tr><td><a href="#m-sdm-presensi">Presensi</a></td><td>Kehadiran pegawai dibanding jadwal dinas dan rekap bulanan.</td><td>SDM, Kepala Unit, Manajemen</td></tr>
+      <tr><td><a href="#m-sdm-pengajuan">Cuti, Lembur &amp; Tukar Dinas</a></td><td>Cuti, lembur, dan tukar dinas dengan persetujuan berjenjang.</td><td>SDM, Kepala Unit, Manajemen</td></tr>
+      <tr><td><a href="#m-sdm-pengembangan">Diklat &amp; Penilaian Kinerja</a></td><td>Diklat berkelanjutan dan penilaian kinerja pegawai.</td><td>SDM, Kepala Unit, Manajemen</td></tr>
+      <tr><td><a href="#m-penggajian">Penggajian</a></td><td>Proses gaji bulanan: hitung, periksa, setujui, kunci, dan posting jurnal.</td><td>SDM</td></tr>
+      <tr><td><a href="#m-penggajian-jasa-pelayanan">Jasa Pelayanan (Remunerasi)</a></td><td>Distribusi jasa pelayanan (remunerasi) menurut aturan tim dan indeks pegawai.</td><td>Keuangan, SDM, Manajemen</td></tr>
+      <tr><td><a href="#m-penggajian-parameter">Parameter Gaji &amp; Pajak</a></td><td>Nilai acuan perhitungan gaji, iuran BPJS, dan PPh 21.</td><td>SDM</td></tr>
+      <tr><td><a href="#m-sdm-master">Master SDM</a></td><td>Data acuan kepegawaian: jabatan, grade gaji, shift, hari libur, jenis cuti.</td><td>SDM</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="peta-akademik">Pendidikan &amp; Penelitian</h2>
+  <p><span class="lencana">2 menu</span> Pendidikan klinik dan registrasi penelitian.</p>
+  <table>
+    <thead><tr><th>Menu</th><th>Fungsi singkat</th><th>Pengguna utama</th></tr></thead>
+    <tbody>
+      <tr><td><a href="#m-pendidikan">Pendidikan Klinik</a></td><td>Logbook peserta didik dengan verifikasi supervisor dan kegiatan pendidikan klinik.</td><td>Peserta Didik, Dokter/Perawat (supervisor), SDM, Komite Medik</td></tr>
+      <tr><td><a href="#m-penelitian">Registrasi Penelitian</a></td><td>Registrasi penelitian, izin Direktur, persetujuan etik, dan akses data tersamar.</td><td>Peneliti, Dokter, Komite Medik, Manajemen</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="peta-mutu">Mutu &amp; Keselamatan</h2>
+  <p><span class="lencana">14 menu</span> Keselamatan pasien, indikator mutu, audit klinis, risiko, PPI, kepuasan, dan manajemen fasilitas &amp; keselamatan.</p>
+  <table>
+    <thead><tr><th>Menu</th><th>Fungsi singkat</th><th>Pengguna utama</th></tr></thead>
+    <tbody>
+      <tr><td><a href="#m-lapor-insiden">Lapor Insiden</a></td><td>Formulir laporan insiden keselamatan pasien yang dapat diisi semua petugas.</td><td>Semua petugas</td></tr>
+      <tr><td><a href="#m-mutu">Indikator Mutu Nasional</a></td><td>Capaian bulanan 13 Indikator Mutu Nasional (INM).</td><td>Komite Mutu &amp; PPI, Komite Medik, Kepala Unit, Manajemen</td></tr>
+      <tr><td><a href="#m-mutu-indikator">Indikator RS &amp; Unit</a></td><td>Indikator prioritas rumah sakit dan indikator mutu unit.</td><td>Komite Mutu &amp; PPI, Komite Medik, Kepala Unit, Manajemen</td></tr>
+      <tr><td><a href="#m-mutu-luaran">Indikator Luaran Klinis</a></td><td>Luaran klinis otomatis dari RME: mortalitas, readmisi, IDO, lama rawat.</td><td>Komite Medik, Komite Mutu, Manajemen</td></tr>
+      <tr><td><a href="#m-mutu-audit-klinis">Audit Klinis</a></td><td>Siklus audit klinis/medis dari perencanaan sampai tindak lanjut.</td><td>Komite Mutu &amp; PPI, Komite Medik, Manajemen</td></tr>
+      <tr><td><a href="#m-mutu-insiden">Insiden Keselamatan Pasien</a></td><td>Verifikasi, grading, dan investigasi laporan insiden keselamatan pasien.</td><td>Komite Mutu, Kepala Unit, petugas pelapor</td></tr>
+      <tr><td><a href="#m-mutu-risiko">Manajemen Risiko</a></td><td>Register risiko klinis dan non-klinis per unit.</td><td>Komite Mutu &amp; PPI, Komite Medik, Kepala Unit, Manajemen</td></tr>
+      <tr><td><a href="#m-ppi">Pengendalian Infeksi (PPI)</a></td><td>Surveilans infeksi (HAIs) dan audit kebersihan tangan serta APD.</td><td>Komite Mutu &amp; PPI, Perawat/Bidan</td></tr>
+      <tr><td><a href="#m-kepuasan">Survei Kepuasan &amp; Pengaduan</a></td><td>Rekap survei kepuasan pasien dan penanganan pengaduan.</td><td>Komite Mutu &amp; PPI, Manajemen</td></tr>
+      <tr><td><a href="#m-mfk">Dashboard MFK</a></td><td>Ringkasan Manajemen Fasilitas &amp; Keselamatan dalam satu layar.</td><td>K3RS/Kesling, Komite Mutu, Logistik, Manajemen</td></tr>
+      <tr><td><a href="#m-registri-implan">Registri Implan &amp; Recall</a></td><td>Penelusuran pasien penerima implan per GTIN, lot, atau nomor seri untuk recall.</td><td>Komite Mutu, Kepala Farmasi, Manajemen</td></tr>
+      <tr><td><a href="#m-mfk-k3rs">K3RS &amp; Kecelakaan Kerja</a></td><td>Pelaporan kecelakaan kerja, tertusuk jarum, dan penyakit akibat kerja.</td><td>Semua petugas (melapor), K3RS/Kesling</td></tr>
+      <tr><td><a href="#m-mfk-bencana">Kesiapsiagaan Bencana</a></td><td>Rencana penanggulangan bencana RS, simulasi, dan registrasi korban massal.</td><td>K3RS/Kesling, Komite Mutu, Kepala Unit, Manajemen</td></tr>
+      <tr><td><a href="#m-mfk-icra">ICRA Renovasi &amp; Konstruksi</a></td><td>Penilaian risiko pengendalian infeksi sebelum renovasi/konstruksi.</td><td>Komite Mutu (PPI), K3RS/Kesling, Logistik</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="peta-pengaturan">Pengaturan RS</h2>
+  <p><span class="lencana">13 menu</span> Konfigurasi rumah sakit oleh Admin RS: master data, formulir, CDSS, pengguna, dokumen, notifikasi, audit, dan AI.</p>
+  <table>
+    <thead><tr><th>Menu</th><th>Fungsi singkat</th><th>Pengguna utama</th></tr></thead>
+    <tbody>
+      <tr><td><a href="#m-master">Master Data</a></td><td>Data dasar seluruh modul: unit, dokter, kamar &amp; bed, tarif, obat, dan lainnya.</td><td>Admin RS, Super Admin</td></tr>
+      <tr><td><a href="#m-impor">Impor Data</a></td><td>Impor massal dari Excel/CSV dengan pemeriksaan dan uji coba sebelum diproses.</td><td>Admin RS, Rekam Medis, Keuangan, Logistik, SDM</td></tr>
+      <tr><td><a href="#m-paket">Paket Layanan</a></td><td>Paket pemeriksaan &amp; tindakan untuk order cepat, MCU, atau tarif paket.</td><td>Dokter, Perawat/Bidan</td></tr>
+      <tr><td><a href="#m-pengaturan-formulir">Formulir Asesmen</a></td><td>Membuat dan mengubah formulir asesmen RME tanpa mengubah kode.</td><td>Admin RS, Super Admin</td></tr>
+      <tr><td><a href="#m-cdss">Aturan Keamanan Obat (CDSS)</a></td><td>Aturan keamanan resep: interaksi, dosis maksimum, duplikasi terapi, obat high-alert.</td><td>Apoteker/TTK, Kepala Farmasi</td></tr>
+      <tr><td><a href="#m-koreksi-data">Koreksi Data</a></td><td>Memperbaiki waktu layanan yang salah input dengan alasan dan jejak audit.</td><td>Rekam Medis</td></tr>
+      <tr><td><a href="#m-pengguna">Pengguna &amp; Akses</a></td><td>Akun petugas, peran, dan hak akses.</td><td>Admin RS, Super Admin</td></tr>
+      <tr><td><a href="#m-pengaturan-layar-informasi">Layar Informasi (TV)</a></td><td>Konten TV ruang tunggu: antrean, jadwal dokter, kamar, dan pengumuman.</td><td>Admin RS, Super Admin</td></tr>
+      <tr><td><a href="#m-pengaturan">Identitas &amp; Dokumen RS</a></td><td>Identitas RS, klasifikasi, kop dan dokumen resmi.</td><td>Admin RS, Super Admin</td></tr>
+      <tr><td><a href="#m-pengaturan-format-dokumen">Format Dokumen &amp; Ekspor</a></td><td>Format setiap dokumen cetak dan ekspor data per RS.</td><td>Admin RS, Super Admin</td></tr>
+      <tr><td><a href="#m-notifikasi">Notifikasi WA &amp; Email</a></td><td>Pesan WhatsApp &amp; email otomatis ke pasien dan pegawai.</td><td>Admin RS, Super Admin</td></tr>
+      <tr><td><a href="#m-pengaturan-audit">Jejak Audit</a></td><td>Catatan setiap aksi penting lengkap dengan nilai sebelum dan sesudah.</td><td>Admin RS, Manajemen</td></tr>
+      <tr><td><a href="#m-layanan-ai">Layanan AI</a></td><td>Pengaturan fitur AI (saran koding, AI scribe) dengan gerbang DPIA; nonaktif bawaan.</td><td>Komite Mutu &amp; PPI, Manajemen</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="peta-grup-rs">Grup RS</h2>
+  <p><span class="lencana">4 menu</span> Federasi beberapa rumah sakit dalam satu grup: KPI agregat, master bersama, dan rujukan grup.</p>
+  <table>
+    <thead><tr><th>Menu</th><th>Fungsi singkat</th><th>Pengguna utama</th></tr></thead>
+    <tbody>
+      <tr><td><a href="#m-grup-rs">Dashboard Grup RS</a></td><td>KPI agregat seluruh RS dalam grup dan perbandingan antar-RS.</td><td>Manajemen</td></tr>
+      <tr><td><a href="#m-grup-rs-master">Master Bersama</a></td><td>Menyeragamkan data master antar-RS grup melalui paket master berversi.</td><td>Admin RS, Super Admin</td></tr>
+      <tr><td><a href="#m-grup-rs-rujukan">Rujukan Grup</a></td><td>Mengirim dan menerima rujukan pasien antar-RS dalam grup.</td><td>Pendaftaran, Rekam Medis, Dokter</td></tr>
+      <tr><td><a href="#m-grup-rs-pengaturan">Pengaturan Grup RS</a></td><td>Peran instalasi dalam grup (hub/anggota) dan kunci M2M dua arah.</td><td>Super Admin</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="peta-sistem">Sistem</h2>
+  <p><span class="lencana">6 menu</span> Pengaturan tingkat sistem oleh Super Admin: konsol, keamanan, pelindungan data, downtime, asesmen keamanan, API FHIR.</p>
+  <table>
+    <thead><tr><th>Menu</th><th>Fungsi singkat</th><th>Pengguna utama</th></tr></thead>
+    <tbody>
+      <tr><td><a href="#m-sistem">Konsol Super Admin</a></td><td>Pengaturan tingkat sistem: tampilan, kredensial integrasi, menu, keamanan, kesehatan sistem.</td><td>Super Admin</td></tr>
+      <tr><td><a href="#m-keamanan">Keamanan &amp; Audit</a></td><td>Log akses RM, sesi, riwayat login, akses darurat, integritas audit, status cadangan.</td><td>Super Admin, Admin RS</td></tr>
+      <tr><td><a href="#m-pelindungan-data">Pelindungan Data Pribadi</a></td><td>Kepatuhan PDP: ROPA, DPIA, prosesor, insiden pelindungan data, dan DPO.</td><td>Rekam Medis, Manajemen</td></tr>
+      <tr><td><a href="#m-downtime">Mode Downtime</a></td><td>Prosedur saat SIMRS tidak tersedia: deklarasi, snapshot luring, formulir kertas, input susulan.</td><td>Unit pelayanan, Rekam Medis, Manajemen</td></tr>
+      <tr><td><a href="#m-asesmen-keamanan">Asesmen Keamanan &amp; Pentest</a></td><td>Self-assessment OWASP ASVS L2, jadwal pentest, dan remediasi temuan.</td><td>Manajemen</td></tr>
+      <tr><td><a href="#m-sistem-fhir-api">Klien API FHIR</a></td><td>Klien API FHIR R4 baca-saja untuk sistem lain di lingkungan RS.</td><td>Super Admin</td></tr>
+    </tbody>
+  </table>
+</section>

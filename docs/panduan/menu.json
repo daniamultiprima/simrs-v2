@@ -1,0 +1,4461 @@
+{
+ "dibuat": "2026-11-18T10:49:18.833Z",
+ "password": "demo12345",
+ "peran": [
+  {
+   "kode": "SUPERADMIN",
+   "nama": "Super Admin",
+   "akun": "admin",
+   "akun_lain": [
+    "demo.admin"
+   ],
+   "jumlah_menu": 214,
+   "menu": [
+    "/dashboard",
+    "/direksi",
+    "/saya",
+    "/antrean",
+    "/pendaftaran",
+    "/pasien",
+    "/pasien/gabung",
+    "/apm",
+    "/portal-pasien",
+    "/portal-pasien/edukasi",
+    "/notifikasi/inbox",
+    "/pasien-saya",
+    "/rawat-jalan",
+    "/igd",
+    "/igd/kinerja",
+    "/rawat-inap",
+    "/rawat-inap/manajemen-bed",
+    "/rawat-inap/kris",
+    "/icu",
+    "/konsul",
+    "/mpp",
+    "/emar",
+    "/rrt",
+    "/serah-terima",
+    "/visite",
+    "/serah-terima/kebutuhan-perawat",
+    "/verifikasi-cppt",
+    "/clinical-pathway",
+    "/hemodialisa",
+    "/kamar-operasi",
+    "/dokumentasi-cepat",
+    "/kamar-operasi/utilisasi",
+    "/perangkat",
+    "/perangkat/nurse-call",
+    "/rehab-medik",
+    "/odontogram",
+    "/mcu",
+    "/mcu/korporat",
+    "/telekonsultasi",
+    "/imunisasi",
+    "/tele-ekspertise",
+    "/consent",
+    "/transfusi",
+    "/asi-perah",
+    "/jenazah",
+    "/laboratorium",
+    "/radiologi",
+    "/radiologi/dosis",
+    "/patologi-anatomi",
+    "/mikrobiologi",
+    "/endoskopi",
+    "/bank-darah",
+    "/farmasi",
+    "/farmasi/waktu-tunggu",
+    "/farmasi/kekosongan",
+    "/farmasi/resep-ulang",
+    "/farmasi/stok",
+    "/farmasi/formularium",
+    "/farmasi/ppra",
+    "/farmasi/meso",
+    "/farmasi/pto",
+    "/farmasi/udd",
+    "/cssd",
+    "/gizi",
+    "/gizi/kasus-anak",
+    "/ambulans",
+    "/gateway-hl7",
+    "/bpjs",
+    "/bpjs/peserta",
+    "/bpjs/sep",
+    "/bpjs/biometrik",
+    "/bpjs/rujukan",
+    "/bpjs/kontrol",
+    "/bpjs/prb",
+    "/bpjs/lpk",
+    "/bpjs/monitoring",
+    "/bpjs/antrean",
+    "/bpjs/aplicares",
+    "/bpjs/mapping",
+    "/klaim/koding",
+    "/klaim",
+    "/klaim/berkas",
+    "/klaim/sengketa",
+    "/smpk",
+    "/registri-kjsu",
+    "/klaim/denda",
+    "/klaim/fraud",
+    "/retensi-rm",
+    "/berkas-rm",
+    "/klaim/pengaturan",
+    "/pelepasan-informasi",
+    "/pengkajian-rm",
+    "/tte",
+    "/satusehat",
+    "/satusehat/kepatuhan",
+    "/satusehat/imaging",
+    "/satusehat/pasien-tanpa-nik",
+    "/satusehat/kelahiran",
+    "/satusehat/interop",
+    "/satusehat/program",
+    "/satusehat/rme",
+    "/rujukan",
+    "/rujukan/masuk",
+    "/rujukan/kompetensi",
+    "/pelaporan",
+    "/pelaporan/ppra",
+    "/surveilans",
+    "/prognas",
+    "/satusehat/siranap",
+    "/kasir",
+    "/kasir/deposit",
+    "/estimasi-biaya",
+    "/kasir/pembayaran-online",
+    "/kasir/e-meterai",
+    "/kasir/cicilan",
+    "/kasir/edc",
+    "/surat",
+    "/laporan",
+    "/ekspor",
+    "/kontrak-penjamin",
+    "/kontrak-penjamin/cek-jaminan",
+    "/tpa",
+    "/kontrak-penjamin/jkn-tertunda",
+    "/kontrak-penjamin/kasus",
+    "/kontrak-penjamin/alat-bantu",
+    "/kontrak-penjamin/invoice",
+    "/kontrak-penjamin/harga-obat",
+    "/kontrak-penjamin/monitoring-jkn",
+    "/kontrak-penjamin/obat-kronis",
+    "/akuntansi",
+    "/akuntansi/jurnal",
+    "/akuntansi/persetujuan",
+    "/akuntansi/buku-besar",
+    "/akuntansi/piutang",
+    "/akuntansi/hutang",
+    "/akuntansi/pajak",
+    "/akuntansi/kas-bank",
+    "/akuntansi/aset",
+    "/akuntansi/laporan",
+    "/akuntansi/anggaran",
+    "/akuntansi/blu",
+    "/akuntansi/unit-cost",
+    "/akuntansi/costing",
+    "/akuntansi/tutup-buku",
+    "/akuntansi/master",
+    "/logistik",
+    "/logistik/persetujuan",
+    "/logistik/permintaan-unit",
+    "/logistik/pr",
+    "/logistik/po",
+    "/logistik/inaproc",
+    "/logistik/penerimaan",
+    "/logistik/retur",
+    "/logistik/gudang",
+    "/logistik/perencanaan",
+    "/logistik/pemasok",
+    "/alat",
+    "/logistik/bmn",
+    "/alat/perbaikan",
+    "/limbah-b3",
+    "/mfk/b3",
+    "/mfk/utilitas",
+    "/alat/vigilans",
+    "/sdm",
+    "/sdm/pegawai",
+    "/sdm/kredensial",
+    "/sdm/oppe",
+    "/sdm/jadwal",
+    "/sdm/presensi",
+    "/sdm/pengajuan",
+    "/sdm/pengembangan",
+    "/penggajian",
+    "/penggajian/jasa-pelayanan",
+    "/penggajian/parameter",
+    "/sdm/master",
+    "/pendidikan",
+    "/penelitian",
+    "/lapor-insiden",
+    "/mutu",
+    "/mutu/indikator",
+    "/mutu/luaran",
+    "/mutu/audit-klinis",
+    "/mutu/insiden",
+    "/mutu/risiko",
+    "/ppi",
+    "/kepuasan",
+    "/mfk",
+    "/registri-implan",
+    "/mfk/k3rs",
+    "/mfk/bencana",
+    "/mfk/icra",
+    "/master",
+    "/impor",
+    "/paket",
+    "/pengaturan/formulir",
+    "/cdss",
+    "/koreksi-data",
+    "/pengguna",
+    "/pengaturan/layar-informasi",
+    "/pengaturan",
+    "/pengaturan/format-dokumen",
+    "/notifikasi",
+    "/pengaturan/audit",
+    "/layanan-ai",
+    "/grup-rs",
+    "/grup-rs/master",
+    "/grup-rs/rujukan",
+    "/grup-rs/pengaturan",
+    "/sistem",
+    "/keamanan",
+    "/pelindungan-data",
+    "/downtime",
+    "/asesmen-keamanan",
+    "/sistem/fhir-api"
+   ]
+  },
+  {
+   "kode": "DOKTER",
+   "nama": "Dokter",
+   "akun": "dr.andi",
+   "akun_lain": [
+    "dr.siti",
+    "dr.budi",
+    "dr.rina",
+    "dr.yohanes",
+    "drg.komang",
+    "dr.teuku",
+    "dr.steven"
+   ],
+   "jumlah_menu": 85,
+   "menu": [
+    "/dashboard",
+    "/saya",
+    "/antrean",
+    "/pasien",
+    "/pasien-saya",
+    "/rawat-jalan",
+    "/igd",
+    "/igd/kinerja",
+    "/rawat-inap",
+    "/rawat-inap/manajemen-bed",
+    "/icu",
+    "/konsul",
+    "/mpp",
+    "/emar",
+    "/rrt",
+    "/serah-terima",
+    "/visite",
+    "/verifikasi-cppt",
+    "/clinical-pathway",
+    "/hemodialisa",
+    "/kamar-operasi",
+    "/dokumentasi-cepat",
+    "/kamar-operasi/utilisasi",
+    "/perangkat",
+    "/perangkat/nurse-call",
+    "/rehab-medik",
+    "/odontogram",
+    "/mcu",
+    "/telekonsultasi",
+    "/imunisasi",
+    "/tele-ekspertise",
+    "/consent",
+    "/transfusi",
+    "/asi-perah",
+    "/jenazah",
+    "/laboratorium",
+    "/radiologi",
+    "/radiologi/dosis",
+    "/patologi-anatomi",
+    "/mikrobiologi",
+    "/endoskopi",
+    "/bank-darah",
+    "/farmasi",
+    "/farmasi/waktu-tunggu",
+    "/farmasi/resep-ulang",
+    "/farmasi/formularium",
+    "/farmasi/ppra",
+    "/farmasi/meso",
+    "/farmasi/pto",
+    "/gizi",
+    "/gizi/kasus-anak",
+    "/ambulans",
+    "/bpjs",
+    "/bpjs/peserta",
+    "/bpjs/sep",
+    "/bpjs/biometrik",
+    "/bpjs/rujukan",
+    "/bpjs/kontrol",
+    "/bpjs/prb",
+    "/smpk",
+    "/registri-kjsu",
+    "/tte",
+    "/satusehat/imaging",
+    "/satusehat/kelahiran",
+    "/satusehat/rme",
+    "/rujukan",
+    "/rujukan/masuk",
+    "/rujukan/kompetensi",
+    "/pelaporan/ppra",
+    "/surveilans",
+    "/estimasi-biaya",
+    "/surat",
+    "/ekspor",
+    "/kontrak-penjamin/obat-kronis",
+    "/alat/vigilans",
+    "/sdm/oppe",
+    "/pendidikan",
+    "/penelitian",
+    "/lapor-insiden",
+    "/mutu/insiden",
+    "/mfk/k3rs",
+    "/mfk/bencana",
+    "/paket",
+    "/grup-rs/rujukan",
+    "/downtime"
+   ]
+  },
+  {
+   "kode": "RADIOLOGI",
+   "nama": "Petugas Radiologi",
+   "akun": "dr.nurul",
+   "akun_lain": [
+    "rad.agus"
+   ],
+   "jumlah_menu": 15,
+   "menu": [
+    "/dashboard",
+    "/saya",
+    "/pasien",
+    "/clinical-pathway",
+    "/mcu",
+    "/radiologi",
+    "/radiologi/dosis",
+    "/endoskopi",
+    "/satusehat/imaging",
+    "/satusehat/kelahiran",
+    "/ekspor",
+    "/alat/vigilans",
+    "/lapor-insiden",
+    "/mutu/insiden",
+    "/mfk/k3rs"
+   ]
+  },
+  {
+   "kode": "PERAWAT",
+   "nama": "Perawat / Bidan",
+   "akun": "ns.dewi",
+   "akun_lain": [
+    "ns.ratna",
+    "ns.imam",
+    "ns.maria",
+    "ns.wayan",
+    "bd.wulan",
+    "bd.nurhayati"
+   ],
+   "jumlah_menu": 60,
+   "menu": [
+    "/dashboard",
+    "/saya",
+    "/antrean",
+    "/pasien",
+    "/pasien-saya",
+    "/rawat-jalan",
+    "/igd",
+    "/igd/kinerja",
+    "/rawat-inap",
+    "/rawat-inap/manajemen-bed",
+    "/icu",
+    "/konsul",
+    "/mpp",
+    "/emar",
+    "/rrt",
+    "/serah-terima",
+    "/visite",
+    "/clinical-pathway",
+    "/hemodialisa",
+    "/kamar-operasi",
+    "/dokumentasi-cepat",
+    "/kamar-operasi/utilisasi",
+    "/perangkat",
+    "/perangkat/nurse-call",
+    "/rehab-medik",
+    "/odontogram",
+    "/mcu",
+    "/imunisasi",
+    "/consent",
+    "/transfusi",
+    "/asi-perah",
+    "/jenazah",
+    "/laboratorium",
+    "/radiologi",
+    "/bank-darah",
+    "/farmasi",
+    "/farmasi/waktu-tunggu",
+    "/farmasi/meso",
+    "/farmasi/udd",
+    "/gizi",
+    "/gizi/kasus-anak",
+    "/ambulans",
+    "/satusehat/imaging",
+    "/satusehat/kelahiran",
+    "/satusehat/siranap",
+    "/estimasi-biaya",
+    "/ekspor",
+    "/tpa",
+    "/kontrak-penjamin/obat-kronis",
+    "/limbah-b3",
+    "/alat/vigilans",
+    "/pendidikan",
+    "/penelitian",
+    "/lapor-insiden",
+    "/mutu/insiden",
+    "/ppi",
+    "/mfk/k3rs",
+    "/mfk/bencana",
+    "/paket",
+    "/downtime"
+   ]
+  },
+  {
+   "kode": "KEPALA_UNIT",
+   "nama": "Kepala Instalasi / Ruangan",
+   "akun": "karu.lusiana",
+   "akun_lain": [],
+   "jumlah_menu": 71,
+   "menu": [
+    "/dashboard",
+    "/saya",
+    "/antrean",
+    "/pasien",
+    "/pasien-saya",
+    "/rawat-jalan",
+    "/igd",
+    "/igd/kinerja",
+    "/rawat-inap",
+    "/rawat-inap/manajemen-bed",
+    "/rawat-inap/kris",
+    "/icu",
+    "/mpp",
+    "/rrt",
+    "/serah-terima",
+    "/visite",
+    "/serah-terima/kebutuhan-perawat",
+    "/verifikasi-cppt",
+    "/clinical-pathway",
+    "/dokumentasi-cepat",
+    "/perangkat",
+    "/perangkat/nurse-call",
+    "/rehab-medik",
+    "/telekonsultasi",
+    "/tele-ekspertise",
+    "/transfusi",
+    "/asi-perah",
+    "/bank-darah",
+    "/farmasi/waktu-tunggu",
+    "/cssd",
+    "/ambulans",
+    "/retensi-rm",
+    "/berkas-rm",
+    "/pelepasan-informasi",
+    "/tte",
+    "/satusehat/kelahiran",
+    "/estimasi-biaya",
+    "/laporan",
+    "/ekspor",
+    "/tpa",
+    "/akuntansi/anggaran",
+    "/logistik",
+    "/logistik/persetujuan",
+    "/logistik/permintaan-unit",
+    "/logistik/pr",
+    "/logistik/po",
+    "/logistik/penerimaan",
+    "/logistik/retur",
+    "/logistik/gudang",
+    "/logistik/perencanaan",
+    "/logistik/pemasok",
+    "/limbah-b3",
+    "/mfk/b3",
+    "/alat/vigilans",
+    "/sdm",
+    "/sdm/pegawai",
+    "/sdm/kredensial",
+    "/sdm/jadwal",
+    "/sdm/presensi",
+    "/sdm/pengajuan",
+    "/sdm/pengembangan",
+    "/lapor-insiden",
+    "/mutu",
+    "/mutu/indikator",
+    "/mutu/luaran",
+    "/mutu/insiden",
+    "/mutu/risiko",
+    "/mfk/k3rs",
+    "/mfk/bencana",
+    "/mfk/icra",
+    "/downtime"
+   ]
+  },
+  {
+   "kode": "APOTEKER",
+   "nama": "Apoteker / TTK",
+   "akun": "apt.fajar",
+   "akun_lain": [
+    "apt.meilani",
+    "ttk.dimas"
+   ],
+   "jumlah_menu": 38,
+   "menu": [
+    "/dashboard",
+    "/saya",
+    "/antrean",
+    "/pasien",
+    "/emar",
+    "/clinical-pathway",
+    "/farmasi",
+    "/farmasi/waktu-tunggu",
+    "/farmasi/kekosongan",
+    "/farmasi/resep-ulang",
+    "/farmasi/stok",
+    "/farmasi/formularium",
+    "/farmasi/ppra",
+    "/farmasi/meso",
+    "/farmasi/pto",
+    "/farmasi/udd",
+    "/satusehat/kelahiran",
+    "/pelaporan/ppra",
+    "/surveilans",
+    "/laporan",
+    "/ekspor",
+    "/kontrak-penjamin/obat-kronis",
+    "/logistik",
+    "/logistik/persetujuan",
+    "/logistik/permintaan-unit",
+    "/logistik/pr",
+    "/logistik/po",
+    "/logistik/penerimaan",
+    "/logistik/retur",
+    "/logistik/gudang",
+    "/logistik/perencanaan",
+    "/logistik/pemasok",
+    "/alat/vigilans",
+    "/lapor-insiden",
+    "/mutu/insiden",
+    "/mfk/k3rs",
+    "/cdss",
+    "/downtime"
+   ]
+  },
+  {
+   "kode": "LAB",
+   "nama": "Petugas Laboratorium",
+   "akun": "lab.rizky",
+   "akun_lain": [],
+   "jumlah_menu": 18,
+   "menu": [
+    "/dashboard",
+    "/saya",
+    "/pasien",
+    "/clinical-pathway",
+    "/mcu",
+    "/transfusi",
+    "/laboratorium",
+    "/patologi-anatomi",
+    "/mikrobiologi",
+    "/bank-darah",
+    "/satusehat/kelahiran",
+    "/pelaporan/ppra",
+    "/ekspor",
+    "/mfk/b3",
+    "/alat/vigilans",
+    "/lapor-insiden",
+    "/mutu/insiden",
+    "/mfk/k3rs"
+   ]
+  },
+  {
+   "kode": "NUTRISIONIS",
+   "nama": "Nutrisionis / Gizi",
+   "akun": "gizi.nuraini",
+   "akun_lain": [],
+   "jumlah_menu": 16,
+   "menu": [
+    "/dashboard",
+    "/saya",
+    "/pasien",
+    "/rawat-inap",
+    "/visite",
+    "/clinical-pathway",
+    "/dokumentasi-cepat",
+    "/asi-perah",
+    "/gizi",
+    "/gizi/kasus-anak",
+    "/satusehat/kelahiran",
+    "/prognas",
+    "/ekspor",
+    "/lapor-insiden",
+    "/mutu/insiden",
+    "/mfk/k3rs"
+   ]
+  },
+  {
+   "kode": "KASIR",
+   "nama": "Kasir",
+   "akun": "kasir.lina",
+   "akun_lain": [],
+   "jumlah_menu": 30,
+   "menu": [
+    "/dashboard",
+    "/saya",
+    "/antrean",
+    "/pasien",
+    "/mcu",
+    "/mcu/korporat",
+    "/jenazah",
+    "/farmasi/kekosongan",
+    "/ambulans",
+    "/kasir",
+    "/kasir/deposit",
+    "/estimasi-biaya",
+    "/kasir/pembayaran-online",
+    "/kasir/e-meterai",
+    "/kasir/cicilan",
+    "/kasir/edc",
+    "/laporan",
+    "/ekspor",
+    "/kontrak-penjamin",
+    "/kontrak-penjamin/cek-jaminan",
+    "/tpa",
+    "/kontrak-penjamin/jkn-tertunda",
+    "/kontrak-penjamin/kasus",
+    "/kontrak-penjamin/alat-bantu",
+    "/kontrak-penjamin/invoice",
+    "/kontrak-penjamin/monitoring-jkn",
+    "/akuntansi/piutang",
+    "/lapor-insiden",
+    "/mutu/insiden",
+    "/mfk/k3rs"
+   ]
+  },
+  {
+   "kode": "PENDAFTARAN",
+   "nama": "Petugas Pendaftaran",
+   "akun": "daftar.yusuf",
+   "akun_lain": [],
+   "jumlah_menu": 46,
+   "menu": [
+    "/dashboard",
+    "/saya",
+    "/antrean",
+    "/pendaftaran",
+    "/pasien",
+    "/apm",
+    "/portal-pasien",
+    "/portal-pasien/edukasi",
+    "/notifikasi/inbox",
+    "/rawat-inap",
+    "/rawat-inap/manajemen-bed",
+    "/visite",
+    "/mcu",
+    "/mcu/korporat",
+    "/telekonsultasi",
+    "/tele-ekspertise",
+    "/consent",
+    "/ambulans",
+    "/bpjs",
+    "/bpjs/peserta",
+    "/bpjs/sep",
+    "/bpjs/biometrik",
+    "/bpjs/rujukan",
+    "/bpjs/kontrol",
+    "/bpjs/prb",
+    "/bpjs/antrean",
+    "/berkas-rm",
+    "/satusehat/rme",
+    "/rujukan",
+    "/rujukan/masuk",
+    "/rujukan/kompetensi",
+    "/satusehat/siranap",
+    "/estimasi-biaya",
+    "/ekspor",
+    "/kontrak-penjamin",
+    "/kontrak-penjamin/cek-jaminan",
+    "/tpa",
+    "/kontrak-penjamin/jkn-tertunda",
+    "/kontrak-penjamin/kasus",
+    "/kontrak-penjamin/alat-bantu",
+    "/kontrak-penjamin/monitoring-jkn",
+    "/lapor-insiden",
+    "/mfk/k3rs",
+    "/mfk/bencana",
+    "/grup-rs/rujukan",
+    "/downtime"
+   ]
+  },
+  {
+   "kode": "KODER",
+   "nama": "Koder & Klaim JKN",
+   "akun": "koder.maya",
+   "akun_lain": [],
+   "jumlah_menu": 40,
+   "menu": [
+    "/dashboard",
+    "/saya",
+    "/pasien",
+    "/clinical-pathway",
+    "/rehab-medik",
+    "/odontogram",
+    "/farmasi/waktu-tunggu",
+    "/bpjs",
+    "/bpjs/peserta",
+    "/bpjs/sep",
+    "/bpjs/biometrik",
+    "/bpjs/rujukan",
+    "/bpjs/kontrol",
+    "/bpjs/prb",
+    "/bpjs/lpk",
+    "/bpjs/monitoring",
+    "/klaim/koding",
+    "/klaim",
+    "/klaim/berkas",
+    "/klaim/sengketa",
+    "/registri-kjsu",
+    "/klaim/denda",
+    "/klaim/pengaturan",
+    "/pengkajian-rm",
+    "/tte",
+    "/satusehat/kelahiran",
+    "/satusehat/interop",
+    "/pelaporan",
+    "/pelaporan/ppra",
+    "/laporan",
+    "/ekspor",
+    "/tpa",
+    "/kontrak-penjamin/jkn-tertunda",
+    "/kontrak-penjamin/kasus",
+    "/kontrak-penjamin/alat-bantu",
+    "/kontrak-penjamin/monitoring-jkn",
+    "/kontrak-penjamin/obat-kronis",
+    "/akuntansi/costing",
+    "/lapor-insiden",
+    "/mfk/k3rs"
+   ]
+  },
+  {
+   "kode": "KEUANGAN",
+   "nama": "Staf Keuangan & Akuntansi",
+   "akun": "keu.hendra",
+   "akun_lain": [],
+   "jumlah_menu": 49,
+   "menu": [
+    "/dashboard",
+    "/saya",
+    "/farmasi/waktu-tunggu",
+    "/farmasi/kekosongan",
+    "/klaim/koding",
+    "/klaim",
+    "/klaim/berkas",
+    "/klaim/sengketa",
+    "/klaim/denda",
+    "/satusehat/interop",
+    "/kasir",
+    "/kasir/deposit",
+    "/estimasi-biaya",
+    "/kasir/pembayaran-online",
+    "/kasir/e-meterai",
+    "/kasir/cicilan",
+    "/kasir/edc",
+    "/laporan",
+    "/ekspor",
+    "/kontrak-penjamin",
+    "/kontrak-penjamin/cek-jaminan",
+    "/tpa",
+    "/kontrak-penjamin/jkn-tertunda",
+    "/kontrak-penjamin/kasus",
+    "/kontrak-penjamin/alat-bantu",
+    "/kontrak-penjamin/invoice",
+    "/kontrak-penjamin/monitoring-jkn",
+    "/kontrak-penjamin/obat-kronis",
+    "/akuntansi",
+    "/akuntansi/jurnal",
+    "/akuntansi/buku-besar",
+    "/akuntansi/piutang",
+    "/akuntansi/hutang",
+    "/akuntansi/pajak",
+    "/akuntansi/kas-bank",
+    "/akuntansi/aset",
+    "/akuntansi/laporan",
+    "/akuntansi/anggaran",
+    "/akuntansi/blu",
+    "/akuntansi/unit-cost",
+    "/akuntansi/costing",
+    "/akuntansi/tutup-buku",
+    "/akuntansi/master",
+    "/logistik/inaproc",
+    "/logistik/bmn",
+    "/penggajian/jasa-pelayanan",
+    "/lapor-insiden",
+    "/mfk/k3rs",
+    "/impor"
+   ]
+  },
+  {
+   "kode": "LOGISTIK",
+   "nama": "Staf Logistik & Pengadaan",
+   "akun": "log.bambang",
+   "akun_lain": [],
+   "jumlah_menu": 34,
+   "menu": [
+    "/dashboard",
+    "/saya",
+    "/farmasi",
+    "/farmasi/waktu-tunggu",
+    "/cssd",
+    "/ambulans",
+    "/surveilans",
+    "/laporan",
+    "/ekspor",
+    "/kontrak-penjamin/obat-kronis",
+    "/logistik",
+    "/logistik/persetujuan",
+    "/logistik/permintaan-unit",
+    "/logistik/pr",
+    "/logistik/po",
+    "/logistik/inaproc",
+    "/logistik/penerimaan",
+    "/logistik/retur",
+    "/logistik/gudang",
+    "/logistik/perencanaan",
+    "/logistik/pemasok",
+    "/alat",
+    "/logistik/bmn",
+    "/alat/perbaikan",
+    "/limbah-b3",
+    "/mfk/b3",
+    "/mfk/utilitas",
+    "/alat/vigilans",
+    "/lapor-insiden",
+    "/mfk",
+    "/mfk/k3rs",
+    "/mfk/bencana",
+    "/mfk/icra",
+    "/impor"
+   ]
+  },
+  {
+   "kode": "KOMITE_MUTU",
+   "nama": "Komite Mutu & PPI",
+   "akun": "mutu.sari",
+   "akun_lain": [],
+   "jumlah_menu": 50,
+   "menu": [
+    "/dashboard",
+    "/saya",
+    "/igd/kinerja",
+    "/rawat-inap/kris",
+    "/mpp",
+    "/rrt",
+    "/serah-terima",
+    "/clinical-pathway",
+    "/perangkat/nurse-call",
+    "/transfusi",
+    "/radiologi/dosis",
+    "/bank-darah",
+    "/farmasi/waktu-tunggu",
+    "/farmasi/kekosongan",
+    "/farmasi/ppra",
+    "/farmasi/meso",
+    "/cssd",
+    "/registri-kjsu",
+    "/pengkajian-rm",
+    "/satusehat",
+    "/satusehat/kepatuhan",
+    "/satusehat/imaging",
+    "/satusehat/pasien-tanpa-nik",
+    "/satusehat/program",
+    "/pelaporan/ppra",
+    "/surveilans",
+    "/prognas",
+    "/laporan",
+    "/ekspor",
+    "/limbah-b3",
+    "/mfk/b3",
+    "/mfk/utilitas",
+    "/alat/vigilans",
+    "/sdm/oppe",
+    "/penelitian",
+    "/lapor-insiden",
+    "/mutu",
+    "/mutu/indikator",
+    "/mutu/luaran",
+    "/mutu/audit-klinis",
+    "/mutu/insiden",
+    "/mutu/risiko",
+    "/ppi",
+    "/kepuasan",
+    "/mfk",
+    "/registri-implan",
+    "/mfk/k3rs",
+    "/mfk/bencana",
+    "/mfk/icra",
+    "/layanan-ai"
+   ]
+  },
+  {
+   "kode": "SDM",
+   "nama": "Staf SDM & Kepegawaian",
+   "akun": "sdm.andreas",
+   "akun_lain": [],
+   "jumlah_menu": 23,
+   "menu": [
+    "/dashboard",
+    "/saya",
+    "/serah-terima",
+    "/serah-terima/kebutuhan-perawat",
+    "/laporan",
+    "/ekspor",
+    "/sdm",
+    "/sdm/pegawai",
+    "/sdm/kredensial",
+    "/sdm/oppe",
+    "/sdm/jadwal",
+    "/sdm/presensi",
+    "/sdm/pengajuan",
+    "/sdm/pengembangan",
+    "/penggajian",
+    "/penggajian/jasa-pelayanan",
+    "/penggajian/parameter",
+    "/sdm/master",
+    "/pendidikan",
+    "/lapor-insiden",
+    "/mutu/luaran",
+    "/mfk/k3rs",
+    "/impor"
+   ]
+  },
+  {
+   "kode": "ADMIN",
+   "nama": "Admin RS",
+   "akun": "admin.rs",
+   "akun_lain": [],
+   "jumlah_menu": 173,
+   "menu": [
+    "/dashboard",
+    "/direksi",
+    "/saya",
+    "/antrean",
+    "/pendaftaran",
+    "/pasien",
+    "/pasien/gabung",
+    "/apm",
+    "/portal-pasien",
+    "/portal-pasien/edukasi",
+    "/notifikasi/inbox",
+    "/pasien-saya",
+    "/rawat-jalan",
+    "/igd",
+    "/igd/kinerja",
+    "/rawat-inap",
+    "/rawat-inap/manajemen-bed",
+    "/rawat-inap/kris",
+    "/icu",
+    "/konsul",
+    "/mpp",
+    "/emar",
+    "/rrt",
+    "/serah-terima",
+    "/visite",
+    "/verifikasi-cppt",
+    "/clinical-pathway",
+    "/hemodialisa",
+    "/kamar-operasi",
+    "/dokumentasi-cepat",
+    "/kamar-operasi/utilisasi",
+    "/perangkat",
+    "/perangkat/nurse-call",
+    "/rehab-medik",
+    "/odontogram",
+    "/mcu",
+    "/mcu/korporat",
+    "/telekonsultasi",
+    "/imunisasi",
+    "/tele-ekspertise",
+    "/consent",
+    "/transfusi",
+    "/asi-perah",
+    "/jenazah",
+    "/laboratorium",
+    "/radiologi",
+    "/radiologi/dosis",
+    "/patologi-anatomi",
+    "/mikrobiologi",
+    "/endoskopi",
+    "/bank-darah",
+    "/farmasi",
+    "/farmasi/waktu-tunggu",
+    "/farmasi/kekosongan",
+    "/farmasi/resep-ulang",
+    "/farmasi/stok",
+    "/farmasi/formularium",
+    "/farmasi/ppra",
+    "/farmasi/meso",
+    "/farmasi/pto",
+    "/farmasi/udd",
+    "/cssd",
+    "/gizi",
+    "/gizi/kasus-anak",
+    "/ambulans",
+    "/bpjs",
+    "/bpjs/peserta",
+    "/bpjs/sep",
+    "/bpjs/biometrik",
+    "/bpjs/rujukan",
+    "/bpjs/kontrol",
+    "/bpjs/prb",
+    "/bpjs/lpk",
+    "/bpjs/monitoring",
+    "/bpjs/antrean",
+    "/klaim/koding",
+    "/klaim",
+    "/klaim/berkas",
+    "/klaim/sengketa",
+    "/smpk",
+    "/registri-kjsu",
+    "/klaim/denda",
+    "/retensi-rm",
+    "/berkas-rm",
+    "/klaim/pengaturan",
+    "/pelepasan-informasi",
+    "/pengkajian-rm",
+    "/tte",
+    "/satusehat",
+    "/satusehat/kepatuhan",
+    "/satusehat/imaging",
+    "/satusehat/pasien-tanpa-nik",
+    "/satusehat/kelahiran",
+    "/satusehat/interop",
+    "/satusehat/program",
+    "/satusehat/rme",
+    "/rujukan",
+    "/rujukan/masuk",
+    "/rujukan/kompetensi",
+    "/pelaporan",
+    "/pelaporan/ppra",
+    "/surveilans",
+    "/prognas",
+    "/satusehat/siranap",
+    "/kasir",
+    "/kasir/deposit",
+    "/estimasi-biaya",
+    "/kasir/pembayaran-online",
+    "/kasir/e-meterai",
+    "/kasir/cicilan",
+    "/kasir/edc",
+    "/surat",
+    "/laporan",
+    "/ekspor",
+    "/kontrak-penjamin",
+    "/kontrak-penjamin/cek-jaminan",
+    "/tpa",
+    "/kontrak-penjamin/jkn-tertunda",
+    "/kontrak-penjamin/kasus",
+    "/kontrak-penjamin/alat-bantu",
+    "/kontrak-penjamin/invoice",
+    "/kontrak-penjamin/monitoring-jkn",
+    "/kontrak-penjamin/obat-kronis",
+    "/akuntansi/piutang",
+    "/logistik",
+    "/logistik/persetujuan",
+    "/logistik/permintaan-unit",
+    "/logistik/pr",
+    "/logistik/po",
+    "/logistik/inaproc",
+    "/logistik/penerimaan",
+    "/logistik/retur",
+    "/logistik/gudang",
+    "/logistik/perencanaan",
+    "/logistik/pemasok",
+    "/logistik/bmn",
+    "/limbah-b3",
+    "/alat/vigilans",
+    "/sdm/oppe",
+    "/pendidikan",
+    "/penelitian",
+    "/lapor-insiden",
+    "/mutu",
+    "/mutu/indikator",
+    "/mutu/luaran",
+    "/mutu/insiden",
+    "/mutu/risiko",
+    "/ppi",
+    "/kepuasan",
+    "/mfk",
+    "/registri-implan",
+    "/mfk/k3rs",
+    "/mfk/bencana",
+    "/master",
+    "/impor",
+    "/paket",
+    "/pengaturan/formulir",
+    "/cdss",
+    "/koreksi-data",
+    "/pengguna",
+    "/pengaturan/layar-informasi",
+    "/pengaturan",
+    "/pengaturan/format-dokumen",
+    "/notifikasi",
+    "/pengaturan/audit",
+    "/layanan-ai",
+    "/grup-rs",
+    "/grup-rs/master",
+    "/grup-rs/rujukan",
+    "/keamanan",
+    "/pelindungan-data",
+    "/downtime",
+    "/asesmen-keamanan"
+   ]
+  },
+  {
+   "kode": "REKAM_MEDIS",
+   "nama": "Rekam Medis",
+   "akun": "rm.lestari",
+   "akun_lain": [],
+   "jumlah_menu": 64,
+   "menu": [
+    "/dashboard",
+    "/saya",
+    "/pasien",
+    "/pasien/gabung",
+    "/rawat-jalan",
+    "/igd",
+    "/igd/kinerja",
+    "/rawat-inap",
+    "/visite",
+    "/clinical-pathway",
+    "/rehab-medik",
+    "/odontogram",
+    "/imunisasi",
+    "/jenazah",
+    "/farmasi/waktu-tunggu",
+    "/bpjs",
+    "/bpjs/peserta",
+    "/bpjs/sep",
+    "/bpjs/biometrik",
+    "/bpjs/rujukan",
+    "/bpjs/kontrol",
+    "/bpjs/prb",
+    "/bpjs/monitoring",
+    "/klaim/koding",
+    "/klaim",
+    "/klaim/berkas",
+    "/klaim/sengketa",
+    "/smpk",
+    "/registri-kjsu",
+    "/klaim/denda",
+    "/retensi-rm",
+    "/berkas-rm",
+    "/pelepasan-informasi",
+    "/pengkajian-rm",
+    "/tte",
+    "/satusehat",
+    "/satusehat/kepatuhan",
+    "/satusehat/imaging",
+    "/satusehat/pasien-tanpa-nik",
+    "/satusehat/kelahiran",
+    "/satusehat/interop",
+    "/satusehat/program",
+    "/satusehat/rme",
+    "/rujukan",
+    "/rujukan/masuk",
+    "/rujukan/kompetensi",
+    "/pelaporan",
+    "/pelaporan/ppra",
+    "/surveilans",
+    "/prognas",
+    "/surat",
+    "/laporan",
+    "/ekspor",
+    "/kontrak-penjamin/monitoring-jkn",
+    "/kontrak-penjamin/obat-kronis",
+    "/penelitian",
+    "/lapor-insiden",
+    "/mutu/insiden",
+    "/mfk/k3rs",
+    "/impor",
+    "/koreksi-data",
+    "/grup-rs/rujukan",
+    "/pelindungan-data",
+    "/downtime"
+   ]
+  },
+  {
+   "kode": "MANAJEMEN",
+   "nama": "Manajemen",
+   "akun": "direktur.hadi",
+   "akun_lain": [],
+   "jumlah_menu": 105,
+   "menu": [
+    "/dashboard",
+    "/direksi",
+    "/saya",
+    "/apm",
+    "/igd/kinerja",
+    "/rawat-inap/manajemen-bed",
+    "/rawat-inap/kris",
+    "/mpp",
+    "/rrt",
+    "/serah-terima",
+    "/serah-terima/kebutuhan-perawat",
+    "/perangkat/nurse-call",
+    "/rehab-medik",
+    "/telekonsultasi",
+    "/tele-ekspertise",
+    "/jenazah",
+    "/radiologi/dosis",
+    "/bank-darah",
+    "/farmasi/waktu-tunggu",
+    "/farmasi/kekosongan",
+    "/farmasi/ppra",
+    "/cssd",
+    "/ambulans",
+    "/klaim/koding",
+    "/klaim",
+    "/klaim/berkas",
+    "/klaim/sengketa",
+    "/registri-kjsu",
+    "/klaim/denda",
+    "/retensi-rm",
+    "/pelepasan-informasi",
+    "/pengkajian-rm",
+    "/satusehat",
+    "/satusehat/kepatuhan",
+    "/satusehat/imaging",
+    "/satusehat/pasien-tanpa-nik",
+    "/satusehat/kelahiran",
+    "/satusehat/program",
+    "/pelaporan",
+    "/pelaporan/ppra",
+    "/surveilans",
+    "/prognas",
+    "/estimasi-biaya",
+    "/kasir/e-meterai",
+    "/kasir/cicilan",
+    "/laporan",
+    "/ekspor",
+    "/tpa",
+    "/kontrak-penjamin/jkn-tertunda",
+    "/kontrak-penjamin/kasus",
+    "/kontrak-penjamin/alat-bantu",
+    "/kontrak-penjamin/monitoring-jkn",
+    "/kontrak-penjamin/obat-kronis",
+    "/akuntansi",
+    "/akuntansi/jurnal",
+    "/akuntansi/buku-besar",
+    "/akuntansi/pajak",
+    "/akuntansi/laporan",
+    "/akuntansi/anggaran",
+    "/akuntansi/blu",
+    "/akuntansi/unit-cost",
+    "/akuntansi/costing",
+    "/akuntansi/master",
+    "/logistik",
+    "/logistik/permintaan-unit",
+    "/logistik/pr",
+    "/logistik/po",
+    "/logistik/penerimaan",
+    "/logistik/retur",
+    "/logistik/gudang",
+    "/logistik/perencanaan",
+    "/logistik/pemasok",
+    "/limbah-b3",
+    "/mfk/b3",
+    "/mfk/utilitas",
+    "/alat/vigilans",
+    "/sdm",
+    "/sdm/pegawai",
+    "/sdm/kredensial",
+    "/sdm/oppe",
+    "/sdm/jadwal",
+    "/sdm/presensi",
+    "/sdm/pengajuan",
+    "/sdm/pengembangan",
+    "/penggajian/jasa-pelayanan",
+    "/pendidikan",
+    "/penelitian",
+    "/lapor-insiden",
+    "/mutu",
+    "/mutu/indikator",
+    "/mutu/luaran",
+    "/mutu/audit-klinis",
+    "/mutu/risiko",
+    "/kepuasan",
+    "/mfk",
+    "/registri-implan",
+    "/mfk/k3rs",
+    "/mfk/bencana",
+    "/mfk/icra",
+    "/pengaturan/audit",
+    "/layanan-ai",
+    "/grup-rs",
+    "/pelindungan-data",
+    "/downtime",
+    "/asesmen-keamanan"
+   ]
+  },
+  {
+   "kode": "KEPALA_FARMASI",
+   "nama": "Kepala Instalasi Farmasi",
+   "akun": "kafar.hasan",
+   "akun_lain": [],
+   "jumlah_menu": 38,
+   "menu": [
+    "/dashboard",
+    "/saya",
+    "/antrean",
+    "/pasien",
+    "/emar",
+    "/clinical-pathway",
+    "/farmasi",
+    "/farmasi/waktu-tunggu",
+    "/farmasi/kekosongan",
+    "/farmasi/resep-ulang",
+    "/farmasi/stok",
+    "/farmasi/formularium",
+    "/farmasi/ppra",
+    "/farmasi/meso",
+    "/farmasi/pto",
+    "/farmasi/udd",
+    "/satusehat/kelahiran",
+    "/satusehat/interop",
+    "/pelaporan/ppra",
+    "/prognas",
+    "/laporan",
+    "/ekspor",
+    "/kontrak-penjamin/obat-kronis",
+    "/logistik",
+    "/logistik/persetujuan",
+    "/logistik/permintaan-unit",
+    "/logistik/pr",
+    "/logistik/po",
+    "/logistik/penerimaan",
+    "/logistik/retur",
+    "/logistik/gudang",
+    "/logistik/perencanaan",
+    "/logistik/pemasok",
+    "/lapor-insiden",
+    "/mutu/insiden",
+    "/registri-implan",
+    "/cdss",
+    "/downtime"
+   ]
+  },
+  {
+   "kode": "MPP",
+   "nama": "Manajer Pelayanan Pasien (MPP)",
+   "akun": "mpp.yanti",
+   "akun_lain": [],
+   "jumlah_menu": 15,
+   "menu": [
+    "/dashboard",
+    "/saya",
+    "/pasien",
+    "/pasien-saya",
+    "/rawat-inap",
+    "/rawat-inap/manajemen-bed",
+    "/mpp",
+    "/serah-terima",
+    "/visite",
+    "/clinical-pathway",
+    "/satusehat/kelahiran",
+    "/estimasi-biaya",
+    "/ekspor",
+    "/tpa",
+    "/lapor-insiden"
+   ]
+  },
+  {
+   "kode": "PETUGAS_KEBERSIHAN",
+   "nama": "Petugas Kebersihan Ruang Rawat",
+   "akun": "cs.udin",
+   "akun_lain": [],
+   "jumlah_menu": 4,
+   "menu": [
+    "/dashboard",
+    "/saya",
+    "/rawat-inap/manajemen-bed",
+    "/lapor-insiden"
+   ]
+  },
+  {
+   "kode": "TIM_PPRA",
+   "nama": "Tim PPRA",
+   "akun": "ppra.ahmad",
+   "akun_lain": [],
+   "jumlah_menu": 12,
+   "menu": [
+    "/dashboard",
+    "/saya",
+    "/pasien",
+    "/clinical-pathway",
+    "/farmasi/formularium",
+    "/farmasi/ppra",
+    "/satusehat/kelahiran",
+    "/pelaporan/ppra",
+    "/prognas",
+    "/laporan",
+    "/ekspor",
+    "/lapor-insiden"
+   ]
+  },
+  {
+   "kode": "TIM_PK_JKN",
+   "nama": "Tim Pencegahan Kecurangan JKN",
+   "akun": "pkjkn.rina",
+   "akun_lain": [],
+   "jumlah_menu": 11,
+   "menu": [
+    "/dashboard",
+    "/saya",
+    "/klaim/koding",
+    "/klaim",
+    "/klaim/berkas",
+    "/klaim/sengketa",
+    "/klaim/denda",
+    "/klaim/fraud",
+    "/kontrak-penjamin/monitoring-jkn",
+    "/kontrak-penjamin/obat-kronis",
+    "/lapor-insiden"
+   ]
+  },
+  {
+   "kode": "K3RS_KESLING",
+   "nama": "Petugas K3RS & Kesehatan Lingkungan",
+   "akun": "k3rs.joko",
+   "akun_lain": [],
+   "jumlah_menu": 11,
+   "menu": [
+    "/dashboard",
+    "/saya",
+    "/limbah-b3",
+    "/mfk/b3",
+    "/mfk/utilitas",
+    "/alat/vigilans",
+    "/lapor-insiden",
+    "/mfk",
+    "/mfk/k3rs",
+    "/mfk/bencana",
+    "/mfk/icra"
+   ]
+  },
+  {
+   "kode": "KOMITE_MEDIK",
+   "nama": "Komite Medik",
+   "akun": "komed.surya",
+   "akun_lain": [],
+   "jumlah_menu": 14,
+   "menu": [
+    "/dashboard",
+    "/saya",
+    "/igd/kinerja",
+    "/radiologi/dosis",
+    "/pelaporan/ppra",
+    "/sdm/oppe",
+    "/pendidikan",
+    "/penelitian",
+    "/lapor-insiden",
+    "/mutu",
+    "/mutu/indikator",
+    "/mutu/luaran",
+    "/mutu/audit-klinis",
+    "/mutu/risiko"
+   ]
+  },
+  {
+   "kode": "PESERTA_DIDIK",
+   "nama": "Peserta Didik (Pendidikan Klinik)",
+   "akun": "koas.dinda",
+   "akun_lain": [],
+   "jumlah_menu": 4,
+   "menu": [
+    "/dashboard",
+    "/saya",
+    "/pendidikan",
+    "/lapor-insiden"
+   ]
+  },
+  {
+   "kode": "PENELITI",
+   "nama": "Peneliti",
+   "akun": "peneliti.bayu",
+   "akun_lain": [],
+   "jumlah_menu": 4,
+   "menu": [
+    "/dashboard",
+    "/saya",
+    "/penelitian",
+    "/lapor-insiden"
+   ]
+  },
+  {
+   "kode": "TERAPIS",
+   "nama": "Fisioterapis / Terapis Rehab Medik",
+   "akun": "fisio.anton",
+   "akun_lain": [],
+   "jumlah_menu": 13,
+   "menu": [
+    "/dashboard",
+    "/saya",
+    "/pasien",
+    "/rawat-jalan",
+    "/rawat-inap",
+    "/visite",
+    "/clinical-pathway",
+    "/rehab-medik",
+    "/satusehat/kelahiran",
+    "/ekspor",
+    "/alat/vigilans",
+    "/lapor-insiden",
+    "/mfk/k3rs"
+   ]
+  },
+  {
+   "kode": "PETUGAS_CSSD",
+   "nama": "Petugas CSSD",
+   "akun": "cssd.sri",
+   "akun_lain": [],
+   "jumlah_menu": 7,
+   "menu": [
+    "/dashboard",
+    "/saya",
+    "/cssd",
+    "/limbah-b3",
+    "/alat/vigilans",
+    "/lapor-insiden",
+    "/mfk/k3rs"
+   ]
+  },
+  {
+   "kode": "PETUGAS_AMBULANS",
+   "nama": "Petugas Ambulans",
+   "akun": "amb.dedi",
+   "akun_lain": [],
+   "jumlah_menu": 5,
+   "menu": [
+    "/dashboard",
+    "/saya",
+    "/ambulans",
+    "/lapor-insiden",
+    "/mfk/k3rs"
+   ]
+  },
+  {
+   "kode": "PETUGAS_JENAZAH",
+   "nama": "Petugas Pemulasaraan Jenazah",
+   "akun": "jenazah.slamet",
+   "akun_lain": [],
+   "jumlah_menu": 7,
+   "menu": [
+    "/dashboard",
+    "/saya",
+    "/pasien",
+    "/jenazah",
+    "/ekspor",
+    "/lapor-insiden",
+    "/mfk/k3rs"
+   ]
+  }
+ ],
+ "grup": [
+  {
+   "kode": "grp.utama",
+   "label": "Utama",
+   "items": [
+    {
+     "href": "/dashboard",
+     "label": "Dashboard",
+     "kode": "dashboard",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "RADIOLOGI",
+      "PERAWAT",
+      "KEPALA_UNIT",
+      "APOTEKER",
+      "LAB",
+      "NUTRISIONIS",
+      "KASIR",
+      "PENDAFTARAN",
+      "KODER",
+      "KEUANGAN",
+      "LOGISTIK",
+      "KOMITE_MUTU",
+      "SDM",
+      "ADMIN",
+      "REKAM_MEDIS",
+      "MANAJEMEN",
+      "KEPALA_FARMASI",
+      "MPP",
+      "PETUGAS_KEBERSIHAN",
+      "TIM_PPRA",
+      "TIM_PK_JKN",
+      "K3RS_KESLING",
+      "KOMITE_MEDIK",
+      "PESERTA_DIDIK",
+      "PENELITI",
+      "TERAPIS",
+      "PETUGAS_CSSD",
+      "PETUGAS_AMBULANS",
+      "PETUGAS_JENAZAH"
+     ]
+    },
+    {
+     "href": "/direksi",
+     "label": "Dashboard Direksi",
+     "kode": "dashboard-direksi",
+     "peran": [
+      "SUPERADMIN",
+      "ADMIN",
+      "MANAJEMEN"
+     ]
+    },
+    {
+     "href": "/saya",
+     "label": "Layanan Mandiri Pegawai",
+     "kode": "saya",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "RADIOLOGI",
+      "PERAWAT",
+      "KEPALA_UNIT",
+      "APOTEKER",
+      "LAB",
+      "NUTRISIONIS",
+      "KASIR",
+      "PENDAFTARAN",
+      "KODER",
+      "KEUANGAN",
+      "LOGISTIK",
+      "KOMITE_MUTU",
+      "SDM",
+      "ADMIN",
+      "REKAM_MEDIS",
+      "MANAJEMEN",
+      "KEPALA_FARMASI",
+      "MPP",
+      "PETUGAS_KEBERSIHAN",
+      "TIM_PPRA",
+      "TIM_PK_JKN",
+      "K3RS_KESLING",
+      "KOMITE_MEDIK",
+      "PESERTA_DIDIK",
+      "PENELITI",
+      "TERAPIS",
+      "PETUGAS_CSSD",
+      "PETUGAS_AMBULANS",
+      "PETUGAS_JENAZAH"
+     ]
+    }
+   ]
+  },
+  {
+   "kode": "grp.pendaftaran",
+   "label": "Pendaftaran",
+   "items": [
+    {
+     "href": "/antrean",
+     "label": "Antrean",
+     "kode": "antrean",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "PERAWAT",
+      "KEPALA_UNIT",
+      "APOTEKER",
+      "KASIR",
+      "PENDAFTARAN",
+      "ADMIN",
+      "KEPALA_FARMASI"
+     ]
+    },
+    {
+     "href": "/pendaftaran",
+     "label": "Pendaftaran Kunjungan",
+     "kode": "pendaftaran",
+     "peran": [
+      "SUPERADMIN",
+      "PENDAFTARAN",
+      "ADMIN"
+     ]
+    },
+    {
+     "href": "/pasien",
+     "label": "Data Pasien",
+     "kode": "pasien",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "RADIOLOGI",
+      "PERAWAT",
+      "KEPALA_UNIT",
+      "APOTEKER",
+      "LAB",
+      "NUTRISIONIS",
+      "KASIR",
+      "PENDAFTARAN",
+      "KODER",
+      "ADMIN",
+      "REKAM_MEDIS",
+      "KEPALA_FARMASI",
+      "MPP",
+      "TIM_PPRA",
+      "TERAPIS",
+      "PETUGAS_JENAZAH"
+     ]
+    },
+    {
+     "href": "/pasien/gabung",
+     "label": "Gabung Pasien Ganda",
+     "kode": "gabung-pasien",
+     "peran": [
+      "SUPERADMIN",
+      "ADMIN",
+      "REKAM_MEDIS"
+     ]
+    },
+    {
+     "href": "/apm",
+     "label": "Anjungan SEP Mandiri",
+     "kode": "apm-sep",
+     "peran": [
+      "SUPERADMIN",
+      "PENDAFTARAN",
+      "ADMIN",
+      "MANAJEMEN"
+     ]
+    },
+    {
+     "href": "/portal-pasien",
+     "label": "Portal Pasien & Booking",
+     "kode": "booking-online",
+     "peran": [
+      "SUPERADMIN",
+      "PENDAFTARAN",
+      "ADMIN"
+     ]
+    },
+    {
+     "href": "/portal-pasien/edukasi",
+     "label": "Edukasi & Akses Keluarga Portal",
+     "kode": "portal-edukasi",
+     "peran": [
+      "SUPERADMIN",
+      "PENDAFTARAN",
+      "ADMIN"
+     ]
+    },
+    {
+     "href": "/notifikasi/inbox",
+     "label": "Kotak Masuk WhatsApp",
+     "kode": "wa-inbox",
+     "peran": [
+      "SUPERADMIN",
+      "PENDAFTARAN",
+      "ADMIN"
+     ]
+    }
+   ]
+  },
+  {
+   "kode": "grp.pelayanan",
+   "label": "Pelayanan",
+   "items": [
+    {
+     "href": "/pasien-saya",
+     "label": "Pasien Saya",
+     "kode": "pasien-saya",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "PERAWAT",
+      "KEPALA_UNIT",
+      "ADMIN",
+      "MPP"
+     ]
+    },
+    {
+     "href": "/rawat-jalan",
+     "label": "Rawat Jalan",
+     "kode": "rawat-jalan",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "PERAWAT",
+      "KEPALA_UNIT",
+      "ADMIN",
+      "REKAM_MEDIS",
+      "TERAPIS"
+     ]
+    },
+    {
+     "href": "/igd",
+     "label": "Gawat Darurat",
+     "kode": "igd",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "PERAWAT",
+      "KEPALA_UNIT",
+      "ADMIN",
+      "REKAM_MEDIS"
+     ]
+    },
+    {
+     "href": "/igd/kinerja",
+     "label": "Kinerja IGD",
+     "kode": "igd-kinerja",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "PERAWAT",
+      "KEPALA_UNIT",
+      "KOMITE_MUTU",
+      "ADMIN",
+      "REKAM_MEDIS",
+      "MANAJEMEN",
+      "KOMITE_MEDIK"
+     ]
+    },
+    {
+     "href": "/rawat-inap",
+     "label": "Rawat Inap",
+     "kode": "rawat-inap",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "PERAWAT",
+      "KEPALA_UNIT",
+      "NUTRISIONIS",
+      "PENDAFTARAN",
+      "ADMIN",
+      "REKAM_MEDIS",
+      "MPP",
+      "TERAPIS"
+     ]
+    },
+    {
+     "href": "/rawat-inap/manajemen-bed",
+     "label": "Manajemen Bed",
+     "kode": "manajemen-bed",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "PERAWAT",
+      "KEPALA_UNIT",
+      "PENDAFTARAN",
+      "ADMIN",
+      "MANAJEMEN",
+      "MPP",
+      "PETUGAS_KEBERSIHAN"
+     ]
+    },
+    {
+     "href": "/rawat-inap/kris",
+     "label": "Kepatuhan KRIS & Sarana TT",
+     "kode": "kris",
+     "peran": [
+      "SUPERADMIN",
+      "KEPALA_UNIT",
+      "KOMITE_MUTU",
+      "ADMIN",
+      "MANAJEMEN"
+     ]
+    },
+    {
+     "href": "/icu",
+     "label": "ICU / HCU",
+     "kode": "icu",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "PERAWAT",
+      "KEPALA_UNIT",
+      "ADMIN"
+     ]
+    },
+    {
+     "href": "/konsul",
+     "label": "Konsultasi Dokter",
+     "kode": "konsul",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "PERAWAT",
+      "ADMIN"
+     ]
+    },
+    {
+     "href": "/mpp",
+     "label": "Manajer Pelayanan Pasien",
+     "kode": "mpp",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "PERAWAT",
+      "KEPALA_UNIT",
+      "KOMITE_MUTU",
+      "ADMIN",
+      "MANAJEMEN",
+      "MPP"
+     ]
+    },
+    {
+     "href": "/emar",
+     "label": "Pemberian Obat (eMAR)",
+     "kode": "emar",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "PERAWAT",
+      "APOTEKER",
+      "ADMIN",
+      "KEPALA_FARMASI"
+     ]
+    },
+    {
+     "href": "/rrt",
+     "label": "RRT / Code Blue",
+     "kode": "rrt",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "PERAWAT",
+      "KEPALA_UNIT",
+      "KOMITE_MUTU",
+      "ADMIN",
+      "MANAJEMEN"
+     ]
+    },
+    {
+     "href": "/serah-terima",
+     "label": "Serah Terima Dinas",
+     "kode": "serah-terima",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "PERAWAT",
+      "KEPALA_UNIT",
+      "KOMITE_MUTU",
+      "SDM",
+      "ADMIN",
+      "MANAJEMEN",
+      "MPP"
+     ]
+    },
+    {
+     "href": "/visite",
+     "label": "Visite & Kehadiran Dokter",
+     "kode": "visite",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "PERAWAT",
+      "KEPALA_UNIT",
+      "NUTRISIONIS",
+      "PENDAFTARAN",
+      "ADMIN",
+      "REKAM_MEDIS",
+      "MPP",
+      "TERAPIS"
+     ]
+    },
+    {
+     "href": "/serah-terima/kebutuhan-perawat",
+     "label": "Kebutuhan Tenaga Perawat",
+     "kode": "kebutuhan-perawat",
+     "peran": [
+      "SUPERADMIN",
+      "KEPALA_UNIT",
+      "SDM",
+      "MANAJEMEN"
+     ]
+    },
+    {
+     "href": "/verifikasi-cppt",
+     "label": "Verifikasi CPPT",
+     "kode": "verifikasi-cppt",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "KEPALA_UNIT",
+      "ADMIN"
+     ]
+    },
+    {
+     "href": "/clinical-pathway",
+     "label": "Clinical Pathway",
+     "kode": "clinical-pathway",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "RADIOLOGI",
+      "PERAWAT",
+      "KEPALA_UNIT",
+      "APOTEKER",
+      "LAB",
+      "NUTRISIONIS",
+      "KODER",
+      "KOMITE_MUTU",
+      "ADMIN",
+      "REKAM_MEDIS",
+      "KEPALA_FARMASI",
+      "MPP",
+      "TIM_PPRA",
+      "TERAPIS"
+     ]
+    },
+    {
+     "href": "/hemodialisa",
+     "label": "Hemodialisis",
+     "kode": "hemodialisa",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "PERAWAT",
+      "ADMIN"
+     ]
+    },
+    {
+     "href": "/kamar-operasi",
+     "label": "Kamar Operasi",
+     "kode": "kamar-operasi",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "PERAWAT",
+      "ADMIN"
+     ]
+    },
+    {
+     "href": "/dokumentasi-cepat",
+     "label": "Templat & Resep Favorit",
+     "kode": "dokumentasi-cepat",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "PERAWAT",
+      "KEPALA_UNIT",
+      "NUTRISIONIS",
+      "ADMIN"
+     ]
+    },
+    {
+     "href": "/kamar-operasi/utilisasi",
+     "label": "Utilisasi Kamar Operasi",
+     "kode": "ok-utilisasi",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "PERAWAT",
+      "ADMIN"
+     ]
+    },
+    {
+     "href": "/perangkat",
+     "label": "Validasi Data Perangkat",
+     "kode": "perangkat-antrian",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "PERAWAT",
+      "KEPALA_UNIT",
+      "ADMIN"
+     ]
+    },
+    {
+     "href": "/perangkat/nurse-call",
+     "label": "Nurse Call",
+     "kode": "nurse-call",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "PERAWAT",
+      "KEPALA_UNIT",
+      "KOMITE_MUTU",
+      "ADMIN",
+      "MANAJEMEN"
+     ]
+    },
+    {
+     "href": "/rehab-medik",
+     "label": "Rehabilitasi Medik",
+     "kode": "rehab-medik",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "PERAWAT",
+      "KEPALA_UNIT",
+      "KODER",
+      "ADMIN",
+      "REKAM_MEDIS",
+      "MANAJEMEN",
+      "TERAPIS"
+     ]
+    },
+    {
+     "href": "/odontogram",
+     "label": "Odontogram",
+     "kode": "odontogram",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "PERAWAT",
+      "KODER",
+      "ADMIN",
+      "REKAM_MEDIS"
+     ]
+    },
+    {
+     "href": "/mcu",
+     "label": "Medical Check Up",
+     "kode": "mcu",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "RADIOLOGI",
+      "PERAWAT",
+      "LAB",
+      "KASIR",
+      "PENDAFTARAN",
+      "ADMIN"
+     ]
+    },
+    {
+     "href": "/mcu/korporat",
+     "label": "Portal MCU Korporat",
+     "kode": "mcu-korporat",
+     "peran": [
+      "SUPERADMIN",
+      "KASIR",
+      "PENDAFTARAN",
+      "ADMIN"
+     ]
+    },
+    {
+     "href": "/telekonsultasi",
+     "label": "Telekonsultasi",
+     "kode": "telekonsultasi",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "KEPALA_UNIT",
+      "PENDAFTARAN",
+      "ADMIN",
+      "MANAJEMEN"
+     ]
+    },
+    {
+     "href": "/imunisasi",
+     "label": "Imunisasi",
+     "kode": "imunisasi",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "PERAWAT",
+      "ADMIN",
+      "REKAM_MEDIS"
+     ]
+    },
+    {
+     "href": "/tele-ekspertise",
+     "label": "Tele-ekspertise Antar-RS",
+     "kode": "tele-ekspertise",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "KEPALA_UNIT",
+      "PENDAFTARAN",
+      "ADMIN",
+      "MANAJEMEN"
+     ]
+    },
+    {
+     "href": "/consent",
+     "label": "Persetujuan Umum & Tindakan",
+     "kode": "consent",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "PERAWAT",
+      "PENDAFTARAN",
+      "ADMIN"
+     ]
+    },
+    {
+     "href": "/transfusi",
+     "label": "Transfusi di Samping Pasien",
+     "kode": "transfusi-bedside",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "PERAWAT",
+      "KEPALA_UNIT",
+      "LAB",
+      "KOMITE_MUTU",
+      "ADMIN"
+     ]
+    },
+    {
+     "href": "/asi-perah",
+     "label": "ASI Perah",
+     "kode": "asi-perah",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "PERAWAT",
+      "KEPALA_UNIT",
+      "NUTRISIONIS",
+      "ADMIN"
+     ]
+    },
+    {
+     "href": "/jenazah",
+     "label": "Pemulasaraan Jenazah",
+     "kode": "jenazah",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "PERAWAT",
+      "KASIR",
+      "ADMIN",
+      "REKAM_MEDIS",
+      "MANAJEMEN",
+      "PETUGAS_JENAZAH"
+     ]
+    }
+   ]
+  },
+  {
+   "kode": "grp.penunjang",
+   "label": "Penunjang",
+   "items": [
+    {
+     "href": "/laboratorium",
+     "label": "Laboratorium",
+     "kode": "laboratorium",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "PERAWAT",
+      "LAB",
+      "ADMIN"
+     ]
+    },
+    {
+     "href": "/radiologi",
+     "label": "Radiologi",
+     "kode": "radiologi",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "RADIOLOGI",
+      "PERAWAT",
+      "ADMIN"
+     ]
+    },
+    {
+     "href": "/radiologi/dosis",
+     "label": "Dosis Radiasi & DRL",
+     "kode": "radiologi-dosis",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "RADIOLOGI",
+      "KOMITE_MUTU",
+      "ADMIN",
+      "MANAJEMEN",
+      "KOMITE_MEDIK"
+     ]
+    },
+    {
+     "href": "/patologi-anatomi",
+     "label": "Patologi Anatomi",
+     "kode": "patologi-anatomi",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "LAB",
+      "ADMIN"
+     ]
+    },
+    {
+     "href": "/mikrobiologi",
+     "label": "Mikrobiologi",
+     "kode": "mikrobiologi",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "LAB",
+      "ADMIN"
+     ]
+    },
+    {
+     "href": "/endoskopi",
+     "label": "Endoskopi",
+     "kode": "endoskopi",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "RADIOLOGI",
+      "ADMIN"
+     ]
+    },
+    {
+     "href": "/bank-darah",
+     "label": "Bank Darah",
+     "kode": "bank-darah",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "PERAWAT",
+      "KEPALA_UNIT",
+      "LAB",
+      "KOMITE_MUTU",
+      "ADMIN",
+      "MANAJEMEN"
+     ]
+    },
+    {
+     "href": "/farmasi",
+     "label": "Farmasi",
+     "kode": "farmasi",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "PERAWAT",
+      "APOTEKER",
+      "LOGISTIK",
+      "ADMIN",
+      "KEPALA_FARMASI"
+     ]
+    },
+    {
+     "href": "/farmasi/waktu-tunggu",
+     "label": "Waktu Tunggu Obat",
+     "kode": "farmasi-waktu-tunggu",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "PERAWAT",
+      "KEPALA_UNIT",
+      "APOTEKER",
+      "KODER",
+      "KEUANGAN",
+      "LOGISTIK",
+      "KOMITE_MUTU",
+      "ADMIN",
+      "REKAM_MEDIS",
+      "MANAJEMEN",
+      "KEPALA_FARMASI"
+     ]
+    },
+    {
+     "href": "/farmasi/kekosongan",
+     "label": "Kekosongan Obat",
+     "kode": "farmasi-kekosongan",
+     "peran": [
+      "SUPERADMIN",
+      "APOTEKER",
+      "KASIR",
+      "KEUANGAN",
+      "KOMITE_MUTU",
+      "ADMIN",
+      "MANAJEMEN",
+      "KEPALA_FARMASI"
+     ]
+    },
+    {
+     "href": "/farmasi/resep-ulang",
+     "label": "Resep Ulang Portal",
+     "kode": "farmasi-resep-ulang",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "APOTEKER",
+      "ADMIN",
+      "KEPALA_FARMASI"
+     ]
+    },
+    {
+     "href": "/farmasi/stok",
+     "label": "Stok Obat & Alkes",
+     "kode": "farmasi-stok",
+     "peran": [
+      "SUPERADMIN",
+      "APOTEKER",
+      "ADMIN",
+      "KEPALA_FARMASI"
+     ]
+    },
+    {
+     "href": "/farmasi/formularium",
+     "label": "Formularium & Keselamatan Obat",
+     "kode": "formularium-rs",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "APOTEKER",
+      "ADMIN",
+      "KEPALA_FARMASI",
+      "TIM_PPRA"
+     ]
+    },
+    {
+     "href": "/farmasi/ppra",
+     "label": "PPRA (Antibiotik)",
+     "kode": "ppra",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "APOTEKER",
+      "KOMITE_MUTU",
+      "ADMIN",
+      "MANAJEMEN",
+      "KEPALA_FARMASI",
+      "TIM_PPRA"
+     ]
+    },
+    {
+     "href": "/farmasi/meso",
+     "label": "Pelaporan ESO (MESO)",
+     "kode": "meso",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "PERAWAT",
+      "APOTEKER",
+      "KOMITE_MUTU",
+      "ADMIN",
+      "KEPALA_FARMASI"
+     ]
+    },
+    {
+     "href": "/farmasi/pto",
+     "label": "PTO & Visite Apoteker",
+     "kode": "pto",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "APOTEKER",
+      "ADMIN",
+      "KEPALA_FARMASI"
+     ]
+    },
+    {
+     "href": "/farmasi/udd",
+     "label": "Unit Dose (UDD)",
+     "kode": "udd",
+     "peran": [
+      "SUPERADMIN",
+      "PERAWAT",
+      "APOTEKER",
+      "ADMIN",
+      "KEPALA_FARMASI"
+     ]
+    },
+    {
+     "href": "/cssd",
+     "label": "CSSD (Sterilisasi)",
+     "kode": "cssd",
+     "peran": [
+      "SUPERADMIN",
+      "KEPALA_UNIT",
+      "LOGISTIK",
+      "KOMITE_MUTU",
+      "ADMIN",
+      "MANAJEMEN",
+      "PETUGAS_CSSD"
+     ]
+    },
+    {
+     "href": "/gizi",
+     "label": "Pelayanan Gizi",
+     "kode": "gizi",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "PERAWAT",
+      "NUTRISIONIS",
+      "ADMIN"
+     ]
+    },
+    {
+     "href": "/gizi/kasus-anak",
+     "label": "Register Gizi Buruk & Stunting",
+     "kode": "gizi-kasus-anak",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "PERAWAT",
+      "NUTRISIONIS",
+      "ADMIN"
+     ]
+    },
+    {
+     "href": "/ambulans",
+     "label": "Ambulans",
+     "kode": "ambulans",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "PERAWAT",
+      "KEPALA_UNIT",
+      "KASIR",
+      "PENDAFTARAN",
+      "LOGISTIK",
+      "ADMIN",
+      "MANAJEMEN",
+      "PETUGAS_AMBULANS"
+     ]
+    },
+    {
+     "href": "/gateway-hl7",
+     "label": "Gateway HL7 / ASTM",
+     "kode": "gateway-hl7",
+     "peran": [
+      "SUPERADMIN"
+     ]
+    }
+   ]
+  },
+  {
+   "kode": "grp.bpjs",
+   "label": "Bridging BPJS",
+   "items": [
+    {
+     "href": "/bpjs",
+     "label": "Ringkasan BPJS",
+     "kode": "bpjs-beranda",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "PENDAFTARAN",
+      "KODER",
+      "ADMIN",
+      "REKAM_MEDIS"
+     ]
+    },
+    {
+     "href": "/bpjs/peserta",
+     "label": "Cek Kepesertaan",
+     "kode": "bpjs-peserta",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "PENDAFTARAN",
+      "KODER",
+      "ADMIN",
+      "REKAM_MEDIS"
+     ]
+    },
+    {
+     "href": "/bpjs/sep",
+     "label": "SEP",
+     "kode": "bpjs-sep",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "PENDAFTARAN",
+      "KODER",
+      "ADMIN",
+      "REKAM_MEDIS"
+     ]
+    },
+    {
+     "href": "/bpjs/biometrik",
+     "label": "Kepatuhan Biometrik SEP",
+     "kode": "bpjs-biometrik",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "PENDAFTARAN",
+      "KODER",
+      "ADMIN",
+      "REKAM_MEDIS"
+     ]
+    },
+    {
+     "href": "/bpjs/rujukan",
+     "label": "Rujukan",
+     "kode": "bpjs-rujukan",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "PENDAFTARAN",
+      "KODER",
+      "ADMIN",
+      "REKAM_MEDIS"
+     ]
+    },
+    {
+     "href": "/bpjs/kontrol",
+     "label": "Rencana Kontrol & SPRI",
+     "kode": "bpjs-kontrol",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "PENDAFTARAN",
+      "KODER",
+      "ADMIN",
+      "REKAM_MEDIS"
+     ]
+    },
+    {
+     "href": "/bpjs/prb",
+     "label": "Program Rujuk Balik",
+     "kode": "bpjs-prb",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "PENDAFTARAN",
+      "KODER",
+      "ADMIN",
+      "REKAM_MEDIS"
+     ]
+    },
+    {
+     "href": "/bpjs/lpk",
+     "label": "Lembar Pengajuan Klaim",
+     "kode": "bpjs-lpk",
+     "peran": [
+      "SUPERADMIN",
+      "KODER",
+      "ADMIN"
+     ]
+    },
+    {
+     "href": "/bpjs/monitoring",
+     "label": "Monitoring VClaim",
+     "kode": "bpjs-monitoring",
+     "peran": [
+      "SUPERADMIN",
+      "KODER",
+      "ADMIN",
+      "REKAM_MEDIS"
+     ]
+    },
+    {
+     "href": "/bpjs/antrean",
+     "label": "Antrean Online",
+     "kode": "bpjs-antrean",
+     "peran": [
+      "SUPERADMIN",
+      "PENDAFTARAN",
+      "ADMIN"
+     ]
+    },
+    {
+     "href": "/bpjs/aplicares",
+     "label": "Aplicares",
+     "kode": "bpjs-aplicares",
+     "peran": [
+      "SUPERADMIN"
+     ]
+    },
+    {
+     "href": "/bpjs/mapping",
+     "label": "Referensi & Mapping",
+     "kode": "bpjs-mapping",
+     "peran": [
+      "SUPERADMIN"
+     ]
+    }
+   ]
+  },
+  {
+   "kode": "grp.rekam-medis",
+   "label": "Rekam Medis & Klaim",
+   "items": [
+    {
+     "href": "/klaim/koding",
+     "label": "Koding & Kelengkapan",
+     "kode": "klaim-koding",
+     "peran": [
+      "SUPERADMIN",
+      "KODER",
+      "KEUANGAN",
+      "ADMIN",
+      "REKAM_MEDIS",
+      "MANAJEMEN",
+      "TIM_PK_JKN"
+     ]
+    },
+    {
+     "href": "/klaim",
+     "label": "Klaim JKN",
+     "kode": "klaim-jkn",
+     "peran": [
+      "SUPERADMIN",
+      "KODER",
+      "KEUANGAN",
+      "ADMIN",
+      "REKAM_MEDIS",
+      "MANAJEMEN",
+      "TIM_PK_JKN"
+     ]
+    },
+    {
+     "href": "/klaim/berkas",
+     "label": "Berkas Klaim Elektronik",
+     "kode": "klaim-berkas",
+     "peran": [
+      "SUPERADMIN",
+      "KODER",
+      "KEUANGAN",
+      "ADMIN",
+      "REKAM_MEDIS",
+      "MANAJEMEN",
+      "TIM_PK_JKN"
+     ]
+    },
+    {
+     "href": "/klaim/sengketa",
+     "label": "Pending & Dispute Klaim",
+     "kode": "klaim-sengketa",
+     "peran": [
+      "SUPERADMIN",
+      "KODER",
+      "KEUANGAN",
+      "ADMIN",
+      "REKAM_MEDIS",
+      "MANAJEMEN",
+      "TIM_PK_JKN"
+     ]
+    },
+    {
+     "href": "/smpk",
+     "label": "Sertifikat Penyebab Kematian (SMPK)",
+     "kode": "smpk",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "ADMIN",
+      "REKAM_MEDIS"
+     ]
+    },
+    {
+     "href": "/registri-kjsu",
+     "label": "Registri KJSU",
+     "kode": "registri-kjsu",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "KODER",
+      "KOMITE_MUTU",
+      "ADMIN",
+      "REKAM_MEDIS",
+      "MANAJEMEN"
+     ]
+    },
+    {
+     "href": "/klaim/denda",
+     "label": "BA Kelengkapan & Denda Bayar",
+     "kode": "klaim-denda",
+     "peran": [
+      "SUPERADMIN",
+      "KODER",
+      "KEUANGAN",
+      "ADMIN",
+      "REKAM_MEDIS",
+      "MANAJEMEN",
+      "TIM_PK_JKN"
+     ]
+    },
+    {
+     "href": "/klaim/fraud",
+     "label": "Pencegahan Kecurangan JKN",
+     "kode": "klaim-fraud",
+     "peran": [
+      "SUPERADMIN",
+      "TIM_PK_JKN"
+     ]
+    },
+    {
+     "href": "/retensi-rm",
+     "label": "Retensi & Pemusnahan RM",
+     "kode": "retensi-rm",
+     "peran": [
+      "SUPERADMIN",
+      "KEPALA_UNIT",
+      "ADMIN",
+      "REKAM_MEDIS",
+      "MANAJEMEN"
+     ]
+    },
+    {
+     "href": "/berkas-rm",
+     "label": "Peminjaman Berkas RM",
+     "kode": "berkas-rm",
+     "peran": [
+      "SUPERADMIN",
+      "KEPALA_UNIT",
+      "PENDAFTARAN",
+      "ADMIN",
+      "REKAM_MEDIS"
+     ]
+    },
+    {
+     "href": "/klaim/pengaturan",
+     "label": "Pengaturan Klaim JKN",
+     "kode": "klaim-pengaturan",
+     "peran": [
+      "SUPERADMIN",
+      "KODER",
+      "ADMIN"
+     ]
+    },
+    {
+     "href": "/pelepasan-informasi",
+     "label": "Permintaan Data & Salinan RM",
+     "kode": "pelepasan-informasi",
+     "peran": [
+      "SUPERADMIN",
+      "KEPALA_UNIT",
+      "ADMIN",
+      "REKAM_MEDIS",
+      "MANAJEMEN"
+     ]
+    },
+    {
+     "href": "/pengkajian-rm",
+     "label": "Pengkajian Rekam Medis",
+     "kode": "pengkajian-rm",
+     "peran": [
+      "SUPERADMIN",
+      "KODER",
+      "KOMITE_MUTU",
+      "ADMIN",
+      "REKAM_MEDIS",
+      "MANAJEMEN"
+     ]
+    },
+    {
+     "href": "/tte",
+     "label": "Tanda Tangan Elektronik",
+     "kode": "tte",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "KEPALA_UNIT",
+      "KODER",
+      "ADMIN",
+      "REKAM_MEDIS"
+     ]
+    }
+   ]
+  },
+  {
+   "kode": "grp.integrasi-nasional",
+   "label": "Integrasi Nasional",
+   "items": [
+    {
+     "href": "/satusehat",
+     "label": "SATUSEHAT",
+     "kode": "satusehat",
+     "peran": [
+      "SUPERADMIN",
+      "KOMITE_MUTU",
+      "ADMIN",
+      "REKAM_MEDIS",
+      "MANAJEMEN"
+     ]
+    },
+    {
+     "href": "/satusehat/kepatuhan",
+     "label": "Kepatuhan SATUSEHAT",
+     "kode": "satusehat-kepatuhan",
+     "peran": [
+      "SUPERADMIN",
+      "KOMITE_MUTU",
+      "ADMIN",
+      "REKAM_MEDIS",
+      "MANAJEMEN"
+     ]
+    },
+    {
+     "href": "/satusehat/imaging",
+     "label": "ImagingStudy (ACSN)",
+     "kode": "satusehat-imaging",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "RADIOLOGI",
+      "PERAWAT",
+      "KOMITE_MUTU",
+      "ADMIN",
+      "REKAM_MEDIS",
+      "MANAJEMEN"
+     ]
+    },
+    {
+     "href": "/satusehat/pasien-tanpa-nik",
+     "label": "Pasien tanpa NIK (MPI)",
+     "kode": "satusehat-tanpa-nik",
+     "peran": [
+      "SUPERADMIN",
+      "KOMITE_MUTU",
+      "ADMIN",
+      "REKAM_MEDIS",
+      "MANAJEMEN"
+     ]
+    },
+    {
+     "href": "/satusehat/kelahiran",
+     "label": "Data Kelahiran (Akta)",
+     "kode": "satusehat-kelahiran",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "RADIOLOGI",
+      "PERAWAT",
+      "KEPALA_UNIT",
+      "APOTEKER",
+      "LAB",
+      "NUTRISIONIS",
+      "KODER",
+      "ADMIN",
+      "REKAM_MEDIS",
+      "MANAJEMEN",
+      "KEPALA_FARMASI",
+      "MPP",
+      "TIM_PPRA",
+      "TERAPIS"
+     ]
+    },
+    {
+     "href": "/satusehat/interop",
+     "label": "SATUSEHAT Lanjutan",
+     "kode": "satusehat-interop",
+     "peran": [
+      "SUPERADMIN",
+      "KODER",
+      "KEUANGAN",
+      "ADMIN",
+      "REKAM_MEDIS",
+      "KEPALA_FARMASI"
+     ]
+    },
+    {
+     "href": "/satusehat/program",
+     "label": "Use Case Program SATUSEHAT",
+     "kode": "satusehat-usecase",
+     "peran": [
+      "SUPERADMIN",
+      "KOMITE_MUTU",
+      "ADMIN",
+      "REKAM_MEDIS",
+      "MANAJEMEN"
+     ]
+    },
+    {
+     "href": "/satusehat/rme",
+     "label": "SATUSEHAT RME & KYC",
+     "kode": "satusehat-rme",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "PENDAFTARAN",
+      "ADMIN",
+      "REKAM_MEDIS"
+     ]
+    },
+    {
+     "href": "/rujukan",
+     "label": "Rujukan",
+     "kode": "rujukan",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "PENDAFTARAN",
+      "ADMIN",
+      "REKAM_MEDIS"
+     ]
+    },
+    {
+     "href": "/rujukan/masuk",
+     "label": "Rujukan Masuk SATUSEHAT",
+     "kode": "rujukan-masuk-satusehat",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "PENDAFTARAN",
+      "ADMIN",
+      "REKAM_MEDIS"
+     ]
+    },
+    {
+     "href": "/rujukan/kompetensi",
+     "label": "Kompetensi Layanan RS",
+     "kode": "kompetensi-rs",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "PENDAFTARAN",
+      "ADMIN",
+      "REKAM_MEDIS"
+     ]
+    },
+    {
+     "href": "/pelaporan",
+     "label": "Pelaporan RL (SIRS)",
+     "kode": "pelaporan-rl",
+     "peran": [
+      "SUPERADMIN",
+      "KODER",
+      "ADMIN",
+      "REKAM_MEDIS",
+      "MANAJEMEN"
+     ]
+    },
+    {
+     "href": "/pelaporan/ppra",
+     "label": "Laporan PPRA (SIRS RL 3.19.x)",
+     "kode": "pelaporan-ppra",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "APOTEKER",
+      "LAB",
+      "KODER",
+      "KOMITE_MUTU",
+      "ADMIN",
+      "REKAM_MEDIS",
+      "MANAJEMEN",
+      "KEPALA_FARMASI",
+      "TIM_PPRA",
+      "KOMITE_MEDIK"
+     ]
+    },
+    {
+     "href": "/surveilans",
+     "label": "Pelaporan Program & Surveilans",
+     "kode": "surveilans",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "APOTEKER",
+      "LOGISTIK",
+      "KOMITE_MUTU",
+      "ADMIN",
+      "REKAM_MEDIS",
+      "MANAJEMEN"
+     ]
+    },
+    {
+     "href": "/prognas",
+     "label": "Laporan PROGNAS",
+     "kode": "prognas",
+     "peran": [
+      "SUPERADMIN",
+      "NUTRISIONIS",
+      "KOMITE_MUTU",
+      "ADMIN",
+      "REKAM_MEDIS",
+      "MANAJEMEN",
+      "KEPALA_FARMASI",
+      "TIM_PPRA"
+     ]
+    },
+    {
+     "href": "/satusehat/siranap",
+     "label": "SIRANAP (Tempat Tidur)",
+     "kode": "siranap",
+     "peran": [
+      "SUPERADMIN",
+      "PERAWAT",
+      "PENDAFTARAN",
+      "ADMIN"
+     ]
+    }
+   ]
+  },
+  {
+   "kode": "grp.keuangan",
+   "label": "Keuangan & Dokumen",
+   "items": [
+    {
+     "href": "/kasir",
+     "label": "Kasir",
+     "kode": "kasir",
+     "peran": [
+      "SUPERADMIN",
+      "KASIR",
+      "KEUANGAN",
+      "ADMIN"
+     ]
+    },
+    {
+     "href": "/kasir/deposit",
+     "label": "Deposit Pasien",
+     "kode": "deposit-pasien",
+     "peran": [
+      "SUPERADMIN",
+      "KASIR",
+      "KEUANGAN",
+      "ADMIN"
+     ]
+    },
+    {
+     "href": "/estimasi-biaya",
+     "label": "Estimasi Biaya",
+     "kode": "estimasi-biaya",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "PERAWAT",
+      "KEPALA_UNIT",
+      "KASIR",
+      "PENDAFTARAN",
+      "KEUANGAN",
+      "ADMIN",
+      "MANAJEMEN",
+      "MPP"
+     ]
+    },
+    {
+     "href": "/kasir/pembayaran-online",
+     "label": "Pembayaran Online",
+     "kode": "pembayaran-online",
+     "peran": [
+      "SUPERADMIN",
+      "KASIR",
+      "KEUANGAN",
+      "ADMIN"
+     ]
+    },
+    {
+     "href": "/kasir/e-meterai",
+     "label": "e-Meterai",
+     "kode": "emeterai",
+     "peran": [
+      "SUPERADMIN",
+      "KASIR",
+      "KEUANGAN",
+      "ADMIN",
+      "MANAJEMEN"
+     ]
+    },
+    {
+     "href": "/kasir/cicilan",
+     "label": "Cicilan Piutang Pasien",
+     "kode": "cicilan-piutang",
+     "peran": [
+      "SUPERADMIN",
+      "KASIR",
+      "KEUANGAN",
+      "ADMIN",
+      "MANAJEMEN"
+     ]
+    },
+    {
+     "href": "/kasir/edc",
+     "label": "Terminal EDC",
+     "kode": "edc-terminal",
+     "peran": [
+      "SUPERADMIN",
+      "KASIR",
+      "KEUANGAN",
+      "ADMIN"
+     ]
+    },
+    {
+     "href": "/surat",
+     "label": "Surat Keterangan",
+     "kode": "surat",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "ADMIN",
+      "REKAM_MEDIS"
+     ]
+    },
+    {
+     "href": "/laporan",
+     "label": "Laporan",
+     "kode": "laporan",
+     "peran": [
+      "SUPERADMIN",
+      "KEPALA_UNIT",
+      "APOTEKER",
+      "KASIR",
+      "KODER",
+      "KEUANGAN",
+      "LOGISTIK",
+      "KOMITE_MUTU",
+      "SDM",
+      "ADMIN",
+      "REKAM_MEDIS",
+      "MANAJEMEN",
+      "KEPALA_FARMASI",
+      "TIM_PPRA"
+     ]
+    },
+    {
+     "href": "/ekspor",
+     "label": "Pusat Ekspor Data",
+     "kode": "ekspor-data",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "RADIOLOGI",
+      "PERAWAT",
+      "KEPALA_UNIT",
+      "APOTEKER",
+      "LAB",
+      "NUTRISIONIS",
+      "KASIR",
+      "PENDAFTARAN",
+      "KODER",
+      "KEUANGAN",
+      "LOGISTIK",
+      "KOMITE_MUTU",
+      "SDM",
+      "ADMIN",
+      "REKAM_MEDIS",
+      "MANAJEMEN",
+      "KEPALA_FARMASI",
+      "MPP",
+      "TIM_PPRA",
+      "TERAPIS",
+      "PETUGAS_JENAZAH"
+     ]
+    }
+   ]
+  },
+  {
+   "kode": "grp.penjamin",
+   "label": "Penjamin & Jaminan",
+   "items": [
+    {
+     "href": "/kontrak-penjamin",
+     "label": "Kontrak Penjamin",
+     "kode": "kontrak-penjamin",
+     "peran": [
+      "SUPERADMIN",
+      "KASIR",
+      "PENDAFTARAN",
+      "KEUANGAN",
+      "ADMIN"
+     ]
+    },
+    {
+     "href": "/kontrak-penjamin/cek-jaminan",
+     "label": "Cek Jaminan",
+     "kode": "cek-jaminan",
+     "peran": [
+      "SUPERADMIN",
+      "KASIR",
+      "PENDAFTARAN",
+      "KEUANGAN",
+      "ADMIN"
+     ]
+    },
+    {
+     "href": "/tpa",
+     "label": "Bridging TPA (GL/LOG)",
+     "kode": "tpa-bridging",
+     "peran": [
+      "SUPERADMIN",
+      "PERAWAT",
+      "KEPALA_UNIT",
+      "KASIR",
+      "PENDAFTARAN",
+      "KODER",
+      "KEUANGAN",
+      "ADMIN",
+      "MANAJEMEN",
+      "MPP"
+     ]
+    },
+    {
+     "href": "/kontrak-penjamin/jkn-tertunda",
+     "label": "JKN Tertunda (Reaktivasi)",
+     "kode": "jkn-tertunda",
+     "peran": [
+      "SUPERADMIN",
+      "KASIR",
+      "PENDAFTARAN",
+      "KODER",
+      "KEUANGAN",
+      "ADMIN",
+      "MANAJEMEN"
+     ]
+    },
+    {
+     "href": "/kontrak-penjamin/kasus",
+     "label": "Kasus KLL & Kecelakaan Kerja",
+     "kode": "kasus-kecelakaan",
+     "peran": [
+      "SUPERADMIN",
+      "KASIR",
+      "PENDAFTARAN",
+      "KODER",
+      "KEUANGAN",
+      "ADMIN",
+      "MANAJEMEN"
+     ]
+    },
+    {
+     "href": "/kontrak-penjamin/alat-bantu",
+     "label": "Klaim Alat Bantu JKN",
+     "kode": "alat-bantu-jkn",
+     "peran": [
+      "SUPERADMIN",
+      "KASIR",
+      "PENDAFTARAN",
+      "KODER",
+      "KEUANGAN",
+      "ADMIN",
+      "MANAJEMEN"
+     ]
+    },
+    {
+     "href": "/kontrak-penjamin/invoice",
+     "label": "Tagihan ke Penjamin",
+     "kode": "invoice-penjamin",
+     "peran": [
+      "SUPERADMIN",
+      "KASIR",
+      "KEUANGAN",
+      "ADMIN"
+     ]
+    },
+    {
+     "href": "/kontrak-penjamin/harga-obat",
+     "label": "Harga Obat per Penjamin",
+     "kode": "harga-obat-penjamin",
+     "peran": [
+      "SUPERADMIN"
+     ]
+    },
+    {
+     "href": "/kontrak-penjamin/monitoring-jkn",
+     "label": "Monitoring Biaya JKN",
+     "kode": "monitoring-jkn",
+     "peran": [
+      "SUPERADMIN",
+      "KASIR",
+      "PENDAFTARAN",
+      "KODER",
+      "KEUANGAN",
+      "ADMIN",
+      "REKAM_MEDIS",
+      "MANAJEMEN",
+      "TIM_PK_JKN"
+     ]
+    },
+    {
+     "href": "/kontrak-penjamin/obat-kronis",
+     "label": "Obat Kronis JKN",
+     "kode": "obat-kronis",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "PERAWAT",
+      "APOTEKER",
+      "KODER",
+      "KEUANGAN",
+      "LOGISTIK",
+      "ADMIN",
+      "REKAM_MEDIS",
+      "MANAJEMEN",
+      "KEPALA_FARMASI",
+      "TIM_PK_JKN"
+     ]
+    }
+   ]
+  },
+  {
+   "kode": "grp.akuntansi",
+   "label": "Akuntansi & Keuangan",
+   "items": [
+    {
+     "href": "/akuntansi",
+     "label": "Ringkasan Keuangan",
+     "kode": "akuntansi",
+     "peran": [
+      "SUPERADMIN",
+      "KEUANGAN",
+      "MANAJEMEN"
+     ]
+    },
+    {
+     "href": "/akuntansi/jurnal",
+     "label": "Jurnal",
+     "kode": "akuntansi-jurnal",
+     "peran": [
+      "SUPERADMIN",
+      "KEUANGAN",
+      "MANAJEMEN"
+     ]
+    },
+    {
+     "href": "/akuntansi/persetujuan",
+     "label": "Persetujuan Jurnal",
+     "kode": "akuntansi-persetujuan",
+     "peran": [
+      "SUPERADMIN"
+     ]
+    },
+    {
+     "href": "/akuntansi/buku-besar",
+     "label": "Buku Besar",
+     "kode": "akuntansi-buku-besar",
+     "peran": [
+      "SUPERADMIN",
+      "KEUANGAN",
+      "MANAJEMEN"
+     ]
+    },
+    {
+     "href": "/akuntansi/piutang",
+     "label": "Piutang",
+     "kode": "akuntansi-piutang",
+     "peran": [
+      "SUPERADMIN",
+      "KASIR",
+      "KEUANGAN",
+      "ADMIN"
+     ]
+    },
+    {
+     "href": "/akuntansi/hutang",
+     "label": "Utang Usaha",
+     "kode": "akuntansi-hutang",
+     "peran": [
+      "SUPERADMIN",
+      "KEUANGAN"
+     ]
+    },
+    {
+     "href": "/akuntansi/pajak",
+     "label": "Pajak & e-Bupot",
+     "kode": "akuntansi-pajak",
+     "peran": [
+      "SUPERADMIN",
+      "KEUANGAN",
+      "MANAJEMEN"
+     ]
+    },
+    {
+     "href": "/akuntansi/kas-bank",
+     "label": "Kas & Bank",
+     "kode": "akuntansi-kas",
+     "peran": [
+      "SUPERADMIN",
+      "KEUANGAN"
+     ]
+    },
+    {
+     "href": "/akuntansi/aset",
+     "label": "Aset Tetap",
+     "kode": "akuntansi-aset",
+     "peran": [
+      "SUPERADMIN",
+      "KEUANGAN"
+     ]
+    },
+    {
+     "href": "/akuntansi/laporan",
+     "label": "Laporan Keuangan",
+     "kode": "akuntansi-laporan",
+     "peran": [
+      "SUPERADMIN",
+      "KEUANGAN",
+      "MANAJEMEN"
+     ]
+    },
+    {
+     "href": "/akuntansi/anggaran",
+     "label": "Anggaran & Realisasi",
+     "kode": "akuntansi-anggaran",
+     "peran": [
+      "SUPERADMIN",
+      "KEPALA_UNIT",
+      "KEUANGAN",
+      "MANAJEMEN"
+     ]
+    },
+    {
+     "href": "/akuntansi/blu",
+     "label": "Laporan SAP (BLU/BLUD)",
+     "kode": "akuntansi-blu",
+     "peran": [
+      "SUPERADMIN",
+      "KEUANGAN",
+      "MANAJEMEN"
+     ]
+    },
+    {
+     "href": "/akuntansi/unit-cost",
+     "label": "Unit Cost & Tarif",
+     "kode": "akuntansi-unit-cost",
+     "peran": [
+      "SUPERADMIN",
+      "KEUANGAN",
+      "MANAJEMEN"
+     ]
+    },
+    {
+     "href": "/akuntansi/costing",
+     "label": "Biaya per Pasien",
+     "kode": "akuntansi-costing",
+     "peran": [
+      "SUPERADMIN",
+      "KODER",
+      "KEUANGAN",
+      "MANAJEMEN"
+     ]
+    },
+    {
+     "href": "/akuntansi/tutup-buku",
+     "label": "Tutup Buku & Posting",
+     "kode": "akuntansi-tutup-buku",
+     "peran": [
+      "SUPERADMIN",
+      "KEUANGAN"
+     ]
+    },
+    {
+     "href": "/akuntansi/master",
+     "label": "Master Akuntansi",
+     "kode": "akuntansi-master",
+     "peran": [
+      "SUPERADMIN",
+      "KEUANGAN",
+      "MANAJEMEN"
+     ]
+    }
+   ]
+  },
+  {
+   "kode": "grp.logistik",
+   "label": "Logistik & Aset",
+   "items": [
+    {
+     "href": "/logistik",
+     "label": "Ringkasan Logistik",
+     "kode": "logistik",
+     "peran": [
+      "SUPERADMIN",
+      "KEPALA_UNIT",
+      "APOTEKER",
+      "LOGISTIK",
+      "ADMIN",
+      "MANAJEMEN",
+      "KEPALA_FARMASI"
+     ]
+    },
+    {
+     "href": "/logistik/persetujuan",
+     "label": "Persetujuan",
+     "kode": "logistik-persetujuan",
+     "peran": [
+      "SUPERADMIN",
+      "KEPALA_UNIT",
+      "APOTEKER",
+      "LOGISTIK",
+      "ADMIN",
+      "KEPALA_FARMASI"
+     ]
+    },
+    {
+     "href": "/logistik/permintaan-unit",
+     "label": "Permintaan Barang Unit",
+     "kode": "logistik-permintaan-unit",
+     "peran": [
+      "SUPERADMIN",
+      "KEPALA_UNIT",
+      "APOTEKER",
+      "LOGISTIK",
+      "ADMIN",
+      "MANAJEMEN",
+      "KEPALA_FARMASI"
+     ]
+    },
+    {
+     "href": "/logistik/pr",
+     "label": "Permintaan Pembelian",
+     "kode": "logistik-pr",
+     "peran": [
+      "SUPERADMIN",
+      "KEPALA_UNIT",
+      "APOTEKER",
+      "LOGISTIK",
+      "ADMIN",
+      "MANAJEMEN",
+      "KEPALA_FARMASI"
+     ]
+    },
+    {
+     "href": "/logistik/po",
+     "label": "Pesanan Pembelian (PO)",
+     "kode": "logistik-po",
+     "peran": [
+      "SUPERADMIN",
+      "KEPALA_UNIT",
+      "APOTEKER",
+      "LOGISTIK",
+      "ADMIN",
+      "MANAJEMEN",
+      "KEPALA_FARMASI"
+     ]
+    },
+    {
+     "href": "/logistik/inaproc",
+     "label": "Impor e-Katalog / INAPROC",
+     "kode": "logistik-inaproc",
+     "peran": [
+      "SUPERADMIN",
+      "KEUANGAN",
+      "LOGISTIK",
+      "ADMIN"
+     ]
+    },
+    {
+     "href": "/logistik/penerimaan",
+     "label": "Penerimaan Barang",
+     "kode": "logistik-penerimaan",
+     "peran": [
+      "SUPERADMIN",
+      "KEPALA_UNIT",
+      "APOTEKER",
+      "LOGISTIK",
+      "ADMIN",
+      "MANAJEMEN",
+      "KEPALA_FARMASI"
+     ]
+    },
+    {
+     "href": "/logistik/retur",
+     "label": "Retur Pemasok",
+     "kode": "logistik-retur",
+     "peran": [
+      "SUPERADMIN",
+      "KEPALA_UNIT",
+      "APOTEKER",
+      "LOGISTIK",
+      "ADMIN",
+      "MANAJEMEN",
+      "KEPALA_FARMASI"
+     ]
+    },
+    {
+     "href": "/logistik/gudang",
+     "label": "Gudang & Stok",
+     "kode": "logistik-gudang",
+     "peran": [
+      "SUPERADMIN",
+      "KEPALA_UNIT",
+      "APOTEKER",
+      "LOGISTIK",
+      "ADMIN",
+      "MANAJEMEN",
+      "KEPALA_FARMASI"
+     ]
+    },
+    {
+     "href": "/logistik/perencanaan",
+     "label": "Perencanaan Kebutuhan",
+     "kode": "logistik-perencanaan",
+     "peran": [
+      "SUPERADMIN",
+      "KEPALA_UNIT",
+      "APOTEKER",
+      "LOGISTIK",
+      "ADMIN",
+      "MANAJEMEN",
+      "KEPALA_FARMASI"
+     ]
+    },
+    {
+     "href": "/logistik/pemasok",
+     "label": "Pemasok & Barang Umum",
+     "kode": "logistik-pemasok",
+     "peran": [
+      "SUPERADMIN",
+      "KEPALA_UNIT",
+      "APOTEKER",
+      "LOGISTIK",
+      "ADMIN",
+      "MANAJEMEN",
+      "KEPALA_FARMASI"
+     ]
+    },
+    {
+     "href": "/alat",
+     "label": "Inventaris & Kalibrasi Alat",
+     "kode": "alat",
+     "peran": [
+      "SUPERADMIN",
+      "LOGISTIK"
+     ]
+    },
+    {
+     "href": "/logistik/bmn",
+     "label": "BMN (SAKTI / SIMAK-BMN)",
+     "kode": "logistik-bmn",
+     "peran": [
+      "SUPERADMIN",
+      "KEUANGAN",
+      "LOGISTIK",
+      "ADMIN"
+     ]
+    },
+    {
+     "href": "/alat/perbaikan",
+     "label": "Perbaikan Alat",
+     "kode": "alat-perbaikan",
+     "peran": [
+      "SUPERADMIN",
+      "LOGISTIK"
+     ]
+    },
+    {
+     "href": "/limbah-b3",
+     "label": "Limbah B3",
+     "kode": "limbah-b3",
+     "peran": [
+      "SUPERADMIN",
+      "PERAWAT",
+      "KEPALA_UNIT",
+      "LOGISTIK",
+      "KOMITE_MUTU",
+      "ADMIN",
+      "MANAJEMEN",
+      "K3RS_KESLING",
+      "PETUGAS_CSSD"
+     ]
+    },
+    {
+     "href": "/mfk/b3",
+     "label": "Bahan B3 & MSDS",
+     "kode": "mfk-b3",
+     "peran": [
+      "SUPERADMIN",
+      "KEPALA_UNIT",
+      "LAB",
+      "LOGISTIK",
+      "KOMITE_MUTU",
+      "MANAJEMEN",
+      "K3RS_KESLING"
+     ]
+    },
+    {
+     "href": "/mfk/utilitas",
+     "label": "Utilitas & Inspeksi",
+     "kode": "mfk-utilitas",
+     "peran": [
+      "SUPERADMIN",
+      "LOGISTIK",
+      "KOMITE_MUTU",
+      "MANAJEMEN",
+      "K3RS_KESLING"
+     ]
+    },
+    {
+     "href": "/alat/vigilans",
+     "label": "Vigilans Alkes (KTD)",
+     "kode": "alat-vigilans",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "RADIOLOGI",
+      "PERAWAT",
+      "KEPALA_UNIT",
+      "APOTEKER",
+      "LAB",
+      "LOGISTIK",
+      "KOMITE_MUTU",
+      "ADMIN",
+      "MANAJEMEN",
+      "K3RS_KESLING",
+      "TERAPIS",
+      "PETUGAS_CSSD"
+     ]
+    }
+   ]
+  },
+  {
+   "kode": "grp.sdm",
+   "label": "SDM & Kepegawaian",
+   "items": [
+    {
+     "href": "/sdm",
+     "label": "Dashboard SDM",
+     "kode": "sdm-dashboard",
+     "peran": [
+      "SUPERADMIN",
+      "KEPALA_UNIT",
+      "SDM",
+      "MANAJEMEN"
+     ]
+    },
+    {
+     "href": "/sdm/pegawai",
+     "label": "Data Pegawai",
+     "kode": "sdm-pegawai",
+     "peran": [
+      "SUPERADMIN",
+      "KEPALA_UNIT",
+      "SDM",
+      "MANAJEMEN"
+     ]
+    },
+    {
+     "href": "/sdm/kredensial",
+     "label": "Kredensial & Kewenangan Klinis",
+     "kode": "sdm-kredensial",
+     "peran": [
+      "SUPERADMIN",
+      "KEPALA_UNIT",
+      "SDM",
+      "MANAJEMEN"
+     ]
+    },
+    {
+     "href": "/sdm/oppe",
+     "label": "OPPE Dokter (Komite Medik)",
+     "kode": "sdm-oppe",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "KOMITE_MUTU",
+      "SDM",
+      "ADMIN",
+      "MANAJEMEN",
+      "KOMITE_MEDIK"
+     ]
+    },
+    {
+     "href": "/sdm/jadwal",
+     "label": "Jadwal Dinas",
+     "kode": "sdm-jadwal",
+     "peran": [
+      "SUPERADMIN",
+      "KEPALA_UNIT",
+      "SDM",
+      "MANAJEMEN"
+     ]
+    },
+    {
+     "href": "/sdm/presensi",
+     "label": "Presensi",
+     "kode": "sdm-presensi",
+     "peran": [
+      "SUPERADMIN",
+      "KEPALA_UNIT",
+      "SDM",
+      "MANAJEMEN"
+     ]
+    },
+    {
+     "href": "/sdm/pengajuan",
+     "label": "Cuti, Lembur & Tukar Dinas",
+     "kode": "sdm-pengajuan",
+     "peran": [
+      "SUPERADMIN",
+      "KEPALA_UNIT",
+      "SDM",
+      "MANAJEMEN"
+     ]
+    },
+    {
+     "href": "/sdm/pengembangan",
+     "label": "Diklat & Penilaian Kinerja",
+     "kode": "sdm-pengembangan",
+     "peran": [
+      "SUPERADMIN",
+      "KEPALA_UNIT",
+      "SDM",
+      "MANAJEMEN"
+     ]
+    },
+    {
+     "href": "/penggajian",
+     "label": "Penggajian",
+     "kode": "penggajian",
+     "peran": [
+      "SUPERADMIN",
+      "SDM"
+     ]
+    },
+    {
+     "href": "/penggajian/jasa-pelayanan",
+     "label": "Jasa Pelayanan (Remunerasi)",
+     "kode": "jasa-pelayanan",
+     "peran": [
+      "SUPERADMIN",
+      "KEUANGAN",
+      "SDM",
+      "MANAJEMEN"
+     ]
+    },
+    {
+     "href": "/penggajian/parameter",
+     "label": "Parameter Gaji & Pajak",
+     "kode": "penggajian-parameter",
+     "peran": [
+      "SUPERADMIN",
+      "SDM"
+     ]
+    },
+    {
+     "href": "/sdm/master",
+     "label": "Master SDM",
+     "kode": "sdm-master",
+     "peran": [
+      "SUPERADMIN",
+      "SDM"
+     ]
+    }
+   ]
+  },
+  {
+   "kode": "grp.akademik",
+   "label": "Pendidikan & Penelitian",
+   "items": [
+    {
+     "href": "/pendidikan",
+     "label": "Pendidikan Klinik",
+     "kode": "pendidikan-klinik",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "PERAWAT",
+      "SDM",
+      "ADMIN",
+      "MANAJEMEN",
+      "KOMITE_MEDIK",
+      "PESERTA_DIDIK"
+     ]
+    },
+    {
+     "href": "/penelitian",
+     "label": "Registrasi Penelitian",
+     "kode": "penelitian",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "PERAWAT",
+      "KOMITE_MUTU",
+      "ADMIN",
+      "REKAM_MEDIS",
+      "MANAJEMEN",
+      "KOMITE_MEDIK",
+      "PENELITI"
+     ]
+    }
+   ]
+  },
+  {
+   "kode": "grp.mutu",
+   "label": "Mutu & Keselamatan",
+   "items": [
+    {
+     "href": "/lapor-insiden",
+     "label": "Lapor Insiden",
+     "kode": "lapor-insiden",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "RADIOLOGI",
+      "PERAWAT",
+      "KEPALA_UNIT",
+      "APOTEKER",
+      "LAB",
+      "NUTRISIONIS",
+      "KASIR",
+      "PENDAFTARAN",
+      "KODER",
+      "KEUANGAN",
+      "LOGISTIK",
+      "KOMITE_MUTU",
+      "SDM",
+      "ADMIN",
+      "REKAM_MEDIS",
+      "MANAJEMEN",
+      "KEPALA_FARMASI",
+      "MPP",
+      "PETUGAS_KEBERSIHAN",
+      "TIM_PPRA",
+      "TIM_PK_JKN",
+      "K3RS_KESLING",
+      "KOMITE_MEDIK",
+      "PESERTA_DIDIK",
+      "PENELITI",
+      "TERAPIS",
+      "PETUGAS_CSSD",
+      "PETUGAS_AMBULANS",
+      "PETUGAS_JENAZAH"
+     ]
+    },
+    {
+     "href": "/mutu",
+     "label": "Indikator Mutu Nasional",
+     "kode": "mutu-inm",
+     "peran": [
+      "SUPERADMIN",
+      "KEPALA_UNIT",
+      "KOMITE_MUTU",
+      "ADMIN",
+      "MANAJEMEN",
+      "KOMITE_MEDIK"
+     ]
+    },
+    {
+     "href": "/mutu/indikator",
+     "label": "Indikator RS & Unit",
+     "kode": "mutu-rs",
+     "peran": [
+      "SUPERADMIN",
+      "KEPALA_UNIT",
+      "KOMITE_MUTU",
+      "ADMIN",
+      "MANAJEMEN",
+      "KOMITE_MEDIK"
+     ]
+    },
+    {
+     "href": "/mutu/luaran",
+     "label": "Indikator Luaran Klinis",
+     "kode": "mutu-luaran",
+     "peran": [
+      "SUPERADMIN",
+      "KEPALA_UNIT",
+      "KOMITE_MUTU",
+      "SDM",
+      "ADMIN",
+      "MANAJEMEN",
+      "KOMITE_MEDIK"
+     ]
+    },
+    {
+     "href": "/mutu/audit-klinis",
+     "label": "Audit Klinis",
+     "kode": "mutu-audit-klinis",
+     "peran": [
+      "SUPERADMIN",
+      "KOMITE_MUTU",
+      "MANAJEMEN",
+      "KOMITE_MEDIK"
+     ]
+    },
+    {
+     "href": "/mutu/insiden",
+     "label": "Insiden Keselamatan Pasien",
+     "kode": "mutu-ikp",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "RADIOLOGI",
+      "PERAWAT",
+      "KEPALA_UNIT",
+      "APOTEKER",
+      "LAB",
+      "NUTRISIONIS",
+      "KASIR",
+      "KOMITE_MUTU",
+      "ADMIN",
+      "REKAM_MEDIS",
+      "KEPALA_FARMASI"
+     ]
+    },
+    {
+     "href": "/mutu/risiko",
+     "label": "Manajemen Risiko",
+     "kode": "mutu-risiko",
+     "peran": [
+      "SUPERADMIN",
+      "KEPALA_UNIT",
+      "KOMITE_MUTU",
+      "ADMIN",
+      "MANAJEMEN",
+      "KOMITE_MEDIK"
+     ]
+    },
+    {
+     "href": "/ppi",
+     "label": "Pengendalian Infeksi (PPI)",
+     "kode": "ppi",
+     "peran": [
+      "SUPERADMIN",
+      "PERAWAT",
+      "KOMITE_MUTU",
+      "ADMIN"
+     ]
+    },
+    {
+     "href": "/kepuasan",
+     "label": "Survei Kepuasan & Pengaduan",
+     "kode": "kepuasan",
+     "peran": [
+      "SUPERADMIN",
+      "KOMITE_MUTU",
+      "ADMIN",
+      "MANAJEMEN"
+     ]
+    },
+    {
+     "href": "/mfk",
+     "label": "Dashboard MFK",
+     "kode": "mfk",
+     "peran": [
+      "SUPERADMIN",
+      "LOGISTIK",
+      "KOMITE_MUTU",
+      "ADMIN",
+      "MANAJEMEN",
+      "K3RS_KESLING"
+     ]
+    },
+    {
+     "href": "/registri-implan",
+     "label": "Registri Implan & Recall",
+     "kode": "registri-implan",
+     "peran": [
+      "SUPERADMIN",
+      "KOMITE_MUTU",
+      "ADMIN",
+      "MANAJEMEN",
+      "KEPALA_FARMASI"
+     ]
+    },
+    {
+     "href": "/mfk/k3rs",
+     "label": "K3RS & Kecelakaan Kerja",
+     "kode": "mfk-k3rs",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "RADIOLOGI",
+      "PERAWAT",
+      "KEPALA_UNIT",
+      "APOTEKER",
+      "LAB",
+      "NUTRISIONIS",
+      "KASIR",
+      "PENDAFTARAN",
+      "KODER",
+      "KEUANGAN",
+      "LOGISTIK",
+      "KOMITE_MUTU",
+      "SDM",
+      "ADMIN",
+      "REKAM_MEDIS",
+      "MANAJEMEN",
+      "K3RS_KESLING",
+      "TERAPIS",
+      "PETUGAS_CSSD",
+      "PETUGAS_AMBULANS",
+      "PETUGAS_JENAZAH"
+     ]
+    },
+    {
+     "href": "/mfk/bencana",
+     "label": "Kesiapsiagaan Bencana",
+     "kode": "mfk-bencana",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "PERAWAT",
+      "KEPALA_UNIT",
+      "PENDAFTARAN",
+      "LOGISTIK",
+      "KOMITE_MUTU",
+      "ADMIN",
+      "MANAJEMEN",
+      "K3RS_KESLING"
+     ]
+    },
+    {
+     "href": "/mfk/icra",
+     "label": "ICRA Renovasi & Konstruksi",
+     "kode": "mfk-icra",
+     "peran": [
+      "SUPERADMIN",
+      "KEPALA_UNIT",
+      "LOGISTIK",
+      "KOMITE_MUTU",
+      "MANAJEMEN",
+      "K3RS_KESLING"
+     ]
+    }
+   ]
+  },
+  {
+   "kode": "grp.pengaturan",
+   "label": "Pengaturan RS",
+   "items": [
+    {
+     "href": "/master",
+     "label": "Master Data",
+     "kode": "master",
+     "peran": [
+      "SUPERADMIN",
+      "ADMIN"
+     ]
+    },
+    {
+     "href": "/impor",
+     "label": "Impor Data",
+     "kode": "impor-data",
+     "peran": [
+      "SUPERADMIN",
+      "KEUANGAN",
+      "LOGISTIK",
+      "SDM",
+      "ADMIN",
+      "REKAM_MEDIS"
+     ]
+    },
+    {
+     "href": "/paket",
+     "label": "Paket Layanan",
+     "kode": "paket-layanan",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "PERAWAT",
+      "ADMIN"
+     ]
+    },
+    {
+     "href": "/pengaturan/formulir",
+     "label": "Formulir Asesmen",
+     "kode": "formulir",
+     "peran": [
+      "SUPERADMIN",
+      "ADMIN"
+     ]
+    },
+    {
+     "href": "/cdss",
+     "label": "Aturan Keamanan Obat (CDSS)",
+     "kode": "cdss",
+     "peran": [
+      "SUPERADMIN",
+      "APOTEKER",
+      "ADMIN",
+      "KEPALA_FARMASI"
+     ]
+    },
+    {
+     "href": "/koreksi-data",
+     "label": "Koreksi Data",
+     "kode": "koreksi-data",
+     "peran": [
+      "SUPERADMIN",
+      "ADMIN",
+      "REKAM_MEDIS"
+     ]
+    },
+    {
+     "href": "/pengguna",
+     "label": "Pengguna & Akses",
+     "kode": "pengguna",
+     "peran": [
+      "SUPERADMIN",
+      "ADMIN"
+     ]
+    },
+    {
+     "href": "/pengaturan/layar-informasi",
+     "label": "Layar Informasi (TV)",
+     "kode": "layar-informasi",
+     "peran": [
+      "SUPERADMIN",
+      "ADMIN"
+     ]
+    },
+    {
+     "href": "/pengaturan",
+     "label": "Identitas & Dokumen RS",
+     "kode": "pengaturan-rs",
+     "peran": [
+      "SUPERADMIN",
+      "ADMIN"
+     ]
+    },
+    {
+     "href": "/pengaturan/format-dokumen",
+     "label": "Format Dokumen & Ekspor",
+     "kode": "format-dokumen",
+     "peran": [
+      "SUPERADMIN",
+      "ADMIN"
+     ]
+    },
+    {
+     "href": "/notifikasi",
+     "label": "Notifikasi WA & Email",
+     "kode": "notifikasi",
+     "peran": [
+      "SUPERADMIN",
+      "ADMIN"
+     ]
+    },
+    {
+     "href": "/pengaturan/audit",
+     "label": "Jejak Audit",
+     "kode": "audit",
+     "peran": [
+      "SUPERADMIN",
+      "ADMIN",
+      "MANAJEMEN"
+     ]
+    },
+    {
+     "href": "/layanan-ai",
+     "label": "Layanan AI",
+     "kode": "layanan-ai",
+     "peran": [
+      "SUPERADMIN",
+      "KOMITE_MUTU",
+      "ADMIN",
+      "MANAJEMEN"
+     ]
+    }
+   ]
+  },
+  {
+   "kode": "grp.grup-rs",
+   "label": "Grup RS",
+   "items": [
+    {
+     "href": "/grup-rs",
+     "label": "Dashboard Grup RS",
+     "kode": "grup-rs-dashboard",
+     "peran": [
+      "SUPERADMIN",
+      "ADMIN",
+      "MANAJEMEN"
+     ]
+    },
+    {
+     "href": "/grup-rs/master",
+     "label": "Master Bersama",
+     "kode": "grup-rs-master",
+     "peran": [
+      "SUPERADMIN",
+      "ADMIN"
+     ]
+    },
+    {
+     "href": "/grup-rs/rujukan",
+     "label": "Rujukan Grup",
+     "kode": "grup-rs-rujukan",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "PENDAFTARAN",
+      "ADMIN",
+      "REKAM_MEDIS"
+     ]
+    },
+    {
+     "href": "/grup-rs/pengaturan",
+     "label": "Pengaturan Grup RS",
+     "kode": "grup-rs-pengaturan",
+     "peran": [
+      "SUPERADMIN"
+     ]
+    }
+   ]
+  },
+  {
+   "kode": "grp.sistem",
+   "label": "Sistem",
+   "items": [
+    {
+     "href": "/sistem",
+     "label": "Konsol Super Admin",
+     "kode": "sistem",
+     "peran": [
+      "SUPERADMIN"
+     ]
+    },
+    {
+     "href": "/keamanan",
+     "label": "Keamanan & Audit",
+     "kode": "keamanan",
+     "peran": [
+      "SUPERADMIN",
+      "ADMIN"
+     ]
+    },
+    {
+     "href": "/pelindungan-data",
+     "label": "Pelindungan Data Pribadi",
+     "kode": "pelindungan-data",
+     "peran": [
+      "SUPERADMIN",
+      "ADMIN",
+      "REKAM_MEDIS",
+      "MANAJEMEN"
+     ]
+    },
+    {
+     "href": "/downtime",
+     "label": "Mode Downtime",
+     "kode": "downtime",
+     "peran": [
+      "SUPERADMIN",
+      "DOKTER",
+      "PERAWAT",
+      "KEPALA_UNIT",
+      "APOTEKER",
+      "PENDAFTARAN",
+      "ADMIN",
+      "REKAM_MEDIS",
+      "MANAJEMEN",
+      "KEPALA_FARMASI"
+     ]
+    },
+    {
+     "href": "/asesmen-keamanan",
+     "label": "Asesmen Keamanan & Pentest",
+     "kode": "asesmen-keamanan",
+     "peran": [
+      "SUPERADMIN",
+      "ADMIN",
+      "MANAJEMEN"
+     ]
+    },
+    {
+     "href": "/sistem/fhir-api",
+     "label": "Klien API FHIR",
+     "kode": "fhir-api",
+     "peran": [
+      "SUPERADMIN"
+     ]
+    }
+   ]
+  }
+ ]
+}

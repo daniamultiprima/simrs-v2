@@ -1,0 +1,743 @@
+<section class="bab" id="bab-mutu">
+  <h1 id="bab-mutu-judul">Mutu &amp; Keselamatan</h1>
+  <p class="pengantar">Bab ini menjelaskan kelompok menu <b>Mutu &amp; Keselamatan</b>: pelaporan dan investigasi insiden keselamatan
+    pasien (IKP), indikator mutu (INM, indikator prioritas RS, indikator unit, luaran klinis), audit klinis, manajemen risiko,
+    pencegahan &amp; pengendalian infeksi (PPI), survei kepuasan &amp; pengaduan, serta Manajemen Fasilitas &amp; Keselamatan (MFK):
+    K3RS, kesiapsiagaan bencana, ICRA, dan registri implan untuk penarikan produk (recall).</p>
+  <p>Pemakai utama bab ini adalah <b>Komite Mutu &amp; PPI</b> (<span class="akun">mutu.sari</span>) dan <b>Petugas K3RS &amp; Kesehatan
+    Lingkungan</b> (<span class="akun">k3rs.joko</span>). Menu <span class="ui">Lapor Insiden</span> terbuka untuk <b>semua petugas</b>;
+    Kepala Instalasi / Ruangan (<span class="akun">karu.lusiana</span>) mengisi indikator unit dan mengajukan ICRA; Komite Medik,
+    Manajemen, dan Admin RS terutama melihat laporan.</p>
+
+  <h2 id="mutu-alur">Alur besar mutu &amp; keselamatan</h2>
+  <ol class="langkah">
+    <li><span class="no">1</span><b>Lapor.</b> Setiap petugas yang menemukan insiden (KTD, KNC, KTC, KPC, sentinel) melapor di <a href="#m-lapor-insiden">Lapor Insiden</a>; kecelakaan kerja/tertusuk jarum dilapor di <a href="#m-mfk-k3rs">K3RS &amp; Kecelakaan Kerja</a>.</li>
+    <li><span class="no">2</span><b>Verifikasi &amp; investigasi.</b> Komite Mutu memverifikasi laporan di <a href="#m-mutu-insiden">Insiden Keselamatan Pasien</a>, lalu melakukan investigasi sederhana (grading biru/hijau) atau RCA (grading kuning/merah).</li>
+    <li><span class="no">3</span><b>Ukur.</b> Capaian indikator diisi tiap bulan (otomatis dari data pelayanan atau manual) di <a href="#m-mutu">Indikator Mutu Nasional</a> dan <a href="#m-mutu-indikator">Indikator RS &amp; Unit</a>; data PPI dan survei kepuasan ikut menjadi sumber INM.</li>
+    <li><span class="no">4</span><b>Kendalikan risiko.</b> Risiko yang ditemukan dicatat di <a href="#m-mutu-risiko">Manajemen Risiko</a> lengkap dengan pengendalian dan risiko sisa (residual).</li>
+    <li><span class="no">5</span><b>Perbaiki &amp; ukur ulang.</b> Audit klinis, rencana perbaikan (PDSA), dan re-audit menutup siklus peningkatan mutu.</li>
+  </ol>
+  <div class="catatan penting"><b>Budaya keselamatan, bukan mencari kesalahan</b>Laporan insiden bersifat rahasia dan dipakai untuk pembelajaran. Tulis fakta (apa, kapan, di mana, bagaimana) dan hindari menyebut nama petugas. Laporkan sesegera mungkin, idealnya kurang dari 2 × 24 jam setelah kejadian.</div>
+
+  <!-- ===================================================== LAPOR INSIDEN -->
+  <section class="menu">
+    <h2 id="m-lapor-insiden">Lapor Insiden</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Formulir laporan insiden keselamatan pasien yang dapat diisi oleh siapa saja. Sistem langsung menghitung grading risiko (biru/hijau/kuning/merah) sehingga Komite Mutu tahu laporan mana yang harus diinvestigasi lebih dulu.</dd>
+      <dt>Siapa</dt><dd>Semua peran (seluruh petugas yang dapat masuk ke SIMRS).</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Mutu &amp; Keselamatan › Lapor Insiden</span></dd>
+      <dt>Sebelum mulai</dt><dd>Siapkan waktu kejadian, lokasi (unit), dan kronologi singkat. Pasien terkait boleh dikosongkan.</dd>
+    </dl>
+    <figure><img src="img/mutu/lapor-01-menu.jpg" alt=""><figcaption>Menu Lapor Insiden (1) dan formulir Laporan Insiden Keselamatan Pasien (2).</figcaption></figure>
+
+    <h3>Mengirim laporan insiden</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Pilih <span class="ui">Jenis insiden</span>: KTD (Kejadian Tidak Diharapkan), KNC (Kejadian Nyaris Cedera), KTC (Kejadian Tidak Cedera), KPC (Kondisi Potensial Cedera), atau Kejadian Sentinel.</li>
+      <li><span class="no">2</span>Isi <span class="ui">Waktu kejadian</span> (tanggal dan jam). Waktu di masa depan ditolak.</li>
+      <li><span class="no">3</span>Pilih <span class="ui">Lokasi (unit)</span> tempat kejadian.</li>
+      <li><span class="no">4</span>Pilih <span class="ui">Kategori</span>, mis. <i>Kesalahan obat</i>, <i>Pasien jatuh</i>, <i>Transfusi</i>.</li>
+      <li><span class="no">5</span>Bila insiden menyangkut pasien tertentu, ketik minimal 2 huruf nama/No. RM pada <span class="ui">Pasien terkait (opsional)</span> lalu pilih pasiennya.</li>
+      <li><span class="no">6</span>Tulis <span class="ui">Kronologi kejadian</span> secara faktual, tanpa menyebut nama petugas.</li>
+      <li><span class="no">7</span>Tulis <span class="ui">Tindakan segera yang dilakukan</span> dan <span><span class="no">8</span></span> pilih siapa yang melakukannya.</li>
+      <li><span class="no">9</span>Pilih <span class="ui">Orang pertama yang melaporkan</span> (karyawan, pasien, keluarga, pengunjung, lainnya).</li>
+      <li><span class="no">10</span>Klik sel pada <span class="ui">Grading risiko</span> sesuai dampak (kolom) dan kemungkinan terulang (baris). <span><span class="no">11</span></span> Hasil grading tampil di bawah matriks.</li>
+      <li><span class="no">12</span>Centang <span class="ui">Tampilkan sebagai anonim</span> bila Anda tidak ingin nama Anda terlihat oleh pembaca laporan.</li>
+      <li><span class="no">13</span>Klik <span class="ui">Kirim laporan</span>.</li>
+    </ol>
+    <figure class="lebar"><img src="img/mutu/lapor-03-form.jpg" alt=""><figcaption>Formulir laporan insiden yang sudah diisi; nomor sesuai langkah di atas.</figcaption></figure>
+    <table class="isian"><thead><tr><th>Kolom</th><th>Wajib</th><th>Format / contoh</th><th>Keterangan</th></tr></thead><tbody>
+      <tr><td>Jenis insiden</td><td class="wajib">Ya</td><td>KTD / KNC / KTC / KPC / Sentinel</td><td>Bawaan KNC. Kejadian sentinel selalu bergrading MERAH.</td></tr>
+      <tr><td>Waktu kejadian</td><td class="wajib">Ya</td><td>18/11/2026 07:45</td><td>Tidak boleh di masa depan.</td></tr>
+      <tr><td>Lokasi (unit)</td><td class="wajib">Ya</td><td>Instalasi Gawat Darurat</td><td>Dari data master unit.</td></tr>
+      <tr><td>Kategori</td><td class="opsional">Tidak</td><td>Transfusi</td><td>Untuk rekap jenis insiden.</td></tr>
+      <tr><td>Pasien terkait</td><td class="opsional">Tidak</td><td>Ketik ≥ 2 huruf</td><td>Hanya untuk akun yang berhak melihat data pasien; pasien rahasia mengikuti aturan akses.</td></tr>
+      <tr><td>Kronologi kejadian</td><td class="wajib">Ya</td><td>Maks. 5.000 karakter</td><td>Fakta apa, kapan, di mana, bagaimana.</td></tr>
+      <tr><td>Tindakan segera</td><td class="opsional">Tidak</td><td>Maks. 3.000 karakter</td><td>Apa yang sudah dilakukan untuk mengurangi dampak.</td></tr>
+      <tr><td>Tindakan dilakukan oleh</td><td class="opsional">Tidak</td><td>Tim / Dokter / Perawat / Petugas lainnya</td><td></td></tr>
+      <tr><td>Orang pertama yang melaporkan</td><td class="opsional">Tidak</td><td>Karyawan (bawaan)</td><td></td></tr>
+      <tr><td>Grading risiko</td><td class="wajib">Ya</td><td>Dampak 1–5 × probabilitas 1–5</td><td>Bawaan 1 × 1 (BIRU). Lihat tabel grading di bawah.</td></tr>
+      <tr><td>Tampilkan sebagai anonim</td><td class="opsional">Tidak</td><td>Centang</td><td>Nama tampil "Anonim" bagi orang lain; identitas tetap tersimpan untuk audit internal.</td></tr>
+    </tbody></table>
+    <table><thead><tr><th>Grading</th><th>Arti</th><th>Tindak lanjut</th><th>Batas waktu</th></tr></thead><tbody>
+      <tr><td>BIRU</td><td>Risiko rendah</td><td>Investigasi sederhana</td><td>7 hari</td></tr>
+      <tr><td>HIJAU</td><td>Risiko moderat</td><td>Investigasi sederhana</td><td>14 hari</td></tr>
+      <tr><td>KUNING</td><td>Risiko tinggi</td><td>Root Cause Analysis (RCA)</td><td>45 hari</td></tr>
+      <tr><td>MERAH</td><td>Risiko ekstrem (termasuk semua kejadian sentinel)</td><td>Root Cause Analysis (RCA)</td><td>45 hari</td></tr>
+    </tbody></table>
+    <p><b>Hasil:</b> muncul pesan <i>"Laporan IKP-20261118-0004 terkirim"</i> dan kotak hijau <i>"Terima kasih — laporan … sudah diterima"</i>. Formulir dikosongkan kembali. Laporan masuk ke daftar <a href="#m-mutu-insiden">Insiden Keselamatan Pasien</a> dengan status <b>Dilaporkan</b>.</p>
+    <figure><img src="img/mutu/lapor-04-terkirim.jpg" alt=""><figcaption>Konfirmasi laporan diterima beserta nomor laporan (1).</figcaption></figure>
+
+    <h3>Pesan galat</h3>
+    <figure><img src="img/mutu/lapor-02-galat.jpg" alt=""><figcaption>Formulir dikirim kosong: ringkasan galat (1) dan pesan per kolom (2–4).</figcaption></figure>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Lengkapi kolom yang ditandai</td><td>Ada kolom wajib yang kosong.</td><td>Isi kolom yang bertanda merah.</td></tr>
+      <tr><td>Waktu kejadian wajib diisi</td><td>Tanggal/jam kosong.</td><td>Isi tanggal dan jam kejadian.</td></tr>
+      <tr><td>Waktu kejadian tidak boleh di masa depan / Waktu insiden tidak boleh di masa depan</td><td>Jam kejadian melewati jam sekarang.</td><td>Periksa tanggal dan jam (format 24 jam).</td></tr>
+      <tr><td>Lokasi (unit) kejadian wajib dipilih</td><td>Unit belum dipilih.</td><td>Pilih unit tempat kejadian.</td></tr>
+      <tr><td>Kronologi kejadian wajib diisi</td><td>Kronologi kosong.</td><td>Tuliskan kronologi singkat.</td></tr>
+      <tr><td>Gagal memuat pilihan (pada kolom pasien)</td><td>Akun Anda tidak berhak mencari data pasien (mis. Komite Mutu).</td><td>Kosongkan kolom pasien dan sebutkan No. RM di kronologi, atau minta perawat/dokter yang melapor.</td></tr>
+    </tbody></table>
+    <div class="catatan tips"><b>Tips</b>Laporan yang Anda kirim dapat dilihat kembali di menu <a href="#m-mutu-insiden">Insiden Keselamatan Pasien</a> (bila menu itu ada di peran Anda): petugas biasa hanya melihat laporannya sendiri.</div>
+  </section>
+
+  <!-- ===================================================== INM -->
+  <section class="menu">
+    <h2 id="m-mutu">Indikator Mutu Nasional</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Mencatat dan memantau capaian bulanan 13 Indikator Mutu Nasional (INM) rumah sakit. Sebagian besar dihitung otomatis dari data pelayanan (kebersihan tangan, APD, waktu tunggu rawat jalan, visite, hasil kritis, Fornas, komplain, kepuasan), sisanya diisi manual. Hasilnya dilaporkan ke Kementerian Kesehatan.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Admin RS, Komite Mutu &amp; PPI, Kepala Instalasi / Ruangan, Manajemen, Komite Medik. Tombol <span class="ui">Hitung otomatis</span> dan ikon pensil (input capaian) hanya muncul bagi yang berizin input mutu (Komite Mutu, Kepala Instalasi / Ruangan).</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Mutu &amp; Keselamatan › Indikator Mutu Nasional</span></dd>
+      <dt>Sebelum mulai</dt><dd>Agar perhitungan otomatis benar, data sumber harus lengkap: audit kepatuhan di <a href="#m-ppi">PPI</a>, survei dan pengaduan di <a href="#m-kepuasan">Survei Kepuasan &amp; Pengaduan</a>, serta data pelayanan (antrean poli, CPPT, hasil lab, resep, jadwal operasi).</dd>
+    </dl>
+    <figure><img src="img/mutu/inm-01-menu.jpg" alt=""><figcaption>Menu (1), periode bulan (2), tingkat RS / unit (3), Hitung otomatis (4), unduh Excel (5), tab Capaian bulanan dan Tren (6).</figcaption></figure>
+
+    <h3>Tab Capaian bulanan — menghitung otomatis</h3>
+    <ol class="langkah">
+      <li><span class="no">2</span>Pilih bulan pada kolom periode, mis. <i>November 2026</i>.</li>
+      <li><span class="no">3</span>Pilih <span class="ui">Tingkat rumah sakit</span> atau unit tertentu.</li>
+      <li><span class="no">4</span>Klik <span class="ui">Hitung otomatis</span>. Sistem menghitung numerator/denominator semua indikator otomatis dari data pelayanan bulan itu.</li>
+    </ol>
+    <p><b>Hasil:</b> muncul pesan <i>"16 indikator dihitung otomatis dari data pelayanan"</i>; kolom <span class="ui">Capaian</span> terisi dan <span class="ui">Status</span> menjadi <b>Tercapai</b> (hijau) atau <b>Belum tercapai</b> (merah). Indikator yang sudah diinput manual <b>tidak ditimpa</b> oleh perhitungan otomatis.</p>
+    <figure><img src="img/mutu/inm-02-hitung.jpg" alt=""><figcaption>Pesan hasil hitung otomatis (1), kolom Capaian (2) dan Status (3).</figcaption></figure>
+
+    <h3>Menginput capaian manual &amp; analisis PDSA</h3>
+    <ol class="langkah">
+      <li>Klik ikon pensil (<span class="ui">Input capaian</span>) di ujung baris indikator, mis. <i>INM-03 Kepatuhan identifikasi pasien</i>. Definisi numerator, denominator, dan target tampil di bagian atas jendela.</li>
+      <li><span class="no">1</span>Isi <span class="ui">Numerator</span> dan <span><span class="no">2</span></span> <span class="ui">Denominator</span> (angka format Indonesia, mis. <i>1.500</i> atau <i>12,5</i>).</li>
+      <li><span class="no">3</span>Tulis <span class="ui">Analisis &amp; rencana tindak lanjut (PDSA)</span>, terutama bila target belum tercapai.</li>
+      <li><span class="no">4</span>Klik <span class="ui">Simpan</span>. Muncul pesan <i>"Capaian disimpan"</i>; sumber berubah menjadi <b>Manual</b>.</li>
+    </ol>
+    <figure><img src="img/mutu/inm-05-input.jpg" alt=""><figcaption>Jendela input capaian INM-03.</figcaption></figure>
+    <table class="isian"><thead><tr><th>Kolom</th><th>Wajib</th><th>Format / contoh</th><th>Keterangan</th></tr></thead><tbody>
+      <tr><td>Numerator</td><td class="wajib">Ya</td><td>297</td><td>Angka ≥ 0. Untuk indikator persen tidak boleh melebihi denominator.</td></tr>
+      <tr><td>Denominator</td><td class="wajib">Ya</td><td>300</td><td>Angka ≥ 0.</td></tr>
+      <tr><td>Analisis &amp; rencana tindak lanjut (PDSA)</td><td class="opsional">Tidak</td><td>Plan–Do–Study–Act, maks. 4.000 karakter</td><td>Ikut terekspor ke Excel.</td></tr>
+    </tbody></table>
+    <div class="kolom2">
+      <figure class="kecil"><img src="img/mutu/inm-03-galat.jpg" alt=""><figcaption>Numerator (1) dan denominator (2) kosong.</figcaption></figure>
+      <figure class="kecil"><img src="img/mutu/inm-04-galat-nd.jpg" alt=""><figcaption>Numerator melebihi denominator (1).</figcaption></figure>
+    </div>
+
+    <h3>Tab Tren</h3>
+    <p>Tab <span class="ui">Tren 2026</span> menampilkan grafik run chart 12 bulan per indikator, dengan garis putus-putus target. Titik bertepi merah berarti bulan itu belum mencapai target. Angka di pojok kanan (mis. <i>4/4 bln</i>) = jumlah bulan tercapai dari bulan yang terisi.</p>
+    <figure><img src="img/mutu/inm-06-tren.jpg" alt=""><figcaption>Run chart per indikator; kartu INM-01 (1) tercapai 4 dari 4 bulan.</figcaption></figure>
+
+    <h3>Mengunduh Excel</h3>
+    <p>Klik <span class="ui">Excel</span> untuk mengunduh capaian bulan terpilih (kode, indikator, N, D, capaian, target, status, sumber, analisis) sebagai bahan rapat atau laporan.</p>
+
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Numerator wajib diisi / Denominator wajib diisi</td><td>Kolom angka kosong.</td><td>Isi kedua angka (boleh 0).</td></tr>
+      <tr><td>Numerator tidak boleh melebihi denominator (indikator persentase)</td><td>N &gt; D pada indikator persen.</td><td>Periksa kembali hasil hitungan.</td></tr>
+      <tr><td>Isi angka yang valid, mis. 1.500 atau 12,5</td><td>Ada huruf atau format angka salah.</td><td>Ketik angka saja; desimal memakai koma.</td></tr>
+      <tr><td>Tidak boleh negatif</td><td>Angka diawali tanda minus.</td><td>Isi angka ≥ 0.</td></tr>
+      <tr><td>Periksa isian numerator/denominator</td><td>Ringkasan bila salah satu kolom bermasalah.</td><td>Lihat pesan merah di bawah kolom.</td></tr>
+    </tbody></table>
+    <div class="catatan penting"><b>Pesan galat tidak langsung hilang</b>Setelah Anda membetulkan angka, pesan merah di bawah kolom baru hilang ketika <span class="ui">Simpan</span> diklik lagi.</div>
+  </section>
+
+  <!-- ===================================================== INDIKATOR RS & UNIT -->
+  <section class="menu">
+    <h2 id="m-mutu-indikator">Indikator RS &amp; Unit</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Mengelola indikator prioritas rumah sakit (mis. waktu tanggap IGD, mortalitas, readmisi) dan indikator mutu tiap unit, lalu mencatat capaiannya per bulan dengan cara yang sama seperti INM.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Admin RS, Komite Mutu &amp; PPI, Kepala Instalasi / Ruangan, Manajemen, Komite Medik. Tombol <span class="ui">Kelola indikator</span> hanya untuk pemegang izin kelola mutu (Komite Mutu).</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Mutu &amp; Keselamatan › Indikator RS &amp; Unit</span></dd>
+    </dl>
+    <figure><img src="img/mutu/indrs-01-menu.jpg" alt=""><figcaption>Menu (1), pilihan Indikator prioritas RS / Indikator unit (2), tombol Kelola indikator (3).</figcaption></figure>
+    <p>Bagian capaian (periode, unit, Hitung otomatis, Excel, tab Capaian bulanan dan Tren) bekerja persis seperti <a href="#m-mutu">Indikator Mutu Nasional</a>.</p>
+
+    <h3>Menambah indikator unit</h3>
+    <ol class="langkah">
+      <li>Klik <span class="ui">Kelola indikator</span>. Daftar semua indikator (INM, RS, unit) tampil; klik baris untuk mengubah, atau klik <span class="ui">Indikator baru</span>.</li>
+    </ol>
+    <figure><img src="img/mutu/indrs-02-kelola.jpg" alt=""><figcaption>Tombol Indikator baru (1); klik baris (2) untuk mengubah indikator.</figcaption></figure>
+    <ol class="langkah">
+      <li><span class="no">1</span>Isi <span class="ui">Kode</span> (huruf besar, angka, strip), mis. <i>MLT-01</i>.</li>
+      <li><span class="no">2</span>Pilih <span class="ui">Kategori</span>: <i>Prioritas RS</i> atau <i>Unit</i>. <span><span class="no">3</span></span> Bila Unit, pilih unitnya.</li>
+      <li><span class="no">4</span>Isi <span class="ui">Nama indikator</span> dan <span><span class="no">5</span></span> <span class="ui">Definisi operasional</span>.</li>
+      <li><span class="no">6</span>Isi uraian <span class="ui">Numerator</span> dan <span><span class="no">7</span></span> <span class="ui">Denominator</span>.</li>
+      <li><span class="no">8</span>Pilih <span class="ui">Satuan</span>, <span><span class="no">9</span></span> <span class="ui">Arah capaian</span>, lalu <span><span class="no">10</span></span> isi <span class="ui">Target</span>.</li>
+      <li><span class="no">11</span>Klik <span class="ui">Simpan</span>. Muncul pesan <i>"Indikator disimpan"</i>.</li>
+    </ol>
+    <figure class="lebar"><img src="img/mutu/indrs-05-form.jpg" alt=""><figcaption>Formulir indikator baru untuk unit Ruang Rawat Inap Melati.</figcaption></figure>
+    <table class="isian"><thead><tr><th>Kolom</th><th>Wajib</th><th>Format / contoh</th><th>Keterangan</th></tr></thead><tbody>
+      <tr><td>Kode</td><td class="wajib">Ya</td><td>MLT-01 (2–30 karakter A–Z, 0–9, -)</td><td>Otomatis diubah ke huruf besar. Kode INM terkunci.</td></tr>
+      <tr><td>Kategori</td><td class="wajib">Ya</td><td>Prioritas RS / Unit</td><td>Kategori INM tidak dapat dipilih atau diubah.</td></tr>
+      <tr><td>Unit</td><td class="wajib">Ya, bila kategori Unit</td><td>Ruang Rawat Inap Melati</td><td></td></tr>
+      <tr><td>Nama indikator</td><td class="wajib">Ya</td><td>Maks. 200 karakter</td><td></td></tr>
+      <tr><td>Definisi operasional</td><td class="opsional">Tidak</td><td>Maks. 4.000 karakter</td><td></td></tr>
+      <tr><td>Numerator / Denominator</td><td class="wajib">Ya</td><td>Maks. 500 karakter</td><td>Uraian cara menghitung.</td></tr>
+      <tr><td>Satuan</td><td class="opsional">Tidak</td><td>Persen (bawaan), Menit, Rasio, Skor</td><td></td></tr>
+      <tr><td>Arah capaian</td><td class="opsional">Tidak</td><td>Makin tinggi makin baik (≥) / makin rendah makin baik (≤)</td><td>Menentukan status tercapai.</td></tr>
+      <tr><td>Target</td><td class="wajib">Ya</td><td>100 atau 12,5</td><td>0–100.000.</td></tr>
+    </tbody></table>
+    <p><b>Hasil:</b> kembali ke tampilan capaian (klik <span class="ui">Lihat capaian</span>), pilih <span class="ui">Indikator unit</span> dan unitnya. Indikator baru tampil dan siap diisi capaiannya lewat ikon pensil.</p>
+    <figure><img src="img/mutu/indrs-06-unit.jpg" alt=""><figcaption>Indikator unit (1) untuk unit terpilih (2); ikon pensil (3) untuk input capaian.</figcaption></figure>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Target wajib diisi (angka, mis. 85 atau 12,5)</td><td>Target kosong.</td><td>Isi angka target.</td></tr>
+      <tr><td>Huruf besar, angka, strip</td><td>Kode berisi spasi/simbol lain atau kurang dari 2 karakter.</td><td>Gunakan pola seperti <i>RS-01</i>.</td></tr>
+      <tr><td>Wajib diisi</td><td>Nama, numerator, atau denominator kosong (pesan digabung di kotak merah atas).</td><td>Lengkapi kolom bertanda bintang.</td></tr>
+      <tr><td>Indikator unit wajib memilih unit</td><td>Kategori Unit tanpa unit.</td><td>Pilih unit.</td></tr>
+      <tr><td>Kode &amp; kategori indikator mutu nasional tidak dapat diubah</td><td>Mencoba mengubah kode/kategori INM.</td><td>Untuk INM hanya target, definisi, dan uraian yang boleh disesuaikan.</td></tr>
+    </tbody></table>
+    <figure class="kecil"><img src="img/mutu/indrs-04-galat-server.jpg" alt=""><figcaption>Contoh pesan dari server: kode salah dan tiga kolom wajib kosong.</figcaption></figure>
+  </section>
+
+  <!-- ===================================================== LUARAN KLINIS -->
+  <section class="menu">
+    <h2 id="m-mutu-luaran">Indikator Luaran Klinis</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Menampilkan luaran klinis yang dihitung otomatis dari RME: mortalitas rawat inap, readmisi ≤ 30 hari, infeksi daerah operasi (IDO), komplikasi, dan lama rawat (LOS) dibanding target clinical pathway — per DPJP, per diagnosis utama, dan per ruang. Dipakai Komite Medik untuk evaluasi praktik profesional (OPPE) dan Komite Mutu untuk STARKES.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Admin RS, Komite Mutu &amp; PPI, Komite Medik, Kepala Instalasi / Ruangan, Staf SDM &amp; Kepegawaian, Manajemen.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Mutu &amp; Keselamatan › Indikator Luaran Klinis</span></dd>
+      <dt>Sebelum mulai</dt><dd>Angka hanya terisi bila pasien rawat inap sudah dipulangkan dengan diagnosis, laporan operasi, dan clinical pathway yang lengkap di RME.</dd>
+    </dl>
+    <figure><img src="img/mutu/luaran-01-menu.jpg" alt=""><figcaption>Menu (1), filter periode &amp; ruang rawat (2), kartu ringkasan (3), tombol telaah kasus (4).</figcaption></figure>
+    <h3>Melihat dan menelaah luaran</h3>
+    <ol class="langkah">
+      <li><span class="no">2</span>Isi <span class="ui">Dari</span> – <span class="ui">Sampai</span> (maksimal 366 hari) dan bila perlu pilih <span class="ui">Ruang rawat</span>.</li>
+      <li><span class="no">3</span>Baca kartu ringkasan: pasien RI keluar &amp; LOS rata-rata, mortalitas (termasuk ≥ 48 jam), readmisi, IDO, komplikasi, LOS sesuai pathway.</li>
+      <li><span class="no">4</span>Klik tombol <span class="ui">Telaah: …</span> untuk membuka daftar kasus (identitas diminimalkan: No. RM + inisial). Klik <span class="ui">RME</span> pada baris untuk membuka rekam medis; akses ini tercatat di log akses rekam medis.</li>
+    </ol>
+    <h3>Tab Per DPJP, Per diagnosis utama, Per ruang</h3>
+    <p>Tab <span class="ui">Per DPJP</span> merinci keluar, meninggal, readmisi, IDO/operasi, komplikasi, dan LOS ≤ pathway per dokter; angka biru dapat diklik untuk melihat kasusnya. Tab <span class="ui">Per diagnosis utama</span> mengelompokkan per kode ICD-10, dan <span class="ui">Per ruang</span> per unit rawat. Definisi operasional setiap indikator tercantum di kartu paling bawah.</p>
+    <figure><img src="img/mutu/luaran-02-tab.jpg" alt=""><figcaption>Tab rincian (1) dan baris per DPJP (2).</figcaption></figure>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Tanggal akhir sebelum tanggal awal.</td><td>Tanggal <i>Sampai</i> lebih awal dari <i>Dari</i>.</td><td>Perbaiki rentang tanggal.</td></tr>
+      <tr><td>Rentang maksimal 366 hari</td><td>Rentang lebih dari setahun.</td><td>Persempit periode.</td></tr>
+      <tr><td>Belum ada data (tanda "–" pada kartu)</td><td>Belum ada pasien rawat inap yang pulang pada periode itu.</td><td>Perluas periode atau lengkapi pemulangan pasien di RME.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ===================================================== AUDIT KLINIS -->
+  <section class="menu">
+    <h2 id="m-mutu-audit-klinis">Audit Klinis</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Menjalankan siklus audit klinis/medis: menetapkan topik &amp; standar, kriteria terukur dengan target, mengambil sampel kasus dari RME, menilai kepatuhan per kriteria, menyusun analisis &amp; rencana perbaikan, lalu re-audit.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Komite Mutu &amp; PPI, Komite Medik, Manajemen. Membuat rencana, mengambil sampel, dan menyelesaikan audit memerlukan izin kelola audit klinis; menilai sampel memerlukan izin isi.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Mutu &amp; Keselamatan › Audit Klinis</span></dd>
+      <dt>Sebelum mulai</dt><dd>Siapkan standar acuan (PPK, clinical pathway, PNPK) dan kriteria yang akan dinilai. Pastikan ada kunjungan yang memenuhi populasi pada periode data.</dd>
+    </dl>
+    <figure><img src="img/mutu/audit-01-menu.jpg" alt=""><figcaption>Menu (1), filter status (2), tombol Rencana audit (3), daftar audit (4).</figcaption></figure>
+    <p>Status audit berjalan: <b>Perencanaan</b> → <b>Pengumpulan</b> (sampel dinilai) → <b>Analisis</b> → <b>Selesai</b>; audit dapat <b>Batal</b> sebelum selesai.</p>
+
+    <h3>Membuat rencana audit</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Klik <span class="ui">Rencana audit</span>, lalu isi <span class="ui">Judul</span>.</li>
+      <li><span class="no">2</span>Isi <span class="ui">Topik &amp; alasan dipilih</span> (volume tinggi, risiko tinggi, bermasalah) dan <span><span class="no">3</span></span> <span class="ui">Standar acuan</span>. <span><span class="no">4</span></span> <span class="ui">Tujuan</span> boleh diisi.</li>
+      <li><span class="no">5</span>Centang <span class="ui">Jenis kunjungan</span> (rawat inap, rawat jalan, IGD). Persempit populasi bila perlu dengan <span><span class="no">6</span></span> awalan ICD-10, <span><span class="no">7</span></span> unit, atau <span><span class="no">8</span></span> DPJP.</li>
+      <li><span class="no">9</span>Isi periode data <span><span class="no">10</span></span> sampai tanggal akhir (maks. 366 hari).</li>
+      <li><span class="no">11</span><span class="ui">Besar sampel</span> boleh dikosongkan (sistem memakai rumus Slovin, e = 10%). <span><span class="no">12</span></span> Klik <span class="ui">Pratinjau populasi</span> untuk melihat jumlah populasi &amp; saran sampel.</li>
+      <li><span class="no">13</span>Pada <span class="ui">Kriteria terukur</span>, isi kode (K1, K2, …), uraian, target % (0–100), dan pengecualian. Klik <span class="ui">+ Kriteria</span> untuk menambah (maks. 30).</li>
+      <li><span class="no">14</span>Klik <span class="ui">Simpan rencana</span>. Muncul pesan <i>"Rencana AKL-… tersimpan"</i> dan rincian audit langsung terbuka.</li>
+    </ol>
+    <figure class="lebar"><img src="img/mutu/audit-03-rencana.jpg" alt=""><figcaption>Formulir rencana audit klinis dengan tiga kriteria.</figcaption></figure>
+    <table class="isian"><thead><tr><th>Kolom</th><th>Wajib</th><th>Format / contoh</th><th>Keterangan</th></tr></thead><tbody>
+      <tr><td>Judul</td><td class="wajib">Ya</td><td>Maks. 200 karakter</td><td></td></tr>
+      <tr><td>Topik &amp; alasan dipilih</td><td class="wajib">Ya</td><td>Maks. 500 karakter</td><td></td></tr>
+      <tr><td>Standar acuan</td><td class="wajib">Ya</td><td>PPK / clinical pathway / PNPK</td><td></td></tr>
+      <tr><td>Tujuan</td><td class="opsional">Tidak</td><td>Maks. 1.000 karakter</td><td></td></tr>
+      <tr><td>Jenis kunjungan</td><td class="wajib">Ya</td><td>Minimal satu</td><td></td></tr>
+      <tr><td>Awalan ICD-10</td><td class="opsional">Tidak</td><td>I21, I22</td><td>Pisahkan koma; kosong = semua diagnosis.</td></tr>
+      <tr><td>Unit, DPJP</td><td class="opsional">Tidak</td><td></td><td>Kosong = semua.</td></tr>
+      <tr><td>Periode data dari / sampai</td><td class="wajib">Ya</td><td>20/08/2026 – 18/11/2026</td><td>Maks. 366 hari.</td></tr>
+      <tr><td>Besar sampel</td><td class="opsional">Tidak</td><td>0–500</td><td>Kosong = saran Slovin.</td></tr>
+      <tr><td>Kriteria (kode, uraian, target %, pengecualian)</td><td class="wajib">Ya, min. 1</td><td>K1 · Anamnesis lengkap · 100</td><td>Kode huruf/angka maks. 20, tidak boleh ganda.</td></tr>
+    </tbody></table>
+
+    <h3>Mengambil sampel dan menilai</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Di rincian audit, klik <span class="ui">Ambil sampel</span>. (<span><span class="no">2</span></span> <span class="ui">Batalkan</span> membatalkan audit dengan alasan minimal 5 karakter.)</li>
+    </ol>
+    <figure><img src="img/mutu/audit-04-drawer.jpg" alt=""><figcaption>Rincian audit berstatus Perencanaan.</figcaption></figure>
+    <ol class="langkah">
+      <li><span class="no">1</span>Isi <span class="ui">Besar sampel</span> (atau kosongkan), <span><span class="no">2</span></span> pilih <span class="ui">Metode</span>: <i>Acak sederhana</i> atau <i>Proporsional per DPJP</i>, lalu <span><span class="no">3</span></span> klik <span class="ui">Ambil</span>. Status menjadi <b>Pengumpulan</b>.</li>
+    </ol>
+    <figure class="kecil"><img src="img/mutu/audit-05-ambil.jpg" alt=""><figcaption>Jendela Ambil sampel dari RME.</figcaption></figure>
+    <ol class="langkah">
+      <li>Klik baris sampel pada tabel <span class="ui">Sampel kasus</span>. Ringkasan RME (diagnosis, prosedur, obat, CPPT, pathway) tampil; <span><span class="no">1</span></span> <span class="ui">Buka RME lengkap</span> membuka rekam medis di tab baru.</li>
+      <li><span class="no">2</span>Pilih <b>YA</b> (sesuai standar), <b>TIDAK</b>, atau <b>NA</b> (tidak berlaku/pengecualian) untuk setiap kriteria.</li>
+      <li><span class="no">3</span>Isi <span class="ui">Catatan</span> bila perlu, lalu <span><span class="no">4</span></span> klik <span class="ui">Simpan penilaian</span>.</li>
+      <li>Setelah semua sampel dinilai, klik <span class="ui">Lanjut ke analisis</span>.</li>
+    </ol>
+    <figure><img src="img/mutu/audit-06-nilai.jpg" alt=""><figcaption>Penilaian satu sampel.</figcaption></figure>
+
+    <h3>Menyelesaikan audit &amp; re-audit</h3>
+    <p>Pada tahap Analisis, rincian menampilkan <span class="no">1</span> kepatuhan per kriteria (YA/TIDAK/NA, %, target), kepatuhan menyeluruh per DPJP, dan daftar sampel patuh/tidak patuh. Klik <span class="no">2</span> <span class="ui">Selesaikan audit</span>.</p>
+    <figure><img src="img/mutu/audit-07-rekap.jpg" alt=""><figcaption>Rekap kepatuhan: K2 (50%) belum mencapai target 100%.</figcaption></figure>
+    <ol class="langkah">
+      <li><span class="no">1</span>Isi <span class="ui">Analisis penyebab ketidakpatuhan</span> dan <span><span class="no">2</span></span> <span class="ui">Rencana perbaikan</span> (masing-masing minimal 10 karakter).</li>
+      <li><span class="no">3</span>Isi <span class="ui">Rencana tanggal re-audit</span> (harus setelah periode audit), lalu <span><span class="no">4</span></span> klik <span class="ui">Simpan</span>. Status menjadi <b>Selesai</b>.</li>
+      <li>Saat waktunya, buka audit yang selesai lalu klik <span class="ui">Buat re-audit</span>, isi periode data baru (harus setelah periode sebelumnya). Audit siklus 2 dibuat dengan kriteria yang sama, dan rekapnya menampilkan kolom <span class="ui">Siklus lalu</span> sebagai pembanding.</li>
+    </ol>
+    <figure class="kecil"><img src="img/mutu/audit-08-selesai.jpg" alt=""><figcaption>Jendela Selesaikan audit.</figcaption></figure>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Lengkapi judul, topik &amp; standar acuan</td><td>Salah satu kolom wajib kosong.</td><td>Isi ketiga kolom.</td></tr>
+      <tr><td>Pilih minimal satu jenis kunjungan</td><td>Semua kotak jenis kunjungan kosong.</td><td>Centang minimal satu.</td></tr>
+      <tr><td>Periode data tidak valid / Tanggal akhir sebelum tanggal awal / Rentang maksimal 366 hari</td><td>Periode salah.</td><td>Perbaiki tanggal.</td></tr>
+      <tr><td>Lengkapi kode, uraian &amp; target (0–100) setiap kriteria</td><td>Ada baris kriteria tidak lengkap.</td><td>Lengkapi atau hapus baris itu.</td></tr>
+      <tr><td>Kode kriteria tidak boleh ganda</td><td>Dua kriteria berkode sama.</td><td>Ubah salah satu kode.</td></tr>
+      <tr><td>Populasi kosong — tidak ada kunjungan yang memenuhi kriteria populasi pada periode ini</td><td>Tidak ada kasus sesuai filter.</td><td>Perluas periode atau filter, cek dengan Pratinjau populasi.</td></tr>
+      <tr><td>Nilai semua kriteria (belum: K1, K2, K3)</td><td>Ada kriteria belum dinilai.</td><td>Pilih YA/TIDAK/NA untuk tiap kriteria.</td></tr>
+      <tr><td>N sampel belum dinilai</td><td>Lanjut ke analisis sebelum semua sampel dinilai.</td><td>Nilai sampel yang berstatus Belum.</td></tr>
+      <tr><td>Analisis &amp; rencana perbaikan minimal 10 karakter</td><td>Isian terlalu singkat.</td><td>Lengkapi uraian.</td></tr>
+      <tr><td>Tanggal re-audit harus setelah periode audit</td><td>Tanggal re-audit terlalu awal.</td><td>Pilih tanggal setelah akhir periode data.</td></tr>
+      <tr><td>Re-audit untuk siklus ini sudah dibuat</td><td>Re-audit dibuat dua kali.</td><td>Buka re-audit yang sudah ada (tautan di rincian).</td></tr>
+    </tbody></table>
+    <figure class="kecil"><img src="img/mutu/audit-06b-galat-nilai.jpg" alt=""><figcaption>Contoh pesan saat ada kriteria belum dinilai (lihat juga pesan rencana di bawah).</figcaption></figure>
+    <figure class="kecil"><img src="img/mutu/audit-02-galat.jpg" alt=""><figcaption>Rencana disimpan tanpa judul, topik, dan standar acuan.</figcaption></figure>
+  </section>
+
+  <!-- ===================================================== IKP -->
+  <section class="menu">
+    <h2 id="m-mutu-insiden">Insiden Keselamatan Pasien</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Daftar seluruh laporan insiden untuk diverifikasi, diinvestigasi (investigasi sederhana atau RCA dengan 5 Mengapa &amp; diagram tulang ikan), diberi tindak lanjut, lalu ditutup. Rekapnya dapat diekspor tanpa identitas untuk pelaporan eksternal.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Admin RS, Komite Mutu &amp; PPI, Dokter, Perawat / Bidan, Petugas Radiologi, Kepala Instalasi / Ruangan, Apoteker / TTK, Petugas Laboratorium, Nutrisionis / Gizi, Kasir, Rekam Medis, Kepala Instalasi Farmasi. Hanya pemegang izin kelola IKP (Komite Mutu, Kepala Instalasi / Ruangan) yang melihat semua laporan dan tombol verifikasi; petugas lain hanya melihat laporannya sendiri.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Mutu &amp; Keselamatan › Insiden Keselamatan Pasien</span></dd>
+    </dl>
+    <figure><img src="img/mutu/ikp-01-menu.jpg" alt=""><figcaption>Menu (1), ringkasan (2), filter tanggal/jenis/grading/status (3), Ekspor tanpa identitas (4), Lapor insiden (5).</figcaption></figure>
+    <p>Kartu ringkasan menghitung total laporan, <b>Perlu verifikasi</b> (status Dilaporkan), <b>Kuning / merah</b>, dan <b>Selesai</b> sesuai filter. Tombol <span class="ui">Lapor insiden</span> membuka formulir yang sama dengan menu <a href="#m-lapor-insiden">Lapor Insiden</a>.</p>
+    <p>Alur status: <b>Dilaporkan</b> → <b>Diverifikasi</b> → <b>Investigasi</b> → <b>Selesai</b>. Laporan yang tidak valid (mis. ganda) dapat <b>Ditolak</b> saat masih Dilaporkan; laporan grading biru/hijau boleh langsung ditutup dari Diverifikasi.</p>
+
+    <h3>Memverifikasi laporan</h3>
+    <ol class="langkah">
+      <li>Klik baris laporan berstatus <b>Dilaporkan</b>. Rincian terbuka di panel kanan.</li>
+      <li><span class="no">1</span>Periksa grading dan saran tindak lanjutnya, kronologi, dan tindakan segera.</li>
+      <li><span class="no">2</span>Klik <span class="ui">Verifikasi</span> bila laporan valid, atau <span><span class="no">3</span></span> <span class="ui">Tolak</span> bila tidak valid (mis. laporan ganda).</li>
+    </ol>
+    <figure><img src="img/mutu/ikp-02-verifikasi.jpg" alt=""><figcaption>Laporan baru dengan grading KUNING (1), tombol Verifikasi (2) dan Tolak (3).</figcaption></figure>
+    <p><b>Hasil:</b> status menjadi <b>Diverifikasi</b>; sistem mencatat verifikator dan menetapkan jenis investigasi serta tenggat sesuai grading (mis. <i>RCA · tenggat 2 Januari 2027</i> untuk kuning). Klik <span class="ui">Mulai investigasi</span> untuk mengubah status menjadi <b>Investigasi</b>.</p>
+    <figure><img src="img/mutu/ikp-03-diverifikasi.jpg" alt=""><figcaption>Jenis investigasi &amp; tenggat (1) dan tombol Mulai investigasi (2).</figcaption></figure>
+
+    <h3>Mengisi investigasi / RCA dan menutup laporan</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Isi <span class="ui">5 Mengapa (why–why)</span>: tanyakan "mengapa" berulang sampai akar masalah.</li>
+      <li><span class="no">2</span>Isi faktor penyebab pada <span class="ui">Diagram tulang ikan</span>: manusia, metode, alat, lingkungan, material, manajemen (boleh sebagian).</li>
+      <li><span class="no">3</span>Tulis <span class="ui">Akar masalah</span> — wajib untuk grading kuning/merah.</li>
+      <li><span class="no">4</span>Tulis <span class="ui">Tindak lanjut</span> (wajib sebelum ditutup) dan <span><span class="no">5</span></span> <span class="ui">Rekomendasi</span>.</li>
+      <li><span class="no">6</span>Klik <span class="ui">Simpan investigasi</span> untuk menyimpan sementara (pesan <i>"Investigasi disimpan"</i>).</li>
+      <li><span class="no">7</span>Bila sudah lengkap, klik <span class="ui">Tutup laporan</span>. Isian disimpan dulu, lalu status menjadi <b>Selesai</b> (pesan <i>"Status diperbarui"</i>).</li>
+    </ol>
+    <figure class="lebar"><img src="img/mutu/ikp-04-rca.jpg" alt=""><figcaption>Bagian Root Cause Analysis (wajib) untuk laporan grading kuning.</figcaption></figure>
+    <figure class="kecil"><img src="img/mutu/ikp-04b-tombol.jpg" alt=""><figcaption>Tombol Simpan investigasi (6) dan Tutup laporan (7) di bagian bawah panel.</figcaption></figure>
+    <table class="isian"><thead><tr><th>Kolom</th><th>Wajib</th><th>Format / contoh</th><th>Keterangan</th></tr></thead><tbody>
+      <tr><td>5 Mengapa</td><td class="opsional">Tidak</td><td>Maks. 5 baris, @500 karakter</td><td>Baris kosong diabaikan.</td></tr>
+      <tr><td>Diagram tulang ikan</td><td class="opsional">Tidak</td><td>6 faktor, @1.000 karakter</td><td></td></tr>
+      <tr><td>Akar masalah</td><td class="wajib">Ya, untuk kuning/merah</td><td>Maks. 2.000 karakter</td><td>Syarat menutup laporan kuning/merah.</td></tr>
+      <tr><td>Tindak lanjut</td><td class="wajib">Ya, sebelum ditutup</td><td>Maks. 5.000 karakter</td><td>Rencana perbaikan, PIC, tenggat.</td></tr>
+      <tr><td>Rekomendasi</td><td class="opsional">Tidak</td><td>Maks. 5.000 karakter</td><td>Mis. revisi SPO.</td></tr>
+    </tbody></table>
+    <figure><img src="img/mutu/ikp-06-daftar.jpg" alt=""><figcaption>Daftar setelah proses: laporan pasien jatuh Selesai (1), laporan ganda Ditolak (2).</figcaption></figure>
+
+    <h3>Mengekspor rekap tanpa identitas</h3>
+    <p>Atur filter tanggal/jenis/grading/status, lalu klik <span class="ui">Ekspor (tanpa identitas)</span>. File Excel berisi nomor laporan, waktu, jenis, kategori, lokasi, grading, status, kronologi, dan tindak lanjut — tanpa nama pasien maupun pelapor.</p>
+
+    <h3>Pesan galat</h3>
+    <div class="kolom2">
+      <figure class="kecil"><img src="img/mutu/ikp-05-galat-tutup.jpg" alt=""><figcaption>Menutup laporan tanpa tindak lanjut.</figcaption></figure>
+      <figure class="kecil"><img src="img/mutu/ikp-05b-galat-akar.jpg" alt=""><figcaption>Menutup laporan kuning tanpa akar masalah.</figcaption></figure>
+    </div>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Tindak lanjut wajib diisi sebelum laporan ditutup</td><td>Kolom Tindak lanjut kosong.</td><td>Isi tindak lanjut lalu klik Tutup laporan lagi.</td></tr>
+      <tr><td>Grading kuning/merah wajib RCA dengan akar masalah sebelum ditutup</td><td>Akar masalah kosong pada laporan kuning/merah.</td><td>Lengkapi RCA, terutama Akar masalah.</td></tr>
+      <tr><td>Laporan tidak boleh diverifikasi oleh pelapornya sendiri</td><td>Verifikator = pelapor.</td><td>Minta anggota Komite Mutu lain yang memverifikasi.</td></tr>
+      <tr><td>Status tidak bisa diubah dari … ke …</td><td>Lompatan status tidak sesuai alur.</td><td>Ikuti urutan Dilaporkan → Diverifikasi → Investigasi → Selesai.</td></tr>
+      <tr><td>Laporan yang sudah selesai tidak dapat diubah</td><td>Laporan berstatus Selesai.</td><td>Laporan final; buat laporan baru bila ada kejadian baru.</td></tr>
+      <tr><td>Anda tidak memiliki akses untuk tindakan ini</td><td>Membuka laporan milik orang lain tanpa izin kelola.</td><td>Hubungi Komite Mutu.</td></tr>
+    </tbody></table>
+    <div class="catatan bahaya"><b>Kejadian sentinel</b>Kejadian sentinel (kematian/cedera berat tak terduga) otomatis bergrading MERAH. Segera beri tahu Ketua Komite Mutu dan Direktur; RCA wajib selesai paling lambat 45 hari.</div>
+  </section>
+
+  <!-- ===================================================== RISIKO -->
+  <section class="menu">
+    <h2 id="m-mutu-risiko">Manajemen Risiko</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Register risiko klinis dan non-klinis per unit: pernyataan risiko, penyebab, akibat, skor inheren (sebelum pengendalian), pengendalian, skor residual (setelah pengendalian), PIC, dan tenggat. Heatmap memperlihatkan sebaran risiko aktif.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Admin RS, Komite Mutu &amp; PPI, Kepala Instalasi / Ruangan, Manajemen, Komite Medik. Tombol <span class="ui">Risiko baru</span> dan klik baris untuk mengubah hanya bagi pemegang izin kelola risiko (Komite Mutu).</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Mutu &amp; Keselamatan › Manajemen Risiko</span></dd>
+    </dl>
+    <figure><img src="img/mutu/risiko-01-menu.jpg" alt=""><figcaption>Menu (1), heatmap risiko aktif (2), filter unit (3), tombol Risiko baru (4).</figcaption></figure>
+
+    <h3>Menambah risiko</h3>
+    <ol class="langkah">
+      <li>Klik <span class="ui">Risiko baru</span>.</li>
+      <li><span class="no">1</span>Pilih <span class="ui">Unit</span> dan <span><span class="no">2</span></span> <span class="ui">Kategori</span> (klinis, non klinis, keuangan, SDM, fasilitas, hukum, reputasi, teknologi).</li>
+      <li><span class="no">3</span>Tulis <span class="ui">Pernyataan risiko</span>, <span><span class="no">4</span></span> <span class="ui">Penyebab</span>, dan <span><span class="no">5</span></span> <span class="ui">Akibat</span>.</li>
+      <li><span class="no">6</span>Pilih <span class="ui">Dampak (inheren)</span> dan <span><span class="no">7</span></span> <span class="ui">Kemungkinan (inheren)</span> skala 1–5.</li>
+      <li><span class="no">8</span>Tulis <span class="ui">Pengendalian / mitigasi</span>, lalu <span><span class="no">9</span></span>–<span><span class="no">10</span></span> pilih dampak &amp; kemungkinan <b>residual</b> (keduanya, atau kosongkan keduanya).</li>
+      <li><span class="no">11</span>Pilih <span class="ui">PIC</span> (penanggung jawab), <span><span class="no">12</span></span> <span class="ui">Tenggat</span>, dan <span><span class="no">13</span></span> <span class="ui">Status</span> (Terbuka, Dimitigasi, Ditutup).</li>
+      <li><span class="no">14</span>Klik <span class="ui">Simpan</span>. Muncul pesan <i>"Risiko disimpan"</i>.</li>
+    </ol>
+    <figure class="lebar"><img src="img/mutu/risiko-04-form.jpg" alt=""><figcaption>Formulir risiko baru.</figcaption></figure>
+    <table class="isian"><thead><tr><th>Kolom</th><th>Wajib</th><th>Format / contoh</th><th>Keterangan</th></tr></thead><tbody>
+      <tr><td>Unit</td><td class="wajib">Ya</td><td>Ruang Rawat Inap Melati</td><td></td></tr>
+      <tr><td>Kategori</td><td class="wajib">Ya</td><td>KLINIS (bawaan)</td><td></td></tr>
+      <tr><td>Pernyataan risiko</td><td class="wajib">Ya</td><td>Maks. 255 karakter</td><td>Mis. "Pasien jatuh dari tempat tidur pada malam hari".</td></tr>
+      <tr><td>Penyebab, Akibat, Pengendalian</td><td class="opsional">Tidak</td><td>Maks. 3.000 karakter</td><td></td></tr>
+      <tr><td>Dampak / Kemungkinan (inheren)</td><td class="wajib">Ya</td><td>1–5 (bawaan 3)</td><td>Skor = dampak × kemungkinan.</td></tr>
+      <tr><td>Dampak / Kemungkinan (residual)</td><td class="opsional">Tidak</td><td>1–5</td><td>Harus diisi berpasangan.</td></tr>
+      <tr><td>PIC</td><td class="opsional">Tidak</td><td>Cari nama pengguna</td><td></td></tr>
+      <tr><td>Tenggat</td><td class="opsional">Tidak</td><td>31/12/2026</td><td></td></tr>
+      <tr><td>Status</td><td class="opsional">Tidak</td><td>TERBUKA (bawaan)</td><td>Risiko DITUTUP tidak dihitung di heatmap aktif.</td></tr>
+    </tbody></table>
+
+    <h3>Membaca register &amp; heatmap</h3>
+    <p><span class="no">1</span> Pilih <i>Inheren</i> atau <i>Residual</i> untuk heatmap; angka di sel = jumlah risiko. Kolom <span class="no">2</span> <span class="ui">Inheren</span> dan <span class="no">3</span> <span class="ui">Residual</span> menampilkan skor dan grading; <span class="no">4</span> saring per unit. Klik baris untuk mengubah atau menutup risiko.</p>
+    <figure class="lebar"><img src="img/mutu/risiko-05-daftar.jpg" alt=""><figcaption>Heatmap dan register risiko.</figcaption></figure>
+    <div class="catatan tips"><b>Grading mengikuti matriks, bukan skor saja</b>Skor sama dapat bergrading berbeda: dampak 4 × kemungkinan 3 = 12 MERAH, sedangkan dampak 3 × kemungkinan 4 = 12 KUNING, karena dampak berat lebih menentukan.</div>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Unit wajib dipilih · Wajib diisi</td><td>Unit dan pernyataan risiko kosong.</td><td>Pilih unit dan tulis pernyataan risiko.</td></tr>
+      <tr><td>Dampak &amp; kemungkinan residual harus diisi keduanya (atau dikosongkan keduanya)</td><td>Hanya satu nilai residual yang dipilih.</td><td>Lengkapi pasangannya atau kosongkan keduanya.</td></tr>
+      <tr><td>Tidak ada perubahan</td><td>Menyimpan ubahan tanpa mengubah apa pun.</td><td>Ubah isian atau klik Batal.</td></tr>
+    </tbody></table>
+    <figure class="kecil"><img src="img/mutu/risiko-03-galat2.jpg" alt=""><figcaption>Formulir disimpan kosong (1).</figcaption></figure>
+  </section>
+
+  <!-- ===================================================== PPI -->
+  <section class="menu">
+    <h2 id="m-ppi">Pengendalian Infeksi (PPI)</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Surveilans infeksi terkait pelayanan kesehatan (HAIs): sensus harian hari-alat sebagai penyebut, pencatatan kejadian infeksi (ISK, IADP, VAP, IDO, phlebitis, HAP, dekubitus), serta audit kepatuhan kebersihan tangan dan APD — sumber data INM-01 dan INM-02.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Admin RS, Komite Mutu &amp; PPI, Perawat / Bidan (IPCLN di ruangan).</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Mutu &amp; Keselamatan › Pengendalian Infeksi (PPI)</span></dd>
+      <dt>Sebelum mulai</dt><dd>Hanya unit rawat inap dan ICU yang muncul di pilihan ruangan.</dd>
+    </dl>
+    <figure><img src="img/mutu/ppi-01-menu.jpg" alt=""><figcaption>Menu (1), filter ruangan &amp; periode (2), tab (3), kartu laju HAIs (4).</figcaption></figure>
+
+    <h3>Tab Rekap</h3>
+    <p>Menampilkan <span class="no">1</span> laju HAIs per 1.000 hari-alat (ISK per hari-kateter, IADP per hari-CVL, VAP per hari-ventilator, phlebitis per hari-infus) dan IDO per 100 pasien operasi, serta <span class="no">2</span> kepatuhan kebersihan tangan (target ≥ 85%) dan APD (target 100%) per profesi.</p>
+    <figure class="lebar"><img src="img/mutu/ppi-08-rekap.jpg" alt=""><figcaption>Rekap laju HAIs dan kepatuhan.</figcaption></figure>
+
+    <h3>Tab Sensus harian</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Isi <span class="ui">Tanggal</span> (tidak boleh di masa depan) dan <span><span class="no">2</span></span> pilih <span class="ui">Ruangan</span>.</li>
+      <li><span class="no">3</span>Isi <span class="ui">Jumlah pasien</span>, atau klik <span class="ui">Isi otomatis dari data rawat inap</span>.</li>
+      <li><span class="no">4</span>Isi jumlah pasien terpasang tiap alat: kateter urin, CVL, ventilator, infus perifer, pasca operasi.</li>
+      <li><span class="no">5</span>Klik <span class="ui">Simpan sensus</span>. Sensus tanggal &amp; ruangan yang sama akan ditimpa (diperbarui).</li>
+    </ol>
+    <figure><img src="img/mutu/ppi-02-sensus.jpg" alt=""><figcaption>Input sensus harian.</figcaption></figure>
+    <div class="kolom2">
+      <figure class="kecil"><img src="img/mutu/ppi-03-galat-sensus.jpg" alt=""><figcaption>Jumlah pasien belum diisi.</figcaption></figure>
+      <figure class="kecil"><img src="img/mutu/ppi-03b-galat-alat.jpg" alt=""><figcaption>Jumlah pasien terpasang alat melebihi jumlah pasien.</figcaption></figure>
+    </div>
+
+    <h3>Tab Kejadian HAIs</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Isi <span class="ui">Tanggal</span>, <span><span class="no">2</span></span> <span class="ui">Ruangan</span>, dan <span><span class="no">3</span></span> <span class="ui">Jenis HAIs</span>.</li>
+      <li><span class="no">4</span>Cari <span class="ui">Pasien</span> (ketik ≥ 2 huruf), <span><span class="no">5</span></span> isi <span class="ui">Hasil kultur</span> dan <span><span class="no">6</span></span> <span class="ui">Keterangan</span>.</li>
+      <li><span class="no">7</span>Klik <span class="ui">Simpan</span>. Muncul pesan <i>"Kejadian dicatat"</i> dan kejadian tampil di tabel.</li>
+    </ol>
+    <figure><img src="img/mutu/ppi-04-kejadian.jpg" alt=""><figcaption>Mencatat kejadian VAP (perawat IPCLN).</figcaption></figure>
+    <figure><img src="img/mutu/ppi-04b-daftar-kejadian.jpg" alt=""><figcaption>Daftar kejadian HAIs pada periode terpilih.</figcaption></figure>
+    <div class="catatan penting"><b>Pencarian pasien</b>Kolom Pasien hanya dapat mencari bila akun Anda berhak melihat data pasien (mis. Perawat / Bidan). Pada akun Komite Mutu &amp; PPI pencarian pasien menampilkan "Gagal memuat pilihan" — catat kejadian dari akun IPCLN ruangan atau kosongkan kolom pasien dan tulis No. RM di keterangan.</div>
+
+    <h3>Tab Audit kepatuhan</h3>
+    <ol class="langkah">
+      <li><span class="no">1</span>Isi <span class="ui">Tanggal</span>, <span><span class="no">2</span></span> <span class="ui">Ruangan</span>, <span><span class="no">3</span></span> <span class="ui">Jenis audit</span> (kebersihan tangan atau APD), dan <span><span class="no">4</span></span> <span class="ui">Profesi</span> yang diamati.</li>
+      <li><span class="no">5</span>Isi <span class="ui">Peluang / diamati</span>: untuk kebersihan tangan = jumlah peluang 5 momen yang diamati; untuk APD = jumlah petugas diamati.</li>
+      <li><span class="no">6</span>Isi <span class="ui">Patuh</span> (tidak boleh melebihi peluang), lalu <span><span class="no">7</span></span> klik <span class="ui">Simpan</span>. Muncul pesan <i>"Audit disimpan"</i>.</li>
+    </ol>
+    <figure><img src="img/mutu/ppi-06-audit.jpg" alt=""><figcaption>Input hasil audit kebersihan tangan.</figcaption></figure>
+    <figure><img src="img/mutu/ppi-07-galat-audit.jpg" alt=""><figcaption>Jumlah patuh melebihi peluang (1).</figcaption></figure>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Isi jumlah pasien</td><td>Jumlah pasien sensus kosong.</td><td>Isi manual atau klik Isi otomatis.</td></tr>
+      <tr><td>Pilih ruangan dulu</td><td>Klik Isi otomatis sebelum memilih ruangan.</td><td>Pilih ruangan.</td></tr>
+      <tr><td>Jumlah pasien terpasang alat tidak boleh melebihi jumlah pasien</td><td>Angka alat &gt; jumlah pasien.</td><td>Periksa sensus alat atau jumlah pasien.</td></tr>
+      <tr><td>Bilangan bulat ≥ 0 / Jumlah harus bilangan bulat ≥ 0</td><td>Ada desimal atau angka negatif.</td><td>Isi bilangan bulat.</td></tr>
+      <tr><td>Data yang diisi belum benar · Ruangan wajib dipilih</td><td>Ruangan kosong saat menyimpan kejadian/audit.</td><td>Pilih ruangan.</td></tr>
+      <tr><td>Tanggal sensus / kejadian / audit tidak boleh di masa depan</td><td>Tanggal melewati hari ini.</td><td>Perbaiki tanggal.</td></tr>
+      <tr><td>Isi jumlah peluang &amp; patuh</td><td>Salah satu angka audit kosong.</td><td>Isi keduanya.</td></tr>
+      <tr><td>Bilangan bulat ≥ 1 (peluang) / Bilangan bulat 0 s.d. jumlah peluang (patuh)</td><td>Peluang 0 atau patuh &gt; peluang.</td><td>Perbaiki angka.</td></tr>
+    </tbody></table>
+    <figure class="kecil"><img src="img/mutu/ppi-05-galat-kejadian.jpg" alt=""><figcaption>Menyimpan kejadian tanpa ruangan.</figcaption></figure>
+  </section>
+
+  <!-- ===================================================== KEPUASAN -->
+  <section class="menu">
+    <h2 id="m-kepuasan">Survei Kepuasan &amp; Pengaduan</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Merekap survei kepuasan pasien (9 unsur, indeks 25–100) yang diisi pasien lewat kode QR per unit, dan mengelola pengaduan dengan standar waktu tanggap (merah ≤ 24 jam, kuning ≤ 3 hari, hijau ≤ 7 hari). Datanya menjadi sumber INM-12 (waktu tanggap komplain) dan INM-13 (kepuasan pasien).</dd>
+      <dt>Siapa</dt><dd>Super Admin, Admin RS, Komite Mutu &amp; PPI, Manajemen. Tombol <span class="ui">Catat pengaduan</span> dan klik baris pengaduan hanya untuk pemegang izin kelola komplain (Komite Mutu).</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Mutu &amp; Keselamatan › Survei Kepuasan &amp; Pengaduan</span></dd>
+    </dl>
+    <figure><img src="img/mutu/puas-01-menu.jpg" alt=""><figcaption>Menu (1), periode (2), tab (3), tombol Catat pengaduan (4).</figcaption></figure>
+
+    <h3>Tab Indeks kepuasan</h3>
+    <p>Menampilkan <span class="no">1</span> indeks kepuasan (target INM ≥ 76,61), mutu pelayanan (A–D), jumlah responden, nilai per unsur (NRR = rata-rata skala 1–4; indeks = NRR × 25), dan indeks per unit.</p>
+    <figure class="lebar"><img src="img/mutu/puas-08-indeks.jpg" alt=""><figcaption>Indeks kepuasan November 2026.</figcaption></figure>
+
+    <h3>Tab Respon survei</h3>
+    <p>Daftar setiap respon: waktu, unit, indeks, dan saran tertulis dari pasien. Baca saran secara berkala sebagai bahan perbaikan.</p>
+    <figure><img src="img/mutu/puas-02-respon.jpg" alt=""><figcaption>Respon survei beserta saran pasien.</figcaption></figure>
+
+    <h3>Tab QR survei per unit</h3>
+    <p>Setiap unit mempunyai kode QR yang membuka survei publik (tanpa login). Klik <span class="no">1</span> <span class="ui">Cetak semua QR</span> lalu tempel di ruang tunggu/loket unit.</p>
+    <figure><img src="img/mutu/puas-03-qr.jpg" alt=""><figcaption>Kode QR per unit.</figcaption></figure>
+
+    <h3>Mencatat pengaduan</h3>
+    <ol class="langkah">
+      <li>Klik <span class="ui">Catat pengaduan</span>.</li>
+      <li><span class="no">1</span>Pilih <span class="ui">Kanal</span> (langsung, telepon, WhatsApp, email, medsos, kotak saran, survei, portal, lainnya) dan <span><span class="no">2</span></span> <span class="ui">Kategori</span>.</li>
+      <li><span class="no">3</span>Pilih <span class="ui">Grading</span>: MERAH (≤ 24 jam), KUNING (≤ 3 hari), HIJAU (≤ 7 hari) sesuai tingkat keseriusan.</li>
+      <li><span class="no">4</span>Isi <span class="ui">Nama pelapor</span>, <span><span class="no">5</span></span> <span class="ui">Kontak</span>, dan <span><span class="no">6</span></span> <span class="ui">Unit terkait</span> (boleh dikosongkan bila anonim).</li>
+      <li><span class="no">7</span>Tulis <span class="ui">Isi pengaduan</span>, lalu <span><span class="no">8</span></span> klik <span class="ui">Simpan</span>. Muncul pesan <i>"Pengaduan dicatat"</i>.</li>
+    </ol>
+    <figure><img src="img/mutu/puas-04-form.jpg" alt=""><figcaption>Formulir Catat pengaduan.</figcaption></figure>
+    <table class="isian"><thead><tr><th>Kolom</th><th>Wajib</th><th>Format / contoh</th><th>Keterangan</th></tr></thead><tbody>
+      <tr><td>Kanal, Kategori, Grading</td><td class="wajib">Ya</td><td>Telepon · Pelayanan medis · MERAH</td><td>Sudah terisi bawaan (Langsung, Pelayanan medis, Hijau).</td></tr>
+      <tr><td>Nama pelapor</td><td class="opsional">Tidak</td><td>Maks. 150 karakter</td><td>Kosong = anonim.</td></tr>
+      <tr><td>Kontak</td><td class="opsional">Tidak</td><td>08…, maks. 80 karakter</td><td></td></tr>
+      <tr><td>Unit terkait</td><td class="opsional">Tidak</td><td>Instalasi Gawat Darurat</td><td></td></tr>
+      <tr><td>Isi pengaduan</td><td class="wajib">Ya</td><td>Maks. 5.000 karakter</td><td></td></tr>
+    </tbody></table>
+
+    <h3>Tab Pengaduan — menanggapi dan menutup</h3>
+    <p>Kolom <span class="no">1</span> <span class="ui">Tanggap</span> menunjukkan <b>Tepat waktu</b>, <b>Terlambat</b>, atau <b>Menunggu (jam berjalan / batas jam)</b>.</p>
+    <figure><img src="img/mutu/puas-06-daftar.jpg" alt=""><figcaption>Daftar pengaduan dan status waktu tanggap.</figcaption></figure>
+    <ol class="langkah">
+      <li>Klik baris pengaduan. <span><span class="no">1</span></span> Badge menampilkan grading dan batas jam.</li>
+      <li><span class="no">2</span>Tulis <span class="ui">Tanggapan / penyelesaian</span>, lalu <span><span class="no">3</span></span> klik <span class="ui">Simpan tanggapan</span>. Waktu tanggapan pertama tercatat (dasar INM-12) dan status menjadi DIPROSES.</li>
+      <li><span class="no">4</span>Klik <span class="ui">Tutup pengaduan</span> bila sudah selesai. Tombol ini aktif hanya bila tanggapan sudah tersimpan dan tidak diubah lagi.</li>
+    </ol>
+    <figure><img src="img/mutu/puas-07-tanggapi.jpg" alt=""><figcaption>Menanggapi pengaduan grading MERAH.</figcaption></figure>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Isi pengaduan wajib diisi</td><td>Isi pengaduan kosong.</td><td>Tulis isi pengaduan.</td></tr>
+      <tr><td>Tanggapan wajib diisi</td><td>Menyimpan tanggapan kosong.</td><td>Tulis tanggapan.</td></tr>
+      <tr><td>Isi tanggapan sebelum menutup pengaduan</td><td>Menutup tanpa tanggapan tersimpan.</td><td>Simpan tanggapan dulu.</td></tr>
+      <tr><td>Komplain tidak ditemukan atau sudah selesai</td><td>Pengaduan sudah ditutup orang lain.</td><td>Muat ulang halaman.</td></tr>
+      <tr><td>Rentang maksimal 366 hari</td><td>Periode lebih dari setahun.</td><td>Persempit periode.</td></tr>
+    </tbody></table>
+    <figure class="kecil"><img src="img/mutu/puas-05-galat.jpg" alt=""><figcaption>Pengaduan disimpan tanpa isi (1).</figcaption></figure>
+  </section>
+
+  <!-- ===================================================== DASHBOARD MFK -->
+  <section class="menu">
+    <h2 id="m-mfk">Dashboard MFK</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Ringkasan Manajemen Fasilitas &amp; Keselamatan dalam satu layar: K3RS, kesiapsiagaan bencana, limbah B3, utilitas, bahan B3 &amp; MSDS, ICRA, dan vigilans alat kesehatan. Kartu bertepi merah menandakan ada hal yang perlu segera ditangani.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Admin RS, Komite Mutu &amp; PPI, Petugas K3RS &amp; Kesehatan Lingkungan, Staf Logistik &amp; Pengadaan, Manajemen.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Mutu &amp; Keselamatan › Dashboard MFK</span></dd>
+    </dl>
+    <figure><img src="img/mutu/mfk-01-menu.jpg" alt=""><figcaption>Dashboard MFK: menu (1) dan enam kartu ringkasan (2–7).</figcaption></figure>
+    <p>Klik judul kartu untuk membuka halaman rinciannya:</p>
+    <table><thead><tr><th>Kartu</th><th>Isi</th><th>Halaman tujuan</th></tr></thead><tbody>
+      <tr><td><span class="no">2</span> K3RS</td><td>Insiden bulan ini, tertusuk jarum, tindak lanjut PEP terlambat.</td><td><a href="#m-mfk-k3rs">K3RS &amp; Kecelakaan Kerja</a></td></tr>
+      <tr><td><span class="no">3</span> Kesiapsiagaan bencana</td><td>Rencana berlaku, simulasi terakhir &amp; berikut. Merah bila belum ada rencana sah atau simulasi lebih dari setahun.</td><td><a href="#m-mfk-bencana">Kesiapsiagaan Bencana</a></td></tr>
+      <tr><td><span class="no">4</span> Limbah B3</td><td>Lewat batas simpan TPS, segera diangkut, izin/kontrak pihak ketiga bermasalah.</td><td><a href="#m-limbah-b3">Limbah B3</a> (Logistik &amp; Aset)</td></tr>
+      <tr><td><span class="no">5</span> Utilitas</td><td>Jadwal inspeksi terlambat, jatuh tempo hari ini, hasil abnormal 7 hari, uji beban genset terakhir.</td><td><a href="#m-mfk-utilitas">Utilitas &amp; Inspeksi</a> (Logistik &amp; Aset)</td></tr>
+      <tr><td><span class="no">6</span> Bahan B3 &amp; MSDS</td><td>Bahan aktif / lokasi simpan, MSDS belum ada atau perlu ditinjau, melebihi batas simpan.</td><td><a href="#m-mfk-b3">Bahan B3 &amp; MSDS</a> (Logistik &amp; Aset)</td></tr>
+      <tr><td><span class="no">7</span> ICRA &amp; vigilans alkes</td><td>ICRA menunggu PPI, konstruksi berjalan, KTD alat kesehatan terbuka.</td><td><a href="#m-mfk-icra">ICRA Renovasi &amp; Konstruksi</a>, <a href="#m-alat-vigilans">Vigilans Alkes (KTD)</a></td></tr>
+    </tbody></table>
+    <div class="catatan bahaya"><b>Kejadian bencana aktif</b>Bila ada kejadian bencana yang sedang aktif, dashboard menampilkan pita merah berisi kode kejadian dan jumlah korban, dengan tautan <span class="ui">Registrasi korban</span>.</div>
+  </section>
+
+  <!-- ===================================================== REGISTRI IMPLAN -->
+  <section class="menu">
+    <h2 id="m-registri-implan">Registri Implan &amp; Recall</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Menelusuri pasien penerima implan/alat kesehatan berdasarkan GTIN, lot, nomor seri, produsen, atau periode operasi — untuk menghubungi pasien saat ada penarikan produk (recall) atau tindakan korektif keamanan dari produsen/BPOM.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Admin RS, Komite Mutu &amp; PPI, Kepala Instalasi Farmasi, Manajemen. Tombol <span class="ui">Excel</span>/<span class="ui">CSV</span> hanya untuk pemegang izin ekspor implan.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Mutu &amp; Keselamatan › Registri Implan &amp; Recall</span></dd>
+      <dt>Sebelum mulai</dt><dd>Data implan berasal dari laporan operasi di Kamar Operasi (dipindai atau diketik saat pemasangan).</dd>
+    </dl>
+    <figure><img src="img/mutu/implan-01-menu.jpg" alt=""><figcaption>Menu (1), kolom pindai barcode (2), filter (3), unduh Excel/CSV (4).</figcaption></figure>
+    <h3>Mencari pasien penerima implan</h3>
+    <ol class="langkah">
+      <li><span class="no">2</span>Letakkan kursor pada kolom <span class="ui">Pindai barcode produk / surat recall</span> lalu pindai barcode GS1/UDI. GTIN, lot, dan nomor seri langsung terisi.</li>
+      <li><span class="no">3</span>Atau ketik manual: <span class="ui">GTIN</span>, <span class="ui">Lot / batch</span>, <span class="ui">Nomor seri</span>, <span class="ui">Produsen</span>, periode <span class="ui">Operasi dari</span>–<span class="ui">Sampai</span>, atau nama implan/pasien/No. RM.</li>
+      <li>Klik <span class="ui">Cari</span>. Kartu ringkasan menghitung implan tercatat, pasien penerima, dan implan yang kedaluwarsa saat dipasang. <span class="ui">Hapus filter</span> mengosongkan pencarian.</li>
+      <li><span class="no">4</span>Klik <span class="ui">Excel</span> atau <span class="ui">CSV</span> untuk mengunduh daftar pasien yang perlu dihubungi.</li>
+    </ol>
+    <figure><img src="img/mutu/implan-02-hasil.jpg" alt=""><figcaption>Hasil pencarian per lot: pasien, implan (GTIN, lot, seri, produsen, kedaluwarsa), dan operasi.</figcaption></figure>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>GTIN tidak valid (8/12/13/14 digit dengan digit cek benar)</td><td>GTIN salah ketik.</td><td>Salin GTIN dari kemasan/surat recall atau pindai barcodenya.</td></tr>
+      <tr><td>Bukan barcode GS1/UDI / Barcode tidak memuat GTIN</td><td>Barcode yang dipindai bukan barcode produk GS1.</td><td>Pindai barcode GS1 (biasanya diawali (01)).</td></tr>
+      <tr><td>Tanggal akhir sebelum tanggal awal</td><td>Periode operasi terbalik.</td><td>Perbaiki tanggal.</td></tr>
+      <tr><td>Hasil lebih dari … baris — persempit filter (GTIN/lot/periode)</td><td>Ekspor terlalu besar.</td><td>Tambahkan filter.</td></tr>
+    </tbody></table>
+    <div class="catatan penting"><b>Data pribadi pasien</b>Gunakan daftar ini hanya untuk tindak lanjut recall/keselamatan pasien. No. HP dan alamat disamarkan bagi akun tanpa akses data lengkap; setiap pencarian dan ekspor tercatat di jejak audit.</div>
+  </section>
+
+  <!-- ===================================================== K3RS -->
+  <section class="menu">
+    <h2 id="m-mfk-k3rs">K3RS &amp; Kecelakaan Kerja</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Pelaporan dan tindak lanjut kecelakaan akibat kerja (KAK), tertusuk jarum/benda tajam, pajanan darah/cairan tubuh (penilaian PEP dan jadwal tindak lanjut), penyakit akibat kerja (PAK), kecelakaan di lingkungan RS, serta laporan bulanan K3RS (Formulir 1 Permenkes 66/2016).</dd>
+      <dt>Siapa</dt><dd>Hampir semua petugas dapat melapor (Super Admin, Admin RS, Dokter, Perawat / Bidan, petugas penunjang, administrasi, Komite Mutu, K3RS, dll.). Pelapor biasa hanya melihat laporannya sendiri; rincian pajanan/PEP/PAK, investigasi, dan laporan bulanan hanya untuk Tim K3RS (Petugas K3RS, Komite Mutu &amp; PPI).</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Mutu &amp; Keselamatan › K3RS &amp; Kecelakaan Kerja</span></dd>
+    </dl>
+    <figure><img src="img/mutu/k3-01-menu.jpg" alt=""><figcaption>Menu (1), tab Laporan insiden / Tindak lanjut PEP / Laporan bulanan (2), tombol Lapor insiden (3), daftar laporan (4).</figcaption></figure>
+
+    <h3>Tab Laporan insiden — melapor kecelakaan kerja</h3>
+    <ol class="langkah">
+      <li>Klik <span class="ui">Lapor insiden</span>.</li>
+      <li><span class="no">1</span>Pilih <span class="ui">Jenis insiden</span> dan <span><span class="no">2</span></span> isi <span class="ui">Waktu kejadian</span>.</li>
+      <li><span class="no">3</span>Pilih <span class="ui">Korban</span> (SDM RS atau pekerja kontraktor; untuk kecelakaan lingkungan: pasien, pengunjung, lainnya). <span><span class="no">4</span></span> Biarkan <span class="ui">Saya sendiri korbannya</span> aktif bila Anda korbannya; bila tidak, matikan dan isi <span class="ui">Nama korban</span>.</li>
+      <li><span class="no">5</span>Isi profesi korban, <span><span class="no">6</span></span> unit lokasi, <span><span class="no">7</span></span> lokasi rinci, <span><span class="no">8</span></span> sub-jenis, <span><span class="no">9</span></span> penyebab (alat/benda/bahan), dan <span><span class="no">10</span></span> bagian tubuh.</li>
+      <li><span class="no">11</span>Pilih <span class="ui">Tingkat cedera</span> dan <span><span class="no">12</span></span> isi <span class="ui">Hari tidak masuk kerja</span>.</li>
+      <li><span class="no">13</span>Tulis <span class="ui">Kronologi</span> (minimal 10 karakter) dan <span><span class="no">14</span></span> <span class="ui">Tindakan segera yang sudah dilakukan</span>.</li>
+      <li><span class="no">15</span>Klik <span class="ui">Kirim laporan</span>.</li>
+    </ol>
+    <figure class="lebar"><img src="img/mutu/k3-02-form.jpg" alt=""><figcaption>Formulir Lapor insiden K3 untuk kasus tertusuk jarum.</figcaption></figure>
+    <table class="isian"><thead><tr><th>Kolom</th><th>Wajib</th><th>Format / contoh</th><th>Keterangan</th></tr></thead><tbody>
+      <tr><td>Jenis insiden</td><td class="wajib">Ya</td><td>Tertusuk jarum / benda tajam; Pajanan darah / cairan tubuh; KAK; PAK; Kecelakaan di lingkungan RS (bukan SDM)</td><td>KAK, pajanan, dan PAK hanya untuk SDM RS / pekerja kontraktor.</td></tr>
+      <tr><td>Waktu kejadian</td><td class="wajib">Ya</td><td>18/11/2026 14:20</td><td>Tidak boleh di masa depan.</td></tr>
+      <tr><td>Korban</td><td class="wajib">Ya</td><td>SDM RS</td><td></td></tr>
+      <tr><td>Nama korban</td><td class="wajib">Ya, bila bukan diri sendiri</td><td>Maks. 150 karakter</td><td></td></tr>
+      <tr><td>Profesi, unit, lokasi rinci, sub-jenis, penyebab, bagian tubuh</td><td class="opsional">Tidak</td><td>Jari telunjuk kiri</td><td>Membantu rekap laporan bulanan.</td></tr>
+      <tr><td>Tingkat cedera</td><td class="opsional">Tidak</td><td>Tidak ada / Ringan (bawaan) / Sedang / Berat / Meninggal</td><td></td></tr>
+      <tr><td>Hari tidak masuk kerja</td><td class="opsional">Tidak</td><td>0 hari</td><td>Bilangan bulat.</td></tr>
+      <tr><td>Kronologi</td><td class="wajib">Ya</td><td>Minimal 10 karakter</td><td></td></tr>
+      <tr><td>Tindakan segera</td><td class="opsional">Tidak</td><td>Maks. 2.000 karakter</td><td></td></tr>
+    </tbody></table>
+    <p><b>Hasil:</b> muncul pesan <i>"Laporan K3-20261118-0001 terkirim"</i>. Untuk tertusuk jarum/pajanan, pesan juga berisi arahan pertolongan pertama dan batas waktu PEP.</p>
+    <figure class="kecil"><img src="img/mutu/k3-04-terkirim.jpg" alt=""><figcaption>Pesan laporan terkirim beserta arahan pasca pajanan.</figcaption></figure>
+    <div class="catatan bahaya"><b>Tertusuk jarum / pajanan darah</b>Segera cuci area dengan air mengalir &amp; sabun, jangan memencet luka, lalu hubungi Tim K3RS/PPI atau IGD. PEP ARV idealnya dimulai ≤ 4 jam dan tidak dianjurkan setelah 72 jam.</div>
+
+    <h3>Menindaklanjuti laporan (Tim K3RS)</h3>
+    <ol class="langkah">
+      <li>Klik baris laporan. Rincian terbuka di panel kanan (status, korban, lokasi, kronologi).</li>
+      <li><span class="no">1</span>Untuk tertusuk jarum/pajanan, isi bagian rahasia <span class="ui">Pajanan &amp; profilaksis pasca pajanan (PEP)</span>: pasien sumber (bila diketahui), status HIV/HBV/HCV sumber, status vaksin hepatitis B petugas, keputusan PEP (diberikan → isi waktu mulai &amp; regimen; tidak diberikan/tidak perlu → isi alasan). Untuk PAK, isi diagnosis dan kode ICD-10.</li>
+      <li><span class="no">2</span>Isi <span class="ui">Investigasi &amp; jaminan kecelakaan kerja</span>: penyebab dasar, tindakan korektif/pencegahan, status pelaporan BPJS Ketenagakerjaan dan nomornya, hari tidak masuk kerja. <span><span class="no">3</span></span> Klik <span class="ui">Simpan</span> (pesan <i>"Tersimpan"</i>).</li>
+      <li>Klik <span class="ui">Buat jadwal tindak lanjut PEP</span>. Sistem membuat jadwal pemeriksaan awal, konseling, tes ulang 6 minggu, 3 bulan, dan 6 bulan (<span><span class="no">5</span></span>); status laporan menjadi <b>Tindak lanjut</b>. Untuk insiden lain, gunakan <span class="ui">Mulai investigasi</span> lalu <span class="ui">Tindak lanjut</span>.</li>
+      <li>Klik baris jadwal untuk mencatat pelaksanaannya (status, tanggal pelaksanaan, hasil).</li>
+      <li><span class="no">4</span>Setelah semua jadwal tercatat, klik <span class="ui">Tandai selesai</span>. Laporan yang selesai dapat dibuka kembali dengan <span class="ui">Buka kembali</span>.</li>
+    </ol>
+    <figure class="lebar"><img src="img/mutu/k3-05-detail.jpg" alt=""><figcaption>Rincian laporan tertusuk jarum: PEP (1), investigasi (2), Simpan (3), Tandai selesai (4), jadwal tindak lanjut (5).</figcaption></figure>
+
+    <h3>Tab Tindak lanjut PEP</h3>
+    <p>Daftar jadwal tindak lanjut pasca pajanan yang terlambat dan yang jatuh tempo 14 hari ke depan, dengan sisa hari (merah = terlambat). Gunakan untuk menghubungi petugas yang harus kontrol.</p>
+    <figure><img src="img/mutu/k3-07-pep.jpg" alt=""><figcaption>Jadwal tindak lanjut PEP yang jatuh tempo.</figcaption></figure>
+
+    <h3>Tab Laporan bulanan</h3>
+    <p><span class="no">1</span> Pilih <span class="ui">Bulan pelaporan</span>. <span class="no">3</span> Bagian <i>Data otomatis dari SIMRS</i> terisi dari data kepegawaian dan laporan K3 (SDM tetap/tidak tetap, KAK, PAK, kecelakaan lingkungan). Lengkapi <i>Isian manual</i> (butir 2–4, 10–11: SDM sakit, kasus penyakit umum, absen sakit, hari absen, penyakit umum terbanyak maks. 5) lalu klik <span class="ui">Simpan isian</span>. <span class="no">2</span> <span class="ui">Cetak Formulir 1</span> membuka formulir siap cetak.</p>
+    <figure><img src="img/mutu/k3-08-bulanan.jpg" alt=""><figcaption>Laporan bulanan K3RS (Formulir 1).</figcaption></figure>
+
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Kronologi minimal 10 karakter</td><td>Kronologi terlalu singkat.</td><td>Tulis kronologi lengkap.</td></tr>
+      <tr><td>Isi nama korban</td><td>Korban bukan diri sendiri tetapi nama kosong.</td><td>Isi nama korban atau aktifkan "Saya sendiri korbannya".</td></tr>
+      <tr><td>KAK, pajanan &amp; PAK hanya untuk SDM RS / pekerja kontraktor</td><td>Jenis insiden tidak cocok dengan korban.</td><td>Untuk pasien/pengunjung pilih "Kecelakaan di lingkungan RS".</td></tr>
+      <tr><td>Masih ada N jadwal tindak lanjut pasca pajanan yang belum dicatat</td><td>Menandai selesai sebelum semua jadwal PEP dicatat.</td><td>Catat pelaksanaan setiap jadwal dulu.</td></tr>
+      <tr><td>Lengkapi dulu: …</td><td>Data wajib investigasi belum lengkap saat menutup.</td><td>Lengkapi isian yang disebut.</td></tr>
+      <tr><td>Isi waktu mulai PEP / Waktu mulai PEP sebelum waktu pajanan</td><td>PEP diberikan tanpa waktu, atau waktunya keliru.</td><td>Isi waktu mulai PEP yang benar.</td></tr>
+      <tr><td>Tanggal pelaksanaan wajib diisi / Tanggal tidak boleh melebihi hari ini</td><td>Jadwal PEP ditandai selesai tanpa tanggal yang benar.</td><td>Isi tanggal pelaksanaan.</td></tr>
+      <tr><td>Laporan sudah selesai — buka kembali dengan mengubah status</td><td>Mengubah laporan yang sudah selesai.</td><td>Klik Buka kembali.</td></tr>
+      <tr><td>Bulan pelaporan belum berjalan / Tidak boleh melebihi jumlah SDM yang sakit (butir 2)</td><td>Isian laporan bulanan tidak konsisten.</td><td>Periksa bulan dan angka isian manual.</td></tr>
+    </tbody></table>
+    <div class="kolom2">
+      <figure class="kecil"><img src="img/mutu/k3-03-galat.jpg" alt=""><figcaption>Kronologi kurang dari 10 karakter (1).</figcaption></figure>
+      <figure class="kecil"><img src="img/mutu/k3-06-galat-selesai.jpg" alt=""><figcaption>Jadwal PEP belum dicatat.</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ===================================================== BENCANA -->
+  <section class="menu">
+    <h2 id="m-mfk-bencana">Kesiapsiagaan Bencana</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Mengelola rencana penanggulangan bencana rumah sakit (analisis kerentanan bahaya/HVA, struktur komando insiden, sumber daya, prosedur kode darurat), menjadwalkan dan melaporkan simulasi (minimal 1× setahun sesuai Permenkes 1/2026), serta mengaktifkan kejadian bencana dan meregistrasi korban massal ke IGD.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Admin RS, Komite Mutu &amp; PPI, Petugas K3RS &amp; Kesehatan Lingkungan, Dokter, Perawat / Bidan, Kepala Instalasi / Ruangan, Petugas Pendaftaran, Staf Logistik &amp; Pengadaan, Manajemen. Mengaktifkan kejadian, mengelola rencana, dan simulasi memerlukan izin kelola bencana (K3RS, Komite Mutu); registrasi korban juga dapat dilakukan petugas IGD/pendaftaran yang berizin.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Mutu &amp; Keselamatan › Kesiapsiagaan Bencana</span></dd>
+    </dl>
+    <figure><img src="img/mutu/bencana-01-menu.jpg" alt=""><figcaption>Menu (1), tab Kejadian &amp; korban / Rencana bencana / Simulasi (2), tombol Aktifkan kejadian (3).</figcaption></figure>
+
+    <h3>Tab Kejadian &amp; korban — mengaktifkan kejadian bencana</h3>
+    <ol class="langkah">
+      <li>Klik <span class="ui">Aktifkan kejadian</span>.</li>
+      <li><span class="no">1</span>Isi <span class="ui">Nama kejadian</span>, <span><span class="no">2</span></span> <span class="ui">Jenis ancaman</span>, <span><span class="no">3</span></span> waktu <span class="ui">Mulai</span>, dan <span><span class="no">4</span></span> <span class="ui">Lokasi kejadian</span>.</li>
+      <li><span class="no">5</span>Pilih <span class="ui">IGD tujuan</span> dan <span><span class="no">6</span></span> <span class="ui">Cara bayar bawaan</span> untuk kunjungan korban.</li>
+      <li><span class="no">7</span>Klik <span class="ui">Aktifkan</span>. Kejadian mendapat kode, tampil sebagai pita merah di halaman ini dan di <a href="#m-mfk">Dashboard MFK</a>.</li>
+      <li>Buka kejadian, lalu pada <span class="ui">Registrasi cepat korban</span> pilih cara datang dan isi satu baris per korban (triase, jenis kelamin, perkiraan umur, ciri-ciri). Klik <span class="ui">Daftarkan ke IGD</span>: setiap korban otomatis menjadi pasien sementara (<i>KORBAN &lt;kode&gt; &lt;no&gt;</i>) dengan kunjungan IGD.</li>
+      <li>Setelah keadaan terkendali, klik <span class="ui">Akhiri kejadian</span>.</li>
+    </ol>
+    <figure><img src="img/mutu/bencana-02-aktifkan.jpg" alt=""><figcaption>Formulir Aktifkan kejadian bencana.</figcaption></figure>
+    <div class="catatan bahaya"><b>Hanya untuk kejadian nyata atau simulasi skala penuh</b>Mengaktifkan kejadian dan mendaftarkan korban membuat data pasien dan kunjungan IGD sungguhan. Setelah korban teridentifikasi, lengkapi identitasnya di Data Pasien (gabungkan bila ternyata pasien lama).</div>
+
+    <h3>Tab Rencana bencana</h3>
+    <ol class="langkah">
+      <li>Klik <span class="ui">Rencana baru</span>. <span><span class="no">1</span></span> Judul dan <span><span class="no">2</span></span> versi sudah terisi bawaan; <span><span class="no">3</span></span> isi ringkasan.</li>
+      <li><span class="no">4</span>Isi <b>analisis kerentanan bahaya (HVA)</b>: satu baris per ancaman — nama, kategori, lalu skala 0–3 untuk probabilitas, dampak manusia, dampak properti, dampak layanan, dan kesiapan (3 = paling tidak siap). Klik <span class="ui">Tambah ancaman</span> untuk baris baru.</li>
+      <li><span class="no">5</span>Isi <b>struktur komando insiden</b>: jabatan, nama, telepon, cadangan. Klik <span class="ui">Tambah jabatan</span> untuk baris baru.</li>
+      <li><span class="no">6</span>Isi sumber daya, kapasitas lonjakan, jalur evakuasi &amp; titik kumpul; <span><span class="no">7</span></span> prosedur aktivasi/deaktivasi &amp; kode darurat.</li>
+      <li><span class="no">8</span>Klik <span class="ui">Simpan draf</span>.</li>
+    </ol>
+    <figure class="lebar"><img src="img/mutu/bencana-03-rencana.jpg" alt=""><figcaption>Formulir rencana penanggulangan bencana.</figcaption></figure>
+    <p>Klik baris rencana untuk melihat <span class="no">1</span> skor risiko HVA (probabilitas × rata-rata dampak, merah ≥ 50%), komando, dan lampiran dokumen PDF. <span class="no">2</span> <span class="ui">Ubah</span> untuk merevisi draf, <span class="no">3</span> <span class="ui">Sahkan</span> untuk memberlakukan.</p>
+    <figure><img src="img/mutu/bencana-04-lihat.jpg" alt=""><figcaption>Rincian rencana berstatus draf.</figcaption></figure>
+    <ol class="langkah">
+      <li><span class="no">1</span>Isi <span class="ui">Tanggal pengesahan</span> (tidak boleh melebihi hari ini), <span><span class="no">2</span></span> <span class="ui">Tinjau ulang paling lambat</span> (bawaan 1 tahun), dan <span><span class="no">3</span></span> <span class="ui">Disahkan oleh (nama &amp; jabatan)</span>.</li>
+      <li><span class="no">4</span>Klik <span class="ui">Sahkan</span>. Muncul pesan <i>"Rencana disahkan — versi sebelumnya dicabut"</i>.</li>
+    </ol>
+    <figure class="kecil"><img src="img/mutu/bencana-05-sahkan.jpg" alt=""><figcaption>Jendela Sahkan rencana.</figcaption></figure>
+
+    <h3>Tab Simulasi</h3>
+    <ol class="langkah">
+      <li>Klik <span class="ui">Jadwalkan simulasi</span>; isi judul, jenis ancaman, metode (tabletop, fungsional, skala penuh), tanggal rencana, unit terlibat, dan skenario. Klik <span class="ui">Simpan</span>.</li>
+      <li>Setelah simulasi berlangsung, klik <span class="ui">Laporan</span> pada barisnya. <span><span class="no">1</span></span> Isi waktu pelaksanaan, <span><span class="no">2</span></span> jumlah peserta, <span><span class="no">3</span></span> waktu respons tim (menit), <span><span class="no">4</span></span> penilaian (baik/cukup/kurang), <span><span class="no">5</span></span> temuan, dan <span><span class="no">6</span></span> rekomendasi, lalu <span><span class="no">7</span></span> klik <span class="ui">Simpan</span>.</li>
+      <li>Klik baris simulasi untuk mengunggah daftar hadir, foto, dan laporan.</li>
+    </ol>
+    <figure><img src="img/mutu/bencana-07-laporan-sim.jpg" alt=""><figcaption>Laporan pelaksanaan simulasi.</figcaption></figure>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Lengkapi isian yang ditandai</td><td>Ada kolom wajib kosong (pesan rinci di bawah kolom).</td><td>Lengkapi kolom bertanda merah.</td></tr>
+      <tr><td>Nama kejadian / Jenis ancaman / Waktu mulai wajib diisi; IGD tujuan wajib dipilih; Cara bayar bawaan wajib dipilih</td><td>Formulir aktivasi belum lengkap.</td><td>Lengkapi semua kolom wajib.</td></tr>
+      <tr><td>Judul rencana wajib diisi / Versi wajib diisi / Nama ancaman wajib diisi / Jabatan wajib diisi / Nama petugas wajib diisi</td><td>Rencana atau barisnya belum lengkap.</td><td>Lengkapi atau hapus baris kosong.</td></tr>
+      <tr><td>Nama pejabat pengesah wajib diisi / Batas tinjauan harus sesudah tanggal pengesahan</td><td>Isian pengesahan salah.</td><td>Perbaiki nama dan tanggal.</td></tr>
+      <tr><td>Judul simulasi wajib diisi / Jenis ancaman wajib diisi / Tanggal rencana wajib diisi</td><td>Jadwal simulasi belum lengkap.</td><td>Lengkapi kolom.</td></tr>
+      <tr><td>Jumlah peserta wajib diisi / Minimal 1 peserta / Temuan minimal 5 karakter / Rekomendasi wajib diisi / Waktu pelaksanaan tidak boleh melebihi waktu sekarang</td><td>Laporan simulasi belum lengkap.</td><td>Lengkapi laporan.</td></tr>
+      <tr><td>Isi minimal satu korban (perkiraan umur)</td><td>Registrasi korban tanpa baris yang terisi.</td><td>Isi perkiraan umur minimal satu korban.</td></tr>
+    </tbody></table>
+    <figure class="kecil"><img src="img/mutu/bencana-06-galat-sim.jpg" alt=""><figcaption>Jadwal simulasi disimpan kosong (1–2).</figcaption></figure>
+  </section>
+
+  <!-- ===================================================== ICRA -->
+  <section class="menu">
+    <h2 id="m-mfk-icra">ICRA Renovasi &amp; Konstruksi</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Penilaian risiko pengendalian infeksi (Infection Control Risk Assessment) sebelum renovasi/konstruksi. Matriks tipe konstruksi × kelompok risiko pasien menentukan kelas pencegahan minimal (I–IV) dan langkah pengendalian wajib; Tim PPI menyetujui dan menginspeksi selama pekerjaan.</dd>
+      <dt>Siapa</dt><dd>Super Admin, Komite Mutu &amp; PPI, Petugas K3RS &amp; Kesehatan Lingkungan, Kepala Instalasi / Ruangan, Staf Logistik &amp; Pengadaan, Manajemen. Tombol <span class="ui">Ajukan ICRA</span> untuk pemegang izin ajukan (mis. Kepala Instalasi / Ruangan); <span class="ui">Keputusan PPI</span> dan inspeksi untuk Tim PPI (Komite Mutu &amp; PPI).</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Mutu &amp; Keselamatan › ICRA Renovasi &amp; Konstruksi</span></dd>
+    </dl>
+    <figure><img src="img/mutu/icra-01-menu.jpg" alt=""><figcaption>Menu (1), filter status (2), daftar pengajuan ICRA (3).</figcaption></figure>
+    <p>Alur status: <b>Menunggu PPI</b> → <b>Disetujui</b> (atau <b>Ditolak</b> untuk diperbaiki) → <b>Berjalan</b> → <b>Selesai</b>; dapat <b>Batal</b> dengan alasan.</p>
+
+    <h3>Mengajukan ICRA (Kepala Ruangan / pemilik proyek)</h3>
+    <ol class="langkah">
+      <li>Klik <span class="ui">Ajukan ICRA</span>. <span><span class="no">1</span></span> Isi <span class="ui">Nama proyek</span>, <span><span class="no">2</span></span> unit, <span><span class="no">3</span></span> lokasi pekerjaan, <span><span class="no">4</span></span> pelaksana/kontraktor, dan <span><span class="no">5</span></span> tanggal mulai–selesai.</li>
+      <li><span class="no">6</span>Tulis <span class="ui">Deskripsi pekerjaan</span> (minimal 10 karakter).</li>
+      <li><span class="no">7</span>Pilih <span class="ui">Tipe konstruksi</span> (A inspeksi/non-invasif s.d. D pembongkaran besar) dan <span><span class="no">8</span></span> <span class="ui">Kelompok risiko pasien area terdampak</span> (rendah s.d. tertinggi). <span><span class="no">9</span></span> Isi area sekitar terdampak.</li>
+      <li><span class="no">10</span>Sistem menampilkan <b>kelas pencegahan minimal</b>. <span><span class="no">11</span></span> Centang semua langkah berlabel <span class="lencana">wajib</span> (label menjadi hijau bila tercentang).</li>
+      <li><span class="no">12</span>Klik <span class="ui">Ajukan ke PPI</span>. Muncul pesan <i>"ICRA ICRA-… diajukan ke Tim PPI"</i>.</li>
+    </ol>
+    <figure class="lebar"><img src="img/mutu/icra-02-form.jpg" alt=""><figcaption>Formulir pengajuan ICRA: tipe C × risiko tinggi → kelas minimal III.</figcaption></figure>
+
+    <h3>Keputusan dan inspeksi Tim PPI</h3>
+    <ol class="langkah">
+      <li>Klik baris ICRA berstatus <b>Menunggu PPI</b>. Rincian menampilkan <span><span class="no">1</span></span> langkah pengendalian yang dicentang. Klik <span><span class="no">2</span></span> <span class="ui">Keputusan PPI</span>.</li>
+    </ol>
+    <figure><img src="img/mutu/icra-04-drawer.jpg" alt=""><figcaption>Rincian pengajuan ICRA.</figcaption></figure>
+    <ol class="langkah">
+      <li><span class="no">1</span>Pilih <span class="ui">Keputusan</span>: Disetujui atau Ditolak / perlu perbaikan.</li>
+      <li><span class="no">2</span>Bila disetujui, tetapkan <span class="ui">Kelas pencegahan</span> (tidak boleh di bawah kelas minimal). Untuk sel matriks III/IV, sistem menyarankan kelas IV — turunkan ke III bila sesuai penilaian PPI. Centang langkah wajib kelas yang ditetapkan.</li>
+      <li><span class="no">3</span>Isi <span class="ui">Catatan</span> (wajib bila ditolak, minimal 5 karakter), lalu <span><span class="no">4</span></span> klik <span class="ui">Simpan</span>.</li>
+      <li>Pemilik proyek mengklik <span class="ui">Mulai pekerjaan</span> pada ICRA yang disetujui (status <b>Berjalan</b>).</li>
+      <li>Selama pekerjaan, Tim PPI mengklik <span class="ui">Catat inspeksi PPI</span>: <span><span class="no">1</span></span> tanggal, <span><span class="no">2</span></span> hasil (patuh / tidak patuh), <span><span class="no">3</span></span> temuan, <span><span class="no">4</span></span> tindakan perbaikan (wajib bila tidak patuh), lalu <span><span class="no">5</span></span> <span class="ui">Simpan</span>.</li>
+      <li>Setelah pekerjaan selesai dan minimal satu inspeksi tercatat, pemilik proyek mengklik <span class="ui">Selesai</span>.</li>
+    </ol>
+    <div class="kolom2">
+      <figure class="kecil"><img src="img/mutu/icra-05-keputusan.jpg" alt=""><figcaption>Keputusan Tim PPI.</figcaption></figure>
+      <figure class="kecil"><img src="img/mutu/icra-06-inspeksi.jpg" alt=""><figcaption>Inspeksi kepatuhan (tidak patuh).</figcaption></figure>
+    </div>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Nama proyek wajib diisi / Lokasi pekerjaan wajib diisi / Deskripsi pekerjaan minimal 10 karakter / Tanggal selesai sebelum tanggal mulai</td><td>Formulir pengajuan belum lengkap.</td><td>Lengkapi kolom bertanda merah.</td></tr>
+      <tr><td>N langkah wajib kelas III belum dicentang / Langkah pengendalian kelas … belum lengkap</td><td>Langkah wajib belum dicentang.</td><td>Centang semua langkah berlabel wajib merah.</td></tr>
+      <tr><td>Kelas pencegahan minimal … (matriks ICRA)</td><td>PPI menetapkan kelas di bawah minimal.</td><td>Pilih kelas minimal atau lebih ketat.</td></tr>
+      <tr><td>Keputusan ICRA harus diberikan oleh anggota Tim PPI selain pengaju</td><td>Pengaju memutuskan pengajuannya sendiri.</td><td>Minta anggota Tim PPI lain.</td></tr>
+      <tr><td>Isi alasan penolakan</td><td>Menolak tanpa catatan.</td><td>Tulis alasan (min. 5 karakter).</td></tr>
+      <tr><td>Isi temuan &amp; tindakan perbaikan</td><td>Inspeksi tidak patuh tanpa temuan/tindakan.</td><td>Lengkapi keduanya.</td></tr>
+      <tr><td>Belum ada inspeksi PPI — lakukan inspeksi akhir sebelum menutup ICRA</td><td>Menutup ICRA tanpa inspeksi.</td><td>Minta Tim PPI mencatat inspeksi akhir.</td></tr>
+      <tr><td>ICRA yang sudah disetujui/berjalan tidak dapat diubah — ajukan ICRA baru bila lingkup berubah</td><td>Mengubah ICRA setelah disetujui.</td><td>Ajukan ICRA baru.</td></tr>
+    </tbody></table>
+    <figure><img src="img/mutu/icra-03-galat.jpg" alt=""><figcaption>Pengajuan dikirim kosong: nama proyek (1), lokasi (2), deskripsi (3).</figcaption></figure>
+    <div class="catatan penting"><b>Pesan merah tetap tampil</b>Pada formulir pengajuan ICRA, pesan galat di bawah kolom baru hilang setelah tombol <span class="ui">Ajukan ke PPI</span> diklik ulang, walaupun kolom sudah diisi.</div>
+  </section>
+</section>

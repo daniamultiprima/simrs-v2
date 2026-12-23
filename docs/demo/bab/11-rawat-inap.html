@@ -1,0 +1,109 @@
+<section class="bab" id="t9">
+  <h1 id="t9-judul">Tahap 9 — Rawat inap: bed, eMAR, NEWS2, serah terima</h1>
+  <p class="pengantar">Gula darah Pak Tigor sulit dikendalikan, sehingga dr. Siti memutuskan ia dirawat inap. Dari ruang kerja RME yang sama,
+    perawat memilih tempat tidur, SPRI diterbitkan, dan Pak Tigor pindah ke bangsal. Di bangsal, setiap pemberian obat diverifikasi dengan
+    memindai gelang, kondisi dipantau dengan skor NEWS2, dan pergantian shift memakai serah terima SBAR.</p>
+  <dl class="info">
+    <dt>Login sebagai</dt><dd>Perawat <span class="akun">ns.dewi</span>; dokter jaga <span class="akun">dr.andi</span> (respons RRT);
+      perawat shift berikutnya <span class="akun">ns.ratna</span>; kepala ruangan <span class="akun">karu.lusiana</span> (opsional, peta bed)</dd>
+    <dt>Menu</dt><dd>RME › <span class="ui">Rawat Inapkan</span>; <span class="jalur">Pelayanan › Rawat Inap</span>; RME › tab <span class="ui">Pemberian Obat</span>;
+      <span class="jalur">Pelayanan › RRT / Code Blue</span>; <span class="jalur">Pelayanan › Serah Terima Dinas</span></dd>
+    <dt>Waktu demo</dt><dd>± 8 menit</dd>
+    <dt>Paling menarik untuk</dt><dd>Klinis (perawat, dokter, Komite Mutu), Direksi (BOR, keselamatan pasien)</dd>
+  </dl>
+
+  <h2 id="t9-langkah">Langkah demo</h2>
+  <h3>A. Admisi &amp; SPRI</h3>
+  <ol class="langkah">
+    <li><span class="no">1</span>Di kepala pasien RME, klik <span class="ui">Rawat Inapkan</span> (tersedia untuk kunjungan rawat jalan dan IGD).</li>
+    <li><span class="no">2</span>Pilih <b>Tempat tidur</b> kosong. Kelas dan tarif per hari tampil di bawah pilihan. Pilih <b>DPJP</b> rawat inap.</li>
+    <li><span class="no">3</span><b>Penjamin</b> mengikuti kunjungan asal. Untuk pasien JKN, SPRI (Surat Perintah Rawat Inap) dapat langsung diterbitkan dari dialog ini.</li>
+    <li><span class="no">4</span>Isi <b>Indikasi rawat inap / diagnosis masuk</b> (wajib), lalu klik <span class="ui">Masukkan ke Rawat Inap</span>.
+      Muncul <i>"Pasien masuk rawat inap — RI-…"</i>; kunjungan asal ditutup otomatis dan RME rawat inap terbuka.</li>
+  </ol>
+  <figure><img src="img/pelayanan/igd-10-admisi-form.jpg" alt=""><figcaption>Dialog Admisi Rawat Inap: tempat tidur, DPJP, penjamin/SEP, dan indikasi rawat inap.</figcaption></figure>
+  <div class="catatan info-biasa"><b>SPRI dari menu BPJS</b>SPRI juga dapat dibuat di <span class="jalur">Bridging BPJS › Rencana Kontrol &amp; SPRI</span>
+    (No. kartu 13 digit, rencana rawat inap, kode poli, kode DPJP). Di lingkungan demo bridging memakai mode pengembangan; di RS, nomor SPRI terbit
+    setelah kredensial BPJS diisi di Konsol.</div>
+
+  <h3>B. Peta tempat tidur</h3>
+  <ol class="langkah">
+    <li><span class="no">5</span>Buka <span class="jalur">Pelayanan › Rawat Inap</span>. Tunjukkan kartu atas: total bed, terisi (dengan BOR), kosong, dibersihkan, dipesan/rusak.</li>
+    <li><span class="no">6</span>Tab <b>Peta Bed</b>: setiap kamar berwarna sesuai status. Kartu bed Pak Tigor menampilkan nama, No. RM, hari rawat, dan DPJP.
+      Klik kartunya untuk membuka RME.</li>
+  </ol>
+  <figure class="lebar"><img src="img/pelayanan/ri-01-peta-bed.jpg" alt=""><figcaption>Rawat Inap: menu (1), ringkasan bed &amp; BOR (2), tab Peta Bed (3) dan Pasien Dirawat (4), tombol Admisi Pasien (5).</figcaption></figure>
+
+  <h3>C. eMAR: pemberian obat dengan pindai gelang</h3>
+  <ol class="langkah">
+    <li><span class="no">7</span>Di RME, tab <span class="ui">Pemberian Obat</span>, klik <span class="ui">Jadwalkan dari resep</span>. Jam dosis diturunkan dari aturan pakai
+      (mis. 3×1 → 06, 14, 22). Syaratnya resep rawat inap sudah diserahkan depo farmasi.</li>
+    <li><span class="no">8</span>Klik jam dosis. Pada <b>1 · Benar pasien</b>, pindai gelang dengan scanner. <b>Peragakan dulu gelang pasien lain</b>:
+      sistem menolak dengan pesan <i>"Gelang tidak cocok"</i>.</li>
+    <li><span class="no">9</span>Pindai gelang yang benar, periksa waktu, dosis, dan rute, lalu klik <span class="ui">Konfirmasi diberikan</span>.
+      Dosis berubah hijau; petugas dan waktu tercatat otomatis.</li>
+  </ol>
+  <div class="kolom2">
+    <figure><img src="img/pelayanan/emar-05-gelang-salah.jpg" alt=""><figcaption>Pindaian gelang yang bukan milik pasien ditolak dengan pesan "Gelang tidak cocok" (1).</figcaption></figure>
+    <figure><img src="img/pelayanan/emar-06-diberikan.jpg" alt=""><figcaption>Dosis hijau "✓ 21:29" dan panel Rekonsiliasi obat.</figcaption></figure>
+  </div>
+  <div class="catatan penting"><b>Aturan 6 benar yang dijaga sistem</b>Di luar ±60 menit dari jadwal wajib alasan. Dosis/rute berbeda wajib catatan.
+    Obat bertanda HIGH-ALERT wajib diperiksa petugas kedua (double-check). Obat kedaluwarsa ditolak saat kemasan dipindai.
+    Bila gelang rusak, ada jalur <span class="ui">Tidak bisa memindai?</span> dengan alasan dan konfirmasi 2 identitas.</div>
+
+  <h3>D. NEWS2 &amp; tim reaksi cepat (RRT)</h3>
+  <ol class="langkah">
+    <li><span class="no">10</span>Di tab <span class="ui">TTV</span>, masukkan tanda vital yang memburuk. Server menghitung skor <b>NEWS2</b>; bila tinggi muncul
+      peringatan <i>"NEWS2 TINGGI — segera lapor DPJP / tim reaksi cepat"</i>.</li>
+    <li><span class="no">11</span>Klik <span class="ui">Panggil RRT</span> di kepala pasien, pilih <b>RRT</b>, tulis keterangan singkat, lalu <span class="ui">Aktifkan RRT</span>.
+      Semua anggota tim menerima notifikasi.</li>
+    <li><span class="no">12</span>Pindah ke akun <span class="akun">dr.andi</span>: buka <span class="jalur">Pelayanan › RRT / Code Blue</span>. Kartu aktivasi menampilkan lokasi,
+      pasien, dan lama sejak aktivasi. Klik <span class="ui">Terima</span>, lalu <span class="ui">Tiba di lokasi</span>.</li>
+  </ol>
+  <figure class="lebar"><img src="img/pelayanan/rrt-02-papan.jpg" alt=""><figcaption>Papan aktivasi RRT dilihat dari akun dokter jaga (dr.andi).</figcaption></figure>
+
+  <h3>E. Serah terima dinas SBAR</h3>
+  <ol class="langkah">
+    <li><span class="no">13</span>Buka <span class="jalur">Pelayanan › Serah Terima Dinas</span>, pilih ruangan, tanggal, dan shift. Klik nama Pak Tigor:
+      laci SBAR terbuka dengan ringkasan otomatis (TTV/NEWS2, obat jatuh tempo, order tertunda).</li>
+    <li><span class="no">14</span>Klik <span class="ui">Isi dari draf otomatis</span>, lengkapi S–B–A–R, lalu <span class="ui">Serahkan</span>.</li>
+    <li><span class="no">15</span>Perawat shift berikutnya (<span class="akun">ns.ratna</span>) klik <span class="ui">Terima</span> dan mengetik username serta kata sandinya sendiri
+      sebagai tanda tangan penerimaan.</li>
+  </ol>
+  <figure><img src="img/pelayanan/st-02-sbar.jpg" alt=""><figcaption>Laci SBAR pasien, disusun otomatis dari data RME.</figcaption></figure>
+  <div class="catatan info-biasa"><b>Aplicares (sebut singkat)</b>Setelah ruang dipetakan di <span class="jalur">Bridging BPJS › Aplicares</span> (Super Admin),
+    ketersediaan tempat tidur per kelas dikirim otomatis ke BPJS setiap kali status bed berubah: pasien masuk, pindah, atau pulang.
+    Di lingkungan demo integrasi Aplicares belum aktif, sehingga tombol <span class="ui">Sinkronkan sekarang</span> menampilkan pesan "belum aktif".</div>
+
+  <h2 id="t9-katakan">Yang ditunjukkan &amp; dikatakan</h2>
+  <div class="catatan tips"><b>Kalimat kunci</b>"Admisi tidak perlu formulir baru. Data dari poli ikut terbawa, bed langsung terisi di peta, dan BOR diperbarui saat itu juga."</div>
+  <div class="catatan tips"><b>Kalimat kunci</b>"Lihat: gelang pasien lain ditolak. Sistem tidak mengizinkan obat tercatat diberikan ke pasien yang salah.
+    Inilah sasaran keselamatan pasien nomor satu, identifikasi pasien, dijaga oleh sistem."</div>
+  <div class="catatan tips"><b>Kalimat kunci</b>"Skor NEWS2 dihitung server dari tanda vital. Bila tinggi, perawat cukup satu klik untuk memanggil tim reaksi cepat,
+    dan waktu respons tim tercatat untuk Komite Mutu."</div>
+
+  <h2 id="t9-keluaran">Keluaran &amp; dokumen</h2>
+  <table>
+    <thead><tr><th>Keluaran / dokumen</th><th>Isi</th><th>Cetak / digital / terkirim ke</th></tr></thead>
+    <tbody>
+      <tr><td>Kunjungan rawat inap <code>RI-…</code></td><td>Bed, kelas, DPJP, penjamin, indikasi rawat inap</td><td>Digital</td></tr>
+      <tr><td>SPRI</td><td>Surat Perintah Rawat Inap peserta JKN</td><td>Terkirim ke BPJS (VClaim)</td></tr>
+      <tr><td>Gelang identitas</td><td>Barcode No. RM dan penanda alergi</td><td>Cetak (menu Cetak di RME)</td></tr>
+      <tr><td>Catatan pemberian obat (MAR)</td><td>Dosis per jam, verifikasi 6 benar, petugas, rekonsiliasi obat</td><td>Digital / <span class="ui">Cetak MAR</span></td></tr>
+      <tr><td>Skor NEWS2 &amp; log RRT</td><td>Tren tanda vital, aktivasi, waktu respons, luaran</td><td>Digital → Laporan respons (Komite Mutu)</td></tr>
+      <tr><td>Serah terima SBAR</td><td>S–B–A–R per pasien, penyerah &amp; penerima terverifikasi</td><td>Digital / cetak lembar ruang</td></tr>
+      <tr><td>Ketersediaan tempat tidur</td><td>Kapasitas dan bed kosong per kelas</td><td>Terkirim ke BPJS (Aplicares), bila aktif</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="t9-andalan">Fitur andalan</h2>
+  <div class="kartu-grid">
+    <div class="kartu merah"><h4>eMAR 6 benar + pindai gelang</h4><p>Gelang pasien lain ditolak, obat kedaluwarsa ditolak, obat HIGH-ALERT wajib petugas kedua.
+      Semua otomatis terdokumentasi.</p></div>
+    <div class="kartu kuning"><h4>NEWS2 + aktivasi RRT</h4><p>Skor peringatan dini dihitung server; tim reaksi cepat dipanggil dari RME dan dipantau di papan aktivasi
+      yang diperbarui otomatis.</p></div>
+    <div class="kartu biru"><h4>Serah terima SBAR terverifikasi</h4><p>Draf disusun otomatis dari RME. Penerima menandatangani dengan akunnya sendiri,
+      sehingga tanggung jawab antar-shift jelas.</p></div>
+    <div class="kartu"><h4>Peta bed real-time</h4><p>Status setiap bed, BOR, dan pasien dirawat dalam satu layar; terhubung ke Aplicares BPJS saat integrasi aktif.</p></div>
+  </div>
+</section>

@@ -1,0 +1,171 @@
+# =============================================================================
+# CI SIMRS v2 (N2-34) — lint, tsc, tes backend (MySQL + migrasi + seed + demo), build frontend,
+# build image Docker. Panduan: docs/KONTAINER-CI.md.
+#
+# Berkas ini ditulis dengan folder v2/ sebagai AKAR repositori (backend/, frontend/).
+# Bila repositori induknya adalah folder di atas v2/, pindahkan ke <akar>/.github/workflows/
+# dan ubah `defaults.run.working-directory` / path `cache-dependency-path` dengan awalan v2/.
+# =============================================================================
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  NODE_VERSION: "24"
+  TZ: Asia/Jakarta
+
+jobs:
+  backend:
+    name: Backend — sintaks, migrasi, seed, tes
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: backend
+    services:
+      mysql:
+        image: mysql:8.4.3
+        env:
+          MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+          TZ: Asia/Jakarta
+        # Tes integrasi sengaja DILEWATI bila DB_PORT=3306 (pengaman DB kerja) → pakai 3307.
+        ports: ["3307:3306"]
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 --silent"
+          --health-interval=5s --health-timeout=5s --health-retries=40
+    env:
+      DB_HOST: 127.0.0.1
+      DB_PORT: "3307"
+      DB_USER: root
+      DB_PASSWORD: ""
+      DB_NAME: simrs_uji
+      DB_TIMEZONE: "+07:00"
+      APP_KEY: ci-app-key-0123456789abcdef0123456789abcdef
+      JWT_ACCESS_SECRET: ci-jwt-access-0123456789abcdef0123456789ab
+      JWT_REFRESH_SECRET: ci-jwt-refresh-0123456789abcdef0123456789a
+      BACKUP_KEY: ci-backup-key-0123456789abcdef0123456789abc
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - name: Periksa sintaks seluruh berkas JS
+        run: |
+          set -e
+          find src scripts database tests -name '*.js' -o -name '*.mjs' | grep -v node_modules | while read -r f; do node --check "$f"; done
+      - name: Zona waktu sesi MySQL
+        run: mysql -h 127.0.0.1 -P 3307 -uroot -e "SET GLOBAL time_zone = '+07:00'; SET GLOBAL log_bin_trust_function_creators = 1;"
+      - run: npm run db:migrate
+      - run: npm run db:seed
+      - run: npm run db:demo
+      - name: Migrasi idempoten (jalankan ulang = tidak ada perubahan)
+        run: npm run db:migrate
+      - name: Tes backend (node --test)
+        run: npm test
+
+  frontend:
+    name: Frontend — eslint, tsc, build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: frontend
+    env:
+      BACKEND_URL: http://backend:4000
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - name: ESLint (galat menggagalkan build; peringatan dilaporkan)
+        run: npx eslint src
+      - name: TypeScript
+        run: npx tsc --noEmit -p tsconfig.json
+      - name: Uji logika draf otomatis (N2-35)
+        run: node scripts/uji-draf-otomatis.mjs
+      - name: Build produksi
+        run: npm run build
+
+  keamanan:
+    # SATUSEHAT Security Assessment: manajemen kerentanan dependensi (SBOM + audit) & pencegahan
+    # rahasia (secret/API key) masuk repositori. Prosedur: docs/keamanan-satusehat/MANAJEMEN-KERENTANAN.md
+    name: Keamanan — rahasia, kerentanan dependensi, SBOM
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      GITLEAKS_VERSION: "8.30.1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: Pindai rahasia (gitleaks, biner resmi + verifikasi checksum)
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          base="https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}"
+          arsip="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl -sSfLO "$base/$arsip"
+          curl -sSfLO "$base/gitleaks_${GITLEAKS_VERSION}_checksums.txt"
+          grep " $arsip\$" "gitleaks_${GITLEAKS_VERSION}_checksums.txt" | sha256sum -c -
+          tar -xzf "$arsip" gitleaks
+          cd "$GITHUB_WORKSPACE"
+          "$RUNNER_TEMP/gitleaks" dir . -c .gitleaks.toml --redact --no-banner --max-target-megabytes 5
+      - name: Audit kerentanan dependensi produksi — backend (gagal bila ada HIGH/CRITICAL)
+        working-directory: backend
+        run: npm audit --omit=dev --audit-level=high
+      - name: Audit kerentanan dependensi produksi — frontend (gagal bila ada HIGH/CRITICAL)
+        working-directory: frontend
+        run: npm audit --omit=dev --audit-level=high
+      - name: Laporan audit lengkap (termasuk dev & tingkat rendah, informatif)
+        run: |
+          (cd backend && npm audit || true)
+          (cd frontend && npm audit || true)
+      - name: SBOM CycloneDX dari lockfile
+        run: |
+          set -euo pipefail
+          mkdir -p sbom
+          (cd backend && npm sbom --sbom-format cyclonedx --omit dev --package-lock-only > ../sbom/backend.cdx.json)
+          (cd frontend && npm sbom --sbom-format cyclonedx --omit dev --package-lock-only > ../sbom/frontend.cdx.json)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sbom-cyclonedx
+          path: sbom/
+          retention-days: 90
+
+  docker:
+    name: Build image Docker
+    runs-on: ubuntu-24.04
+    needs: [backend, frontend, keamanan]
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Backend (runtime)
+        run: docker build --target runtime -t simrs-backend:ci ./backend
+      - name: Backend (alat backup)
+        run: docker build --target backup -t simrs-backup:ci ./backend
+      - name: Frontend
+        run: docker build --build-arg BACKEND_URL=http://backend:4000 -t simrs-frontend:ci ./frontend
+      - name: Validasi docker compose
+        run: |
+          cp .env.compose.example .env
+          sed -i 's/^MYSQL_ROOT_PASSWORD=.*/MYSQL_ROOT_PASSWORD=ci/; s/^MYSQL_PASSWORD=.*/MYSQL_PASSWORD=ci/; s/^APP_KEY=.*/APP_KEY=ci-app-key-0123456789abcdef0123456789abcdef/; s/^JWT_ACCESS_SECRET=.*/JWT_ACCESS_SECRET=ci-jwt-access-0123456789abcdef0123456789ab/; s/^JWT_REFRESH_SECRET=.*/JWT_REFRESH_SECRET=ci-jwt-refresh-0123456789abcdef0123456789a/' .env
+          docker compose --profile multi --profile alat config --quiet

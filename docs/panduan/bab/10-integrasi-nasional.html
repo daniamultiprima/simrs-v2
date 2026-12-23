@@ -1,0 +1,366 @@
+<section class="bab" id="bab-integrasi-nasional">
+  <h1 id="bab-integrasi-nasional-judul">Integrasi Nasional</h1>
+  <p class="pengantar">Bab ini menjelaskan 16 menu di kelompok <span class="jalur">Integrasi Nasional</span>: pengiriman rekam medis ke <b>SATUSEHAT</b> Kemenkes (FHIR R4) beserta pemantauan kepatuhan, citra radiologi (ImagingStudy), pasien tanpa NIK, data kelahiran untuk akta, fase lanjutan (kefarmasian, klaim BPJS via SATUSEHAT), use case program, KYC SATUSEHAT Mobile; <b>rujukan</b> berbasis kompetensi; <b>pelaporan</b> RL SIRS, PPRA, surveilans (SITB, SIHA, SKDR, MPDN, ASPAK, SIPNAP), PROGNAS; dan <b>SIRANAP</b> (ketersediaan tempat tidur). Sebagian besar data dikirim otomatis dari pelayanan sehari-hari — petugas di menu ini memantau, melengkapi data yang kurang, dan menindaklanjuti kiriman yang gagal.</p>
+  <div class="catatan penting"><b>Prasyarat semua integrasi</b>Integrasi eksternal baru berjalan setelah <span class="peran">Super Admin</span> mengisi kredensial resmi di <a href="#m-sistem">Konsol Super Admin</a> › Integrasi &amp; Kredensial, mengaktifkannya, memilih mode (Development/Produksi), dan menekan <span class="ui">Uji koneksi</span>. Selama belum aktif, layar tetap dapat dibuka, data tetap diantrekan, dan pemetaan dapat disiapkan; banner kuning <i>"… belum aktif"</i> tampil di atas halaman. Gambar di bab ini diambil pada lingkungan yang integrasinya belum dikonfigurasi.</div>
+  <p>Alur besar SATUSEHAT: <b>(1)</b> Super Admin mengisi kredensial &amp; koordinat RS → <b>(2)</b> lengkapi <i>Prasyarat</i>: pemetaan Location unit &amp; kamar, IHS dokter (NIK dokter di Master Nakes), IHS pasien, kode KFA obat, LOINC lab/radiologi → <b>(3)</b> setiap kunjungan selesai otomatis masuk <i>Antrean Kirim</i> → <b>(4)</b> pantau <i>Kepatuhan SATUSEHAT</i> dan perbaiki kiriman gagal.</p>
+
+  <!-- ============================================================ SATUSEHAT -->
+  <section class="menu">
+    <h2 id="m-satusehat">SATUSEHAT</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Mengirim rekam medis elektronik ke platform SATUSEHAT Kemenkes (wajib, Permenkes 24/2022): kunjungan (Encounter), diagnosis, tanda vital, prosedur, lab, radiologi, obat, alergi, resume, dan data program. Halaman ini memantau tingkat kepatuhan, antrean kirim, prasyarat data, pemetaan, sinkron IHS, dan terminologi.</dd>
+      <dt>Siapa</dt><dd><span class="peran">Super Admin</span>, <span class="peran">Admin RS</span>, <span class="peran">Rekam Medis</span>, <span class="peran">Komite Mutu &amp; PPI</span>, <span class="peran">Manajemen</span>. Tab Mapping, Sinkron IHS &amp; Terminologi hanya tampil bagi pemegang izin <code>satusehat.mapping</code> (Super Admin/Admin RS).</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Integrasi Nasional › SATUSEHAT</span></dd>
+      <dt>Sebelum mulai</dt><dd>Organization ID, Client ID &amp; Client Secret dari portal SATUSEHAT (satusehat.kemkes.go.id/platform), koordinat RS, dan NIK seluruh dokter di Master Data › Tenaga Kesehatan.</dd>
+    </dl>
+    <figure><img src="img/integrasi/ss-01-menu.jpg" alt=""><figcaption>Menu SATUSEHAT (1), tab (3), dan tombol Kredensial (4). Banner kuning “Integrasi SATUSEHAT belum aktif” tampil selama kredensial belum diisi.</figcaption></figure>
+    <h3>Tab Ringkasan</h3>
+    <p>Atur periode <b>Dari</b>–<b>Sampai</b>. Kartu menampilkan kunjungan selesai, yang terkirim ke SATUSEHAT, dan <b>tingkat kepatuhan</b> (kunjungan yang Encounter-nya berhasil terkirim). Grafik <i>Tren harian</i> membandingkan selesai vs terkirim; <i>Per unit layanan</i> menunjukkan unit yang tertinggal. Tombol <span class="ui">Kredensial</span> membuka pengaturan integrasi (Super Admin) dan <span class="ui">Proses antrean sekarang</span> mengirim antrean tanpa menunggu jadwal.</p>
+    <h3>Tab Antrean Kirim</h3>
+    <figure><img src="img/integrasi/ss-02-antrean.jpg" alt=""><figcaption>Antrean kirim per kunjungan dan jenis data, dengan status Menunggu / Diproses / Terkirim / Gagal.</figcaption></figure>
+    <ol class="langkah">
+      <li>Saring <b>status</b> (mis. <i>Gagal</i>) dan <b>jenis data</b> (status kunjungan, kunjungan, laboratorium, radiologi, obat, klinis berkode, tindak lanjut, alergi, resume medis, SMPK, persalinan &amp; neonatus, kelahiran, gigi, MCU, TB/HIV, registri KJSU).</li>
+      <li>Baca kolom <b>KETERANGAN</b> — berisi alasan penolakan dari SATUSEHAT atau data yang kurang.</li>
+      <li>Perbaiki datanya di menu asal (mis. lengkapi alamat pasien, NIK dokter), lalu kirim ulang baris tersebut. Muncul <i>Berhasil terkirim</i> bila sukses.</li>
+    </ol>
+    <h3>Tab Prasyarat — kesiapan data</h3>
+    <figure class="lebar"><img src="img/integrasi/ss-03-prasyarat.jpg" alt=""><figcaption>Kesiapan data minimum agar pengiriman tidak ditolak, beserta persentase dan tempat melengkapinya.</figcaption></figure>
+    <p>Daftar ini menunjukkan apa yang harus dilengkapi lebih dulu: kredensial &amp; Organization ID, unit &amp; kamar terpetakan ke Location (wajib), dokter memiliki IHS Practitioner (wajib; butuh NIK dokter), pasien memiliki IHS Number (wajib; otomatis saat pendaftaran bila NIK valid), kode KFA obat, LOINC parameter lab, dan LOINC layanan lab/radiologi. Setiap baris menyebut tab tempat melengkapinya.</p>
+    <h3>Tab Mapping</h3>
+    <figure><img src="img/integrasi/ss-04-mapping.jpg" alt=""><figcaption>Pemetaan data lokal ke kode SATUSEHAT.</figcaption></figure>
+    <p>Sub-tab <span class="ui">Lokasi</span>, <span class="ui">Obat (KFA)</span>, <span class="ui">Alkes &amp; BMHP (KFA)</span>, <span class="ui">Parameter Lab (LOINC)</span>, dan <span class="ui">Layanan Lab/Radiologi (LOINC)</span>. Pada Lokasi, setiap unit &amp; kamar berstatus <i>Belum dipetakan</i> dapat dibuatkan Location dengan tombol <span class="ui">Buat di SATUSEHAT</span>, atau diisi <b>ID manual</b> bila Location sudah dibuat di portal. Obat/alkes dipetakan ke kode KFA (8 digit), parameter &amp; layanan lab/radiologi ke LOINC. Pemetaan dapat disiapkan sebelum integrasi aktif, tetapi pembuatan Location butuh integrasi aktif dan koordinat RS.</p>
+    <h3>Tab Sinkron IHS</h3>
+    <figure><img src="img/integrasi/ss-05-ihs.jpg" alt=""><figcaption>Sinkron IHS Number dokter (Practitioner) dan pasien.</figcaption></figure>
+    <p>Tiga kartu: <b>IHS Number pasien</b> (pasien berkunjung 90 hari terakhir yang ber-NIK tetapi belum ber-IHS), <b>IHS Practitioner tenaga kesehatan</b> (nakes aktif ber-NIK), dan <b>Location &amp; Organization unit/kamar</b>. Klik <span class="ui">Sinkronkan dari NIK</span> (maks. 50 per proses) atau <span class="ui">Buat Location yang belum ada</span> (maks. 30 per proses). Muncul <i>Sinkron selesai</i>. Dokter tanpa NIK dilengkapi di Master Data › Tenaga Kesehatan; pasien tanpa NIK ditangani di <a href="#m-satusehat-pasien-tanpa-nik">Pasien tanpa NIK (MPI)</a>.</p>
+    <h3>Tab Terminologi</h3>
+    <figure><img src="img/integrasi/ss-06-terminologi.jpg" alt=""><figcaption>Subset terminologi (SNOMED CT, LOINC, dll.) dan pemetaan kode lokal.</figcaption></figure>
+    <p>Kode di sini dipakai klinisi (keluhan utama, prognosis, kondisi pulang, edukasi, triase, diet, riwayat keluarga, tujuan perawatan, risiko) dan dikirim apa adanya ke SATUSEHAT. Indonesia anggota SNOMED International sehingga SNOMED CT dapat dipakai tanpa biaya lisensi. Saring per subset, klik <span class="ui">Tambah kode</span>, cari kode resmi di SNOMED CT Browser, dan salin <i>display</i>-nya persis; isi kode lokal bila perlu. Kode yang sudah dipakai data terkirim tidak dapat diganti atau dihapus — nonaktifkan saja.</p>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Integrasi SATUSEHAT belum aktif — Super Admin perlu mengisi Client ID, Client Secret &amp; Organization ID.</td><td>Kredensial belum diisi/diaktifkan.</td><td>Super Admin mengisi di Konsol › Integrasi &amp; Kredensial.</td></tr>
+      <tr><td>Koordinat RS (latitude &amp; longitude) belum diisi … — wajib untuk Location</td><td>Koordinat kosong.</td><td>Isi latitude/longitude RS di kartu integrasi SATUSEHAT.</td></tr>
+      <tr><td>FHIR Base URL SATUSEHAT belum valid (Konsol Sistem → Integrasi)</td><td>URL salah.</td><td>Klik <i>Isi URL default DEV</i> atau isi URL produksi resmi.</td></tr>
+      <tr><td>Alamat (kelurahan) pasien wajib diisi — SATUSEHAT mewajibkan kode wilayah</td><td>Alamat pasien belum lengkap.</td><td>Lengkapi alamat di Data Pasien.</td></tr>
+      <tr><td>IHS Number tidak ditemukan di SATUSEHAT / Format IHS Number tidak valid</td><td>NIK tidak terdaftar atau salah.</td><td>Periksa NIK; tangani lewat Pasien tanpa NIK.</td></tr>
+      <tr><td>Kode KFA harus 8 digit</td><td>Kode obat salah.</td><td>Cari kode resmi di KFA.</td></tr>
+      <tr><td>Baris ini sedang dikirim ke SATUSEHAT — tunggu sebentar lalu muat ulang</td><td>Proses kirim berjalan.</td><td>Tunggu, lalu muat ulang.</td></tr>
+      <tr><td>Data ini sudah terkirim ke SATUSEHAT dan tidak dapat diganti / dihapus</td><td>Mengubah data yang sudah terkirim.</td><td>Buat koreksi sesuai alur RME.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ============================================================ KEPATUHAN -->
+  <section class="menu">
+    <h2 id="m-satusehat-kepatuhan">Kepatuhan SATUSEHAT</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Memantau lima modul wajib RME terintegrasi SATUSEHAT — Encounter, Condition (diagnosis), Medication (obat), Specimen (lab), ImagingStudy (radiologi) — per unit dan per kunjungan, dengan alarm untuk data yang tertinggal.</dd>
+      <dt>Siapa</dt><dd><span class="peran">Super Admin</span>, <span class="peran">Admin RS</span>, <span class="peran">Rekam Medis</span>, <span class="peran">Komite Mutu &amp; PPI</span>, <span class="peran">Manajemen</span>.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Integrasi Nasional › Kepatuhan SATUSEHAT</span></dd>
+    </dl>
+    <figure><img src="img/integrasi/kepatuhan-01.jpg" alt=""><figcaption>Menu Kepatuhan SATUSEHAT (1) dan kartu Alarm (2).</figcaption></figure>
+    <ol class="langkah">
+      <li>Atur saringan <b>Pulang dari</b>–<b>Sampai</b>, <b>Jenis kunjungan</b> (rawat jalan/IGD/rawat inap), dan <b>Unit</b>.</li>
+      <li><span class="no">2</span>Baca <b>Alarm</b>: modul dengan kepatuhan rendah, kunjungan pulang &gt; 48 jam tanpa Encounter, radiologi tervalidasi &gt; 24 jam tanpa ImagingStudy.</li>
+      <li>Periksa tabel <b>Per unit layanan</b> dan <b>Kelengkapan harian</b>.</li>
+      <li>Di <b>Daftar kekurangan per kunjungan</b>, baca modul yang belum terkirim beserta alasannya, lalu perbaiki di menu asal.</li>
+    </ol>
+    <figure class="lebar"><img src="img/integrasi/kepatuhan-02-daftar.jpg" alt=""><figcaption>Daftar kekurangan per kunjungan: modul yang belum terkirim dan alasannya.</figcaption></figure>
+    <div class="catatan tips"><b>Rutin harian</b>Petugas Rekam Medis sebaiknya membuka halaman ini setiap pagi dan menuntaskan alarm hari sebelumnya.</div>
+  </section>
+
+  <!-- ============================================================ IMAGING -->
+  <section class="menu">
+    <h2 id="m-satusehat-imaging">ImagingStudy (ACSN)</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Menautkan citra radiologi ke SATUSEHAT: nomor ACSN dibuat untuk setiap pemeriksaan → ServiceRequest dikirim sebelum pemeriksaan → Modality Worklist ke alat → ImagingStudy diterima dari DICOM Router.</dd>
+      <dt>Siapa</dt><dd><span class="peran">Super Admin</span>, <span class="peran">Admin RS</span>, <span class="peran">Petugas Radiologi</span>, <span class="peran">Dokter</span>, <span class="peran">Perawat / Bidan</span>, <span class="peran">Rekam Medis</span>, <span class="peran">Komite Mutu &amp; PPI</span>, <span class="peran">Manajemen</span>.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Integrasi Nasional › ImagingStudy (ACSN)</span></dd>
+      <dt>Sebelum mulai</dt><dd>Integrasi SATUSEHAT aktif, Gateway HL7/Modality Worklist dan DICOM Router dikonfigurasi Super Admin.</dd>
+    </dl>
+    <figure><img src="img/integrasi/imaging-01.jpg" alt=""><figcaption>Daftar pemeriksaan radiologi (2) dengan status ServiceRequest (SR), Worklist (MWL), dan ImagingStudy.</figcaption></figure>
+    <ul>
+      <li>Saring periode dan status ServiceRequest (Menunggu kirim, Terkirim, Gagal, Tertahan — data kurang, Batal) serta status ImagingStudy (Menunggu citra, Diterima, Batal).</li>
+      <li>Keterangan di bawah setiap baris menyebut kendala, mis. <i>ServiceRequest: Integrasi SATUSEHAT belum aktif</i> atau <i>MWL Gateway nonaktif</i>.</li>
+      <li>Tombol <span class="ui">Kirim ServiceRequest</span> pada baris mengirim manual pemeriksaan tersebut; <span class="ui">Proses sekarang</span> (khusus Admin RS/Super Admin) memproses seluruh antrean.</li>
+      <li>Modalitas/PACS harus memakai ACSN yang sama (DICOM 0008,0050). Kedatangan ImagingStudy dicek otomatis (mulai tiap 15 menit, makin jarang, berhenti setelah 14 hari).</li>
+    </ul>
+  </section>
+
+  <!-- ============================================================ TANPA NIK -->
+  <section class="menu">
+    <h2 id="m-satusehat-pasien-tanpa-nik">Pasien tanpa NIK (MPI)</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Menangani pasien yang belum memiliki IHS Number karena tidak ber-NIK (WNA, pasien tak dikenal, bayi baru lahir, atau NIK tidak ditemukan). Datanya DITAHAN — tidak dikirim dengan identitas yang salah — sampai identitas dilengkapi.</dd>
+      <dt>Siapa</dt><dd><span class="peran">Super Admin</span>, <span class="peran">Admin RS</span>, <span class="peran">Rekam Medis</span>, <span class="peran">Komite Mutu &amp; PPI</span>, <span class="peran">Manajemen</span>.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Integrasi Nasional › Pasien tanpa NIK (MPI)</span></dd>
+    </dl>
+    <figure><img src="img/integrasi/tanpanik-01.jpg" alt=""><figcaption>Daftar pasien tanpa NIK (2) dengan kategori, alasan, kunjungan, dan tombol Tindak lanjut (3).</figcaption></figure>
+    <ol class="langkah">
+      <li>Saring periode kunjungan dan kategori: <i>WNA (paspor/KITAS)</i>, <i>Tanpa identitas / tak dikenal</i>, <i>Bayi tanpa NIK</i>, <i>Ber-NIK tetapi IHS belum ditemukan</i>.</li>
+      <li>Ikuti petunjuk di kolom alasan: mis. untuk pasien tak dikenal lengkapi NIK di menu Data Pasien setelah identitas diketahui (IHS dicari otomatis); untuk bayi gunakan NIK ibu.</li>
+      <li><span class="no">3</span>Klik <span class="ui">Tindak lanjut</span>, pilih <b>Status tindak lanjut</b> (wajib) dan isi <b>Catatan</b> (mis. nomor tiket helpdesk SATUSEHAT), lalu klik <span class="ui">Simpan tindak lanjut</span>. Muncul <i>Tindak lanjut tersimpan</i>.</li>
+      <li>Bila IHS Number pasien diperoleh dari kanal resmi SATUSEHAT (mis. helpdesk), isi di kotak <b>IHS Number dari kanal resmi SATUSEHAT</b> lalu klik <span class="ui">Simpan IHS</span>; nomor diverifikasi ke SATUSEHAT, lalu Encounter &amp; data klinis yang tertahan ikut terkirim saat dikirim ulang.</li>
+    </ol>
+    <figure class="kecil"><img src="img/integrasi/tanpanik-02-tindak-form.jpg" alt=""><figcaption>Dialog tindak lanjut.</figcaption></figure>
+    <div class="catatan bahaya"><b>Jangan menulis nomor identitas</b>Catatan tidak boleh memuat nomor paspor/identitas — sistem menolak dengan pesan "Catatan tampak memuat nomor paspor/identitas — cukup tulis nomor tiket atau alasan".</div>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Catatan tampak memuat nomor paspor/identitas — cukup tulis nomor tiket atau alasan</td><td>Catatan berisi deretan nomor identitas.</td><td>Tulis nomor tiket/alasan saja.</td></tr>
+      <tr><td>Ditemukan lebih dari satu bayi dengan NIK ibu &amp; tanggal lahir yang sama — pilih IHS Number dari hasil pencarian</td><td>Kelahiran kembar/berganda.</td><td>Pilih IHS bayi yang sesuai.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ============================================================ KELAHIRAN -->
+  <section class="menu">
+    <h2 id="m-satusehat-kelahiran">Data Kelahiran (Akta)</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Melengkapi data pelaporan kelahiran (UU 24/2013: dilaporkan ≤ 60 hari) agar akta kelahiran digital dapat diterbitkan lewat SATUSEHAT–SIAK Dukcapil.</dd>
+      <dt>Siapa</dt><dd>Hampir semua peran klinis &amp; administrasi: <span class="peran">Super Admin</span>, <span class="peran">Admin RS</span>, <span class="peran">Dokter</span>, <span class="peran">Perawat / Bidan</span>, <span class="peran">Rekam Medis</span>, <span class="peran">Kepala Instalasi / Ruangan</span>, <span class="peran">Manajemen</span>, dan lainnya sesuai menu.json.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Integrasi Nasional › Data Kelahiran (Akta)</span></dd>
+      <dt>Sebelum mulai</dt><dd>Kelahiran hidup tercatat di RME (KIA &amp; KB / Catatan Kebidanan). Use case "Data Kelahiran" diaktifkan di <a href="#m-satusehat-program">Use Case Program SATUSEHAT</a>.</dd>
+    </dl>
+    <figure><img src="img/integrasi/kelahiran-01.jpg" alt=""><figcaption>Daftar bayi lahir hidup pada periode terpilih beserta status data akta dan pengiriman SATUSEHAT.</figcaption></figure>
+    <ol class="langkah">
+      <li>Atur <b>Lahir dari</b>–<b>Sampai</b> dan status (Belum diisi, Draf, Siap kirim, Terkirim).</li>
+      <li>Klik baris bayi, lengkapi data akta (nama bayi, data ayah/ibu, alamat, saksi), lalu tandai <i>Siap kirim</i>.</li>
+      <li>Data terkirim otomatis bila use case aktif; status berubah menjadi <i>Terkirim</i>.</li>
+    </ol>
+    <div class="catatan info-biasa"><b>Status sandbox</b>Playbook Data Kelahiran v1.0 masih di lingkungan Sandbox — kiriman aktif setelah use case diaktifkan.</div>
+  </section>
+
+  <!-- ============================================================ INTEROP -->
+  <section class="menu">
+    <h2 id="m-satusehat-interop">SATUSEHAT Lanjutan</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Fase lanjutan SATUSEHAT: rujukan nasional, kefarmasian (dokumen resep &amp; Nomor Resep Nasional), tanda tangan elektronik via SATUSEHAT, dan klaim BPJS Kesehatan via SATUSEHAT — masing-masing aktif per fase.</dd>
+      <dt>Siapa</dt><dd><span class="peran">Super Admin</span>, <span class="peran">Admin RS</span>, <span class="peran">Rekam Medis</span>, <span class="peran">Koder &amp; Klaim JKN</span>, <span class="peran">Staf Keuangan &amp; Akuntansi</span>, <span class="peran">Kepala Instalasi Farmasi</span>.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Integrasi Nasional › SATUSEHAT Lanjutan</span></dd>
+      <dt>Sebelum mulai</dt><dd>SATUSEHAT inti aktif; fase diaktifkan Super Admin di Konsol › Integrasi › <i>SATUSEHAT Lanjutan — Rujukan, Kefarmasian, TTE, Klaim BPJS</i> setelah lulus uji Sandbox.</dd>
+    </dl>
+    <figure><img src="img/integrasi/interop-01.jpg" alt=""><figcaption>Menu SATUSEHAT Lanjutan (1) dan tab (2): Status fase, Kefarmasian, Klaim BPJS, Master faskes, Mapping KPTL.</figcaption></figure>
+    <ul>
+      <li><b>Status fase</b>: empat playbook (Rujukan v6.1, Kefarmasian v1.3, TTE v1.1, Klaim BPJS V2) dengan label SANDBOX/aktif dan tautan ke menu terkait. Kartu <i>Konfigurasi</i> di bawahnya menampilkan mode, Organization ID RS, Organization ID BPJS-K, pengiriman otomatis, dan tautan kop resep — isian bertanda merah <i>belum diisi</i> harus dilengkapi Super Admin sebelum fase diaktifkan.</li>
+      <li><b>Kefarmasian</b>: dokumen resep yang dikirim setelah MedicationRequest terkirim, dengan Nomor Resep Nasional. Tombol <span class="ui">Pindai resep terkirim</span> dan <span class="ui">Proses antrean</span>.</li>
+      <li><b>Klaim BPJS</b>: kunjungan BPJS (otomatis atau ditambah dengan No. registrasi) → Account, ChargeItem, Invoice, ClaimResponse.</li>
+      <li><b>Master faskes</b>: daftar faskes tujuan rujukan dari Master Sarana Index (tombol <span class="ui">Cari Master Sarana Index</span>) atau input manual.</li>
+      <li><b>Mapping KPTL</b>: memetakan setiap layanan ke kode KPTL untuk klaim; centang <i>Hanya yang belum berkode</i>.</li>
+    </ul>
+    <figure><img src="img/integrasi/interop-02-klaim.jpg" alt=""><figcaption>Tab Klaim BPJS via SATUSEHAT.</figcaption></figure>
+    <figure><img src="img/integrasi/interop-03-kptl.jpg" alt=""><figcaption>Tab Mapping KPTL.</figcaption></figure>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Integrasi SATUSEHAT inti belum aktif …</td><td>SATUSEHAT belum dikonfigurasi.</td><td>Aktifkan SATUSEHAT inti lebih dulu.</td></tr>
+      <tr><td>Kunjungan bukan penjamin BPJS Kesehatan</td><td>Menambah kunjungan non-BPJS ke klaim.</td><td>Pilih kunjungan BPJS.</td></tr>
+      <tr><td>Condition diagnosis kunjungan belum terkirim ke SATUSEHAT (fase INTI)</td><td>Diagnosis belum terkirim.</td><td>Tuntaskan antrean inti di menu SATUSEHAT.</td></tr>
+      <tr><td>Dokumen resep sedang dikirim — tunggu sebentar lalu muat ulang</td><td>Proses berjalan.</td><td>Muat ulang.</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ============================================================ PROGRAM -->
+  <section class="menu">
+    <h2 id="m-satusehat-program">Use Case Program SATUSEHAT</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Mengaktifkan dan memantau pengiriman data program: Sertifikat Medis Penyebab Kematian (SMPK), persalinan/neonatus/SHK, data kelahiran (akta), gigi (odontogram), MCU, TB/HIV, dan registri KJSU — dikirim hanya bila datanya ada di SIMRS.</dd>
+      <dt>Siapa</dt><dd><span class="peran">Super Admin</span>, <span class="peran">Admin RS</span>, <span class="peran">Rekam Medis</span>, <span class="peran">Komite Mutu &amp; PPI</span>, <span class="peran">Manajemen</span>.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Integrasi Nasional › Use Case Program SATUSEHAT</span></dd>
+    </dl>
+    <figure><img src="img/integrasi/program-01.jpg" alt=""><figcaption>Daftar use case (2) dengan versi playbook, sumber data, label Produksi/Sandbox, dan sakelar Aktif.</figcaption></figure>
+    <ol class="langkah">
+      <li>Pada kartu <b>Use case</b>, nyalakan sakelar use case yang sudah lulus uji Sandbox. Playbook berlabel sandbox nonaktif secara bawaan.</li>
+      <li>Pantau <b>Status antrean per fase</b>.</li>
+      <li><span class="no">1</span>Untuk data lama (kunjungan selesai maks. 31 hari), isi periode &amp; fase di <b>Pindai data lama</b>, lalu klik <span class="ui">Pindai &amp; antrekan</span>.</li>
+    </ol>
+    <figure><img src="img/integrasi/program-02-pindai.jpg" alt=""><figcaption>Status antrean per fase dan Pindai data lama.</figcaption></figure>
+    <div class="catatan penting"><b>Pengaturan global</b>Sakelar use case berlaku untuk seluruh RS. Aktifkan hanya atas keputusan tim SATUSEHAT RS setelah uji Sandbox.</div>
+  </section>
+
+  <!-- ============================================================ RME & KYC -->
+  <section class="menu">
+    <h2 id="m-satusehat-rme">SATUSEHAT RME &amp; KYC</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Verifikasi profil pasien di SATUSEHAT Mobile (KYC), pencatatan persetujuan pasien agar riwayat lintas fasyankes dapat dibaca, dan jejak setiap akses riwayat.</dd>
+      <dt>Siapa</dt><dd><span class="peran">Super Admin</span>, <span class="peran">Admin RS</span>, <span class="peran">Petugas Pendaftaran</span>, <span class="peran">Dokter</span>, <span class="peran">Rekam Medis</span>.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Integrasi Nasional › SATUSEHAT RME &amp; KYC</span></dd>
+      <dt>Sebelum mulai</dt><dd>Super Admin mengaktifkan <i>SATUSEHAT RME</i> (KYC, Base URL KYC, mode) di Konsol › Integrasi. NIK petugas verifikator harus ada di data Nakes/SDM akunnya.</dd>
+    </dl>
+    <figure><img src="img/integrasi/rme-01.jpg" alt=""><figcaption>Menu SATUSEHAT RME &amp; KYC (1), tab (2), Buka halaman validasi KYC (3), dan Minta kode verifikasi (4).</figcaption></figure>
+    <h3>Tab KYC SATUSEHAT Mobile — verifikasi profil pasien</h3>
+    <ol class="langkah">
+      <li>Minta pasien membuka SATUSEHAT Mobile → Profil → Kode Identitas → Kode Akses.</li>
+      <li><span class="no">3</span>Klik <span class="ui">Buka halaman validasi KYC</span>; halaman validasi SATUSEHAT terbuka.</li>
+      <li>Masukkan kode akses pasien di halaman tersebut dan ikuti langkahnya. Verifikasi tidak dapat diwakilkan.</li>
+      <li><span class="no">4</span>Alternatif: pilih <b>Pasien (ber-NIK)</b>, klik <span class="ui">Minta kode verifikasi</span>; kode muncul di SATUSEHAT Mobile pasien (berlaku singkat).</li>
+    </ol>
+    <h3>Tab Persetujuan Pasien</h3>
+    <figure><img src="img/integrasi/rme-02-persetujuan.jpg" alt=""><figcaption>Mencatat persetujuan pasien untuk riwayat lintas fasyankes.</figcaption></figure>
+    <p>Cari pasien (nama / No. RM), klik <span class="ui">Catat persetujuan</span>, pilih cara persetujuan, data yang dibuka, dan masa berlaku. Saring status <i>Berlaku / Kedaluwarsa / Dicabut</i>.</p>
+    <h3>Tab Log Akses</h3>
+    <figure><img src="img/integrasi/rme-03-log.jpg" alt=""><figcaption>Jejak pembacaan riwayat SATUSEHAT dan kejadian KYC (tab ini tampil bagi pemegang izin log, mis. Rekam Medis &amp; Admin RS).</figcaption></figure>
+    <div class="catatan penting"><b>Tanpa persetujuan, tanpa akses</b>Riwayat lintas fasyankes hanya dapat dibaca bila persetujuan pasien masih berlaku. Setiap pembacaan tercatat.</div>
+  </section>
+
+  <!-- ============================================================ RUJUKAN -->
+  <section class="menu">
+    <h2 id="m-rujukan">Rujukan</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Mencatat rujukan keluar, masuk, dan rujuk balik berbasis kompetensi layanan (Permenkes 16/2024), mencetak surat rujukan, dan — bila fase SATUSEHAT Rujukan aktif — mengirim tugas rujukan ke fasyankes tujuan.</dd>
+      <dt>Siapa</dt><dd><span class="peran">Super Admin</span>, <span class="peran">Admin RS</span>, <span class="peran">Dokter</span>, <span class="peran">Petugas Pendaftaran</span>, <span class="peran">Rekam Medis</span>.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Integrasi Nasional › Rujukan</span></dd>
+      <dt>Sebelum mulai</dt><dd>Pasien memiliki kunjungan aktif; faskes tujuan ada di Master faskes (SATUSEHAT Lanjutan). Rujukan BPJS (VClaim) dibuat di bab Bridging BPJS.</dd>
+    </dl>
+    <figure><img src="img/integrasi/rujukan-01.jpg" alt=""><figcaption>Menu Rujukan (1), tombol Rujukan Baru (2), serta tautan Rujukan masuk SATUSEHAT (3) dan Kompetensi RS (4).</figcaption></figure>
+    <h3>Membuat rujukan keluar</h3>
+    <ol class="langkah">
+      <li><span class="no">2</span>Klik <span class="ui">Rujukan Baru</span>.</li>
+      <li>Pilih pasien &amp; kunjungan, arah rujukan, faskes tujuan, alasan, diagnosis (ICD-10), kondisi pasien, dan transportasi.</li>
+      <li>Klik simpan. Rujukan tampil dengan status <i>Dikirim</i>; cetak surat rujukan dari baris tersebut. Status berikutnya: <i>Ditunda (stabilisasi)</i>, <i>Diterima</i>, <i>Ditolak</i>, <i>Selesai</i>, atau <i>Batal</i>.</li>
+    </ol>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Kode ICD-10 tidak dikenal / Kode ICD-10 diagnosa awal tidak dikenal</td><td>Diagnosis tidak ada di master ICD.</td><td>Pilih dari daftar ICD.</td></tr>
+      <tr><td>Kunjungan bukan milik pasien yang dipilih</td><td>Salah memilih kunjungan.</td><td>Pilih kunjungan pasien tersebut.</td></tr>
+      <tr><td>Dokter perujuk belum memiliki IHS Number</td><td>NIK/IHS dokter belum lengkap (rujukan SATUSEHAT).</td><td>Sinkron IHS dokter di menu SATUSEHAT.</td></tr>
+      <tr><td>Kirim pra permintaan dan muat kriteria rujukan terlebih dahulu / Belum ada faskes tujuan yang menyetujui tugas rujukan</td><td>Langkah rujukan SATUSEHAT belum urut.</td><td>Ikuti urutan pada panel SATUSEHAT di rujukan.</td></tr>
+      <tr><td>Faskes tujuan rujuk balik belum ada di master faskes (cari di Master Sarana Index)</td><td>Faskes belum terdaftar.</td><td>Tambah di SATUSEHAT Lanjutan › Master faskes.</td></tr>
+    </tbody></table>
+  </section>
+
+  <section class="menu">
+    <h2 id="m-rujukan-masuk">Rujukan Masuk SATUSEHAT</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Menerima tugas rujukan dari fasyankes lain (Playbook Rujukan v6.1): terima, tolak beralasan, atau tunda dengan instruksi stabilisasi, lalu bentuk kunjungan pasien.</dd>
+      <dt>Siapa</dt><dd><span class="peran">Super Admin</span>, <span class="peran">Admin RS</span>, <span class="peran">Dokter</span>, <span class="peran">Petugas Pendaftaran</span>, <span class="peran">Rekam Medis</span>.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Integrasi Nasional › Rujukan Masuk SATUSEHAT</span></dd>
+      <dt>Sebelum mulai</dt><dd>Fase SATUSEHAT Rujukan aktif (label SANDBOX/Nonaktif tampil di kepala halaman selama belum aktif).</dd>
+    </dl>
+    <figure><img src="img/integrasi/rujukan-03-masuk.jpg" alt=""><figcaption>Rujukan masuk: menu (1), Ambil rujukan masuk (2), dan pencarian nomor rujukan (3).</figcaption></figure>
+    <ol class="langkah">
+      <li><span class="no">2</span>Klik <span class="ui">Ambil rujukan masuk</span>, atau <span class="no">3</span>cari dengan Nomor Rujukan Nasional / Rujuk Balik lalu klik <span class="ui">Cari</span>.</li>
+      <li>Buka rujukan berstatus <i>Baru</i>, tinjau diagnosis &amp; kondisi, lalu pilih <span class="ui">Terima</span>, <span class="ui">Tolak</span> (wajib alasan), atau <span class="ui">Tunda</span> (wajib instruksi stabilisasi).</li>
+      <li>Setelah diterima, bentuk kunjungan; status menjadi <i>Didaftarkan</i>.</li>
+    </ol>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Alasan wajib diisi</td><td>Menolak tanpa alasan.</td><td>Isi alasan penolakan.</td></tr>
+      <tr><td>Instruksi/kondisi stabilisasi wajib diisi saat menunda</td><td>Menunda tanpa instruksi.</td><td>Isi instruksi stabilisasi.</td></tr>
+      <tr><td>IHS Number pasien lokal berbeda dengan pasien rujukan / Kunjungan bukan milik pasien rujukan</td><td>Pasien lokal yang dipilih berbeda orang.</td><td>Pilih/daftarkan pasien yang benar.</td></tr>
+    </tbody></table>
+  </section>
+
+  <section class="menu">
+    <h2 id="m-rujukan-kompetensi">Kompetensi Layanan RS</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Menampilkan klasifikasi RS berbasis kompetensi per kelompok layanan (Permenkes 6/2026: Dasar · Madya · Utama · Paripurna), nomor penetapan, masa berlaku, padanan kelompok layanan SATUSEHAT, dan jumlah rujukan keluar 12 bulan — dasar rujukan berbasis kompetensi.</dd>
+      <dt>Siapa</dt><dd><span class="peran">Super Admin</span>, <span class="peran">Admin RS</span>, <span class="peran">Dokter</span>, <span class="peran">Petugas Pendaftaran</span>, <span class="peran">Rekam Medis</span>.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Integrasi Nasional › Kompetensi Layanan RS</span></dd>
+    </dl>
+    <figure><img src="img/integrasi/rujukan-04-kompetensi.jpg" alt=""><figcaption>Ringkasan kompetensi per tingkat dan kelas RS untuk tarif JKN.</figcaption></figure>
+    <p>Data diisi oleh Admin RS lewat <span class="ui">Kelola kompetensi</span> (Master Data › Kompetensi Layanan RS): kelompok layanan (mis. Kardiovaskular, Onkologi, KIA), tingkat (wajib), nomor penetapan, berlaku sampai, keterangan. Kelompok yang masa berlakunya habis tidak dihitung.</p>
+  </section>
+
+  <!-- ============================================================ PELAPORAN -->
+  <section class="menu">
+    <h2 id="m-pelaporan">Pelaporan RL (SIRS)</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Menyusun laporan rutin RS ke Kemenkes (SIRS Online) secara otomatis dari data pelayanan (Permenkes 6/2026 Ps. 74): RL 1 data dasar, RL 3.1–3.19 kegiatan pelayanan, RL 4 morbiditas rawat inap, RL 5 morbiditas rawat jalan.</dd>
+      <dt>Siapa</dt><dd><span class="peran">Super Admin</span>, <span class="peran">Admin RS</span>, <span class="peran">Rekam Medis</span>, <span class="peran">Koder &amp; Klaim JKN</span>, <span class="peran">Manajemen</span> (ekspor: izin <code>pelaporan.ekspor</code>).</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Integrasi Nasional › Pelaporan RL (SIRS)</span></dd>
+      <dt>Sebelum mulai</dt><dd>Diagnosis ICD-10 setiap kunjungan sudah dikode; layanan gigi/rehab/jiwa dipetakan ke baris RL di Master Data › Layanan.</dd>
+    </dl>
+    <figure><img src="img/integrasi/rl-01.jpg" alt=""><figcaption>Daftar formulir RL (1); klik mis. RL 3.2 Rawat Inap (2).</figcaption></figure>
+    <ol class="langkah">
+      <li>Klik formulir RL yang akan dilaporkan.</li>
+      <li>Pilih <b>Tahun</b> dan <b>Bulan</b> (formulir bertanda <i>tahunan</i> disusun per tahun).</li>
+      <li>Periksa angka per ruang/jenis pelayanan dan baca kotak <i>Catatan perhitungan</i> (definisi pasien masuk, pindahan, lama dirawat, hari perawatan).</li>
+      <li>Klik <span class="ui">Cetak</span>, <span class="ui">CSV</span>, atau <span class="ui">Excel</span>, lalu unggah ke SIRS Online (sirs.kemkes.go.id). RL 1 dilaporkan melalui RS Online.</li>
+    </ol>
+    <figure><img src="img/integrasi/rl-02-laporan.jpg" alt=""><figcaption>Contoh laporan RL 3.2 Rawat Inap November 2026 dengan tombol Cetak, CSV, dan Excel.</figcaption></figure>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Anda tidak memiliki izin ekspor laporan RL</td><td>Peran tanpa izin ekspor.</td><td>Minta Admin RS menambah izin.</td></tr>
+      <tr><td>Kode laporan RL tidak dikenal / Bulan tidak valid</td><td>Alamat/periode tidak valid.</td><td>Buka ulang dari daftar RL.</td></tr>
+    </tbody></table>
+  </section>
+
+  <section class="menu">
+    <h2 id="m-pelaporan-ppra">Laporan PPRA (SIRS RL 3.19.x)</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Pelaporan Program Pengendalian Resistansi Antimikroba format Juknis SIRS Online Rev.7: persentase pasien mendapat antibiotik, kuantitas (DDD/100 hari rawat), kualitas (Gyssens), pola kuman &amp; kepekaan, MDRO, kepatuhan antibiotik empiris, serta line list isolat untuk NCC/WHONET.</dd>
+      <dt>Siapa</dt><dd><span class="peran">Tim PPRA</span>, <span class="peran">Super Admin</span>, <span class="peran">Admin RS</span>, <span class="peran">Dokter</span>, <span class="peran">Apoteker / TTK</span>, <span class="peran">Kepala Instalasi Farmasi</span>, <span class="peran">Petugas Laboratorium</span>, <span class="peran">Koder &amp; Klaim JKN</span>, <span class="peran">Komite Mutu &amp; PPI</span>, <span class="peran">Komite Medik</span>, <span class="peran">Rekam Medis</span>, <span class="peran">Manajemen</span>.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Integrasi Nasional › Laporan PPRA (SIRS RL 3.19.x)</span></dd>
+    </dl>
+    <figure><img src="img/integrasi/ppra-01.jpg" alt=""><figcaption>Laporan PPRA (1), tiga tab (2), dan tombol CSV (3).</figcaption></figure>
+    <ol class="langkah">
+      <li>Di tab <span class="ui">Laporan RL 3.19.x</span>, pilih <b>Laporan</b> (3.19.2 s.d. 3.19.8), <b>Tahun</b>, <b>Periode</b> (Triwulan/Bulan/Setahun) dan triwulan.</li>
+      <li><span class="no">3</span>Klik <span class="ui">CSV</span> untuk mengunduh berkas siap unggah.</li>
+      <li>Tab <span class="ui">Kepatuhan empiris (3.19.8)</span> menampilkan penilaian per pasien (pneumonia, sepsis, ISK).</li>
+      <li>Tab <span class="ui">Line list NCC/WHONET</span> mengekspor isolat untuk analisis WHONET.</li>
+    </ol>
+    <figure><img src="img/integrasi/ppra-02-linelist.jpg" alt=""><figcaption>Tab Line list NCC/WHONET.</figcaption></figure>
+    <div class="catatan penting"><b>Penomoran berbeda</b>RL 3.19.x (PPRA) berbeda dengan RL 3.19 Cara Bayar di menu Pelaporan RL.</div>
+  </section>
+
+  <section class="menu">
+    <h2 id="m-surveilans">Pelaporan Program &amp; Surveilans</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Notifikasi kasus program (SITB tuberkulosis, SIHA HIV &amp; IMS, W1 penyakit potensial KLB dengan tenggat per penyakit, MPDN kematian ibu &amp; perinatal), laporan mingguan SKDR (W2), kepatuhan tenggat, dan ekspor ASPAK &amp; SIPNAP.</dd>
+      <dt>Siapa</dt><dd><span class="peran">Komite Mutu &amp; PPI</span>, <span class="peran">Super Admin</span>, <span class="peran">Admin RS</span>, <span class="peran">Dokter</span>, <span class="peran">Apoteker / TTK</span>, <span class="peran">Staf Logistik &amp; Pengadaan</span>, <span class="peran">Rekam Medis</span>, <span class="peran">Manajemen</span>.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Integrasi Nasional › Pelaporan Program &amp; Surveilans</span></dd>
+      <dt>Sebelum mulai</dt><dd>Untuk kirim otomatis, Super Admin mengaktifkan integrasi SITB, SIHA, SKDR/EWARS, MPDN di Konsol › Integrasi. Tanpa integrasi, gunakan <span class="ui">Lapor manual</span>.</dd>
+    </dl>
+    <figure><img src="img/integrasi/surv-01.jpg" alt=""><figcaption>Menu Surveilans (1) dan lima tab (2). Kartu per program menunjukkan kasus yang perlu ditindaklanjuti.</figcaption></figure>
+    <h3>Tab Notifikasi Kasus</h3>
+    <ol class="langkah">
+      <li>Sistem membuat notifikasi otomatis dari diagnosis ICD-10 (mis. TB, HIV, DBD, campak). Klik <span class="ui">Pindai ulang diagnosis</span> bila diagnosis baru dikoreksi.</li>
+      <li>Saring <b>Tenggat</b> (Lewat tenggat, Jatuh tempo ≤ 60 menit) dan <b>Status</b> (Perlu tindak lanjut, Draf, Siap dikirim, Terkirim, Dilaporkan manual, Gagal, Diabaikan).</li>
+      <li>Klik baris, lengkapi isian program, lalu kirim (atau tandai <i>Dilaporkan manual</i> setelah melapor di aplikasi Kemenkes).</li>
+    </ol>
+    <h3>Tab SKDR Mingguan (W2)</h3>
+    <figure><img src="img/integrasi/surv-02-skdr.jpg" alt=""><figcaption>Laporan SKDR mingguan.</figcaption></figure>
+    <p>Pilih minggu di kiri (mis. M46), klik <span class="ui">Susun</span>, periksa jumlah kasus per penyakit, lalu finalkan dan kirim. Laporan final tidak dihitung ulang.</p>
+    <h3>Tab Kepatuhan Tenggat, Ekspor ASPAK &amp; SIPNAP, Daftar Penyakit SKDR</h3>
+    <figure><img src="img/integrasi/surv-03-ekspor.jpg" alt=""><figcaption>Ekspor ASPAK (alat kesehatan) dan SIPNAP (narkotika &amp; psikotropika).</figcaption></figure>
+    <ul>
+      <li><b>Kepatuhan Tenggat</b>: ketepatan waktu lapor W1 &amp; MPDN per penyakit; <span class="ui">Unduh Excel</span>.</li>
+      <li><b>ASPAK</b>: ASPAK belum menyediakan API; data alat diekspor dengan kolom isian ASPAK untuk dimutakhirkan di aspak.kemkes.</li>
+      <li><b>SIPNAP</b>: laporan bulanan narkotika &amp; psikotropika paling lambat tanggal 10 bulan berikutnya (Permenkes 3/2015) — pilih bulan, klik <span class="ui">Ekspor SIPNAP</span>, unggah di sipnap.kemkes.go.id.</li>
+      <li><b>Daftar Penyakit SKDR</b>: kode ICD-10 pemicu notifikasi dan tenggatnya.</li>
+    </ul>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Hanya notifikasi berstatus Siap/Gagal yang bisa dikirim</td><td>Notifikasi masih draf.</td><td>Lengkapi isian, tandai siap.</td></tr>
+      <tr><td>Laporan minggu ini sudah final — tidak dihitung ulang / Laporan sudah final</td><td>Mengubah laporan final.</td><td>—</td></tr>
+      <tr><td>Finalkan laporan terlebih dahulu</td><td>Mengirim laporan draf.</td><td>Finalkan, lalu kirim.</td></tr>
+      <tr><td>Format bulan YYYY-MM</td><td>Bulan SIPNAP tidak valid.</td><td>Pilih bulan dari pemilih.</td></tr>
+    </tbody></table>
+  </section>
+
+  <section class="menu">
+    <h2 id="m-prognas">Laporan PROGNAS</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Laporan program nasional: SIGIZI (gizi buruk &amp; stunting per kelompok umur, register per anak), PKBRS (KB rumah sakit), dan PPRA (antibiotik) — siap diunggah ke aplikasi Kemenkes.</dd>
+      <dt>Siapa</dt><dd><span class="peran">Nutrisionis / Gizi</span>, <span class="peran">Super Admin</span>, <span class="peran">Admin RS</span>, <span class="peran">Komite Mutu &amp; PPI</span>, <span class="peran">Rekam Medis</span>, <span class="peran">Manajemen</span>, <span class="peran">Kepala Instalasi Farmasi</span>, <span class="peran">Tim PPRA</span>.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Integrasi Nasional › Laporan PROGNAS</span></dd>
+    </dl>
+    <figure><img src="img/integrasi/prognas-01.jpg" alt=""><figcaption>Laporan PROGNAS (1) dan tab SIGIZI / PKBRS / PPRA (2).</figcaption></figure>
+    <ol class="langkah">
+      <li>Pilih periode (<span class="ui">Bulan ini</span>, <span class="ui">Bulan lalu</span>, <span class="ui">Tahun ini</span>, atau tanggal Dari–Sampai).</li>
+      <li>Pilih tab program. Untuk SIGIZI tersedia <span class="ui">Rekap</span> dan <span class="ui">Register (per anak)</span>; klik <span class="ui">Buka register</span> untuk melihat data anak.</li>
+      <li>Unduh berkas Excel sesuai format aplikasi program.</li>
+    </ol>
+    <figure><img src="img/integrasi/prognas-02-pkbrs.jpg" alt=""><figcaption>Tab PKBRS (Keluarga Berencana Rumah Sakit).</figcaption></figure>
+  </section>
+
+  <!-- ============================================================ SIRANAP -->
+  <section class="menu">
+    <h2 id="m-satusehat-siranap">SIRANAP (Tempat Tidur)</h2>
+    <dl class="info">
+      <dt>Untuk apa</dt><dd>Melaporkan ketersediaan tempat tidur ke SIRANAP Kemenkes secara otomatis setiap kali status tempat tidur berubah, dengan pemetaan ruang/kelas ke kode tipe TT SIRANAP.</dd>
+      <dt>Siapa</dt><dd><span class="peran">Super Admin</span>, <span class="peran">Admin RS</span>, <span class="peran">Perawat / Bidan</span>, <span class="peran">Petugas Pendaftaran</span>.</dd>
+      <dt>Letak menu</dt><dd><span class="jalur">Integrasi Nasional › SIRANAP (Tempat Tidur)</span></dd>
+      <dt>Sebelum mulai</dt><dd>Super Admin mengisi URL, Kode RS &amp; password SIRANAP di Konsol › Integrasi. Kamar &amp; tempat tidur sudah ada di Master Data.</dd>
+    </dl>
+    <figure><img src="img/integrasi/siranap-01.jpg" alt=""><figcaption>SIRANAP: menu (1), baris ruang/kelas dengan kolom pemetaan (3), dan Kirim sekarang (4). Banner kuning menandakan integrasi belum aktif.</figcaption></figure>
+    <ol class="langkah">
+      <li>Kartu atas menampilkan total tempat tidur, terisi, dan kosong.</li>
+      <li><span class="no">3</span>Pada setiap baris ruang/kelas, pilih <b>Kode tipe TT SIRANAP</b> dan isi <b>Nama ruang dilaporkan</b>, lalu klik ikon simpan pemetaan. Muncul <i>Pemetaan disimpan</i>. Pemetaan dapat disiapkan walau integrasi belum aktif.</li>
+      <li><span class="no">4</span>Setelah integrasi aktif, data terkirim otomatis; klik <span class="ui">Kirim sekarang</span> untuk mengirim seketika. Kolom TERAKHIR KIRIM menunjukkan waktu kirim terakhir.</li>
+    </ol>
+    <table class="galat"><thead><tr><th>Pesan di layar</th><th>Penyebab</th><th>Cara mengatasi</th></tr></thead><tbody>
+      <tr><td>Integrasi SIRANAP belum aktif — Super Admin mengisi URL, Kode RS &amp; password …</td><td>Kredensial belum diisi.</td><td>Super Admin mengisi di Konsol › Integrasi.</td></tr>
+      <tr><td>… N gagal — (alasan)</td><td>Sebagian ruang ditolak SIRANAP (umumnya kode tipe TT belum dipetakan).</td><td>Lengkapi pemetaan baris tersebut, kirim ulang.</td></tr>
+    </tbody></table>
+  </section>
+</section>

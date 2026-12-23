@@ -1,0 +1,83 @@
+<section class="bab" id="t5">
+  <h1 id="t5-judul">Tahap 5 — Laboratorium &amp; Radiologi</h1>
+  <p class="pengantar">Order CITO dr. Siti muncul paling atas di laboratorium. Darah Pak Tigor diambil, hasil dimasukkan, dan glukosa
+    sewaktunya <b>545 mg/dL — kritis</b>. Sistem tidak mengizinkan hasil divalidasi sebelum petugas lab melaporkannya ke dokter dan
+    dokter membaca ulang. Foto thorax juga dibaca radiografer dan divalidasi dokter radiolog. Semua hasil kembali ke RME dr. Siti.</p>
+  <dl class="info">
+    <dt>Login sebagai</dt><dd>Petugas Laboratorium <span class="akun">lab.rizky</span>; radiografer <span class="akun">rad.agus</span>; dokter radiolog <span class="akun">dr.nurul</span>; kembali ke <span class="akun">dr.siti</span></dd>
+    <dt>Menu</dt><dd><span class="jalur">Penunjang › Laboratorium</span>; <span class="jalur">Penunjang › Radiologi</span>; RME › tab <span class="ui">Penunjang</span></dd>
+    <dt>Waktu demo</dt><dd>± 5 menit (radiologi boleh dilewati di versi singkat)</dd>
+    <dt>Paling menarik untuk</dt><dd>Klinis, Mutu &amp; akreditasi (SKP 2, waktu tunggu hasil), Direksi</dd>
+  </dl>
+
+  <h2 id="t5-langkah">Langkah demo</h2>
+  <h3>A. Terima order &amp; catat sampel</h3>
+  <ol class="langkah">
+    <li><span class="no">1</span>Buka <span class="jalur">Penunjang › Laboratorium</span>, tab <span class="ui">Diminta</span>. Order CITO ditandai ikon sirene dan latar merah, selalu di urutan teratas.</li>
+    <li><span class="no">2</span>Klik baris order Pak Tigor, periksa identitas dan indikasi klinis, lalu klik <span class="ui">Terima Order</span>. Tagihan pemeriksaan terbentuk saat order diterima.</li>
+    <li><span class="no">3</span>Klik <span class="ui">Label Spesimen</span> untuk label barcode tabung, lalu <span class="ui">Sampel Diambil</span>. Waktu sampel tercatat permanen sebagai dasar waktu tunggu hasil (TAT).</li>
+  </ol>
+
+  <h3>B. Input hasil: nilai kritis terdeteksi</h3>
+  <ol class="langkah">
+    <li><span class="no">1</span>Ketik hasil per parameter, tekan <kbd>Enter</kbd> untuk pindah baris. Ketik <b>545</b> pada Glukosa Sewaktu: flag <b>KRITIS ↑</b> muncul dan baris menjadi merah saat itu juga.</li>
+    <li><span class="no">2</span>Tunjuk flag <b>L</b> (rendah) dan <b>H</b> (tinggi) yang terisi otomatis dari nilai rujukan.</li>
+    <li><span class="no">4</span>Klik <span class="ui">Simpan Hasil</span>. Muncul pesan merah <i>"Nilai KRITIS: Glukosa Sewaktu 545 — segera laporkan ke DPJP"</i>. Dokter yang membuka RME pasien juga langsung mendapat pemberitahuan.</li>
+  </ol>
+  <figure><img src="img/penunjang/lab-07-input-hasil.jpg" alt=""><figcaption>Input hasil: nilai kritis (1), flag L = rendah (2), flag H = tinggi (3), tombol simpan (4).</figcaption></figure>
+  <figure class="kecil"><img src="img/penunjang/lab-08-toast-kritis.jpg" alt=""><figcaption>Pemberitahuan nilai kritis setelah hasil disimpan.</figcaption></figure>
+
+  <h3>C. Lapor nilai kritis, lalu validasi</h3>
+  <ol class="langkah">
+    <li><span class="no">1</span>Klik <span class="ui">Validasi Hasil</span> lebih dulu untuk menunjukkan penolakan: <i>"Ada hasil KRITIS yang belum dilaporkan…"</i>. Inilah pengamannya.</li>
+    <li><span class="no">2</span>Isi form pelaporan: <b>Dilaporkan kepada</b> (dr. Siti, dokter), <b>Media</b> Telepon, waktu lapor, dan catatan instruksi DPJP.</li>
+    <li><span class="no">3</span>Centang <span class="ui">Penerima sudah membaca ulang (read back) hasil kritis dan mengonfirmasi</span>, lalu klik <span class="ui">Catat Pelaporan</span>. Kotak berubah hijau.</li>
+    <li><span class="no">4</span>Klik <span class="ui">Validasi Hasil</span> → <span class="ui">Validasi &amp; kirim</span>. Hasil terkunci dan langsung tampil di RME dokter pengirim.</li>
+    <li><span class="no">5</span>Klik <span class="ui">Cetak Hasil</span>: lembar berkop RS, flag, nama validator, dan kode QR untuk memeriksa keaslian dokumen.</li>
+  </ol>
+  <figure><img src="img/penunjang/lab-09-lapor-kritis.jpg" alt=""><figcaption>Form pelaporan nilai kritis: penerima, media, waktu, catatan, dan konfirmasi baca ulang.</figcaption></figure>
+  <figure class="kecil"><img src="img/penunjang/lab-13-cetak-hasil.jpg" alt=""><figcaption>Lembar hasil pemeriksaan laboratorium dengan kode QR keaslian.</figcaption></figure>
+  <div class="catatan bahaya"><b>Nilai kritis yang berubah wajib dilaporkan ulang</b>Bila hasil kritis diubah setelah dilaporkan, catatan pelaporan dikosongkan otomatis dan harus dicatat ulang sebelum validasi. Jejak pelaporan lama tetap tersimpan di jejak audit.</div>
+
+  <h3>D. Radiologi: draf radiografer, validasi radiolog</h3>
+  <ol class="langkah">
+    <li><span class="no">1</span>Profil radiologi (<span class="akun">rad.agus</span>): buka <span class="jalur">Penunjang › Radiologi</span>, klik order foto thorax, <span class="ui">Terima Order</span>.</li>
+    <li><span class="no">2</span>Tulis <span class="ui">Hasil / ekspertise</span> dan <span class="ui">Kesan</span>, klik <span class="ui">Simpan Hasil</span>. Tombol validasi tidak tampil untuk radiografer: <i>"Hasil tersimpan sebagai draf. Validasi radiologi dilakukan oleh dokter."</i></li>
+    <li><span class="no">3</span>Profil dokter radiolog (<span class="akun">dr.nurul</span>): buka order di tab <span class="ui">Dikerjakan</span>, sempurnakan ekspertise, klik <span class="ui">Validasi Hasil</span> → <span class="ui">Validasi &amp; kirim</span>.</li>
+    <li><span class="no">4</span>Tunjukkan kotak <b>SATUSEHAT ImagingStudy</b> dengan nomor akses (ACSN), tombol <span class="ui">Buka di PACS</span> / <span class="ui">Lihat citra</span>, dan <span class="ui">Cetak Hasil</span>.</li>
+  </ol>
+  <figure><img src="img/penunjang/rad-06-selesai.jpg" alt=""><figcaption>Hasil radiologi divalidasi dokter radiolog dan dikirim ke dokter: status SATUSEHAT ImagingStudy (di lingkungan demo belum aktif), ekspertise, dan tombol Cetak Hasil (1).</figcaption></figure>
+
+  <h3>E. Hasil kembali ke dokter</h3>
+  <ol class="langkah">
+    <li><span class="no">1</span>Kembali ke profil dokter (<span class="akun">dr.siti</span>), tab <span class="ui">Penunjang</span>. <b>Riwayat Order &amp; Hasil</b> kini berstatus Selesai, dengan peringatan merah <i>"NILAI KRITIS …"</i> pada hasil glukosa.</li>
+    <li>Jembatani ke Tahap 6: "Dengan hasil ini, dr. Siti menulis resep — dan di sinilah sistem menunjukkan kemampuan terbaiknya."</li>
+  </ol>
+  <figure class="kecil"><img src="img/penunjang/lab-03-order-terkirim.jpg" alt=""><figcaption>Order tampil di "Riwayat Order &amp; Hasil" dengan garis waktu Diminta → Diterima → Diproses → Selesai.</figcaption></figure>
+
+  <h2 id="t5-katakan">Yang ditunjukkan &amp; dikatakan</h2>
+  <div class="catatan tips"><b>Kalimat kunci — nilai kritis tidak bisa terlewat</b>"Hasil kritis tidak bisa divalidasi sebelum dilaporkan ke dokter dan dokter membaca ulang. Siapa melapor, kepada siapa, lewat apa, jam berapa — semua tercatat. Ini sasaran keselamatan pasien nomor dua, dijaga oleh sistem, bukan oleh ingatan petugas."</div>
+  <div class="catatan tips"><b>Kalimat kunci — waktu tunggu terukur sendiri</b>"Waktu order, terima, ambil sampel, dan validasi tercatat otomatis. Komite mutu tidak perlu menghitung manual waktu tunggu hasil laboratorium."</div>
+  <div class="catatan tips"><b>Kalimat kunci — ekspertise tetap kewenangan dokter</b>"Radiografer boleh menulis draf, tetapi hanya akun dokter yang bisa memvalidasi. Hasil yang sudah divalidasi terkunci dan tidak bisa diubah diam-diam."</div>
+
+  <h2 id="t5-keluaran">Keluaran &amp; dokumen</h2>
+  <table>
+    <thead><tr><th>Keluaran / dokumen</th><th>Isi</th><th>Cetak / digital / terkirim ke</th></tr></thead>
+    <tbody>
+      <tr><td>Label spesimen</td><td>Barcode tabung sampel</td><td>Cetak (printer label)</td></tr>
+      <tr><td>Hasil laboratorium</td><td>Parameter, hasil, flag L/H/kritis, nilai rujukan, validator, QR keaslian</td><td>Cetak; tampil di RME dokter; di Portal Pasien setelah dirilis RS</td></tr>
+      <tr><td>Catatan pelaporan nilai kritis</td><td>Penerima, media, waktu lapor, konfirmasi baca ulang</td><td>Digital; tersimpan di jejak audit</td></tr>
+      <tr><td>Ekspertise radiologi</td><td>Hasil bacaan dan kesan, ditandatangani dokter spesialis radiologi</td><td>Cetak; tampil di RME dokter; citra di PACS bila integrasi aktif</td></tr>
+      <tr><td>Status ImagingStudy</td><td>Nomor akses (ACSN), status kirim</td><td>Terkirim ke SATUSEHAT bila integrasi aktif</td></tr>
+      <tr><td>Tagihan pemeriksaan</td><td>Pemeriksaan lab/radiologi sesuai tarif</td><td>Otomatis masuk tagihan kasir saat order diterima</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="t5-andalan">Fitur andalan</h2>
+  <div class="kartu-grid">
+    <div class="kartu merah"><h4>Nilai kritis dikunci sampai dilaporkan</h4><p>Validasi ditolak sebelum pelaporan dengan baca ulang tercatat. Nilai kritis baru atau berubah wajib dilaporkan ulang.</p></div>
+    <div class="kartu"><h4>Flag otomatis &amp; TAT terukur</h4><p>Flag rendah/tinggi/kritis muncul saat mengetik. Waktu setiap tahap tercatat untuk indikator mutu waktu tunggu hasil.</p></div>
+    <div class="kartu biru"><h4>Hasil langsung ke RME, dengan QR</h4><p>Begitu divalidasi, hasil terkunci dan tampil di layar dokter. Lembar cetak memuat QR untuk verifikasi keaslian.</p></div>
+    <div class="kartu kuning"><h4>Validasi radiologi hanya oleh dokter</h4><p>Sesuai PMK 24/2020, radiografer menulis draf, dokter radiolog memvalidasi. Integrasi PACS dan SATUSEHAT ImagingStudy tersedia.</p></div>
+  </div>
+</section>

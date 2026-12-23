@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>SOP Pemisahan Environment dan Penggunaan Data — PT Dania Multi Prima</title>
+<link rel="stylesheet" href="gaya.css">
+<meta name="dok:nomor" content="DMP/SMKI/SOP-05">
+<meta name="dok:jenis" content="Standar Prosedur Operasional">
+<meta name="dok:judul" content="Pemisahan Environment dan Penggunaan Data">
+<meta name="dok:sub" content="Pemisahan lingkungan development, pengujian, staging, dan production SIMRS DMP, alur rilis, serta larangan penggunaan data production di lingkungan non-production">
+<meta name="dok:pendek" content="SOP Pemisahan Environment &amp; Data">
+<meta name="dok:klasifikasi" content="Internal">
+<meta name="dok:pemilik" content="PIC Keamanan Informasi">
+<meta name="dok:berkas" content="05-SOP-Pemisahan-Environment-dan-Penggunaan-Data.pdf">
+</head>
+<body>
+
+<section class="bab">
+<h1 id="tujuan">1. Tujuan</h1>
+<ol>
+<li>Mencegah tercampurnya data, konfigurasi, kredensial, dan akses antara lingkungan development, pengujian, staging, dan production.</li>
+<li>Mencegah kebocoran data pribadi dan data kesehatan melalui lingkungan non-production.</li>
+<li>Memastikan setiap perubahan diuji sebelum diterapkan ke production.</li>
+</ol>
+</section>
+
+<section class="bab">
+<h1 id="lingkup">2. Ruang Lingkup</h1>
+<p>SOP ini berlaku untuk seluruh lingkungan SIMRS DMP (frontend, backend API, basis data, berkas unggahan, dan integrasi), baik instalasi
+<em>on-premises</em> di rumah sakit maupun instalasi yang di-host Perusahaan, serta bagi seluruh personel yang mengembangkan, menguji, memasang, atau memelihara SIMRS DMP.</p>
+</section>
+
+<section class="bab">
+<h1 id="definisi">3. Definisi Lingkungan</h1>
+<table>
+<thead><tr><th style="width:15%">Lingkungan</th><th style="width:24%">Fungsi</th><th style="width:22%">Data yang diizinkan</th><th style="width:20%">Akses</th><th>Konfigurasi kunci</th></tr></thead>
+<tbody>
+<tr><td><strong>Development</strong></td><td>Penulisan dan uji awal kode oleh pengembang.</td><td>Data buatan (seed/demo) saja.</td><td>Pengembang.</td><td><code>NODE_ENV=development</code>; basis data lokal terpisah; integrasi mode DEV/sandbox.</td></tr>
+<tr><td><strong>Pengujian otomatis (test/CI)</strong></td><td>Pengujian unit dan integrasi otomatis, termasuk pipeline CI.</td><td>Data buatan yang dibuat oleh skrip uji.</td><td>Pengembang, pipeline CI.</td><td><code>NODE_ENV=test</code>; basis data uji khusus yang terpisah dari basis data kerja.</td></tr>
+<tr><td><strong>Staging / UAT</strong></td><td>Uji penerimaan dan simulasi rilis sebelum production.</td><td>Data buatan, atau data teranonimkan sesuai <a href="#anonimisasi">Bab 7</a>.</td><td>Tim implementasi, perwakilan rumah sakit.</td><td>Server/instans dan basis data terpisah dari production; kunci aplikasi sendiri; kredensial integrasi sandbox.</td></tr>
+<tr><td><strong>Demonstrasi</strong></td><td>Demo produk dan pelatihan.</td><td>Data demo buatan saja.</td><td>Tim Perusahaan; pengguna demo.</td><td>Instans dan basis data sendiri; kredensial integrasi sandbox.</td></tr>
+<tr><td><strong>Production</strong></td><td>Layanan nyata rumah sakit.</td><td>Data nyata rumah sakit.</td><td>Pengguna rumah sakit; personel Perusahaan yang ditunjuk, atas persetujuan rumah sakit.</td><td><code>NODE_ENV=production</code>; kunci unik per instalasi; kredensial integrasi production atas nama rumah sakit.</td></tr>
+</tbody>
+</table>
+</section>
+
+<section class="bab">
+<h1 id="pemisahan">4. Ketentuan Pemisahan</h1>
+<h2 id="pisah-server">4.1 Server, Instans, dan Basis Data</h2>
+<ol>
+<li>Production dijalankan pada server/instans dan basis data yang terpisah dari lingkungan lain. Pemisahan dapat bersifat fisik (server berbeda) atau logis (mesin virtual/kontainer, basis data, dan akun berbeda), dan didokumentasikan.</li>
+<li>Basis data production tidak boleh dapat diakses dari jaringan atau perangkat development.</li>
+<li>Setiap lingkungan memiliki domain/alamat yang berbeda sehingga pengguna dapat membedakannya.</li>
+</ol>
+<h2 id="pisah-kredensial">4.2 Kredensial dan Kunci</h2>
+<ol>
+<li>Kunci aplikasi (<code>APP_KEY</code>), kunci token (<code>JWT_ACCESS_SECRET</code>, <code>JWT_REFRESH_SECRET</code>), dan kunci backup (<code>BACKUP_KEY</code>) dibangkitkan acak dan <strong>berbeda</strong> untuk setiap lingkungan dan setiap instalasi. Aplikasi menolak berjalan bila <code>APP_KEY</code> atau kunci token kurang dari 32 karakter, dan skrip backup menolak berjalan bila <code>BACKUP_KEY</code> kurang dari 32 karakter.</li>
+<li>Kredensial basis data berbeda per lingkungan; akun basis data production mengikuti prinsip hak minimum.</li>
+<li>Kredensial integrasi pihak ketiga dipisahkan: lingkungan non-production memakai kredensial <strong>sandbox/DEV</strong> (antara lain SATUSEHAT sandbox), sedangkan production memakai kredensial production atas nama rumah sakit. Setiap integrasi di aplikasi memiliki pengaturan mode DEV/PROD.</li>
+<li>Pengaturan khusus pengujian yang mengizinkan integrasi ke alamat jaringan lokal/server tiruan ditolak aplikasi bila berjalan dengan <code>NODE_ENV=production</code>.</li>
+</ol>
+<h2 id="pisah-akses">4.3 Akses</h2>
+<ol>
+<li>Pengembang tidak memiliki akses rutin ke production. Akses production hanya diberikan kepada personel yang ditunjuk, menggunakan akun pribadi, untuk keperluan tertentu, dan tercatat.</li>
+<li>Akun pengguna dan peran pada production dikelola oleh admin rumah sakit; akun demo/uji tidak boleh dibuat di production.</li>
+</ol>
+</section>
+
+<section class="bab">
+<h1 id="rilis">5. Alur Rilis</h1>
+<div class="alur">
+<div class="langkah"><b>1. Build</b>Kode ditinjau dan digabung ke cabang rilis.</div>
+<div class="langkah"><b>2. Uji otomatis</b>CI: lint, pemeriksaan tipe, pengujian otomatis, build.</div>
+<div class="langkah"><b>3. Staging/UAT</b>Migrasi dan fitur diuji dengan data buatan/teranonimkan.</div>
+<div class="langkah"><b>4. Persetujuan</b>Rilis disetujui penanggung jawab dan rumah sakit.</div>
+<div class="langkah"><b>5. Production</b>Backup pengaman, migrasi, deploy, verifikasi.</div>
+</div>
+<ol>
+<li><strong>Build dan review.</strong> Setiap perubahan ditinjau sebelum digabungkan. Untuk setiap rilis wajib dibuat SBOM dan dijalankan pemindaian kerentanan dependensi sesuai DMP/SMKI/KB-01.</li>
+<li><strong>Uji otomatis.</strong> Pipeline CI menjalankan lint, pemeriksaan tipe, pengujian otomatis terhadap basis data uji, dan build. Rilis tidak dilanjutkan bila ada yang gagal.</li>
+<li><strong>Staging/UAT.</strong> Migrasi basis data dan fitur baru dijalankan di staging. Hasil uji dicatat.</li>
+<li><strong>Persetujuan.</strong> Rilis ke production disetujui penanggung jawab rilis Perusahaan dan, untuk instalasi rumah sakit, oleh perwakilan rumah sakit; jadwal pemeliharaan diberitahukan sesuai SLA.</li>
+<li><strong>Penerapan ke production.</strong>
+  <ol class="alfa">
+  <li>Buat backup pengaman yang dikecualikan dari rotasi: <code>npm run backup -- --simpan</code>.</li>
+  <li>Jalankan migrasi basis data: <code>npm run db:migrate</code>.</li>
+  <li>Terapkan aplikasi versi baru dan mulai ulang layanan.</li>
+  <li>Verifikasi: <code>GET /health/ready</code> mengembalikan status siap, login berhasil, dan fungsi utama (pendaftaran, pelayanan, integrasi) berjalan.</li>
+  </ol></li>
+<li><strong>Pengembalian (<em>rollback</em>).</strong> Bila verifikasi gagal, kembalikan aplikasi ke versi sebelumnya dan, bila perlu, pulihkan basis data dari backup pengaman sesuai prosedur pada DMP/SMKI/DRP-06.</li>
+</ol>
+</section>
+
+<section class="bab">
+<h1 id="data">6. Penggunaan Data di Lingkungan Non-Production</h1>
+<div class="kotak perhatian"><p><strong>Larangan:</strong> data production (data pasien, rekam medis, data pegawai/nakes rumah sakit, dan kredensial production) <strong>dilarang</strong>
+disalin, dipulihkan, atau digunakan di lingkungan development, pengujian, demonstrasi, maupun perangkat pribadi.</p></div>
+<ol>
+<li>Lingkungan non-production menggunakan <strong>data buatan</strong>:
+  <ol class="alfa">
+  <li>data master awal melalui <code>npm run db:seed</code>;</li>
+  <li>data demonstrasi melalui <code>npm run db:demo</code>. Skrip ini menolak berjalan bila <code>NODE_ENV=production</code> atau bila basis data sudah berisi data pasien non-demo (kecuali dipaksa secara eksplisit);</li>
+  <li>data yang dibuat oleh skrip pengujian otomatis.</li>
+  </ol></li>
+<li>Uji pemulihan backup production dilakukan <strong>di dalam lingkungan production</strong> (server/jaringan rumah sakit atau infrastruktur production yang sama tingkat keamanannya), ke basis data uji terpisah, dan basis data uji tersebut dihapus setelah verifikasi selesai.</li>
+<li>Migrasi data dari sistem lama ke SIMRS DMP dijalankan di lingkungan production atau lingkungan migrasi milik rumah sakit dengan pengamanan setara production, atas persetujuan rumah sakit, dan tidak di perangkat pengembang.</li>
+<li>Untuk penelusuran masalah, gunakan log (yang tidak memuat data sensitif) dan reproduksi kasus dengan data buatan. Bila tetap memerlukan data nyata, akses dilakukan langsung di production oleh personel yang ditunjuk, atas persetujuan rumah sakit.</li>
+</ol>
+</section>
+
+<section class="bab">
+<h1 id="anonimisasi">7. Anonimisasi atau Penyamaran Data (Bila Terpaksa)</h1>
+<p>Penggunaan turunan data production di staging hanya dibolehkan bila tidak ada alternatif, dengan ketentuan:</p>
+<ol>
+<li>Diajukan tertulis dengan alasan, lingkup tabel/kolom, dan jangka waktu; disetujui <strong>rumah sakit</strong> (pengendali data) dan <strong>PIC PDP</strong>.</li>
+<li>Anonimisasi dilakukan di lingkungan production <strong>sebelum</strong> data dipindahkan, menggunakan skrip yang telah ditinjau PIC PDP, paling sedikit:
+  <ol class="alfa">
+  <li>mengganti nama, NIK, nomor rekam medis, nomor kartu BPJS, nomor telepon, email, dan alamat dengan nilai buatan;</li>
+  <li>menggeser tanggal lahir dan tanggal layanan secara acak;</li>
+  <li>menghapus isi teks bebas klinis (anamnesis, catatan, hasil narasi) dan berkas unggahan;</li>
+  <li>menghapus kredensial integrasi, token, dan data akun pengguna.</li>
+  </ol></li>
+<li>Hasil anonimisasi diperiksa sampel sebelum digunakan.</li>
+<li>Data teranonimkan tetap diperlakukan sebagai informasi Rahasia dan dihapus setelah jangka waktu berakhir.</li>
+</ol>
+</section>
+
+<section class="bab">
+<h1 id="pemusnahan">8. Pemusnahan Salinan</h1>
+<ol>
+<li>Salinan data (termasuk basis data uji pemulihan dan data teranonimkan) dihapus segera setelah keperluan selesai, paling lambat pada akhir jangka waktu yang disetujui.</li>
+<li>Bila ditemukan data production di lingkungan non-production atau perangkat pribadi, data tersebut segera dihapus, dicatat sebagai insiden, dan dinilai sesuai prosedur insiden.</li>
+<li>Penghapusan dicatat dalam berita acara (<a href="#formulir">Bab 10</a>).</li>
+</ol>
+</section>
+
+<section class="bab">
+<h1 id="bukti">9. Bukti yang Disimpan</h1>
+<table>
+<thead><tr><th style="width:40%">Bukti</th><th>Disimpan oleh / lokasi</th></tr></thead>
+<tbody>
+<tr><td>Diagram/daftar lingkungan beserta server, basis data, dan domain masing-masing</td><td>PIC Keamanan Informasi</td></tr>
+<tr><td>Riwayat pipeline CI untuk setiap rilis</td><td>Sistem CI/repositori</td></tr>
+<tr><td>Catatan uji staging/UAT dan persetujuan rilis</td><td>Tim implementasi</td></tr>
+<tr><td>Catatan rilis production (tanggal, versi, backup pengaman, hasil verifikasi)</td><td>Tim implementasi</td></tr>
+<tr><td>Formulir permintaan penggunaan data dan berita acara pemusnahan</td><td>PIC PDP</td></tr>
+</tbody>
+</table>
+</section>
+
+<section class="bab baru">
+<h1 id="formulir">10. Formulir</h1>
+<h2 id="form-permintaan">10.1 Permintaan Penggunaan Data Teranonimkan</h2>
+<table>
+<tbody>
+<tr><td style="width:36%">Nomor permintaan</td><td>[...]</td></tr>
+<tr><td>Pemohon / jabatan</td><td>[...]</td></tr>
+<tr><td>Rumah sakit (pengendali data)</td><td>[...]</td></tr>
+<tr><td>Alasan dan alternatif yang telah dicoba</td><td>&nbsp;<br>&nbsp;</td></tr>
+<tr><td>Lingkup data (tabel/kolom/periode)</td><td>&nbsp;<br>&nbsp;</td></tr>
+<tr><td>Teknik anonimisasi</td><td>&nbsp;<br>&nbsp;</td></tr>
+<tr><td>Lingkungan tujuan dan jangka waktu</td><td>[...]</td></tr>
+<tr><td>Persetujuan rumah sakit (nama, tanda tangan, tanggal)</td><td>&nbsp;<br>&nbsp;</td></tr>
+<tr><td>Persetujuan PIC PDP (nama, tanda tangan, tanggal)</td><td>&nbsp;<br>&nbsp;</td></tr>
+</tbody>
+</table>
+<h2 id="form-pemusnahan">10.2 Berita Acara Pemusnahan Salinan Data</h2>
+<table>
+<thead><tr><th style="width:5%">No.</th><th style="width:28%">Uraian salinan data</th><th style="width:18%">Lokasi</th><th style="width:15%">Metode</th><th style="width:14%">Tanggal</th><th>Pelaksana / saksi</th></tr></thead>
+<tbody>
+<tr><td>1</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>2</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>3</td><td></td><td></td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+<div class="ttd-blok">
+<div class="kol">Pelaksana<div class="ruang"></div><strong>[Nama]</strong></div>
+<div class="kol">Saksi / PIC PDP<div class="ruang"></div><strong>[Nama]</strong></div>
+</div>
+</section>
+
+</body>
+</html>
