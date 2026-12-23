@@ -145,7 +145,7 @@ jobs:
           mkdir -p sbom
           (cd backend && npm sbom --sbom-format cyclonedx --omit dev --package-lock-only > ../sbom/backend.cdx.json)
           (cd frontend && npm sbom --sbom-format cyclonedx --omit dev --package-lock-only > ../sbom/frontend.cdx.json)
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: sbom-cyclonedx
           path: sbom/
