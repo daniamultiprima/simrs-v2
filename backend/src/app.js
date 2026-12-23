@@ -74,6 +74,13 @@ export function createApp() {
         res.setHeader('X-Content-Type-Options', 'nosniff');
       },
     }),
+    // Berkas tidak ada (404), path terlarang/traversal (403) atau URL rusak (400) dari serve-static → 404 seragam.
+    // Tanpa ini galat diteruskan ke errorHandler umum dan dijawab 500 (temuan pentest 23 Des 2026).
+    (err, req, res, next) => {
+      const st = Number(err?.status ?? err?.statusCode);
+      if (st >= 400 && st < 500) return res.status(404).json({ success: false, error: { code: 'NOT_FOUND', message: 'Berkas tidak ditemukan', requestId: req.id } });
+      return next(err);
+    },
   );
 
   app.use('/api/v1', apiLimiter, csrfGuard, apiRouter);

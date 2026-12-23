@@ -6,6 +6,7 @@
 import http from 'node:http';
 import { env } from './config/env.js';
 import { pingDatabase, pool } from './db/pool.js';
+import { bendera } from './db/opsi-koneksi.js';
 import { aturKeepAlive } from './utils/keep-alive.js';
 
 async function main() {
@@ -28,7 +29,7 @@ async function main() {
 
   try {
     await pingDatabase();
-    console.log(`✅ Database terhubung (${env.DB_HOST}:${env.DB_PORT}/${env.DB_NAME})`);
+    console.log(`✅ Database terhubung: ${env.DB_NAME} via ${env.DB_SOCKET ? `socket ${env.DB_SOCKET}` : `${env.DB_HOST}:${env.DB_PORT}${bendera(env.DB_SSL) ? ' (TLS)' : ''}`}`);
   } catch (err) {
     console.error('❌ Tidak bisa terhubung ke database:', err.message);
     process.exit(1);
@@ -75,8 +76,8 @@ async function main() {
     process.exit(1);
   }
 
-  server.listen(env.PORT, () => {
-    console.log(`🚀 SIMRS v2 API berjalan di http://localhost:${env.PORT} (${env.NODE_ENV})`);
+  server.listen(env.PORT, env.HOST, () => {
+    console.log(`🚀 SIMRS v2 API berjalan di http://${env.HOST ?? 'localhost'}:${env.PORT} (${env.NODE_ENV})`);
   });
 
   // Matikan dengan rapi (selesaikan request berjalan, tutup koneksi DB).

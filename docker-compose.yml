@@ -84,6 +84,9 @@ services:
       TZ: ${TZ:-Asia/Jakarta}
       DB_HOST: mysql
       DB_PORT: 3306
+      # TLS ke MySQL (sertifikat bawaan kontainer). Wajib: akun caching_sha2_password gagal login lewat
+      # TCP polos setelah MySQL restart (mysql2 menolak mengambil kunci RSA tanpa TLS).
+      DB_SSL: ${DB_SSL:-true}
       DB_USER: ${MYSQL_USER:-simrs}
       DB_PASSWORD: ${MYSQL_PASSWORD}
       DB_NAME: ${MYSQL_DATABASE:-simrs_v2}

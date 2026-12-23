@@ -43,6 +43,17 @@ Ini prosedur teknis yang menjalankan *Kebijakan Keamanan Informasi* (DMP/SMKI/KB
 
 Semua pembaruan bertipe patch/minor. Pembaruan itu diverifikasi dengan suite tes backend lengkap (1.243 tes lolos, 0 gagal), build produksi frontend, serta uji tulis-baca berkas xlsx.
 
+**Regresi yang ditemukan saat penerapan (23 Des 2026) dan pelajarannya.** mysql2 3.25+ tidak lagi mengambil kunci publik RSA server lewat koneksi TCP tanpa enkripsi. Akibatnya, akun MySQL `caching_sha2_password` gagal login setiap kali cache autentikasi server kosong (setelah MySQL restart atau `FLUSH PRIVILEGES`). Di server demo, backend sempat restart berulang ±4 menit setelah MySQL di-restart.
+
+Perbaikan permanen:
+
+- Koneksi DB kini memakai kanal aman: **Unix socket** (`DB_SOCKET`) bila backend & MySQL satu mesin, atau **TLS** (`DB_SSL=true`, opsional `DB_SSL_CA` untuk verifikasi CA).
+- Opsi dipakai seragam oleh pool, pekerja, migrasi, dan backup (`backend/src/db/opsi-koneksi.js`).
+- `docker-compose.yml` memakai `DB_SSL=true`.
+- Tes integrasi `tests/opsi-koneksi-db.test.js` mereproduksi kondisi cache kosong: TCP polos ditolak, TLS berhasil.
+
+Pelajaran prosedural: setiap pembaruan dependensi basis data wajib diuji dengan **restart MySQL** di staging, tidak cukup suite tes saja.
+
 ## 3. Pencegahan secret di kode / repositori
 
 1. **Aturan:**
@@ -64,6 +75,23 @@ Semua pembaruan bertipe patch/minor. Pembaruan itu diverifikasi dengan suite tes
      - Environment variable, atau **berkas secret** lewat `<NAMA>_FILE` (Docker/Kubernetes secrets, systemd `LoadCredential`) sehingga nilainya tidak tertulis di `.env`, unit file, atau `docker inspect` (`backend/src/config/load-env.js`).
      - Berkas yang tidak terbaca, atau nilai ganda yang bertentangan, menghentikan start.
    - **Rahasia klien API FHIR:** disimpan sebagai hash (`fhir_api_klien.secret_hash`); nilai polos hanya dikembalikan sekali dalam respons saat klien dibuat.
+
+### 3.1 Penerapan di server demo DMP (23 Des 2026)
+
+- **Lima rahasia aplikasi** (`APP_KEY`, `JWT_ACCESS_SECRET`, `JWT_REFRESH_SECRET`, `BACKUP_KEY`, `DB_PASSWORD`) dipindahkan dari `.env` ke berkas terpisah di folder rahasia milik root (folder `0700`, berkas `0600`).
+- **Penyaluran ke service:** drop-in `simrs-backend.service.d/kredensial.conf` memakai `LoadCredential=<NAMA>:<berkas>` dan `Environment=<NAMA>_FILE=/run/credentials/simrs-backend.service/<NAMA>`.
+  - Systemd menyalin berkas ke ruang kredensial service (hanya terbaca proses service).
+  - Aplikasi membaca lewat `<NAMA>_FILE`.
+  - Nilai rahasia tidak muncul di `.env`, unit file, atau daftar environment `systemctl show`.
+- **Skrip pemeliharaan** (migrasi, enkripsi DB, reset demo) dijalankan lewat pembungkus `systemd-run` yang memberi kredensial yang sama, sehingga tidak perlu menyalin rahasia ke shell.
+- **Folder rilis lama:** berkas `.env` di dalamnya dibatasi root `0600`.
+- **Bukti:** tangkapan drop-in `kredensial.conf` (berisi path, bukan nilai) dan `grep -c` nama rahasia di `.env` = 0.
+
+**Keterbatasan & langkah ke skor 3:** berkas rahasia tersimpan polos (root-only) di disk. Untuk enkripsi saat tersimpan, gunakan salah satu:
+
+- secret manager/Vault
+- systemd ≥ 250 `systemd-creds encrypt` + `LoadCredentialEncrypted` (server demo memakai systemd 249)
+- Docker/Kubernetes secrets di atas volume terenkripsi
 
 ## 4. Penanganan temuan (pentest, audit dependensi, laporan)
 

@@ -11,6 +11,9 @@ import { z } from 'zod';
 const schema = z.object({
   NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
   PORT: z.coerce.number().int().positive().default(4000),
+  // Alamat bind API. Kosong = semua antarmuka (bawaan). Di produksi di belakang reverse proxy
+  // pada mesin yang sama, isi 127.0.0.1 agar port API tidak terjangkau dari jaringan.
+  HOST: z.string().trim().optional().transform((v) => v || undefined),
   TZ: z.string().default('Asia/Jakarta'),
 
   // Database
@@ -19,6 +22,11 @@ const schema = z.object({
   DB_USER: z.string().default('root'),
   DB_PASSWORD: z.string().default(''),
   DB_NAME: z.string().default('simrs_v2'),
+  // Kanal aman ke MySQL (lihat src/db/opsi-koneksi.js). DB_SOCKET (MySQL di mesin yang sama) atau
+  // DB_SSL=true [+ DB_SSL_CA]. Wajib di produksi bila akun MySQL memakai caching_sha2_password.
+  DB_SOCKET: z.string().trim().optional().transform((v) => v || undefined),
+  DB_SSL: z.string().optional(),
+  DB_SSL_CA: z.string().trim().optional().transform((v) => v || undefined),
   DB_POOL_SIZE: z.coerce.number().int().min(1).max(200).default(20),
   // Offset zona waktu untuk sesi MySQL (WIB +07:00, WITA +08:00, WIT +09:00).
   DB_TIMEZONE: z.string().regex(/^[+-]\d{2}:\d{2}$/, 'Format +07:00').default('+07:00'),

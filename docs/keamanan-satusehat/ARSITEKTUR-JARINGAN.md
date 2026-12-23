@@ -167,3 +167,27 @@ Mekanisme di aplikasi:
 - Integrasi memiliki mode `DEV`/`PROD` per sistem eksternal.
 - Pengalihan ke server tiruan dilarang di produksi.
 - Prosedur organisasi diatur dalam *SOP Pemisahan Environment & Penggunaan Data* (`05-SOP-Pemisahan-Environment-dan-Penggunaan-Data.pdf`).
+
+## 6. Penerapan acuan: server demo DMP (`demo-simrs.dania.id`)
+
+Konfigurasi ini diterapkan dan diverifikasi pada 23 Des 2026. Server ini menjadi acuan instalasi RS dan bukti kontrol SaaS bila DMP menghosting.
+
+| Lapisan | Konfigurasi |
+|---|---|
+| Masuk dari internet | **Cloudflare Tunnel**: `cloudflared` membuka koneksi keluar ke Cloudflare, sehingga tidak ada port HTTP/HTTPS yang dibuka di server. TLS diterminasi di edge Cloudflare (HSTS 1 tahun). Satu-satunya port yang diteruskan NAT ke server adalah SSH (port publik non-standar) |
+| Frontend Next.js | `next start -H 127.0.0.1 -p 3210`, hanya dapat dijangkau `cloudflared` di mesin yang sama |
+| Backend API | `HOST=127.0.0.1`, port 4210, ditambah aturan iptables `! -i lo --dport 4210 -j DROP` |
+| MySQL | `bind_address=127.0.0.1`. Backend tersambung lewat **Unix socket** (`DB_SOCKET`), tanpa TCP |
+| Layanan lain | Simulator integrasi demo, exim (surel lokal) hanya `127.0.0.1`. coturn (video telekonsultasi) pada IP privat container dengan autentikasi rahasia bersama dan larangan relay ke rentang privat |
+| SSH | fail2ban (jail `sshd`: 5 gagal / 10 menit → blokir 1 jam). Server melihat IP publik asli. Rencana: autentikasi kunci saja (LAPORAN-PENTEST-DEMO P-05) |
+| IP klien | `TRUST_PROXY=1` (satu proxy: Next.js). `X-Forwarded-For` palsu dari klien **tidak** tercatat; IP yang tercatat adalah IP asli dari Cloudflare (diuji, §3.1 langkah 3) |
+| Rahasia aplikasi | Diberikan systemd `LoadCredential` dari berkas root-only, bukan `.env` (MANAJEMEN-KERENTANAN §3.1) |
+| Data tersimpan | DB terenkripsi; unggahan, backup & baseline di brankas gocryptfs (ENKRIPSI-AT-REST §4.2) |
+
+**Bukti yang dilampirkan:**
+
+- keluaran `ss -ltn`: semua layanan di `127.0.0.1` kecuali SSH
+- `iptables -S`
+- hasil pindai port publik: hanya port SSH yang sampai ke server
+
+Rinciannya ada di `LAPORAN-PENTEST-DEMO.md` §5.

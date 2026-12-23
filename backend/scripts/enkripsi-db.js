@@ -32,7 +32,10 @@ function cetak(st) {
   const n = nilaiEnkripsi(st);
   console.log(`Server            : ${st.server}`);
   console.log(`Basis data        : ${st.skema.nama}`);
-  console.log(`Keyring           : ${st.keyring.aktif ? `AKTIF (${st.keyring.komponen})` : 'TIDAK AKTIF'}`);
+  const kr = st.keyring.aktif === true
+    ? `AKTIF (${st.keyring.komponen ?? 'disimpulkan dari tabel/log terenkripsi'})`
+    : st.keyring.aktif === false ? 'TIDAK AKTIF' : 'TIDAK DIKETAHUI (akun tanpa hak membaca performance_schema.keyring_component_status)';
+  console.log(`Keyring           : ${kr}`);
   console.log(`Default skema     : ${ya(st.skema.default_enkripsi)}`);
   console.log(`Tabel terenkripsi : ${st.tabel.terenkripsi} / ${st.tabel.total}`);
   console.log(`Redo log          : ${ya(st.log.redo)}`);
@@ -57,7 +60,8 @@ async function setPersist(nama) {
 
 async function terapkan(st) {
   if (st.mariadb) throw new Error('Server MariaDB: gunakan plugin file_key_management (lihat dokumentasi MariaDB) — skrip ini khusus MySQL 8');
-  if (!st.keyring.aktif) throw new Error('Keyring MySQL belum aktif. Pasang komponen keyring dulu (docs/keamanan-satusehat/ENKRIPSI-AT-REST.md) lalu restart MySQL.');
+  if (st.keyring.aktif === false) throw new Error('Keyring MySQL belum aktif. Pasang komponen keyring dulu (docs/keamanan-satusehat/ENKRIPSI-AT-REST.md) lalu restart MySQL.');
+  if (st.keyring.aktif !== true) console.log('⚠ Status keyring tidak terbaca oleh akun ini — tetap mencoba; MySQL menolak (ER 3185) bila keyring tidak aktif.');
   const db = st.skema.nama;
   console.log(`\n▶ Default enkripsi skema \`${db}\``);
   await query(`ALTER SCHEMA \`${db.replace(/`/g, '``')}\` DEFAULT ENCRYPTION = 'Y'`);

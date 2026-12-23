@@ -177,6 +177,25 @@ test('enkripsi at rest: penilaian MEMENUHI / SEBAGIAN / TIDAK_MEMENUHI', () => {
   assert.match(s.keterangan, /2 tabel belum terenkripsi.*undo log/);
   assert.equal(nilaiEnkripsi({ ...dasar, log: { ...dasar.log, binlog_aktif: true, binlog: false } }).status, 'SEBAGIAN', 'binlog aktif wajib terenkripsi');
   assert.equal(nilaiEnkripsi({ ...dasar, mariadb: true }).status, 'SEBAGIAN');
+
+  // Akun aplikasi tanpa hak membaca performance_schema.keyring_component_status → status null (tidak
+  // diketahui), BUKAN "tidak aktif". Bila tabel terenkripsi, statusEnkripsiDb menyimpulkan keyring aktif.
+  const takTerbaca = nilaiEnkripsi({ ...dasar, keyring: { aktif: null, komponen: null }, tabel: { total: 10, terenkripsi: 0 }, log: { ...dasar.log, redo: false, undo: false } });
+  assert.equal(takTerbaca.status, 'TIDAK_MEMENUHI');
+  assert.match(takTerbaca.keterangan, /tidak dapat dibaca akun aplikasi/);
+  const disimpulkan = nilaiEnkripsi({ ...dasar, keyring: { aktif: true, komponen: null, disimpulkan: true } });
+  assert.equal(disimpulkan.status, 'MEMENUHI');
+  assert.match(disimpulkan.keterangan, /disimpulkan dari tabel\/log terenkripsi/);
+});
+
+test('enkripsi at rest: status keyring tak terbaca disimpulkan dari tabel/log terenkripsi', async (t) => {
+  const { statusEnkripsiDb } = await import('../src/core/enkripsi-db.js');
+  const st = await statusEnkripsiDb().catch(() => null);
+  if (!st) return t.skip('MySQL uji tidak tersedia');
+  if (st.mariadb) return t.skip('MariaDB');
+  // Konsistensi: keyring hanya boleh "tidak aktif" (false) bila memang tidak ada tabel/log terenkripsi.
+  if (st.tabel.terenkripsi > 0 || st.log.redo || st.log.undo) assert.equal(st.keyring.aktif, true);
+  assert.ok([true, false, null].includes(st.keyring.aktif));
 });
 
 test('cek otomatis: hash_password, admin_ip, anomali_akses', () => {
@@ -556,4 +575,44 @@ test('cek otomatis asesmen: butir SATUSEHAT terisi dari kondisi sistem', opts, a
   assert.equal(h.admin_ip.status, 'SEBAGIAN', 'daftar IP kosong pada DB uji');
   const kontrol = await query("SELECT kode, cek_otomatis FROM ssa_kontrol WHERE kode IN ('SS-IP','SS-ENK','SS-ANM','SS-SBOM','V2.4.1') ORDER BY kode");
   assert.deepEqual(kontrol.map((k) => [k.kode, k.cek_otomatis]), [['SS-ANM', 'anomali_akses'], ['SS-ENK', 'enkripsi_db'], ['SS-IP', 'admin_ip'], ['SS-SBOM', null], ['V2.4.1', 'hash_password']]);
+});
+
+test('pengaturan publik (tanpa login): identitas RS diminimalkan — tanpa nomor induk direktur, NPWP, izin, pemilik, kode PPK', opts, async () => {
+  await persiapan();
+  const r = await call(null, 'GET', '/api/v1/pengaturan/publik');
+  assert.equal(r.status, 200, r.teks);
+  const rs = r.json.data.rumah_sakit;
+  for (const f of ['no_induk_direktur', 'npwp', 'no_izin_operasional', 'pemilik', 'kode_ppk_bpjs']) assert.equal(f in rs, false, `${f} tidak boleh publik`);
+  for (const f of ['nama', 'nama_singkat', 'alamat', 'telepon']) assert.equal(f in rs, true, `${f} dibutuhkan halaman publik`);
+  assert.ok(r.json.data.branding && r.json.data.aplikasi);
+  // Lengkap tetap tersedia bagi pengguna yang login (kop cetak & tanda tangan direktur).
+  const lengkap = await call('petugas', 'GET', '/api/v1/pengaturan');
+  assert.equal(lengkap.status, 200, lengkap.teks);
+  assert.equal('no_induk_direktur' in lengkap.json.data.rumah_sakit, true);
+});
+
+test('/files/public: berkas tak ada, traversal ter-encode & URL rusak → 404 seragam (bukan 500); berkas ada → 200', opts, async () => {
+  await persiapan();
+  for (const p of [`/files/public/tidak-ada-${T}.png`, '/files/public/..%2f..%2f.env', '/files/public/x..%2fy', '/files/public/%2e%2e%2f%2e%2e%2fpackage.json', '/files/public/%E0%A4%A']) {
+    const r = await fetch(root + p);
+    const teks = await r.text();
+    assert.equal(r.status, 404, `${p} → ${r.status} ${teks}`);
+    assert.equal(JSON.parse(teks).error.code, 'NOT_FOUND');
+    assert.equal(r.headers.get('x-content-type-options'), 'nosniff');
+  }
+  // Berkas yang ada tetap tersaji normal (200) dengan CSP sandbox.
+  const path = await import('node:path');
+  const fsp = await import('node:fs/promises');
+  const dir = path.resolve(env.UPLOAD_DIR, 'public');
+  await fsp.mkdir(dir, { recursive: true });
+  const nama = `uji-${T}.txt`;
+  await fsp.writeFile(path.join(dir, nama), 'ok');
+  try {
+    const r = await fetch(`${root}/files/public/${nama}`);
+    assert.equal(r.status, 200);
+    assert.equal(await r.text(), 'ok');
+    assert.match(r.headers.get('content-security-policy') ?? '', /sandbox/);
+  } finally {
+    await fsp.rm(path.join(dir, nama), { force: true });
+  }
 });

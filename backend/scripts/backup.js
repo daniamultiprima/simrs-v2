@@ -41,9 +41,10 @@ import zlib from 'node:zlib';
 import { spawn } from 'node:child_process';
 import { pipeline } from 'node:stream/promises';
 import { PassThrough, Transform } from 'node:stream';
+import { opsiKoneksiDb, argumenKlienMysql } from '../src/db/opsi-koneksi.js';
 
 const MAGIC = Buffer.from('SIMRSBK1');
-const { DB_HOST = '127.0.0.1', DB_PORT = '3306', DB_USER = 'root', DB_PASSWORD = '', DB_NAME = 'simrs_v2', BACKUP_KEY, UPLOAD_DIR = 'uploads' } = process.env;
+const { DB_PASSWORD = '', DB_NAME = 'simrs_v2', BACKUP_KEY, UPLOAD_DIR = 'uploads' } = process.env;
 const BACKUP_DIR = path.resolve(process.env.BACKUP_DIR || 'backups');
 const MYSQLDUMP = process.env.MYSQLDUMP_PATH || 'mysqldump';
 
@@ -85,7 +86,7 @@ const stamp = () => {
 /** Apakah binary log server aktif (gagal dibaca → dianggap tidak). */
 async function binlogAktif() {
   const mysql = (await import('mysql2/promise')).default;
-  const conn = await mysql.createConnection({ host: DB_HOST, port: Number(DB_PORT), user: DB_USER, password: DB_PASSWORD });
+  const conn = await mysql.createConnection(opsiKoneksiDb(process.env));
   try {
     const [[v]] = await conn.query('SELECT @@log_bin AS log_bin');
     return Number(v.log_bin) === 1;
@@ -101,7 +102,7 @@ export function koordinatDump(teks) {
 }
 
 async function backupDatabase(file, { binlog = false } = {}) {
-  const args = ['-h', DB_HOST, '-P', String(DB_PORT), '-u', DB_USER, '--single-transaction', '--quick', '--routines', '--triggers', '--events', '--hex-blob', '--default-character-set=utf8mb4', '--set-gtid-purged=OFF', ...(binlog ? ['--source-data=2'] : []), '--databases', DB_NAME];
+  const args = [...argumenKlienMysql(process.env), '--single-transaction', '--quick', '--routines', '--triggers', '--events', '--hex-blob', '--default-character-set=utf8mb4', '--set-gtid-purged=OFF', ...(binlog ? ['--source-data=2'] : []), '--databases', DB_NAME];
   const child = spawn(MYSQLDUMP, args, { env: { ...process.env, MYSQL_PWD: DB_PASSWORD }, stdio: ['ignore', 'pipe', 'pipe'] });
   let stderr = '';
   child.stderr.on('data', (d) => (stderr += d.toString()));
@@ -205,7 +206,7 @@ async function salinBinlog(nama) {
   if (!NAMA_BINLOG.test(nama)) throw new Error(`Nama binlog tidak wajar: ${nama}`);
   const tmpDir = await fsp.mkdtemp(path.join(os.tmpdir(), 'simrs-binlog-'));
   try {
-    const args = ['--read-from-remote-server', '--raw', '-h', DB_HOST, '-P', String(DB_PORT), '-u', DB_USER, `--result-file=${tmpDir}${path.sep}`, nama];
+    const args = ['--read-from-remote-server', '--raw', ...argumenKlienMysql(process.env), `--result-file=${tmpDir}${path.sep}`, nama];
     const child = spawn(MYSQLBINLOG, args, { env: { ...process.env, MYSQL_PWD: DB_PASSWORD }, stdio: ['ignore', 'ignore', 'pipe'] });
     let stderr = '';
     child.stderr.on('data', (d) => (stderr += d.toString()));
@@ -238,7 +239,7 @@ async function backupBinlog() {
     /* status baru */
   }
   const mysql = (await import('mysql2/promise')).default;
-  const conn = await mysql.createConnection({ host: DB_HOST, port: Number(DB_PORT), user: DB_USER, password: DB_PASSWORD });
+  const conn = await mysql.createConnection(opsiKoneksiDb(process.env));
   const hasil = { disalin: [], celah: null };
   try {
     const [[v]] = await conn.query('SELECT @@log_bin AS log_bin');

@@ -26,7 +26,8 @@ export async function statusEnkripsiDb() {
   const hasil = {
     server,
     mariadb,
-    keyring: { aktif: false, komponen: null },
+    // aktif: true/false bila terbaca; null bila akun tidak berhak membaca status keyring.
+    keyring: { aktif: null, komponen: null, disimpulkan: false },
     skema: { nama: v.db, default_enkripsi: null },
     tabel: { total: 0, terenkripsi: 0, belum: [] },
     log: { redo: null, undo: null, binlog: null, binlog_aktif: null },
@@ -36,9 +37,10 @@ export async function statusEnkripsiDb() {
   try {
     const rows = await query("SELECT STATUS_KEY, STATUS_VALUE FROM performance_schema.keyring_component_status WHERE STATUS_KEY IN ('Component_name','Component_status')");
     const m = Object.fromEntries(rows.map((r) => [r.STATUS_KEY, r.STATUS_VALUE]));
-    hasil.keyring = { aktif: m.Component_status === 'Active', komponen: m.Component_name ?? null };
+    if (rows.length) hasil.keyring = { aktif: m.Component_status === 'Active', komponen: m.Component_name ?? null, disimpulkan: false };
   } catch {
-    // performance_schema tidak tersedia / tidak ada hak — anggap tidak diketahui (tidak aktif).
+    // Akun aplikasi umumnya tidak berhak membaca performance_schema.keyring_component_status
+    // (perlu GRANT SELECT khusus) — status dibiarkan null (tidak diketahui), BUKAN dianggap mati.
   }
   try {
     const [s] = await query('SELECT DEFAULT_ENCRYPTION AS d FROM information_schema.SCHEMATA WHERE SCHEMA_NAME = DATABASE()');
@@ -61,6 +63,11 @@ export async function statusEnkripsiDb() {
   } catch {
     /* variabel tidak tersedia */
   }
+  // Status keyring tidak terbaca: simpulkan dari bukti yang pasti. InnoDB menolak tabel ENCRYPTION='Y'
+  // maupun enkripsi redo/undo log tanpa keyring aktif, jadi keberadaannya membuktikan keyring aktif.
+  if (hasil.keyring.aktif === null && (hasil.tabel.terenkripsi > 0 || hasil.log.redo || hasil.log.undo)) {
+    hasil.keyring = { aktif: true, komponen: null, disimpulkan: true };
+  }
   return hasil;
 }
 
@@ -74,11 +81,14 @@ export async function statusEnkripsiDb() {
 export function nilaiEnkripsi(st) {
   if (st.mariadb) return { status: 'SEBAGIAN', keterangan: `Server ${st.server}: periksa enkripsi MariaDB (file_key_management) secara manual` };
   const { total, terenkripsi } = st.tabel;
-  if (!st.keyring.aktif) return { status: 'TIDAK_MEMENUHI', keterangan: 'Keyring InnoDB tidak aktif — tabel tidak dapat dienkripsi (lihat docs/keamanan-satusehat/ENKRIPSI-AT-REST.md)' };
+  if (st.keyring.aktif === false) return { status: 'TIDAK_MEMENUHI', keterangan: 'Keyring InnoDB tidak aktif — tabel tidak dapat dienkripsi (lihat docs/keamanan-satusehat/ENKRIPSI-AT-REST.md)' };
+  if (st.keyring.aktif !== true) {
+    return { status: 'TIDAK_MEMENUHI', keterangan: 'Status keyring tidak dapat dibaca akun aplikasi (perlu GRANT SELECT ON performance_schema.keyring_component_status) dan belum ada tabel/log terenkripsi' };
+  }
   if (!terenkripsi) return { status: 'TIDAK_MEMENUHI', keterangan: `Keyring aktif, tetapi 0 dari ${total} tabel terenkripsi — jalankan node scripts/enkripsi-db.js --terapkan` };
   const logOk = st.log.redo && st.log.undo && (!st.log.binlog_aktif || st.log.binlog);
   if (terenkripsi === total && st.skema.default_enkripsi && logOk) {
-    return { status: 'MEMENUHI', keterangan: `${terenkripsi}/${total} tabel terenkripsi; default skema, redo & undo log${st.log.binlog_aktif ? ', binlog' : ''} terenkripsi (${st.keyring.komponen})` };
+    return { status: 'MEMENUHI', keterangan: `${terenkripsi}/${total} tabel terenkripsi; default skema, redo & undo log${st.log.binlog_aktif ? ', binlog' : ''} terenkripsi (${st.keyring.komponen ?? 'keyring aktif — disimpulkan dari tabel/log terenkripsi'})` };
   }
   const kurang = [];
   if (terenkripsi < total) kurang.push(`${total - terenkripsi} tabel belum terenkripsi`);

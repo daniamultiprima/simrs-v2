@@ -10,14 +10,14 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import mysql from 'mysql2/promise';
+import { opsiKoneksiDb } from './opsi-koneksi.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 export const MIGRATIONS_DIR = path.resolve(__dirname, '../../database/migrations');
 
 /** Koneksi khusus migrasi — multipleStatements diizinkan karena SQL berasal dari developer. */
 export async function koneksiMigrasi() {
-  const { DB_HOST = '127.0.0.1', DB_PORT = '3306', DB_USER = 'root', DB_PASSWORD = '' } = process.env;
-  return mysql.createConnection({ host: DB_HOST, port: Number(DB_PORT), user: DB_USER, password: DB_PASSWORD, multipleStatements: true, charset: 'utf8mb4' });
+  return mysql.createConnection({ ...opsiKoneksiDb(process.env), multipleStatements: true, charset: 'utf8mb4' });
 }
 
 export function namaDb() {

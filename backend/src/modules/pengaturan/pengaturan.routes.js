@@ -172,6 +172,12 @@ export const SETTING_SCHEMAS = {
 
 /** Kunci yang boleh dibaca publik (tanpa login). */
 const PUBLIC_KEYS = ['rumah_sakit', 'branding', 'aplikasi'];
+/**
+ * Field identitas RS yang dibuka tanpa login (halaman login, kiosk, layar TV, manifest, verifikasi dokumen).
+ * Minimisasi data (UU PDP): nomor induk direktur (dapat berupa NIK), NPWP, izin operasional, pemilik &
+ * kode PPK BPJS TIDAK dibuka — cetakan yang memerlukannya membaca GET /pengaturan (wajib login).
+ */
+export const RS_FIELD_PUBLIK = ['nama', 'nama_singkat', 'kode_rs', 'kelas', 'jenis_rs', 'alamat', 'kota', 'provinsi', 'kode_pos', 'telepon', 'email', 'website', 'direktur'];
 
 /** Validasi ketat standar data per field — hanya untuk nilai yang DIUBAH (data lama tetap diterima). */
 const CEK_STANDAR_PENGATURAN = {
@@ -267,7 +273,9 @@ export const pengaturanRouter = Router();
 pengaturanRouter.get('/publik', async (_req, res) => {
   const all = await getAllSettings();
   res.set('Cache-Control', 'public, max-age=60');
-  return ok(res, Object.fromEntries(PUBLIC_KEYS.map((k) => [k, all[k]])));
+  const publik = Object.fromEntries(PUBLIC_KEYS.map((k) => [k, all[k]]));
+  publik.rumah_sakit = Object.fromEntries(RS_FIELD_PUBLIK.filter((f) => f in (all.rumah_sakit ?? {})).map((f) => [f, all.rumah_sakit[f]]));
+  return ok(res, publik);
 });
 
 pengaturanRouter.get('/', requireAuth, async (_req, res) => ok(res, await getAllSettings()));

@@ -32,6 +32,7 @@ import os from 'node:os';
 import mysql from 'mysql2/promise';
 import { env } from '../config/env.js';
 import { query } from '../db/pool.js';
+import { opsiKoneksiDb } from '../db/opsi-koneksi.js';
 
 export const ID_INSTANS = `${os.hostname()}:${process.pid}`.slice(0, 100);
 
@@ -41,10 +42,7 @@ const MAKS_KONEKSI_KUNCI = Math.min(Math.max(Number(process.env.PEKERJA_KONEKSI_
 let poolKunci = null;
 function ambilPoolKunci() {
   poolKunci ??= mysql.createPool({
-    host: env.DB_HOST,
-    port: env.DB_PORT,
-    user: env.DB_USER,
-    password: env.DB_PASSWORD,
+    ...opsiKoneksiDb(env),
     database: env.DB_NAME,
     connectionLimit: MAKS_KONEKSI_KUNCI,
     waitForConnections: true,

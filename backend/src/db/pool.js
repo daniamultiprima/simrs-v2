@@ -10,12 +10,10 @@
 import { AsyncLocalStorage } from 'node:async_hooks';
 import mysql from 'mysql2/promise';
 import { env } from '../config/env.js';
+import { opsiKoneksiDb } from './opsi-koneksi.js';
 
 export const pool = mysql.createPool({
-  host: env.DB_HOST,
-  port: env.DB_PORT,
-  user: env.DB_USER,
-  password: env.DB_PASSWORD,
+  ...opsiKoneksiDb(env),
   database: env.DB_NAME,
   connectionLimit: env.DB_POOL_SIZE,
   waitForConnections: true,
