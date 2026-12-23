@@ -56,7 +56,7 @@ jobs:
       JWT_REFRESH_SECRET: ci-jwt-refresh-0123456789abcdef0123456789a
       BACKUP_KEY: ci-backup-key-0123456789abcdef0123456789abc
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ env.NODE_VERSION }}
@@ -88,7 +88,7 @@ jobs:
       BACKEND_URL: http://backend:4000
       NEXT_TELEMETRY_DISABLED: "1"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ env.NODE_VERSION }}
@@ -113,7 +113,7 @@ jobs:
     env:
       GITLEAKS_VERSION: "8.30.1"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ env.NODE_VERSION }}
@@ -157,7 +157,7 @@ jobs:
     needs: [backend, frontend, keamanan]
     timeout-minutes: 40
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Backend (runtime)
         run: docker build --target runtime -t simrs-backend:ci ./backend
       - name: Backend (alat backup)
